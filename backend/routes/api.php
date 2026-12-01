@@ -140,213 +140,8 @@ Route::middleware(['auth:sanctum', 'super.admin'])->prefix('admin')->group(funct
 // 4. TENANT GYM BUSINESS OS ROUTES (Scoped to CurrentGym & CurrentBranch)
 // -------------------------------------------------------------
 Route::middleware(['auth:sanctum', 'gym', 'branch'])->group(function () {
-    // Executive Dashboard & Overview (Core)
-    Route::get('/dashboard', DashboardController::class);
-    Route::get('/owner-dashboard', OwnerDashboardController::class);
-    Route::get('/action-center', [ActionCenterController::class, 'index']);
-    Route::post('/action-center', [ActionCenterController::class, 'store']);
-    Route::post('/action-center/{id}/assign', [ActionCenterController::class, 'assign']);
-    Route::post('/action-center/{id}/resolve', [ActionCenterController::class, 'resolve']);
-
-    // Global Search API
-    Route::get('/search', [GlobalSearchController::class, 'search']);
-
-    // User & Staff Management (Core)
-    Route::apiResource('staff', StaffController::class);
-
-    // Module 1: Member Management (Core)
-    Route::apiResource('members', MemberController::class);
-    Route::post('/members/{id}/photo', [MemberController::class, 'updatePhoto']);
-    Route::get('/members/{id}/qr-code', [MemberController::class, 'qrCode']);
-
-    // Module 2: Membership Plans & Subscriptions Lifecycle (Core)
-    Route::apiResource('membership-plans', MembershipPlanController::class);
-    Route::post('/member-memberships/renew', [MemberMembershipController::class, 'renew']);
-    Route::post('/memberships/renew', [MemberMembershipController::class, 'renew']);
-    Route::post('/member-memberships/{id}/freeze', [MemberMembershipController::class, 'freeze']);
-    Route::post('/member-memberships/{id}/unfreeze', [MemberMembershipController::class, 'unfreeze']);
-    Route::post('/member-memberships/{id}/extend', [MemberMembershipController::class, 'extend']);
-    Route::post('/member-memberships/{id}/cancel', [MemberMembershipController::class, 'cancel']);
-
-    // Workout & Diet Libraries (Scoped to Gym or System Global)
-    Route::get('/exercises', [ExerciseController::class, 'index']);
-    Route::post('/exercises', [ExerciseController::class, 'store']);
-    Route::get('/workout-templates', [ExerciseController::class, 'workoutTemplates']);
-    Route::get('/foods', [ExerciseController::class, 'foods']);
-    Route::post('/foods', [ExerciseController::class, 'storeFood']);
-    Route::get('/diet-templates', [ExerciseController::class, 'dietTemplates']);
-
-    // Workout Routine Management
-    Route::get('/workout-plans', [WorkoutPlanController::class, 'index']);
-    Route::post('/workout-plans', [WorkoutPlanController::class, 'store']);
-    Route::get('/workout-plans/{id}', [WorkoutPlanController::class, 'show']);
-    Route::put('/workout-plans/{id}', [WorkoutPlanController::class, 'update']);
-    Route::post('/workout-plans/{id}/duplicate', [WorkoutPlanController::class, 'duplicate']);
-    Route::patch('/workout-plans/{id}/status', [WorkoutPlanController::class, 'updateStatus']);
-
-    // Diet & Nutrition Plan Management
-    Route::get('/diet-plans', [DietPlanController::class, 'index']);
-    Route::post('/diet-plans', [DietPlanController::class, 'store']);
-    Route::get('/diet-plans/{id}', [DietPlanController::class, 'show']);
-    Route::put('/diet-plans/{id}', [DietPlanController::class, 'update']);
-    Route::post('/diet-plans/{id}/duplicate', [DietPlanController::class, 'duplicate']);
-    Route::patch('/diet-plans/{id}/status', [DietPlanController::class, 'updateStatus']);
-
-    // Gym-Specific Exercise Video Library & Overrides
-    Route::prefix('exercise-library')->group(function () {
-        Route::get('/', [GymExerciseLibraryController::class, 'index']);
-        Route::get('/categories', [GymExerciseLibraryController::class, 'categories']);
-        Route::get('/settings/config', [GymExerciseLibraryController::class, 'getSettings']);
-        Route::put('/settings/config', [GymExerciseLibraryController::class, 'updateSettings']);
-        Route::get('/{id}', [GymExerciseLibraryController::class, 'show']);
-        Route::post('/{id}/custom-video', [GymExerciseLibraryController::class, 'storeCustomVideo']);
-        Route::post('/{id}/toggle-override', [GymExerciseLibraryController::class, 'toggleOverride']);
-        Route::post('/{id}/restore-default', [GymExerciseLibraryController::class, 'restoreDefault']);
-    });
-
-    // Module 3: Attendance & Access Control
-    Route::middleware('module:attendance')->group(function () {
-        Route::get('/attendance', [AttendanceController::class, 'index']);
-        Route::post('/attendance/check-in', [AttendanceController::class, 'checkIn']);
-        Route::post('/attendance/qr-check-in', [AttendanceController::class, 'qrCheckIn']);
-        Route::post('/attendance/{id}/check-out', [AttendanceController::class, 'checkOut']);
-        Route::get('/attendance/today-stats', [AttendanceController::class, 'todayStats']);
-
-        // Gym Self-Attendance QR Posters Management
-        Route::get('/attendance/qr-codes', [GymQrCodeController::class, 'index']);
-        Route::post('/attendance/qr-codes', [GymQrCodeController::class, 'store']);
-        Route::get('/attendance/qr-codes/{id}', [GymQrCodeController::class, 'show']);
-        Route::put('/attendance/qr-codes/{id}', [GymQrCodeController::class, 'update']);
-        Route::post('/attendance/qr-codes/{id}/regenerate', [GymQrCodeController::class, 'regenerate']);
-        Route::post('/attendance/qr-codes/{id}/toggle-status', [GymQrCodeController::class, 'toggleStatus']);
-        Route::get('/attendance/qr-codes/{id}/activity', [GymQrCodeController::class, 'activity']);
-
-        // Front-Desk / Turnstile QR Member Pass Scanner
-        Route::post('/attendance/scan-member-pass', [SelfCheckInController::class, 'scanMemberPass']);
-
-        // One-Day Visitor Pass Management & Front Desk Walk-In Issuance
-        Route::prefix('visitor-passes')->group(function () {
-            Route::get('/', [VisitorPassController::class, 'index']);
-            Route::post('/manual-register', [VisitorPassController::class, 'manualRegister']);
-            Route::get('/{id}', [VisitorPassController::class, 'show']);
-        });
-    });
-
-    // Module 4: Financial Management & Cash Flow
-    Route::middleware('module:finance')->group(function () {
-        Route::apiResource('payments', PaymentController::class)->only(['index', 'store', 'show']);
-        Route::post('/payments/{id}/refund', [PaymentController::class, 'refund']);
-
-        // Invoices & Pending Payments (Udhar)
-        Route::get('/invoices', [InvoiceController::class, 'index']);
-        Route::get('/invoices/{id}', [InvoiceController::class, 'show']);
-        Route::post('/invoices/{id}/cancel', [InvoiceController::class, 'cancel']);
-
-        Route::get('/pending-payments', [PendingPaymentController::class, 'index']);
-        Route::post('/pending-payments/{id}/collect', [PendingPaymentController::class, 'collect']);
-        Route::post('/pending-payments/{id}/reminder', [PendingPaymentController::class, 'reminder']);
-        Route::get('/pending-payments/aging', [PendingPaymentController::class, 'aging']);
-        Route::get('/pending-payments/discounts', [PendingPaymentController::class, 'discounts']);
-
-        Route::get('/cash-closings/current', [CashClosingController::class, 'current']);
-        Route::post('/cash-closings/close', [CashClosingController::class, 'close']);
-        Route::get('/cash-closings/history', [CashClosingController::class, 'history']);
-
-        Route::get('/expenses/summary', [ExpenseController::class, 'summary']);
-        Route::apiResource('expenses', ExpenseController::class);
-
-        Route::get('/reports/daily', [ReportController::class, 'daily']);
-        Route::get('/reports/monthly', [ReportController::class, 'monthly']);
-        Route::get('/reports/memberships', [ReportController::class, 'memberships']);
-        Route::get('/reports/attendance', [ReportController::class, 'attendance']);
-        Route::get('/reports/dues', [ReportController::class, 'dues']);
-        Route::get('/reports/expenses', [ReportController::class, 'expenses']);
-        Route::get('/reports/branch-revenue', [ReportController::class, 'branchRevenue']);
-        Route::get('/reports/aging', [ReportController::class, 'aging']);
-        Route::get('/reports/discounts', [ReportController::class, 'discounts']);
-        Route::get('/reports/sales-vs-collections', [ReportController::class, 'salesVsCollections']);
-        Route::get('/reports/export/{type}', [ReportController::class, 'exportCsv']);
-    });
-
-    // Multi-Branch Management
-    Route::apiResource('branches', BranchController::class);
-
-    // Module 6: Staff, Trainers & PT
-    Route::middleware('module:pt_trainers')->group(function () {
-        Route::get('/trainers', [TrainerController::class, 'index']);
-        Route::post('/trainers/{id}/assign-member', [TrainerController::class, 'assignMember']);
-        Route::get('/pt-sessions', [TrainerController::class, 'sessions']);
-        Route::post('/pt-sessions', [TrainerController::class, 'scheduleSession']);
-        Route::post('/pt-sessions/{id}/complete', [TrainerController::class, 'completeSession']);
-        Route::get('/staff-leaves', [TrainerController::class, 'leaves']);
-        Route::post('/staff-leaves', [TrainerController::class, 'requestLeave']);
-        Route::post('/staff-leaves/{id}/review', [TrainerController::class, 'reviewLeave']);
-        Route::get('/trainers/performance-report', [TrainerController::class, 'performanceReport']);
-
-        Route::get('/trainer-portal/dashboard', [TrainerPortalController::class, 'dashboard']);
-        Route::get('/trainer-portal/members', [TrainerPortalController::class, 'members']);
-        Route::get('/trainer-portal/sessions', [TrainerPortalController::class, 'sessions']);
-        Route::post('/trainer-portal/sessions/{id}/complete', [TrainerPortalController::class, 'completeSession']);
-        Route::post('/trainer-portal/assign-workout', [TrainerPortalController::class, 'assignWorkout']);
-        Route::post('/trainer-portal/log-progress', [TrainerPortalController::class, 'logProgress']);
-        Route::get('/trainer-portal/fitness-overview', [TrainerPortalController::class, 'fitnessOverview']);
-        Route::get('/trainer-portal/member/{id}/fitness', [TrainerPortalController::class, 'memberFitnessDetail']);
-        Route::post('/trainer-portal/assign-diet', [TrainerPortalController::class, 'assignDiet']);
-    });
-
-    // Module 7: Leads & CRM
-    Route::middleware('module:leads_crm')->group(function () {
-        Route::get('/leads/stats', [LeadController::class, 'stats']);
-        Route::apiResource('leads', LeadController::class);
-        Route::post('/leads/{id}/follow-up', [LeadController::class, 'addFollowup']);
-        Route::post('/leads/{id}/book-trial', [LeadController::class, 'bookTrial']);
-        Route::post('/leads/{id}/convert', [LeadController::class, 'convert']);
-        Route::post('/leads/{id}/mark-lost', [LeadController::class, 'markLost']);
-    });
-
-    // Inventory, Retail POS & Profitability
-    Route::middleware('module:pos_inventory')->group(function () {
-        Route::get('/products/categories', [ProductController::class, 'categories']);
-        Route::get('/products/barcode/{code}', [ProductController::class, 'barcodeLookup']);
-        Route::apiResource('products', ProductController::class);
-
-        Route::get('/inventory/movements', [InventoryController::class, 'movements']);
-        Route::post('/inventory/adjust', [InventoryController::class, 'adjustStock']);
-        Route::get('/inventory/low-stock', [InventoryController::class, 'lowStockAlerts']);
-        Route::get('/inventory/expiring', [InventoryController::class, 'expiringAlerts']);
-        Route::post('/inventory/transfers', [InventoryController::class, 'transferStock']);
-
-        Route::get('/suppliers/{id}/ledger', [SupplierController::class, 'ledger']);
-        Route::post('/suppliers/{id}/payments', [SupplierController::class, 'recordPayment']);
-        Route::apiResource('suppliers', SupplierController::class);
-
-        Route::apiResource('purchase-invoices', PurchaseInvoiceController::class)->only(['index', 'store', 'show']);
-
-        Route::post('/pos/checkout', [PosController::class, 'checkout']);
-        Route::get('/pos/orders', [PosController::class, 'orders']);
-        Route::get('/pos/orders/{id}', [PosController::class, 'show']);
-        Route::post('/pos/orders/{id}/refund', [PosController::class, 'refund']);
-
-        Route::get('/profitability/overview', [ProfitabilityController::class, 'overview']);
-        Route::get('/profitability/product-performance', [ProfitabilityController::class, 'productPerformance']);
-        Route::get('/profitability/slow-moving', [ProfitabilityController::class, 'slowMoving']);
-        Route::get('/profitability/stock-loss', [ProfitabilityController::class, 'stockLoss']);
-        Route::get('/profitability/branch-matrix', [ProfitabilityController::class, 'branchMatrix']);
-    });
-
-    // Module: WhatsApp Business Automation
-    Route::middleware('module:whatsapp')->group(function () {
-        Route::get('/whatsapp/templates', [WhatsAppController::class, 'templates']);
-        Route::put('/whatsapp/templates/{id}', [WhatsAppController::class, 'updateTemplate']);
-        Route::get('/whatsapp/logs', [WhatsAppController::class, 'logs']);
-        Route::post('/whatsapp/send', [WhatsAppController::class, 'send']);
-    });
-
-    // Module: AI Gym Business Advisor
-    Route::middleware('module:ai_advisor')->group(function () {
-        Route::get('/ai-advisor/insights', [AiAdvisorController::class, 'insights']);
-        Route::post('/ai-advisor/ask', [AiAdvisorController::class, 'ask']);
-    });
+    // Membership plans index (shared by Member Portal and staff screens)
+    Route::get('/membership-plans', [MembershipPlanController::class, 'index'])->name('membership-plans.index');
 
     // Member Experience Portal (Core)
     Route::get('/member-portal/profile', [MemberPortalController::class, 'profile']);
@@ -371,24 +166,332 @@ Route::middleware(['auth:sanctum', 'gym', 'branch'])->group(function () {
     Route::post('/member-portal/renew-request', [MemberPortalController::class, 'renewRequest']);
     Route::put('/member-portal/profile', [MemberPortalController::class, 'updateProfile']);
 
-    // Support Desk (Core)
+    // Support Desk (Core - member ticket scoping enforced in controller)
     Route::apiResource('support-tickets', SupportTicketController::class);
     Route::post('/support-tickets/{id}/messages', [SupportTicketController::class, 'addMessage']);
-    Route::put('/support-tickets/{id}/status', [SupportTicketController::class, 'updateStatus']);
+    Route::put('/support-tickets/{id}/status', [SupportTicketController::class, 'updateStatus'])
+        ->middleware('permission:support.manage');
 
-    // SaaS Subscription Billing
-    Route::get('/billing', [BillingController::class, 'index'])->name('billing.index');
-    Route::post('/billing/order', [BillingController::class, 'order'])->name('billing.order');
-    Route::post('/billing/verify', [BillingController::class, 'verify'])->name('billing.verify');
+    // Staff-only Gym Business OS Routes
+    Route::middleware('staff')->group(function () {
+        // Executive Dashboard & Overview (Core)
+        Route::get('/dashboard', DashboardController::class);
+        Route::get('/owner-dashboard', OwnerDashboardController::class)->middleware('permission:dashboard.owner');
+        Route::get('/action-center', [ActionCenterController::class, 'index']);
+        Route::middleware('permission:actions.manage')->group(function () {
+            Route::post('/action-center', [ActionCenterController::class, 'store']);
+            Route::post('/action-center/{id}/assign', [ActionCenterController::class, 'assign']);
+            Route::post('/action-center/{id}/resolve', [ActionCenterController::class, 'resolve']);
+        });
 
-    // Gym Settings, Dynamic Branding & Module Activation
-    Route::get('/settings', [SettingsController::class, 'show']);
-    Route::put('/settings', [SettingsController::class, 'update']);
-    Route::get('/settings/modules', [SettingsController::class, 'modules']);
-    Route::put('/settings/modules', [SettingsController::class, 'updateModules']);
-    Route::post('/settings/logo', [SettingsController::class, 'uploadLogo']);
-    Route::delete('/settings/logo', [SettingsController::class, 'removeLogo']);
+        // Global Search API (per-section filtering enforced in controller)
+        Route::get('/search', [GlobalSearchController::class, 'search']);
 
-    // Tenant Audit Trail
-    Route::get('/audit-logs', [AuditLogController::class, 'index']);
+        // User & Staff Management (Core)
+        Route::apiResource('staff', StaffController::class)
+            ->only(['index'])
+            ->middleware('permission:staff.view|leads.manage');
+        Route::apiResource('staff', StaffController::class)
+            ->only(['store', 'show', 'update', 'destroy'])
+            ->middleware('permission:staff.manage');
+
+        // Module 1: Member Management (Core)
+        Route::apiResource('members', MemberController::class)
+            ->only(['index', 'show'])
+            ->middleware('permission:members.view');
+        Route::get('/members/{id}/qr-code', [MemberController::class, 'qrCode'])
+            ->middleware('permission:members.view');
+        Route::apiResource('members', MemberController::class)
+            ->only(['store', 'update', 'destroy'])
+            ->middleware('permission:members.manage');
+        Route::post('/members/{id}/photo', [MemberController::class, 'updatePhoto'])
+            ->middleware('permission:members.manage');
+
+        // Module 2: Membership Plans & Subscriptions Lifecycle (Core)
+        Route::apiResource('membership-plans', MembershipPlanController::class)
+            ->only(['show'])
+            ->middleware('permission:plans.view');
+        Route::apiResource('membership-plans', MembershipPlanController::class)
+            ->only(['store', 'update', 'destroy'])
+            ->middleware('permission:plans.manage');
+
+        Route::middleware('permission:payments.record')->group(function () {
+            Route::post('/member-memberships/renew', [MemberMembershipController::class, 'renew']);
+            Route::post('/memberships/renew', [MemberMembershipController::class, 'renew']);
+        });
+
+        Route::middleware('permission:members.freeze')->group(function () {
+            Route::post('/member-memberships/{id}/freeze', [MemberMembershipController::class, 'freeze']);
+            Route::post('/member-memberships/{id}/unfreeze', [MemberMembershipController::class, 'unfreeze']);
+            Route::post('/member-memberships/{id}/extend', [MemberMembershipController::class, 'extend']);
+            Route::post('/member-memberships/{id}/cancel', [MemberMembershipController::class, 'cancel']);
+        });
+
+        // Workout & Diet Libraries (Scoped to Gym or System Global)
+        Route::get('/exercises', [ExerciseController::class, 'index']);
+        Route::post('/exercises', [ExerciseController::class, 'store'])->middleware('permission:workouts.manage');
+        Route::get('/workout-templates', [ExerciseController::class, 'workoutTemplates']);
+        Route::get('/foods', [ExerciseController::class, 'foods']);
+        Route::post('/foods', [ExerciseController::class, 'storeFood'])->middleware('permission:diet.manage');
+        Route::get('/diet-templates', [ExerciseController::class, 'dietTemplates']);
+
+        // Workout Routine Management
+        Route::get('/workout-plans', [WorkoutPlanController::class, 'index']);
+        Route::get('/workout-plans/{id}', [WorkoutPlanController::class, 'show']);
+        Route::middleware('permission:workouts.manage')->group(function () {
+            Route::post('/workout-plans', [WorkoutPlanController::class, 'store']);
+            Route::put('/workout-plans/{id}', [WorkoutPlanController::class, 'update']);
+            Route::post('/workout-plans/{id}/duplicate', [WorkoutPlanController::class, 'duplicate']);
+            Route::patch('/workout-plans/{id}/status', [WorkoutPlanController::class, 'updateStatus']);
+        });
+
+        // Diet & Nutrition Plan Management
+        Route::get('/diet-plans', [DietPlanController::class, 'index']);
+        Route::get('/diet-plans/{id}', [DietPlanController::class, 'show']);
+        Route::middleware('permission:diet.manage')->group(function () {
+            Route::post('/diet-plans', [DietPlanController::class, 'store']);
+            Route::put('/diet-plans/{id}', [DietPlanController::class, 'update']);
+            Route::post('/diet-plans/{id}/duplicate', [DietPlanController::class, 'duplicate']);
+            Route::patch('/diet-plans/{id}/status', [DietPlanController::class, 'updateStatus']);
+        });
+
+        // Gym-Specific Exercise Video Library & Overrides
+        Route::prefix('exercise-library')->group(function () {
+            Route::get('/', [GymExerciseLibraryController::class, 'index']);
+            Route::get('/categories', [GymExerciseLibraryController::class, 'categories']);
+            Route::get('/settings/config', [GymExerciseLibraryController::class, 'getSettings']);
+            Route::get('/{id}', [GymExerciseLibraryController::class, 'show']);
+
+            Route::middleware('permission:workouts.manage')->group(function () {
+                Route::put('/settings/config', [GymExerciseLibraryController::class, 'updateSettings']);
+                Route::post('/{id}/custom-video', [GymExerciseLibraryController::class, 'storeCustomVideo']);
+                Route::post('/{id}/toggle-override', [GymExerciseLibraryController::class, 'toggleOverride']);
+                Route::post('/{id}/restore-default', [GymExerciseLibraryController::class, 'restoreDefault']);
+            });
+        });
+
+        // Module 3: Attendance & Access Control
+        Route::middleware('module:attendance')->group(function () {
+            Route::middleware('permission:attendance.view')->group(function () {
+                Route::get('/attendance', [AttendanceController::class, 'index']);
+                Route::get('/attendance/today-stats', [AttendanceController::class, 'todayStats']);
+                Route::get('/attendance/qr-codes', [GymQrCodeController::class, 'index']);
+                Route::get('/attendance/qr-codes/{id}', [GymQrCodeController::class, 'show']);
+                Route::get('/attendance/qr-codes/{id}/activity', [GymQrCodeController::class, 'activity']);
+                Route::get('/visitor-passes', [VisitorPassController::class, 'index']);
+                Route::get('/visitor-passes/{id}', [VisitorPassController::class, 'show']);
+            });
+
+            Route::middleware('permission:attendance.record')->group(function () {
+                Route::post('/attendance/check-in', [AttendanceController::class, 'checkIn']);
+                Route::post('/attendance/qr-check-in', [AttendanceController::class, 'qrCheckIn']);
+                Route::post('/attendance/{id}/check-out', [AttendanceController::class, 'checkOut']);
+                Route::post('/attendance/scan-member-pass', [SelfCheckInController::class, 'scanMemberPass']);
+                Route::post('/visitor-passes/manual-register', [VisitorPassController::class, 'manualRegister']);
+            });
+
+            Route::middleware('permission:attendance.manage')->group(function () {
+                Route::post('/attendance/qr-codes', [GymQrCodeController::class, 'store']);
+                Route::put('/attendance/qr-codes/{id}', [GymQrCodeController::class, 'update']);
+                Route::post('/attendance/qr-codes/{id}/regenerate', [GymQrCodeController::class, 'regenerate']);
+                Route::post('/attendance/qr-codes/{id}/toggle-status', [GymQrCodeController::class, 'toggleStatus']);
+            });
+        });
+
+        // Module 4: Financial Management & Cash Flow
+        Route::middleware('module:finance')->group(function () {
+            Route::middleware('permission:payments.view')->group(function () {
+                Route::apiResource('payments', PaymentController::class)->only(['index', 'show']);
+                Route::get('/invoices', [InvoiceController::class, 'index']);
+                Route::get('/invoices/{id}', [InvoiceController::class, 'show']);
+                Route::get('/pending-payments', [PendingPaymentController::class, 'index']);
+                Route::get('/pending-payments/aging', [PendingPaymentController::class, 'aging']);
+                Route::get('/pending-payments/discounts', [PendingPaymentController::class, 'discounts']);
+            });
+
+            Route::middleware('permission:payments.record')->group(function () {
+                Route::apiResource('payments', PaymentController::class)->only(['store']);
+                Route::post('/pending-payments/{id}/collect', [PendingPaymentController::class, 'collect']);
+                Route::post('/pending-payments/{id}/reminder', [PendingPaymentController::class, 'reminder']);
+            });
+
+            Route::middleware('permission:payments.refund')->group(function () {
+                Route::post('/payments/{id}/refund', [PaymentController::class, 'refund']);
+                Route::post('/invoices/{id}/cancel', [InvoiceController::class, 'cancel']);
+            });
+
+            Route::middleware('permission:cash.view|cash.manage')->group(function () {
+                Route::get('/cash-closings/current', [CashClosingController::class, 'current']);
+                Route::get('/cash-closings/history', [CashClosingController::class, 'history']);
+            });
+            Route::post('/cash-closings/close', [CashClosingController::class, 'close'])
+                ->middleware('permission:cash.manage');
+
+            Route::middleware('permission:expenses.view')->group(function () {
+                Route::get('/expenses/summary', [ExpenseController::class, 'summary']);
+                Route::apiResource('expenses', ExpenseController::class)->only(['index', 'show']);
+            });
+            Route::apiResource('expenses', ExpenseController::class)
+                ->only(['store', 'update', 'destroy'])
+                ->middleware('permission:expenses.manage');
+
+            Route::get('/reports/attendance', [ReportController::class, 'attendance'])
+                ->middleware('permission:reports.attendance|reports.financial');
+            Route::middleware('permission:reports.financial')->group(function () {
+                Route::get('/reports/daily', [ReportController::class, 'daily']);
+                Route::get('/reports/monthly', [ReportController::class, 'monthly']);
+                Route::get('/reports/memberships', [ReportController::class, 'memberships']);
+                Route::get('/reports/dues', [ReportController::class, 'dues']);
+                Route::get('/reports/expenses', [ReportController::class, 'expenses']);
+                Route::get('/reports/branch-revenue', [ReportController::class, 'branchRevenue']);
+                Route::get('/reports/aging', [ReportController::class, 'aging']);
+                Route::get('/reports/discounts', [ReportController::class, 'discounts']);
+                Route::get('/reports/sales-vs-collections', [ReportController::class, 'salesVsCollections']);
+                Route::get('/reports/export/{type}', [ReportController::class, 'exportCsv']);
+            });
+        });
+
+        // Multi-Branch Management
+        Route::apiResource('branches', BranchController::class)->only(['index']);
+        Route::apiResource('branches', BranchController::class)
+            ->only(['show'])
+            ->middleware('permission:branches.view');
+        Route::apiResource('branches', BranchController::class)
+            ->only(['store', 'update', 'destroy'])
+            ->middleware('permission:branches.manage');
+
+        // Module 6: Staff, Trainers & PT
+        Route::middleware('module:pt_trainers')->group(function () {
+            Route::middleware('permission:trainers.view')->group(function () {
+                Route::get('/trainers', [TrainerController::class, 'index']);
+                Route::get('/pt-sessions', [TrainerController::class, 'sessions']);
+                Route::get('/staff-leaves', [TrainerController::class, 'leaves']);
+            });
+
+            Route::post('/staff-leaves', [TrainerController::class, 'applyLeave']);
+
+            Route::middleware('permission:trainers.manage')->group(function () {
+                Route::post('/trainers/{id}/assign-member', [TrainerController::class, 'assignMember']);
+                Route::post('/pt-sessions', [TrainerController::class, 'scheduleSession']);
+                Route::post('/staff-leaves/{id}/review', [TrainerController::class, 'reviewLeave']);
+                Route::get('/trainers/performance-report', [TrainerController::class, 'performanceReport']);
+            });
+
+            Route::post('/pt-sessions/{id}/complete', [TrainerController::class, 'completeSession'])
+                ->middleware('permission:trainers.manage|workouts.manage');
+
+            Route::middleware('permission:workouts.manage|trainers.manage')->group(function () {
+                Route::get('/trainer-portal/dashboard', [TrainerPortalController::class, 'dashboard']);
+                Route::get('/trainer-portal/members', [TrainerPortalController::class, 'members']);
+                Route::get('/trainer-portal/sessions', [TrainerPortalController::class, 'sessions']);
+                Route::post('/trainer-portal/sessions/{id}/complete', [TrainerPortalController::class, 'completeSession']);
+                Route::post('/trainer-portal/assign-workout', [TrainerPortalController::class, 'assignWorkout']);
+                Route::post('/trainer-portal/log-progress', [TrainerPortalController::class, 'logProgress']);
+                Route::get('/trainer-portal/fitness-overview', [TrainerPortalController::class, 'fitnessOverview']);
+                Route::get('/trainer-portal/member/{id}/fitness', [TrainerPortalController::class, 'memberFitnessDetail']);
+                Route::post('/trainer-portal/assign-diet', [TrainerPortalController::class, 'assignDiet']);
+            });
+        });
+
+        // Module 7: Leads & CRM
+        Route::middleware('module:leads_crm')->group(function () {
+            Route::middleware('permission:leads.view')->group(function () {
+                Route::get('/leads/stats', [LeadController::class, 'stats']);
+                Route::apiResource('leads', LeadController::class)->only(['index', 'show']);
+            });
+            Route::middleware('permission:leads.manage')->group(function () {
+                Route::apiResource('leads', LeadController::class)->only(['store', 'update', 'destroy']);
+                Route::post('/leads/{id}/follow-up', [LeadController::class, 'addFollowup']);
+                Route::post('/leads/{id}/book-trial', [LeadController::class, 'bookTrial']);
+                Route::post('/leads/{id}/convert', [LeadController::class, 'convert']);
+                Route::post('/leads/{id}/mark-lost', [LeadController::class, 'markLost']);
+            });
+        });
+
+        // Inventory, Retail POS & Profitability
+        Route::middleware('module:pos_inventory')->group(function () {
+            Route::middleware('permission:products.view|inventory.view')->group(function () {
+                Route::get('/products/categories', [ProductController::class, 'categories']);
+                Route::get('/products/barcode/{code}', [ProductController::class, 'barcodeLookup']);
+                Route::apiResource('products', ProductController::class)->only(['index', 'show']);
+                Route::get('/inventory/movements', [InventoryController::class, 'movements']);
+                Route::get('/inventory/low-stock', [InventoryController::class, 'lowStockAlerts']);
+                Route::get('/inventory/expiring', [InventoryController::class, 'expiringAlerts']);
+            });
+
+            Route::apiResource('products', ProductController::class)
+                ->only(['store', 'update', 'destroy'])
+                ->middleware('permission:products.manage');
+
+            Route::middleware('permission:inventory.manage')->group(function () {
+                Route::post('/inventory/adjust', [InventoryController::class, 'adjustStock']);
+                Route::post('/inventory/transfers', [InventoryController::class, 'transferStock']);
+            });
+
+            Route::middleware('permission:suppliers.view')->group(function () {
+                Route::get('/suppliers/{id}/ledger', [SupplierController::class, 'ledger']);
+                Route::apiResource('suppliers', SupplierController::class)->only(['index', 'show']);
+                Route::apiResource('purchase-invoices', PurchaseInvoiceController::class)->only(['index', 'show']);
+            });
+
+            Route::middleware('permission:suppliers.manage')->group(function () {
+                Route::post('/suppliers/{id}/payments', [SupplierController::class, 'recordPayment']);
+                Route::apiResource('suppliers', SupplierController::class)->only(['store', 'update', 'destroy']);
+                Route::apiResource('purchase-invoices', PurchaseInvoiceController::class)->only(['store']);
+            });
+
+            Route::middleware('permission:pos.view')->group(function () {
+                Route::get('/pos/orders', [PosController::class, 'orders']);
+                Route::get('/pos/orders/{id}', [PosController::class, 'show']);
+            });
+            Route::post('/pos/checkout', [PosController::class, 'checkout'])->middleware('permission:pos.sell');
+            Route::post('/pos/orders/{id}/refund', [PosController::class, 'refund'])->middleware('permission:pos.refund');
+
+            Route::middleware('permission:profitability.view')->group(function () {
+                Route::get('/profitability/overview', [ProfitabilityController::class, 'overview']);
+                Route::get('/profitability/product-performance', [ProfitabilityController::class, 'productPerformance']);
+                Route::get('/profitability/slow-moving', [ProfitabilityController::class, 'slowMoving']);
+                Route::get('/profitability/stock-loss', [ProfitabilityController::class, 'stockLoss']);
+                Route::get('/profitability/branch-matrix', [ProfitabilityController::class, 'branchMatrix']);
+            });
+        });
+
+        // Module: WhatsApp Business Automation
+        Route::middleware('module:whatsapp')->group(function () {
+            Route::middleware('permission:whatsapp.view')->group(function () {
+                Route::get('/whatsapp/templates', [WhatsAppController::class, 'templates']);
+                Route::get('/whatsapp/logs', [WhatsAppController::class, 'logs']);
+            });
+            Route::post('/whatsapp/send', [WhatsAppController::class, 'send'])->middleware('permission:whatsapp.send');
+            Route::put('/whatsapp/templates/{id}', [WhatsAppController::class, 'updateTemplate'])->middleware('permission:whatsapp.manage');
+        });
+
+        // Module: AI Gym Business Advisor
+        Route::middleware('module:ai_advisor')->group(function () {
+            Route::middleware('permission:ai.view')->group(function () {
+                Route::get('/ai-advisor/insights', [AiAdvisorController::class, 'insights']);
+                Route::post('/ai-advisor/ask', [AiAdvisorController::class, 'ask']);
+            });
+        });
+
+        // SaaS Subscription Billing (route names preserved for EnsureGymAccess expired bypass)
+        Route::middleware('permission:billing.manage')->group(function () {
+            Route::get('/billing', [BillingController::class, 'index'])->name('billing.index');
+            Route::post('/billing/order', [BillingController::class, 'order'])->name('billing.order');
+            Route::post('/billing/verify', [BillingController::class, 'verify'])->name('billing.verify');
+        });
+
+        // Gym Settings, Dynamic Branding & Module Activation
+        Route::get('/settings', [SettingsController::class, 'show']);
+        Route::get('/settings/modules', [SettingsController::class, 'modules']);
+        Route::middleware('permission:settings.edit|branding.edit')->group(function () {
+            Route::put('/settings', [SettingsController::class, 'update']);
+            Route::put('/settings/modules', [SettingsController::class, 'updateModules']);
+            Route::post('/settings/logo', [SettingsController::class, 'uploadLogo']);
+            Route::delete('/settings/logo', [SettingsController::class, 'removeLogo']);
+        });
+
+        // Tenant Audit Trail
+        Route::get('/audit-logs', [AuditLogController::class, 'index'])->middleware('permission:settings.edit');
+    });
 });
