@@ -38,28 +38,64 @@ class MemberPortalController extends Controller
     protected function resolveMember(Request $request): Member
     {
         $user = $request->user();
+        if (!$user) {
+            abort(response()->json([
+                'code' => 'forbidden',
+                'message' => 'Authentication is required.',
+            ], 403));
+        }
 
-        // If member user
-        if ($user && $user->role === 'member') {
-            $member = Member::where('gym_id', $user->gym_id)
-                ->where(function ($q) use ($user) {
-                    $q->where('phone', $user->phone)->orWhere('email', $user->email);
-                })
-                ->first();
+        // Members may only view their own linked profile (never via member_id)
+        if ($user->role === 'member') {
+            $phone = trim((string) $user->phone);
+            $email = trim((string) $user->email);
 
-            if ($member) {
-                return $member;
+            if ($phone !== '') {
+                $matches = Member::where('gym_id', $user->gym_id)->where('phone', $phone)->get();
+                if ($matches->count() === 1) {
+                    return $matches->first();
+                }
+                if ($matches->count() > 1) {
+                    abort(404, 'Your membership profile is not linked. Please ask the front desk.');
+                }
             }
+
+            if ($email !== '') {
+                $matches = Member::where('gym_id', $user->gym_id)->where('email', $email)->get();
+                if ($matches->count() === 1) {
+                    return $matches->first();
+                }
+            }
+
+            abort(404, 'Your membership profile is not linked. Please ask the front desk.');
         }
 
-        // Staff preview / specific member lookup
-        $memberId = $request->query('member_id') ?: $request->input('member_id');
-        if ($memberId) {
-            return Member::where('gym_id', CurrentGym::require())->findOrFail($memberId);
+        // Trainers may only view members assigned to them (member_id required)
+        if ($user->role === 'trainer') {
+            $memberId = $request->query('member_id') ?: $request->input('member_id');
+            if (!$memberId) {
+                abort(404, 'Member not found.');
+            }
+
+            return Member::where('gym_id', CurrentGym::require())
+                ->where('assigned_trainer_id', $user->id)
+                ->findOrFail($memberId);
         }
 
-        // Fallback to first member in gym
-        return Member::where('gym_id', CurrentGym::require())->firstOrFail();
+        // Owners & branch managers may pass member_id or preview the first member
+        if (in_array($user->role, ['gym_owner', 'branch_manager', 'super_admin'], true)) {
+            $memberId = $request->query('member_id') ?: $request->input('member_id');
+            if ($memberId) {
+                return Member::where('gym_id', CurrentGym::require())->findOrFail($memberId);
+            }
+
+            return Member::where('gym_id', CurrentGym::require())->firstOrFail();
+        }
+
+        abort(response()->json([
+            'code' => 'forbidden',
+            'message' => 'You do not have permission to access the member portal.',
+        ], 403));
     }
 
     public function profile(Request $request)

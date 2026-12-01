@@ -13,6 +13,7 @@ use App\Support\CurrentBranch;
 use App\Support\CurrentGym;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 
 class TrainerController extends Controller
 {
@@ -43,13 +44,24 @@ class TrainerController extends Controller
      */
     public function assignMember(Request $request)
     {
+        $gymId = CurrentGym::id();
+
         $validated = $request->validate([
-            'member_id' => ['required', 'exists:members,id'],
-            'trainer_id' => ['required', 'exists:users,id'],
+            'member_id' => ['required', Rule::exists('members', 'id')->where('gym_id', $gymId)],
+            'trainer_id' => [
+                'required',
+                Rule::exists('users', 'id')
+                    ->where('gym_id', $gymId)
+                    ->where('role', User::ROLE_TRAINER)
+                    ->where('is_active', true),
+            ],
         ]);
 
         $member = Member::findOrFail($validated['member_id']);
-        $trainer = User::where('gym_id', CurrentGym::id())->findOrFail($validated['trainer_id']);
+        $trainer = User::where('gym_id', $gymId)
+            ->where('role', User::ROLE_TRAINER)
+            ->where('is_active', true)
+            ->findOrFail($validated['trainer_id']);
 
         $member->update(['assigned_trainer_id' => $trainer->id]);
 
