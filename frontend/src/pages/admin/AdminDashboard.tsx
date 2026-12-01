@@ -837,7 +837,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
         );
       default:
         return (
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-700 text-slate-300">
+          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300">
             {status}
           </span>
         );

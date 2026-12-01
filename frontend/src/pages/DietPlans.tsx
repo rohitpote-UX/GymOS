@@ -692,7 +692,7 @@ export default function DietPlans() {
                   </div>
 
                   {/* Macros Target Cards */}
-                  <div className="grid grid-cols-4 gap-1.5 text-center">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-center">
                     <div className="p-2 rounded-xl bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030]">
                       <span className="text-[9px] uppercase text-slate-400 block font-semibold">Calories</span>
                       <span className="text-xs font-black text-amber-500 mt-0.5 block font-mono">
@@ -908,7 +908,7 @@ export default function DietPlans() {
                 <span className="text-xs text-slate-500 font-medium">Auto-sums as you add foods</span>
               </div>
 
-              <div className="grid grid-cols-4 gap-3 text-center">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
                 <div className="p-2.5 rounded-xl bg-white dark:bg-[#101010]">
                   <span className="text-[10px] uppercase text-slate-400 block font-bold">Calories</span>
                   <span className="text-sm font-black text-amber-500 font-mono">{macroTotals.calories} kcal</span>
@@ -1426,7 +1426,7 @@ export default function DietPlans() {
             </div>
 
             {/* Daily Macro Targets */}
-            <div className="grid grid-cols-4 gap-3 text-center">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20">
                 <span className="text-[10px] font-bold uppercase text-amber-600 block">Daily Energy</span>
                 <span className="text-lg font-black text-amber-600 font-mono">{viewPlan.target_calories} kcal</span>

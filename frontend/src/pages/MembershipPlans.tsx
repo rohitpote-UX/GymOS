@@ -119,13 +119,13 @@ export default function MembershipPlans() {
 
   return (
     <div className="p-4 md:p-8 max-w-7xl mx-auto space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-800">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200 dark:border-slate-800">
         <div>
-          <h2 className="text-xl md:text-2xl font-black text-white tracking-tight flex items-center gap-2">
-            <Dumbbell className="w-6 h-6 text-emerald-400" />
+          <h2 className="text-xl md:text-2xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+            <Dumbbell className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
             <span>{t('memberships.title', 'Membership Packages & Pricing')}</span>
           </h2>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             {t('memberships.subtitle', 'Monthly, Quarterly, Annual, PT Packages, Trials, Day Passes, and Freeze policies')}
           </p>
         </div>
@@ -147,57 +147,57 @@ export default function MembershipPlans() {
         {plans.map((plan) => (
           <div
             key={plan.id}
-            className="bg-[#0f172a] border border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-slate-700 transition-colors shadow-xl"
+            className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-slate-300 dark:hover:border-slate-700 transition-colors shadow-xl"
           >
             <div>
               <div className="flex justify-between items-start mb-3">
                 <div>
-                  <h3 className="text-base font-bold text-white">{plan.name}</h3>
-                  <span className="text-[10px] font-semibold tracking-wider text-emerald-400 uppercase mt-0.5 block">
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white">{plan.name}</h3>
+                  <span className="text-[10px] font-semibold tracking-wider text-emerald-600 dark:text-emerald-400 uppercase mt-0.5 block">
                     {plan.category ? plan.category.replace('_', ' ') : `${plan.duration_days} Days`}
                   </span>
                 </div>
                 <button
                   onClick={() => handleDelete(plan.id)}
-                  className="text-slate-500 hover:text-rose-400 p-1 cursor-pointer transition-colors"
+                  className="text-slate-500 dark:text-slate-400 hover:text-rose-400 p-1 cursor-pointer transition-colors"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
               </div>
 
-              <div className="my-4 pb-4 border-b border-slate-800">
-                <span className="text-3xl font-black text-white font-mono">
+              <div className="my-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+                <span className="text-3xl font-black text-slate-900 dark:text-white font-mono">
                   ₹{Number(plan.price).toLocaleString('en-IN')}
                 </span>
-                <span className="text-xs text-slate-400 ml-1.5">/ {plan.duration_days} days</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400 ml-1.5">/ {plan.duration_days} days</span>
               </div>
 
-              <div className="space-y-2 text-xs text-slate-300">
+              <div className="space-y-2 text-xs text-slate-700 dark:text-slate-300">
                 <div className="flex items-center gap-2">
-                  <Calendar className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <Calendar className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                   <span>Validity: {plan.duration_days} Days</span>
                 </div>
 
                 {Number(plan.pt_sessions_count) > 0 && (
-                  <div className="flex items-center gap-2 text-purple-400 font-medium">
+                  <div className="flex items-center gap-2 text-purple-600 dark:text-purple-400 font-medium">
                     <Zap className="w-4 h-4 shrink-0" />
                     <span>Includes {plan.pt_sessions_count} PT Sessions</span>
                   </div>
                 )}
 
-                <div className="flex items-center gap-2 text-slate-400">
-                  <PauseCircle className="w-4 h-4 text-blue-400 shrink-0" />
+                <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400">
+                  <PauseCircle className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
                   <span>Max Freeze: {plan.max_freeze_days || 0} Days</span>
                 </div>
 
-                <div className="flex items-center gap-2 text-slate-400">
-                  <Users className="w-4 h-4 text-slate-500 shrink-0" />
+                <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400">
+                  <Users className="w-4 h-4 text-slate-500 dark:text-slate-400 shrink-0" />
                   <span>{plan.member_memberships_count || 0} enrolled members</span>
                 </div>
               </div>
 
               {plan.description && (
-                <p className="text-xs text-slate-400 mt-4 pt-3 border-t border-slate-800/80 line-clamp-2">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-4 pt-3 border-t border-slate-200 dark:border-slate-800/80 line-clamp-2">
                   {plan.description}
                 </p>
               )}
@@ -208,37 +208,37 @@ export default function MembershipPlans() {
 
       {/* Add Plan Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#0f172a] border border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
-            <div className="flex justify-between items-center pb-3 border-b border-slate-800">
-              <h3 className="font-bold text-white text-base">Create Membership Package</h3>
-              <button onClick={() => setModalOpen(false)} className="text-slate-400 hover:text-white cursor-pointer">
+        <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
+            <div className="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-slate-800">
+              <h3 className="font-bold text-slate-900 dark:text-white text-base">Create Membership Package</h3>
+              <button onClick={() => setModalOpen(false)} className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {error && (
-              <div className="p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl text-xs text-rose-300">
+              <div className="p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl text-xs text-rose-700 dark:text-rose-300">
                 {error}
               </div>
             )}
 
             <form onSubmit={handleSubmit} className="space-y-3.5 text-xs">
               <div>
-                <label className="block text-slate-300 font-medium mb-1">Package Name *</label>
+                <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">Package Name *</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. 3-Month Transformation Beast"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">Category *</label>
+                  <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">Category *</label>
                   <select
                     value={category}
                     onChange={(e) => {
@@ -251,7 +251,7 @@ export default function MembershipPlans() {
                       else if (c === 'trial') setDurationDays('7');
                       else if (c === 'day_pass') setDurationDays('1');
                     }}
-                    className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                   >
                     <option value="monthly">Monthly</option>
                     <option value="quarterly">Quarterly (3 Mo)</option>
@@ -266,21 +266,21 @@ export default function MembershipPlans() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">Duration (Days) *</label>
+                  <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">Duration (Days) *</label>
                   <input
                     type="number"
                     required
                     min="1"
                     value={durationDays}
                     onChange={(e) => setDurationDays(e.target.value)}
-                    className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">Price (₹) *</label>
+                  <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">Price (₹) *</label>
                   <input
                     type="number"
                     required
@@ -288,51 +288,51 @@ export default function MembershipPlans() {
                     placeholder="2500"
                     value={price}
                     onChange={(e) => setPrice(e.target.value)}
-                    className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">Max Freeze Days</label>
+                  <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">Max Freeze Days</label>
                   <input
                     type="number"
                     min="0"
                     placeholder="15"
                     value={maxFreezeDays}
                     onChange={(e) => setMaxFreezeDays(e.target.value)}
-                    className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               </div>
 
               {category === 'pt_package' && (
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">Number of PT Sessions Included</label>
+                  <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">Number of PT Sessions Included</label>
                   <input
                     type="number"
                     min="1"
                     value={ptSessionsCount}
                     onChange={(e) => setPtSessionsCount(e.target.value)}
-                    className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               )}
 
               <div>
-                <label className="block text-slate-300 font-medium mb-1">Description / Perks</label>
+                <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">Description / Perks</label>
                 <textarea
                   rows={2}
                   placeholder="Includes locker, steam room access, free diet consultation..."
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-slate-800">
+              <div className="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-4 py-2 rounded-xl text-slate-400 hover:text-white cursor-pointer"
+                  className="px-4 py-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
                 >
                   Cancel
                 </button>

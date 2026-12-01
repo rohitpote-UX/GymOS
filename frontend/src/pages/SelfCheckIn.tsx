@@ -28,6 +28,7 @@ import {
 import { QRCodeSVG } from 'qrcode.react';
 import api, { errorMessage } from '../api/client';
 import { useAuth } from '../context/AuthContext';
+import { ThemeSwitcher } from '../components/ThemeSwitcher';
 import { formatDate, formatCurrency } from '../lib/formatters';
 
 interface QrInfo {
@@ -456,65 +457,68 @@ export default function SelfCheckIn() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white flex flex-col justify-between selection:bg-[#D92332] selection:text-white font-sans">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white flex flex-col justify-between selection:bg-[#D92332] selection:text-white font-sans overflow-x-clip">
       {/* Top Header / Facility Brand Bar */}
-      <header className="border-b border-slate-800/80 bg-slate-900/95 backdrop-blur-md sticky top-0 z-30">
-        <div className="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
+      <header className="border-b border-slate-200 dark:border-slate-800/80 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md sticky top-0 z-30">
+        <div className="max-w-md mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
             {qrInfo?.gym?.logo_url ? (
               <img
                 src={qrInfo.gym.logo_url}
                 alt={qrInfo.gym.name}
-                className="w-10 h-10 rounded-xl object-cover border border-slate-700 bg-slate-800"
+                className="w-9 h-9 rounded-xl object-cover border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 shrink-0"
               />
             ) : (
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#D92332] to-[#B91C2B] flex items-center justify-center font-black text-white text-base shadow-md shadow-red-600/30">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#D92332] to-[#B91C2B] flex items-center justify-center font-black text-white text-base shadow-md shadow-red-600/30 shrink-0">
                 <Dumbbell className="w-5 h-5" />
               </div>
             )}
-            <div>
-              <h1 className="font-extrabold text-white text-sm leading-tight">
+            <div className="min-w-0">
+              <h1 className="font-extrabold text-slate-900 dark:text-white text-sm leading-tight truncate">
                 {qrInfo?.gym?.name || 'Gym Facility'}
               </h1>
-              <p className="text-[11px] text-[#D92332] font-semibold flex items-center gap-1">
-                <MapPin className="w-3 h-3" />
-                <span>{qrInfo?.branch?.name || 'Main Branch'}</span>
+              <p className="text-[11px] text-[#D92332] font-semibold flex items-center gap-1 truncate">
+                <MapPin className="w-3 h-3 shrink-0" />
+                <span className="truncate">{qrInfo?.branch?.name || 'Main Branch'}</span>
               </p>
             </div>
           </div>
 
-          {/* Multilingual Switcher */}
-          <div className="flex items-center gap-1 bg-slate-800/80 rounded-xl p-1 border border-slate-700/80 text-xs">
-            <button
-              onClick={() => changeLanguage('en')}
-              className={`px-2.5 py-1 rounded-lg font-bold transition text-xs ${
-                i18n.language === 'en'
-                  ? 'bg-[#D92332] text-white shadow-sm'
-                  : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              EN
-            </button>
-            <button
-              onClick={() => changeLanguage('mr')}
-              className={`px-2.5 py-1 rounded-lg font-bold transition text-xs ${
-                i18n.language === 'mr'
-                  ? 'bg-[#D92332] text-white shadow-sm'
-                  : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              मराठी
-            </button>
-            <button
-              onClick={() => changeLanguage('hi')}
-              className={`px-2.5 py-1 rounded-lg font-bold transition text-xs ${
-                i18n.language === 'hi'
-                  ? 'bg-[#D92332] text-white shadow-sm'
-                  : 'text-slate-400 hover:text-white'
-              }`}
-            >
-              हिंदी
-            </button>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <ThemeSwitcher variant="icon" />
+            {/* Multilingual Switcher */}
+            <div className="flex items-center gap-0.5 bg-slate-100 dark:bg-slate-800/80 rounded-xl p-1 border border-slate-300 dark:border-slate-700/80 text-xs">
+              <button
+                onClick={() => changeLanguage('en')}
+                className={`px-2 py-1 rounded-lg font-bold transition text-[11px] cursor-pointer ${
+                  i18n.language === 'en'
+                    ? 'bg-[#D92332] text-white shadow-sm'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                EN
+              </button>
+              <button
+                onClick={() => changeLanguage('mr')}
+                className={`px-2 py-1 rounded-lg font-bold transition text-[11px] cursor-pointer ${
+                  i18n.language === 'mr'
+                    ? 'bg-[#D92332] text-white shadow-sm'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                मराठी
+              </button>
+              <button
+                onClick={() => changeLanguage('hi')}
+                className={`px-2 py-1 rounded-lg font-bold transition text-[11px] cursor-pointer ${
+                  i18n.language === 'hi'
+                    ? 'bg-[#D92332] text-white shadow-sm'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                हिंदी
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -523,32 +527,32 @@ export default function SelfCheckIn() {
       <main className="flex-1 max-w-md w-full mx-auto p-4 flex flex-col justify-start space-y-4">
         {/* Loading Spinner */}
         {loading ? (
-          <div className="text-center py-20 bg-slate-900/60 rounded-3xl border border-slate-800/80 p-8 shadow-2xl my-auto">
+          <div className="text-center py-20 bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none rounded-3xl border border-slate-200 dark:border-slate-800/80 p-8 shadow-2xl my-auto">
             <RefreshCw className="w-10 h-10 text-red-500 animate-spin mx-auto mb-4" />
-            <h2 className="text-base font-bold text-slate-200">
+            <h2 className="text-base font-bold text-slate-800 dark:text-slate-200">
               {i18n.language === 'mr'
                 ? 'जिम तपशील तपासत आहे...'
                 : i18n.language === 'hi'
                 ? 'जिम विवरण सत्यापित हो रहा है...'
                 : 'Connecting to gym facility...'}
             </h2>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
               {i18n.language === 'mr' ? 'कृपया एक क्षण थांबा' : i18n.language === 'hi' ? 'कृपया प्रतीक्षा करें' : 'Please wait a moment'}
             </p>
           </div>
         ) : errorStatus ? (
           /* Error Screen */
-          <div className="bg-rose-950/40 border border-rose-500/30 rounded-3xl p-6 text-center shadow-xl my-auto">
-            <div className="w-14 h-14 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center mx-auto mb-4 text-rose-400">
+          <div className="bg-rose-50 dark:bg-rose-950/40 border border-rose-500/30 rounded-3xl p-6 text-center shadow-xl my-auto">
+            <div className="w-14 h-14 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center mx-auto mb-4 text-rose-600 dark:text-rose-400">
               <AlertCircle className="w-8 h-8" />
             </div>
-            <h2 className="text-lg font-bold text-white mb-2">
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
               {i18n.language === 'mr' ? 'क्यूआर कोड अमान्य आहे' : i18n.language === 'hi' ? 'क्यूआर कोड अमान्य है' : 'Check-In Unavailable'}
             </h2>
-            <p className="text-sm text-rose-200/90 mb-6 leading-relaxed">
+            <p className="text-sm text-rose-700 dark:text-rose-200/90 mb-6 leading-relaxed">
               {errorStatus}
             </p>
-            <p className="text-xs text-slate-400 bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+            <p className="text-xs text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none p-3 rounded-xl border border-slate-200 dark:border-slate-800">
               {i18n.language === 'mr'
                 ? 'कृपया जिम स्वागत कक्षाशी (रिसेप्शन) संपर्क साधा.'
                 : i18n.language === 'hi'
@@ -560,20 +564,20 @@ export default function SelfCheckIn() {
           /* ----------------------------------------------------------- */
           /* VISITOR PASS ISSUED & ATTENDANCE RECORDED CELEBRATION CARD  */
           /* ----------------------------------------------------------- */
-          <div className="bg-linear-to-b from-slate-900 to-slate-950 border border-emerald-500/40 rounded-3xl p-6 text-center shadow-2xl animate-in zoom-in-95 duration-200 space-y-5">
-            <div className="w-16 h-16 rounded-full bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center mx-auto text-emerald-400 shadow-lg shadow-emerald-500/30">
+          <div className="bg-linear-to-b from-white to-slate-50 dark:from-slate-900 dark:to-slate-950 border border-emerald-500/40 rounded-3xl p-6 text-center shadow-2xl animate-in zoom-in-95 duration-200 space-y-5">
+            <div className="w-16 h-16 rounded-full bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center mx-auto text-emerald-600 dark:text-emerald-400 shadow-lg shadow-emerald-500/30">
               <CheckCircle2 className="w-10 h-10" />
             </div>
 
             <div>
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-black uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-black uppercase tracking-wider">
                 <Sparkles className="w-3.5 h-3.5" />
                 {i18n.language === 'mr' ? 'वन-डे पास सक्रिय व हजेरी नोंदवली!' : i18n.language === 'hi' ? 'वन-डे पास सक्रिय और उपस्थिति दर्ज!' : 'Visitor Pass Active & Attendance Logged!'}
               </span>
-              <h2 className="text-2xl font-black text-white mt-2">
+              <h2 className="text-2xl font-black text-slate-900 dark:text-white mt-2">
                 {visitorPassReceipt.full_name}
               </h2>
-              <p className="text-xs text-slate-400 font-mono mt-0.5">
+              <p className="text-xs text-slate-500 dark:text-slate-400 font-mono mt-0.5">
                 Pass: {visitorPassReceipt.pass_code}
               </p>
             </div>
@@ -588,34 +592,34 @@ export default function SelfCheckIn() {
               />
             </div>
 
-            <div className="bg-slate-900/90 rounded-2xl p-4 border border-slate-800 text-left space-y-2.5 text-xs">
+            <div className="bg-white/95 dark:bg-slate-900/90 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 text-left space-y-2.5 text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-slate-400">Validity:</span>
-                <span className="font-bold text-emerald-400">Today until facility closing</span>
+                <span className="text-slate-500 dark:text-slate-400">Validity:</span>
+                <span className="font-bold text-emerald-600 dark:text-emerald-400">Today until facility closing</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-400">Amount Paid:</span>
-                <span className="font-bold text-white">₹{visitorPassReceipt.total_amount} (Incl. GST)</span>
+                <span className="text-slate-500 dark:text-slate-400">Amount Paid:</span>
+                <span className="font-bold text-slate-900 dark:text-white">₹{visitorPassReceipt.total_amount} (Incl. GST)</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-400">Branch:</span>
-                <span className="font-semibold text-slate-200">{qrInfo?.branch?.name}</span>
+                <span className="text-slate-500 dark:text-slate-400">Branch:</span>
+                <span className="font-semibold text-slate-800 dark:text-slate-200">{qrInfo?.branch?.name}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-400">Check-in Time:</span>
-                <span className="font-mono text-slate-300">
+                <span className="text-slate-500 dark:text-slate-400">Check-in Time:</span>
+                <span className="font-mono text-slate-700 dark:text-slate-300">
                   {new Date(visitorPassReceipt.check_in_at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}
                 </span>
               </div>
             </div>
 
-            <p className="text-[11px] text-slate-400 leading-relaxed">
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
               Show this pass code to the floor trainer or scan at the turnstile gate. Welcome to {qrInfo?.gym?.name}!
             </p>
 
             <button
               onClick={() => window.print()}
-              className="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer border border-slate-700"
+              className="w-full py-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer border border-slate-300 dark:border-slate-700"
             >
               <Printer className="w-4 h-4" />
               <span>Save / Print Digital Pass</span>
@@ -625,61 +629,61 @@ export default function SelfCheckIn() {
           /* ----------------------------------------------------------- */
           /* EXISTING MEMBER CHECK-IN SUCCESS CELEBRATION                */
           /* ----------------------------------------------------------- */
-          <div className="bg-linear-to-b from-slate-900 to-slate-950 border border-emerald-500/40 rounded-3xl p-6 text-center shadow-2xl animate-in zoom-in-95 duration-200 space-y-5">
-            <div className="w-20 h-20 rounded-full bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center mx-auto text-emerald-400 shadow-lg shadow-emerald-500/30">
+          <div className="bg-linear-to-b from-white to-slate-50 dark:from-slate-900 dark:to-slate-950 border border-emerald-500/40 rounded-3xl p-6 text-center shadow-2xl animate-in zoom-in-95 duration-200 space-y-5">
+            <div className="w-20 h-20 rounded-full bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center mx-auto text-emerald-600 dark:text-emerald-400 shadow-lg shadow-emerald-500/30">
               <CheckCircle2 className="w-12 h-12" />
             </div>
 
             <div>
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-black uppercase tracking-wider">
+              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-black uppercase tracking-wider">
                 <Sparkles className="w-3.5 h-3.5" />
                 {i18n.language === 'mr' ? 'उपस्थिती यशस्वी!' : i18n.language === 'hi' ? 'उपस्थिति दर्ज हो गई!' : 'Check-In Successful!'}
               </span>
-              <h2 className="text-2xl font-black text-white mt-2">
+              <h2 className="text-2xl font-black text-slate-900 dark:text-white mt-2">
                 {checkedInSuccess.member_name}
               </h2>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 {checkedInSuccess.plan_name}
               </p>
             </div>
 
-            <div className="bg-slate-900/90 rounded-2xl p-4 border border-slate-800 text-left space-y-2.5 text-xs">
+            <div className="bg-white/95 dark:bg-slate-900/90 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 text-left space-y-2.5 text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-slate-400 flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-emerald-400" />
+                <span className="text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                   {i18n.language === 'mr' ? 'हजेरी वेळ' : i18n.language === 'hi' ? 'समय' : 'Time'}
                 </span>
-                <span className="font-bold text-white text-sm">
+                <span className="font-bold text-slate-900 dark:text-white text-sm">
                   {checkedInSuccess.check_in_time}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-400 flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5 text-emerald-400" />
+                <span className="text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                  <Calendar className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                   {i18n.language === 'mr' ? 'तारीख' : i18n.language === 'hi' ? 'दिनांक' : 'Date'}
                 </span>
-                <span className="font-medium text-slate-200">
+                <span className="font-medium text-slate-800 dark:text-slate-200">
                   {formatDate(checkedInSuccess.check_in_date, i18n.language)}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-400 flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-emerald-400" />
+                <span className="text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                   {i18n.language === 'mr' ? 'शाखा' : i18n.language === 'hi' ? 'शाखा' : 'Branch'}
                 </span>
-                <span className="font-bold text-emerald-400">
+                <span className="font-bold text-emerald-600 dark:text-emerald-400">
                   {checkedInSuccess.branch_name}
                 </span>
               </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-semibold">
+            <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
               💪 {i18n.language === 'mr' ? 'आजचा व्यायाम जोरदार करा!' : i18n.language === 'hi' ? 'आज का वर्कआउट शानदार बनाएं!' : 'Have a powerful workout session today!'}
             </div>
 
             <Link
               to="/portal"
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition border border-slate-700"
+              className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold transition border border-slate-300 dark:border-slate-700"
             >
               {i18n.language === 'mr' ? 'माझे सदस्य पोर्टल पहा' : i18n.language === 'hi' ? 'सदस्य पोर्टल देखें' : 'View Member Portal'}
               <ArrowRight className="w-4 h-4" />
@@ -691,9 +695,9 @@ export default function SelfCheckIn() {
           /* ----------------------------------------------------------- */
           <div className="space-y-4">
             {/* Live Facility Context Bar */}
-            <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-between text-xs">
+            <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs">
               <div>
-                <span className="text-[10px] uppercase font-bold text-slate-400 block">
+                <span className="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400 block">
                   {currentTime.toLocaleDateString(i18n.language === 'mr' ? 'mr-IN' : i18n.language === 'hi' ? 'hi-IN' : 'en-IN', {
                     weekday: 'short',
                     day: 'numeric',
@@ -701,15 +705,15 @@ export default function SelfCheckIn() {
                     year: 'numeric',
                   })}
                 </span>
-                <span className="text-sm font-black text-white font-mono">
+                <span className="text-sm font-black text-slate-900 dark:text-white font-mono">
                   {currentTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
                 </span>
               </div>
               <div className="text-right">
-                <span className="text-[10px] text-emerald-400 font-bold uppercase block">
+                <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-bold uppercase block">
                   ● Gym Open
                 </span>
-                <span className="text-[11px] text-slate-400">
+                <span className="text-[11px] text-slate-500 dark:text-slate-400">
                   {pricing.access_hours}
                 </span>
               </div>
@@ -727,7 +731,7 @@ export default function SelfCheckIn() {
                 className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                   activeMode === 'member'
                     ? 'bg-linear-to-br from-red-600 to-[#D92332] text-white border-red-500 shadow-xl shadow-red-600/25 ring-2 ring-red-400'
-                    : 'bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700 hover:bg-slate-800/60'
+                    : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-200/60 dark:hover:bg-slate-800/60'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
@@ -753,7 +757,7 @@ export default function SelfCheckIn() {
                 className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                   activeMode === 'visitor'
                     ? 'bg-linear-to-br from-red-600 to-[#D92332] text-white border-red-500 shadow-xl shadow-red-600/25 ring-2 ring-red-400'
-                    : 'bg-slate-900 border-slate-800 text-slate-300 hover:border-slate-700 hover:bg-slate-800/60'
+                    : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-200/60 dark:hover:bg-slate-800/60'
                 }`}
               >
                 <div className="flex items-center justify-between mb-2">
@@ -775,17 +779,17 @@ export default function SelfCheckIn() {
             {/* OPTION 1: EXISTING MEMBER WORKFLOW                       */}
             {/* ======================================================== */}
             {activeMode === 'member' && (
-              <div className="bg-slate-900/90 border border-slate-800 rounded-3xl p-5 shadow-2xl space-y-4">
+              <div className="bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-2xl space-y-4">
                 {alreadyCheckedInMessage ? (
                   /* Already checked in today */
                   <div className="text-center py-4 space-y-3">
-                    <div className="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center mx-auto text-amber-400">
+                    <div className="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center mx-auto text-amber-600 dark:text-amber-400">
                       <UserCheck className="w-7 h-7" />
                     </div>
-                    <h3 className="text-base font-bold text-white">
+                    <h3 className="text-base font-bold text-slate-900 dark:text-white">
                       {i18n.language === 'mr' ? 'आज हजेरी आधीच नोंदवली आहे' : i18n.language === 'hi' ? 'आज की उपस्थिति पहले से दर्ज है' : 'Already Checked In Today'}
                     </h3>
-                    <p className="text-xs text-slate-300 leading-relaxed">
+                    <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
                       {alreadyCheckedInMessage}
                     </p>
                     <button
@@ -794,7 +798,7 @@ export default function SelfCheckIn() {
                         setVerifiedMember(null);
                         setPhone('');
                       }}
-                      className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold"
+                      className="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold"
                     >
                       {i18n.language === 'mr' ? 'दुसऱ्या सदस्यासाठी तपासा' : i18n.language === 'hi' ? 'अन्य सदस्य के लिए जांचें' : 'Check for another member'}
                     </button>
@@ -802,21 +806,21 @@ export default function SelfCheckIn() {
                 ) : duesBlockedError ? (
                   /* Dues Blocked Notice */
                   <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-center space-y-3">
-                    <div className="w-12 h-12 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center mx-auto">
+                    <div className="w-12 h-12 rounded-xl bg-rose-500/20 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto">
                       <AlertTriangle className="w-6 h-6" />
                     </div>
-                    <h4 className="font-bold text-sm text-white">
+                    <h4 className="font-bold text-sm text-slate-900 dark:text-white">
                       {i18n.language === 'mr' ? 'प्रवेश थांबवण्यात आला आहे' : i18n.language === 'hi' ? 'प्रवेश रोका गया' : 'Check-In Blocked: Pending Dues'}
                     </h4>
-                    <p className="text-xs text-rose-200 leading-relaxed">
+                    <p className="text-xs text-rose-800 dark:text-rose-200 leading-relaxed">
                       {duesBlockedError}
                     </p>
-                    <p className="text-[11px] text-slate-400">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400">
                       Please clear your outstanding membership dues at the reception counter to continue.
                     </p>
                     <button
                       onClick={() => setDuesBlockedError(null)}
-                      className="w-full py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold"
+                      className="w-full py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold"
                     >
                       Try Again
                     </button>
@@ -825,7 +829,7 @@ export default function SelfCheckIn() {
                   /* Step 1: Member Phone / Code Input */
                   <form onSubmit={handleVerify} className="space-y-4">
                     <div>
-                      <label className="block text-xs font-bold text-slate-300 mb-1.5">
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                         {i18n.language === 'mr'
                           ? 'नोंदणीकृत मोबाईल नंबर किंवा सदस्य आयडी'
                           : i18n.language === 'hi'
@@ -833,19 +837,19 @@ export default function SelfCheckIn() {
                           : 'Registered Mobile Number or Member ID'}
                       </label>
                       <div className="relative">
-                        <Phone className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+                        <Phone className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400" />
                         <input
                           type="tel"
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
                           placeholder="e.g. 98220 12345 / ICF-0001"
-                          className="w-full bg-slate-950 border border-slate-700/80 rounded-xl pl-10 pr-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#D92332] focus:ring-1 focus:ring-[#D92332]"
+                          className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700/80 rounded-xl pl-10 pr-4 py-3 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-[#D92332] focus:ring-1 focus:ring-[#D92332]"
                           autoFocus
                         />
                       </div>
                     </div>
 
-                    <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-400">
+                    <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-500 dark:text-slate-400">
                       <input
                         type="checkbox"
                         checked={rememberDevice}
@@ -858,8 +862,8 @@ export default function SelfCheckIn() {
                     </label>
 
                     {verifyError && (
-                      <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-start gap-2">
-                        <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                      <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs flex items-start gap-2">
+                        <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
                         <span>{verifyError}</span>
                       </div>
                     )}
@@ -885,46 +889,46 @@ export default function SelfCheckIn() {
                 ) : (
                   /* Step 2: Member Verified — Confirm Attendance */
                   <div className="space-y-4 animate-in fade-in duration-200">
-                    <div className="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+                    <div className="bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-2xl p-4">
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-wider bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                        <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
                           {i18n.language === 'mr' ? 'सदस्य ओळख पटली' : i18n.language === 'hi' ? 'पहचान सत्यापित' : 'Member Verified'}
                         </span>
-                        <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-800 text-slate-300">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                           {verifiedMember.member_code}
                         </span>
                       </div>
 
-                      <h3 className="text-xl font-black text-white">
+                      <h3 className="text-xl font-black text-slate-900 dark:text-white">
                         {verifiedMember.name}
                       </h3>
                       <p className="text-xs text-[#D92332] font-semibold mt-0.5">
                         {verifiedMember.plan_name}
                       </p>
 
-                      <div className="mt-3 pt-3 border-t border-slate-800/80 grid grid-cols-2 gap-2 text-xs">
+                      <div className="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800/80 grid grid-cols-2 gap-2 text-xs">
                         <div>
-                          <span className="text-slate-400 block text-[10px]">
+                          <span className="text-slate-500 dark:text-slate-400 block text-[10px]">
                             {i18n.language === 'mr' ? 'मुदत संपण्याची तारीख' : i18n.language === 'hi' ? 'समाप्ति तिथि' : 'Valid Until'}
                           </span>
-                          <span className="font-semibold text-slate-200">
+                          <span className="font-semibold text-slate-800 dark:text-slate-200">
                             {formatDate(verifiedMember.end_date, i18n.language)}
                           </span>
                         </div>
                         <div>
-                          <span className="text-slate-400 block text-[10px]">
+                          <span className="text-slate-500 dark:text-slate-400 block text-[10px]">
                             {i18n.language === 'mr' ? 'शिल्लक दिवस' : i18n.language === 'hi' ? 'शेष दिन' : 'Days Remaining'}
                           </span>
-                          <span className="font-bold text-emerald-400">
+                          <span className="font-bold text-emerald-600 dark:text-emerald-400">
                             {verifiedMember.days_remaining} {i18n.language === 'mr' ? 'दिवस' : i18n.language === 'hi' ? 'दिन' : 'days'}
                           </span>
                         </div>
                       </div>
 
                       {verifiedMember.dues_warning && (
-                        <div className="mt-3 p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-300 text-[11px] flex items-center justify-between">
+                        <div className="mt-3 p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-700 dark:text-amber-300 text-[11px] flex items-center justify-between">
                           <span className="flex items-center gap-1.5">
-                            <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                            <AlertTriangle className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
                             <span>{verifiedMember.dues_warning}</span>
                           </span>
                         </div>
@@ -932,8 +936,8 @@ export default function SelfCheckIn() {
                     </div>
 
                     {verifyError && (
-                      <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-start gap-2">
-                        <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                      <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs flex items-start gap-2">
+                        <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
                         <span>{verifyError}</span>
                       </div>
                     )}
@@ -945,7 +949,7 @@ export default function SelfCheckIn() {
                           setVerifiedMember(null);
                           setConfirmationToken(null);
                         }}
-                        className="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold cursor-pointer border border-slate-700"
+                        className="py-3 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold cursor-pointer border border-slate-300 dark:border-slate-700"
                       >
                         {i18n.language === 'mr' ? 'मागे जा' : i18n.language === 'hi' ? 'पीछे' : 'Back'}
                       </button>
@@ -978,37 +982,37 @@ export default function SelfCheckIn() {
             {/* OPTION 2: VISITOR / ONE-DAY PASS WORKFLOW                */}
             {/* ======================================================== */}
             {activeMode === 'visitor' && (
-              <div className="bg-slate-900/90 border border-slate-800 rounded-3xl p-5 shadow-2xl space-y-4">
+              <div className="bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-2xl space-y-4">
                 {/* Dynamic Price Display Card */}
-                <div className="p-4 rounded-2xl bg-linear-to-r from-slate-950 via-slate-900 to-slate-950 border border-slate-800 space-y-2">
+                <div className="p-4 rounded-2xl bg-linear-to-r from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
                   <div className="flex items-center justify-between">
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">
                         One-Day Facility Pass
                       </span>
-                      <h4 className="text-base font-black text-white">
+                      <h4 className="text-base font-black text-slate-900 dark:text-white">
                         Full Gym Access Pass
                       </h4>
                     </div>
                     <div className="text-right">
-                      <span className="text-2xl font-black text-emerald-400 font-mono">
+                      <span className="text-2xl font-black text-emerald-600 dark:text-emerald-400 font-mono">
                         ₹{pricing.total_amount}
                       </span>
-                      <span className="text-[10px] text-slate-400 block">
+                      <span className="text-[10px] text-slate-500 dark:text-slate-400 block">
                         (₹{pricing.base_price} + {pricing.gst_rate}% GST)
                       </span>
                     </div>
                   </div>
 
-                  <div className="pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+                  <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
                     <span>🕒 Valid Today: {pricing.access_hours}</span>
-                    <span className="text-emerald-400 font-semibold">Instant Entry</span>
+                    <span className="text-emerald-600 dark:text-emerald-400 font-semibold">Instant Entry</span>
                   </div>
                 </div>
 
                 <form onSubmit={handleVisitorSubmit} className="space-y-3">
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                       {i18n.language === 'mr' ? 'तुमचे पूर्ण नाव' : i18n.language === 'hi' ? 'आपका पूरा नाम' : 'Full Name'} *
                     </label>
                     <input
@@ -1017,12 +1021,12 @@ export default function SelfCheckIn() {
                       value={visitorForm.full_name}
                       onChange={(e) => setVisitorForm({ ...visitorForm, full_name: e.target.value })}
                       placeholder="e.g. Rahul Sharma"
-                      className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#D92332]"
+                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-[#D92332]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-300 mb-1">
+                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                       {i18n.language === 'mr' ? 'मोबाईल नंबर' : i18n.language === 'hi' ? 'मोबाइल नंबर' : '10-Digit Mobile Number'} *
                     </label>
                     <input
@@ -1031,13 +1035,13 @@ export default function SelfCheckIn() {
                       value={visitorForm.phone}
                       onChange={(e) => setVisitorForm({ ...visitorForm, phone: e.target.value })}
                       placeholder="e.g. 98765 43210"
-                      className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-[#D92332]"
+                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-[#D92332]"
                     />
                   </div>
 
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="block text-xs font-medium text-slate-400 mb-1">
+                      <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">
                         Email (Optional)
                       </label>
                       <input
@@ -1045,17 +1049,17 @@ export default function SelfCheckIn() {
                         value={visitorForm.email}
                         onChange={(e) => setVisitorForm({ ...visitorForm, email: e.target.value })}
                         placeholder="rahul@example.com"
-                        className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500"
+                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-medium text-slate-400 mb-1">
+                      <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">
                         Gender
                       </label>
                       <select
                         value={visitorForm.gender}
                         onChange={(e) => setVisitorForm({ ...visitorForm, gender: e.target.value })}
-                        className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white"
+                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white"
                       >
                         <option value="male">Male</option>
                         <option value="female">Female</option>
@@ -1065,14 +1069,14 @@ export default function SelfCheckIn() {
                   </div>
 
                   {visitorError && (
-                    <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-start gap-2">
-                      <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                    <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs flex items-start gap-2">
+                      <AlertCircle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
                       <span>{visitorError}</span>
                     </div>
                   )}
 
                   {simulatingPayment && (
-                    <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs flex items-center justify-center gap-2">
+                    <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-xs flex items-center justify-center gap-2">
                       <RefreshCw className="w-4 h-4 animate-spin" />
                       <span>Simulating secure sandbox payment & issuing pass...</span>
                     </div>
@@ -1103,9 +1107,9 @@ export default function SelfCheckIn() {
       </main>
 
       {/* Footer Branding */}
-      <footer className="py-4 text-center text-xs text-slate-500 border-t border-slate-900">
+      <footer className="py-4 text-center text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-900">
         <p>
-          Powered by <strong className="text-slate-400">GymOS</strong> • Smart Facility Infrastructure
+          Powered by <strong className="text-slate-500 dark:text-slate-400">GymOS</strong> • Smart Facility Infrastructure
         </p>
       </footer>
     </div>

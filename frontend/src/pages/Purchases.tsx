@@ -328,11 +328,11 @@ export const Purchases: React.FC = () => {
       {/* Top Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-            <Truck className="w-7 h-7 text-emerald-400" />
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+            <Truck className="w-7 h-7 text-emerald-600 dark:text-emerald-400" />
             {t('inventory.purchases', 'Purchases & Supplier Ledger')}
           </h1>
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             {t('inventory.subtitle', 'Goods inward, supplier accounting, and automated Weighted Average Costing (WAC).')}
           </p>
         </div>
@@ -340,9 +340,9 @@ export const Purchases: React.FC = () => {
         <div className="flex items-center gap-2">
           <button
             onClick={() => setShowAddSupplierModal(true)}
-            className="flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold rounded-lg border border-slate-700 cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-semibold rounded-lg border border-slate-300 dark:border-slate-700 cursor-pointer"
           >
-            <Building className="w-4 h-4 text-emerald-400" />
+            <Building className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
             {t('common.add', 'New')} {t('inventory.supplier', 'Supplier')}
           </button>
 
@@ -357,11 +357,11 @@ export const Purchases: React.FC = () => {
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center gap-2 border-b border-slate-800 pb-2">
+      <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-2">
         <button
           onClick={() => setActiveTab('invoices')}
           className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-            activeTab === 'invoices' ? 'bg-emerald-500 text-slate-950' : 'text-slate-400 hover:text-white'
+            activeTab === 'invoices' ? 'bg-emerald-500 text-slate-950' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
           Purchase Invoices & Goods Inward
@@ -369,7 +369,7 @@ export const Purchases: React.FC = () => {
         <button
           onClick={() => setActiveTab('suppliers')}
           className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-            activeTab === 'suppliers' ? 'bg-emerald-500 text-slate-950' : 'text-slate-400 hover:text-white'
+            activeTab === 'suppliers' ? 'bg-emerald-500 text-slate-950' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
           Suppliers Directory & Dues
@@ -377,14 +377,14 @@ export const Purchases: React.FC = () => {
       </div>
 
       {actionSuccess && (
-        <div className="p-3 bg-emerald-950/60 border border-emerald-500/40 rounded-xl text-emerald-300 text-xs flex items-center gap-2">
+        <div className="p-3 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-500/40 rounded-xl text-emerald-700 dark:text-emerald-300 text-xs flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{actionSuccess}</span>
         </div>
       )}
 
       {actionError && (
-        <div className="p-3 bg-rose-950/60 border border-rose-500/40 rounded-xl text-rose-300 text-xs flex items-center gap-2">
+        <div className="p-3 bg-rose-50 dark:bg-rose-950/60 border border-rose-500/40 rounded-xl text-rose-700 dark:text-rose-300 text-xs flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{actionError}</span>
         </div>
@@ -395,29 +395,29 @@ export const Purchases: React.FC = () => {
         <div className="space-y-4">
           {invoicesSummary && (
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div className="p-4 bg-slate-900/60 border border-slate-800 rounded-xl">
-                <span className="text-xs text-slate-400">Total Purchase Orders</span>
-                <div className="text-xl font-bold text-white mt-1">{invoicesSummary.total_invoices}</div>
+              <div className="p-4 bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-xl">
+                <span className="text-xs text-slate-500 dark:text-slate-400">Total Purchase Orders</span>
+                <div className="text-xl font-bold text-slate-900 dark:text-white mt-1">{invoicesSummary.total_invoices}</div>
               </div>
-              <div className="p-4 bg-slate-900/60 border border-slate-800 rounded-xl">
-                <span className="text-xs text-slate-400">Total Purchases Value</span>
-                <div className="text-xl font-bold text-white mt-1">₹{invoicesSummary.total_amount.toLocaleString('en-IN')}</div>
+              <div className="p-4 bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-xl">
+                <span className="text-xs text-slate-500 dark:text-slate-400">Total Purchases Value</span>
+                <div className="text-xl font-bold text-slate-900 dark:text-white mt-1">₹{invoicesSummary.total_amount.toLocaleString('en-IN')}</div>
               </div>
-              <div className="p-4 bg-slate-900/60 border border-slate-800 rounded-xl">
-                <span className="text-xs text-slate-400">Total Paid to Suppliers</span>
-                <div className="text-xl font-bold text-emerald-400 mt-1">₹{invoicesSummary.total_paid.toLocaleString('en-IN')}</div>
+              <div className="p-4 bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-xl">
+                <span className="text-xs text-slate-500 dark:text-slate-400">Total Paid to Suppliers</span>
+                <div className="text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">₹{invoicesSummary.total_paid.toLocaleString('en-IN')}</div>
               </div>
-              <div className="p-4 bg-slate-900/60 border border-slate-800 rounded-xl">
-                <span className="text-xs text-slate-400">Pending Payables</span>
-                <div className="text-xl font-bold text-amber-400 mt-1">₹{invoicesSummary.total_unpaid.toLocaleString('en-IN')}</div>
+              <div className="p-4 bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-xl">
+                <span className="text-xs text-slate-500 dark:text-slate-400">Pending Payables</span>
+                <div className="text-xl font-bold text-amber-600 dark:text-amber-400 mt-1">₹{invoicesSummary.total_unpaid.toLocaleString('en-IN')}</div>
               </div>
             </div>
           )}
 
-          <div className="bg-slate-900/60 border border-slate-800 rounded-xl overflow-hidden shadow-xl">
+          <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xl">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-950/60 text-slate-400 uppercase tracking-wider font-semibold border-b border-slate-800">
+                <thead className="bg-slate-50 dark:bg-slate-950/60 text-slate-500 dark:text-slate-400 uppercase tracking-wider font-semibold border-b border-slate-200 dark:border-slate-800">
                   <tr>
                     <th className="p-3">Invoice #</th>
                     <th className="p-3">Date</th>
@@ -429,30 +429,30 @@ export const Purchases: React.FC = () => {
                     <th className="p-3 text-center">Payment</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/60 text-slate-300">
+                <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60 text-slate-700 dark:text-slate-300">
                   {invoicesLoading ? (
                     <tr>
-                      <td colSpan={8} className="p-8 text-center text-slate-500">
+                      <td colSpan={8} className="p-8 text-center text-slate-500 dark:text-slate-400">
                         Loading purchase invoices...
                       </td>
                     </tr>
                   ) : invoices.length === 0 ? (
                     <tr>
-                      <td colSpan={8} className="p-8 text-center text-slate-500">
+                      <td colSpan={8} className="p-8 text-center text-slate-500 dark:text-slate-400">
                         No purchase invoices recorded yet.
                       </td>
                     </tr>
                   ) : (
                     invoices.map((inv) => (
-                      <tr key={inv.id} className="hover:bg-slate-800/30">
-                        <td className="p-3 font-mono font-bold text-emerald-400">{inv.invoice_number}</td>
-                        <td className="p-3 text-slate-400">{inv.invoice_date}</td>
-                        <td className="p-3 font-semibold text-white">{inv.supplier?.name}</td>
-                        <td className="p-3 text-slate-400">{inv.branch?.name}</td>
-                        <td className="p-3 text-right font-bold text-white">₹{parseFloat(inv.total_amount as string).toFixed(2)}</td>
-                        <td className="p-3 text-right text-emerald-400">₹{parseFloat(inv.paid_amount as string).toFixed(2)}</td>
+                      <tr key={inv.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/30">
+                        <td className="p-3 font-mono font-bold text-emerald-600 dark:text-emerald-400">{inv.invoice_number}</td>
+                        <td className="p-3 text-slate-500 dark:text-slate-400">{inv.invoice_date}</td>
+                        <td className="p-3 font-semibold text-slate-900 dark:text-white">{inv.supplier?.name}</td>
+                        <td className="p-3 text-slate-500 dark:text-slate-400">{inv.branch?.name}</td>
+                        <td className="p-3 text-right font-bold text-slate-900 dark:text-white">₹{parseFloat(inv.total_amount as string).toFixed(2)}</td>
+                        <td className="p-3 text-right text-emerald-600 dark:text-emerald-400">₹{parseFloat(inv.paid_amount as string).toFixed(2)}</td>
                         <td className="p-3 text-center">
-                          <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-300">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">
                             {inv.status}
                           </span>
                         </td>
@@ -460,8 +460,8 @@ export const Purchases: React.FC = () => {
                           <span
                             className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
                               inv.payment_status === 'paid'
-                                ? 'bg-emerald-500/20 text-emerald-300'
-                                : 'bg-amber-500/20 text-amber-300'
+                                ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
+                                : 'bg-amber-500/20 text-amber-700 dark:text-amber-300'
                             }`}
                           >
                             {inv.payment_status}
@@ -480,25 +480,25 @@ export const Purchases: React.FC = () => {
         <div className="space-y-4">
           {suppliersSummary && (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="p-4 bg-slate-900/60 border border-slate-800 rounded-xl">
-                <span className="text-xs text-slate-400">Registered Suppliers</span>
-                <div className="text-xl font-bold text-white mt-1">{suppliersSummary.total_suppliers}</div>
+              <div className="p-4 bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-xl">
+                <span className="text-xs text-slate-500 dark:text-slate-400">Registered Suppliers</span>
+                <div className="text-xl font-bold text-slate-900 dark:text-white mt-1">{suppliersSummary.total_suppliers}</div>
               </div>
-              <div className="p-4 bg-slate-900/60 border border-slate-800 rounded-xl">
-                <span className="text-xs text-slate-400">Total Purchased</span>
-                <div className="text-xl font-bold text-white mt-1">₹{suppliersSummary.total_purchased.toLocaleString('en-IN')}</div>
+              <div className="p-4 bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-xl">
+                <span className="text-xs text-slate-500 dark:text-slate-400">Total Purchased</span>
+                <div className="text-xl font-bold text-slate-900 dark:text-white mt-1">₹{suppliersSummary.total_purchased.toLocaleString('en-IN')}</div>
               </div>
-              <div className="p-4 bg-slate-900/60 border border-slate-800 rounded-xl">
-                <span className="text-xs text-slate-400">Outstanding Payables</span>
-                <div className="text-xl font-bold text-rose-400 mt-1">₹{suppliersSummary.total_outstanding.toLocaleString('en-IN')}</div>
+              <div className="p-4 bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-xl">
+                <span className="text-xs text-slate-500 dark:text-slate-400">Outstanding Payables</span>
+                <div className="text-xl font-bold text-rose-600 dark:text-rose-400 mt-1">₹{suppliersSummary.total_outstanding.toLocaleString('en-IN')}</div>
               </div>
             </div>
           )}
 
-          <div className="bg-slate-900/60 border border-slate-800 rounded-xl overflow-hidden shadow-xl">
+          <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xl">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-950/60 text-slate-400 uppercase tracking-wider font-semibold border-b border-slate-800">
+                <thead className="bg-slate-50 dark:bg-slate-950/60 text-slate-500 dark:text-slate-400 uppercase tracking-wider font-semibold border-b border-slate-200 dark:border-slate-800">
                   <tr>
                     <th className="p-3">Supplier Name</th>
                     <th className="p-3">Contact</th>
@@ -509,38 +509,38 @@ export const Purchases: React.FC = () => {
                     <th className="p-3 text-center">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/60 text-slate-300">
+                <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60 text-slate-700 dark:text-slate-300">
                   {suppliersLoading ? (
                     <tr>
-                      <td colSpan={7} className="p-8 text-center text-slate-500">
+                      <td colSpan={7} className="p-8 text-center text-slate-500 dark:text-slate-400">
                         Loading suppliers...
                       </td>
                     </tr>
                   ) : suppliers.length === 0 ? (
                     <tr>
-                      <td colSpan={7} className="p-8 text-center text-slate-500">
+                      <td colSpan={7} className="p-8 text-center text-slate-500 dark:text-slate-400">
                         No suppliers registered yet.
                       </td>
                     </tr>
                   ) : (
                     suppliers.map((sup) => (
-                      <tr key={sup.id} className="hover:bg-slate-800/30">
+                      <tr key={sup.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/30">
                         <td className="p-3">
-                          <div className="font-semibold text-white">{sup.name}</div>
-                          {sup.company_name && <div className="text-[11px] text-slate-500">{sup.company_name}</div>}
+                          <div className="font-semibold text-slate-900 dark:text-white">{sup.name}</div>
+                          {sup.company_name && <div className="text-[11px] text-slate-500 dark:text-slate-400">{sup.company_name}</div>}
                         </td>
                         <td className="p-3">
                           <div>{sup.contact_person || '—'}</div>
-                          <div className="text-[11px] text-slate-500">{sup.phone}</div>
+                          <div className="text-[11px] text-slate-500 dark:text-slate-400">{sup.phone}</div>
                         </td>
-                        <td className="p-3 font-mono text-[11px] text-slate-400">{sup.gstin || '—'}</td>
-                        <td className="p-3 text-right font-medium text-white">
+                        <td className="p-3 font-mono text-[11px] text-slate-500 dark:text-slate-400">{sup.gstin || '—'}</td>
+                        <td className="p-3 text-right font-medium text-slate-900 dark:text-white">
                           ₹{parseFloat(sup.total_purchased as string).toFixed(2)}
                         </td>
-                        <td className="p-3 text-right text-emerald-400">
+                        <td className="p-3 text-right text-emerald-600 dark:text-emerald-400">
                           ₹{parseFloat(sup.total_paid as string).toFixed(2)}
                         </td>
-                        <td className="p-3 text-right font-bold text-amber-400">
+                        <td className="p-3 text-right font-bold text-amber-600 dark:text-amber-400">
                           ₹{parseFloat(sup.outstanding_balance as string).toFixed(2)}
                         </td>
                         <td className="p-3 text-center space-x-2">
@@ -555,13 +555,13 @@ export const Purchases: React.FC = () => {
                               });
                               setShowPaymentModal(true);
                             }}
-                            className="px-2 py-1 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 rounded text-[11px] cursor-pointer"
+                            className="px-2 py-1 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-700 dark:text-emerald-300 rounded text-[11px] cursor-pointer"
                           >
                             Pay
                           </button>
                           <button
                             onClick={() => openSupplierLedger(sup)}
-                            className="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded text-[11px] cursor-pointer"
+                            className="px-2 py-1 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 rounded text-[11px] cursor-pointer"
                           >
                             Ledger
                           </button>
@@ -578,97 +578,97 @@ export const Purchases: React.FC = () => {
 
       {/* Modal: Register Supplier */}
       {showAddSupplierModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#0f172a] border border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <h3 className="text-base font-bold text-white flex items-center gap-2">
-                <Building className="w-5 h-5 text-emerald-400" />
+        <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <Building className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                 Register New Supplier
               </h3>
-              <button onClick={() => setShowAddSupplierModal(false)} className="text-slate-400 hover:text-white cursor-pointer">
+              <button onClick={() => setShowAddSupplierModal(false)} className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <form onSubmit={handleCreateSupplier} className="space-y-3 text-xs">
               <div>
-                <label className="block text-slate-400 mb-1">Supplier / Trade Name *</label>
+                <label className="block text-slate-500 dark:text-slate-400 mb-1">Supplier / Trade Name *</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Optimum Nutrition India Dist"
                   value={supplierForm.name}
                   onChange={(e) => setSupplierForm({ ...supplierForm, name: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-lg text-white"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-white"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-400 mb-1">Company Legal Entity</label>
+                <label className="block text-slate-500 dark:text-slate-400 mb-1">Company Legal Entity</label>
                 <input
                   type="text"
                   placeholder="e.g. Glanbia Performance Nutrition Pvt Ltd"
                   value={supplierForm.company_name}
                   onChange={(e) => setSupplierForm({ ...supplierForm, company_name: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-lg text-white"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-white"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-slate-400 mb-1">Phone *</label>
+                  <label className="block text-slate-500 dark:text-slate-400 mb-1">Phone *</label>
                   <input
                     type="text"
                     required
                     placeholder="9820011223"
                     value={supplierForm.phone}
                     onChange={(e) => setSupplierForm({ ...supplierForm, phone: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-lg text-white"
+                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-white"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-400 mb-1">Contact Person</label>
+                  <label className="block text-slate-500 dark:text-slate-400 mb-1">Contact Person</label>
                   <input
                     type="text"
                     placeholder="Rajesh Shah"
                     value={supplierForm.contact_person}
                     onChange={(e) => setSupplierForm({ ...supplierForm, contact_person: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-lg text-white"
+                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-white"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="block text-slate-400 mb-1">GSTIN</label>
+                  <label className="block text-slate-500 dark:text-slate-400 mb-1">GSTIN</label>
                   <input
                     type="text"
                     placeholder="27AABCO1234F1Z5"
                     value={supplierForm.gstin}
                     onChange={(e) => setSupplierForm({ ...supplierForm, gstin: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-lg text-white font-mono"
+                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-white font-mono"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-400 mb-1">City</label>
+                  <label className="block text-slate-500 dark:text-slate-400 mb-1">City</label>
                   <input
                     type="text"
                     placeholder="Mumbai"
                     value={supplierForm.city}
                     onChange={(e) => setSupplierForm({ ...supplierForm, city: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-lg text-white"
+                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-white"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-slate-400 mb-1">Bank Account & IFSC</label>
+                <label className="block text-slate-500 dark:text-slate-400 mb-1">Bank Account & IFSC</label>
                 <input
                   type="text"
                   placeholder="HDFC Bank - A/C 5020001234, IFSC: HDFC0000045"
                   value={supplierForm.bank_details}
                   onChange={(e) => setSupplierForm({ ...supplierForm, bank_details: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-lg text-white"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-white"
                 />
               </div>
 
@@ -676,7 +676,7 @@ export const Purchases: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowAddSupplierModal(false)}
-                  className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg cursor-pointer"
+                  className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-lg cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -694,26 +694,26 @@ export const Purchases: React.FC = () => {
 
       {/* Modal: Record Supplier Payment */}
       {showPaymentModal && selectedSupplier && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#0f172a] border border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <h3 className="text-base font-bold text-white flex items-center gap-2">
-                <DollarSign className="w-5 h-5 text-emerald-400" />
+        <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <DollarSign className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                 Record Supplier Payment
               </h3>
-              <button onClick={() => setShowPaymentModal(false)} className="text-slate-400 hover:text-white cursor-pointer">
+              <button onClick={() => setShowPaymentModal(false)} className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <form onSubmit={handleRecordPayment} className="space-y-4 text-xs">
-              <div className="p-3 bg-slate-900 border border-slate-800 rounded-xl space-y-1">
-                <div className="text-slate-400">Supplier: <span className="text-white font-bold">{selectedSupplier.name}</span></div>
-                <div className="text-slate-400">Current Outstanding: <span className="text-amber-400 font-bold">₹{selectedSupplier.outstanding_balance}</span></div>
+              <div className="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl space-y-1">
+                <div className="text-slate-500 dark:text-slate-400">Supplier: <span className="text-slate-900 dark:text-white font-bold">{selectedSupplier.name}</span></div>
+                <div className="text-slate-500 dark:text-slate-400">Current Outstanding: <span className="text-amber-600 dark:text-amber-400 font-bold">₹{selectedSupplier.outstanding_balance}</span></div>
               </div>
 
               <div>
-                <label className="block text-slate-400 mb-1">Payment Amount (₹) *</label>
+                <label className="block text-slate-500 dark:text-slate-400 mb-1">Payment Amount (₹) *</label>
                 <input
                   type="number"
                   step="0.01"
@@ -721,16 +721,16 @@ export const Purchases: React.FC = () => {
                   placeholder="e.g. 25000"
                   value={paymentForm.amount}
                   onChange={(e) => setPaymentForm({ ...paymentForm, amount: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-lg text-white font-bold"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-white font-bold"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-400 mb-1">Payment Mode *</label>
+                <label className="block text-slate-500 dark:text-slate-400 mb-1">Payment Mode *</label>
                 <select
                   value={paymentForm.payment_mode}
                   onChange={(e) => setPaymentForm({ ...paymentForm, payment_mode: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-lg text-white"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-white"
                 >
                   <option value="bank_transfer">Bank Transfer (NEFT/RTGS/IMPS)</option>
                   <option value="upi">UPI</option>
@@ -741,13 +741,13 @@ export const Purchases: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-slate-400 mb-1">Transaction Ref / Cheque #</label>
+                <label className="block text-slate-500 dark:text-slate-400 mb-1">Transaction Ref / Cheque #</label>
                 <input
                   type="text"
                   placeholder="e.g. UTR-99882233"
                   value={paymentForm.reference_id}
                   onChange={(e) => setPaymentForm({ ...paymentForm, reference_id: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-lg text-white"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-white"
                 />
               </div>
 
@@ -755,7 +755,7 @@ export const Purchases: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowPaymentModal(false)}
-                  className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg cursor-pointer"
+                  className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-lg cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -773,14 +773,14 @@ export const Purchases: React.FC = () => {
 
       {/* Modal: Record New Stock Purchase Invoice */}
       {showNewInvoiceModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#0f172a] border border-slate-800 rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <h3 className="text-base font-bold text-white flex items-center gap-2">
-                <Truck className="w-5 h-5 text-emerald-400" />
+        <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+              <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <Truck className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                 Record Stock Purchase (Goods Inward & WAC Update)
               </h3>
-              <button onClick={() => setShowNewInvoiceModal(false)} className="text-slate-400 hover:text-white cursor-pointer">
+              <button onClick={() => setShowNewInvoiceModal(false)} className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -788,12 +788,12 @@ export const Purchases: React.FC = () => {
             <form onSubmit={handleCreateInvoice} className="space-y-4 text-xs">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-slate-400 mb-1">Supplier *</label>
+                  <label className="block text-slate-500 dark:text-slate-400 mb-1">Supplier *</label>
                   <select
                     required
                     value={invoiceForm.supplier_id}
                     onChange={(e) => setInvoiceForm({ ...invoiceForm, supplier_id: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-lg text-white"
+                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-white"
                   >
                     <option value="">Select Supplier</option>
                     {suppliers.map((s) => (
@@ -805,12 +805,12 @@ export const Purchases: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-slate-400 mb-1">Receiving Branch *</label>
+                  <label className="block text-slate-500 dark:text-slate-400 mb-1">Receiving Branch *</label>
                   <select
                     required
                     value={invoiceForm.branch_id}
                     onChange={(e) => setInvoiceForm({ ...invoiceForm, branch_id: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-lg text-white"
+                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-white"
                   >
                     {branches.map((b) => (
                       <option key={b.id} value={b.id}>
@@ -821,13 +821,13 @@ export const Purchases: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-slate-400 mb-1">Invoice Number (Optional)</label>
+                  <label className="block text-slate-500 dark:text-slate-400 mb-1">Invoice Number (Optional)</label>
                   <input
                     type="text"
                     placeholder="Auto-generated if empty"
                     value={invoiceForm.invoice_number}
                     onChange={(e) => setInvoiceForm({ ...invoiceForm, invoice_number: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-900 border border-slate-800 rounded-lg text-white"
+                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-white"
                   />
                 </div>
               </div>
@@ -835,11 +835,11 @@ export const Purchases: React.FC = () => {
               {/* Line Items */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <h4 className="font-bold text-slate-300">Purchase Line Items</h4>
+                  <h4 className="font-bold text-slate-700 dark:text-slate-300">Purchase Line Items</h4>
                   <button
                     type="button"
                     onClick={addInvoiceItem}
-                    className="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-emerald-400 rounded text-xs flex items-center gap-1 cursor-pointer"
+                    className="px-2.5 py-1 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-emerald-600 dark:text-emerald-400 rounded text-xs flex items-center gap-1 cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" /> Add Item
                   </button>
@@ -847,15 +847,15 @@ export const Purchases: React.FC = () => {
 
                 <div className="space-y-2">
                   {invoiceForm.items.map((item, idx) => (
-                    <div key={idx} className="p-3 bg-slate-900/80 border border-slate-800 rounded-xl space-y-2">
+                    <div key={idx} className="p-3 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-xl space-y-2">
                       <div className="grid grid-cols-1 md:grid-cols-4 gap-2">
                         <div className="md:col-span-2">
-                          <label className="block text-slate-400 mb-0.5">Product *</label>
+                          <label className="block text-slate-500 dark:text-slate-400 mb-0.5">Product *</label>
                           <select
                             required
                             value={item.product_id}
                             onChange={(e) => updateInvoiceItem(idx, 'product_id', e.target.value)}
-                            className="w-full px-2.5 py-1.5 bg-slate-950 border border-slate-800 rounded-lg text-white text-xs"
+                            className="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-white text-xs"
                           >
                             <option value="">Choose Product</option>
                             {products.map((p) => (
@@ -867,48 +867,48 @@ export const Purchases: React.FC = () => {
                         </div>
 
                         <div>
-                          <label className="block text-slate-400 mb-0.5">Quantity *</label>
+                          <label className="block text-slate-500 dark:text-slate-400 mb-0.5">Quantity *</label>
                           <input
                             type="number"
                             min="1"
                             required
                             value={item.quantity}
                             onChange={(e) => updateInvoiceItem(idx, 'quantity', e.target.value)}
-                            className="w-full px-2.5 py-1.5 bg-slate-950 border border-slate-800 rounded-lg text-white text-xs"
+                            className="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-white text-xs"
                           />
                         </div>
 
                         <div>
-                          <label className="block text-slate-400 mb-0.5">Unit Purchase Cost (₹) *</label>
+                          <label className="block text-slate-500 dark:text-slate-400 mb-0.5">Unit Purchase Cost (₹) *</label>
                           <input
                             type="number"
                             step="0.01"
                             required
                             value={item.unit_cost}
                             onChange={(e) => updateInvoiceItem(idx, 'unit_cost', e.target.value)}
-                            className="w-full px-2.5 py-1.5 bg-slate-950 border border-slate-800 rounded-lg text-white text-xs"
+                            className="w-full px-2.5 py-1.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-white text-xs"
                           />
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-2 pt-1 border-t border-slate-800/60">
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-2 pt-1 border-t border-slate-200 dark:border-slate-800/60">
                         <div>
-                          <label className="block text-slate-400 mb-0.5">Batch Number</label>
+                          <label className="block text-slate-500 dark:text-slate-400 mb-0.5">Batch Number</label>
                           <input
                             type="text"
                             placeholder="e.g. BATCH-2026-X"
                             value={item.batch_number}
                             onChange={(e) => updateInvoiceItem(idx, 'batch_number', e.target.value)}
-                            className="w-full px-2 py-1 bg-slate-950 border border-slate-800 rounded text-white text-xs"
+                            className="w-full px-2 py-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded text-slate-900 dark:text-white text-xs"
                           />
                         </div>
                         <div>
-                          <label className="block text-slate-400 mb-0.5">Expiry Date</label>
+                          <label className="block text-slate-500 dark:text-slate-400 mb-0.5">Expiry Date</label>
                           <input
                             type="date"
                             value={item.expiry_date}
                             onChange={(e) => updateInvoiceItem(idx, 'expiry_date', e.target.value)}
-                            className="w-full px-2 py-1 bg-slate-950 border border-slate-800 rounded text-white text-xs"
+                            className="w-full px-2 py-1 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded text-slate-900 dark:text-white text-xs"
                           />
                         </div>
                         <div className="flex items-end justify-end">
@@ -916,7 +916,7 @@ export const Purchases: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => removeInvoiceItem(idx)}
-                              className="text-rose-400 hover:text-rose-300 flex items-center gap-1 cursor-pointer py-1"
+                              className="text-rose-600 dark:text-rose-400 hover:text-rose-300 flex items-center gap-1 cursor-pointer py-1"
                             >
                               <Trash2 className="w-3.5 h-3.5" /> Remove Row
                             </button>
@@ -929,23 +929,23 @@ export const Purchases: React.FC = () => {
               </div>
 
               {/* Upfront Payment */}
-              <div className="p-3 bg-slate-900 border border-slate-800 rounded-xl grid grid-cols-2 gap-3">
+              <div className="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-slate-400 mb-1">Upfront Payment to Supplier (₹)</label>
+                  <label className="block text-slate-500 dark:text-slate-400 mb-1">Upfront Payment to Supplier (₹)</label>
                   <input
                     type="number"
                     step="0.01"
                     value={invoiceForm.paid_amount}
                     onChange={(e) => setInvoiceForm({ ...invoiceForm, paid_amount: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-lg text-white font-bold"
+                    className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-white font-bold"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-400 mb-1">Payment Mode</label>
+                  <label className="block text-slate-500 dark:text-slate-400 mb-1">Payment Mode</label>
                   <select
                     value={invoiceForm.payment_mode}
                     onChange={(e) => setInvoiceForm({ ...invoiceForm, payment_mode: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-lg text-white"
+                    className="w-full px-3 py-2 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-900 dark:text-white"
                   >
                     <option value="bank_transfer">Bank Transfer (NEFT/RTGS)</option>
                     <option value="upi">UPI</option>
@@ -959,7 +959,7 @@ export const Purchases: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowNewInvoiceModal(false)}
-                  className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg cursor-pointer"
+                  className="px-4 py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-lg cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -977,22 +977,22 @@ export const Purchases: React.FC = () => {
 
       {/* Supplier Ledger Drawer */}
       {showLedgerDrawer && selectedSupplier && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex justify-end">
-          <div className="bg-[#0f172a] border-l border-slate-800 w-full max-w-lg h-full overflow-y-auto p-6 shadow-2xl space-y-4 text-xs">
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex justify-end">
+          <div className="bg-white dark:bg-[#0f172a] border-l border-slate-200 dark:border-slate-800 w-full max-w-lg h-full overflow-y-auto p-6 shadow-2xl space-y-4 text-xs">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
               <div>
-                <h3 className="text-base font-bold text-white">{selectedSupplier.name}</h3>
-                <span className="text-slate-400">Ledger Statement & Running Balances</span>
+                <h3 className="text-base font-bold text-slate-900 dark:text-white">{selectedSupplier.name}</h3>
+                <span className="text-slate-500 dark:text-slate-400">Ledger Statement & Running Balances</span>
               </div>
-              <button onClick={() => setShowLedgerDrawer(false)} className="text-slate-400 hover:text-white cursor-pointer">
+              <button onClick={() => setShowLedgerDrawer(false)} className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="p-3 bg-slate-900 border border-slate-800 rounded-xl flex items-center justify-between">
+            <div className="p-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-between">
               <div>
-                <span className="text-slate-500">Current Outstanding Balance</span>
-                <div className="text-lg font-bold text-amber-400">₹{selectedSupplier.outstanding_balance}</div>
+                <span className="text-slate-500 dark:text-slate-400">Current Outstanding Balance</span>
+                <div className="text-lg font-bold text-amber-600 dark:text-amber-400">₹{selectedSupplier.outstanding_balance}</div>
               </div>
               <button
                 onClick={() => {
@@ -1011,23 +1011,23 @@ export const Purchases: React.FC = () => {
             </div>
 
             <div className="space-y-2">
-              <h4 className="font-bold text-slate-300 uppercase tracking-wider text-[11px]">Ledger Journal Entries</h4>
+              <h4 className="font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">Ledger Journal Entries</h4>
               {supplierLedger.length === 0 ? (
-                <div className="text-center py-8 text-slate-500">No journal transactions recorded.</div>
+                <div className="text-center py-8 text-slate-500 dark:text-slate-400">No journal transactions recorded.</div>
               ) : (
                 supplierLedger.map((item) => (
-                  <div key={item.id} className="p-3 bg-slate-900/60 border border-slate-800 rounded-xl space-y-1">
+                  <div key={item.id} className="p-3 bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-xl space-y-1">
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-white uppercase text-[11px]">{item.transaction_type.replace('_', ' ')}</span>
-                      <span className="text-slate-500 text-[10px]">{item.transaction_date}</span>
+                      <span className="font-bold text-slate-900 dark:text-white uppercase text-[11px]">{item.transaction_type.replace('_', ' ')}</span>
+                      <span className="text-slate-500 dark:text-slate-400 text-[10px]">{item.transaction_date}</span>
                     </div>
-                    <div className="text-slate-400 text-[11px]">{item.notes || item.reference_number || '—'}</div>
-                    <div className="flex items-center justify-between pt-1 border-t border-slate-800/60 font-mono">
+                    <div className="text-slate-500 dark:text-slate-400 text-[11px]">{item.notes || item.reference_number || '—'}</div>
+                    <div className="flex items-center justify-between pt-1 border-t border-slate-200 dark:border-slate-800/60 font-mono">
                       <div>
-                        {parseFloat(item.debit) > 0 && <span className="text-rose-400 font-bold">Debit: +₹{item.debit}</span>}
-                        {parseFloat(item.credit) > 0 && <span className="text-emerald-400 font-bold">Credit: -₹{item.credit}</span>}
+                        {parseFloat(item.debit) > 0 && <span className="text-rose-600 dark:text-rose-400 font-bold">Debit: +₹{item.debit}</span>}
+                        {parseFloat(item.credit) > 0 && <span className="text-emerald-600 dark:text-emerald-400 font-bold">Credit: -₹{item.credit}</span>}
                       </div>
-                      <span className="text-slate-400 text-[11px]">Balance: ₹{item.running_balance}</span>
+                      <span className="text-slate-500 dark:text-slate-400 text-[11px]">Balance: ₹{item.running_balance}</span>
                     </div>
                   </div>
                 ))

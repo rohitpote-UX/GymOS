@@ -24,7 +24,7 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({ variant = 'icon', 
         className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border transition-all cursor-pointer select-none ${
           isDark
             ? 'bg-[#1C1C1C] border-[#303030] text-[#A3A3A3] hover:text-white hover:border-[#F02D3A]/40'
-            : 'bg-[#F7F7F7] border-[#E8E8E8] text-[#707070] hover:text-[#171717] hover:border-[#D92332]/40'
+            : 'bg-slate-100 border-slate-200 text-slate-700 hover:text-slate-900 hover:border-[#D92332]/40'
         } ${className}`}
         title={labelText}
         aria-label={labelText}
@@ -52,7 +52,7 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({ variant = 'icon', 
         className={`w-full flex items-center justify-between px-3 py-2 rounded-xl border transition-all cursor-pointer ${
           isDark
             ? 'bg-[#1C1C1C] border-[#303030] text-[#A3A3A3] hover:text-white'
-            : 'bg-[#F7F7F7] border-[#E8E8E8] text-[#707070] hover:text-[#171717]'
+            : 'bg-slate-100 border-slate-200 text-slate-700 hover:text-slate-900'
         } ${className}`}
         title={labelText}
         aria-label={labelText}
@@ -74,7 +74,7 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({ variant = 'icon', 
       className={`p-2 rounded-xl border transition-all cursor-pointer flex items-center justify-center ${
         isDark
           ? 'bg-[#1C1C1C] border-[#303030] text-[#A3A3A3] hover:text-white hover:border-[#F02D3A]/50'
-          : 'bg-[#F7F7F7] border-[#E8E8E8] text-[#707070] hover:text-[#171717] hover:border-[#D92332]/50'
+          : 'bg-slate-100 border-slate-200 text-slate-700 hover:text-slate-900 hover:border-[#D92332]/50'
       } ${className}`}
       title={labelText}
       aria-label={labelText}

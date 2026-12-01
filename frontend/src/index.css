@@ -1,25 +1,29 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
 @theme {
   --font-display: 'Barlow Condensed', 'Teko', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: 'Inter', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-:root {
+:root,
+html.light,
+[data-theme="light"] {
   /* ----------------------------------------------------------- */
-  /* LIGHT MODE: 70% White / Neutrals, 30% Brand Red Accents    */
+  /* LIGHT MODE: 70% White / Crisp Neutrals, 30% Brand Red       */
   /* ----------------------------------------------------------- */
-  --bg-main: #FFFFFF;
-  --bg-card: #F8F9FA;
-  --bg-card-hover: #F1F3F5;
+  --bg-main: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F1F5F9;
   --bg-input: #FFFFFF;
-  --bg-sidebar: #F8F9FA;
-  --border-main: #E9ECEF;
-  --border-subtle: #F1F3F5;
-  --text-primary: #171717;
-  --text-secondary: #525252;
-  --text-muted: #737373;
+  --bg-sidebar: #FFFFFF;
+  --border-main: #E2E8F0;
+  --border-subtle: #F1F5F9;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
 
   --brand-red: #D92332;
   --brand-red-hover: #B91C2B;
@@ -27,7 +31,7 @@
   --brand-red-border: rgba(217, 35, 50, 0.25);
   --brand-red-glow: rgba(217, 35, 50, 0.2);
 
-  /* Semantic Colors (Preserved for status logic) */
+  /* Semantic Colors */
   --semantic-success: #16A34A;
   --semantic-warning: #D97706;
   --semantic-info: #0284C7;
@@ -39,7 +43,7 @@
 html.dark,
 [data-theme="dark"] {
   /* ----------------------------------------------------------- */
-  /* DARK MODE: 70% Black / Neutrals, 30% Brand Red Accents     */
+  /* DARK MODE: 70% Black / Neutrals, 30% Brand Red Accents      */
   /* ----------------------------------------------------------- */
   --bg-main: #101010;
   --bg-card: #18181B;
@@ -67,389 +71,365 @@ html.dark,
   color-scheme: dark;
 }
 
-body {
-  background-color: var(--bg-main) !important;
-  color: var(--text-primary) !important;
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  margin: 0;
-  padding: 0;
-  min-height: 100vh;
-  transition: background-color 0.2s ease, color 0.2s ease;
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  #root {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  textarea,
+  select {
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+    border-color: var(--border-main);
+    border-radius: 0.75rem;
+    font-size: 0.875rem;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"])::placeholder,
+  textarea::placeholder {
+    color: var(--text-muted);
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):focus,
+  textarea:focus,
+  select:focus {
+    border-color: var(--brand-red);
+    outline: none;
+    box-shadow: 0 0 0 2px var(--brand-red-subtle);
+  }
+
+  select option {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+  }
+
+  /* Multilingual Devanagari Typography Support */
+  :lang(mr), :lang(hi),
+  html[lang="mr"], html[lang="hi"],
+  [lang="mr"], [lang="hi"] {
+    text-transform: none !important;
+    line-height: 1.55 !important;
+    letter-spacing: normal !important;
+  }
+
+  :lang(mr) .text-gym-micro,
+  :lang(hi) .text-gym-micro,
+  html[lang="mr"] .text-gym-micro,
+  html[lang="hi"] .text-gym-micro {
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    font-size: 0.75rem !important;
+  }
+
+  /* Custom Minimal Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg-main);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-main);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--brand-red);
+  }
 }
 
-/* ----------------------------------------------------------- */
-/* MULTILINGUAL DEVANAGARI RULES (MARATHI & HINDI)             */
-/* ----------------------------------------------------------- */
-:lang(mr), :lang(hi),
-html[lang="mr"], html[lang="hi"],
-[lang="mr"], [lang="hi"] {
-  /* Prevent uppercase transforms from distorting Devanagari text */
-  text-transform: none !important;
-  /* Line height must provide comfortable clearance for upper and lower matras */
-  line-height: 1.55 !important;
-  /* Avoid artificial letter-spacing that disrupts conjunct ligatures */
-  letter-spacing: normal !important;
-}
+@layer components {
+  /* Standardized Typography Scale Tokens */
+  .text-gym-hero {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.5vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
 
-:lang(mr) .text-gym-micro,
-:lang(hi) .text-gym-micro,
-html[lang="mr"] .text-gym-micro,
-html[lang="hi"] .text-gym-micro {
-  text-transform: none !important;
-  letter-spacing: normal !important;
-  font-size: 0.75rem !important; /* 12px for clear readability of Devanagari script */
-}
+  .text-gym-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+  }
 
-/* ----------------------------------------------------------- */
-/* STANDARDIZED TYPOGRAPHY SCALE TOKENS                         */
-/* ----------------------------------------------------------- */
-.font-display {
-  font-family: var(--font-display) !important;
-}
+  .text-gym-section {
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 2.2vw, 1.35rem);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+  }
 
-.font-sans {
-  font-family: var(--font-sans) !important;
-}
+  .text-gym-card-title {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
 
-.font-mono {
-  font-family: var(--font-mono) !important;
-}
+  .text-gym-body {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.55;
+  }
 
-/* Big Hero Numbers & Metric Figures */
-.text-gym-hero {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 4.5vw, 2.75rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  font-variant-numeric: tabular-nums;
-}
+  .text-gym-sub {
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--text-secondary);
+  }
 
-/* Main Page Titles */
-.text-gym-title {
-  font-family: var(--font-display);
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: 0.01em;
-}
+  .text-gym-micro {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
 
-/* Section Headings */
-.text-gym-section {
-  font-family: var(--font-display);
-  font-size: clamp(1.15rem, 2.2vw, 1.35rem);
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: 0.01em;
-}
+  /* Primary Action Button (Athletic, High Contrast, Mobile-Friendly) */
+  .btn-gym-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    background-color: var(--brand-red);
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 0.8125rem;
+    border-radius: 0.75rem;
+    padding: 0.5rem 0.875rem;
+    min-height: 40px;
+    box-shadow: 0 4px 14px 0 var(--brand-red-glow);
+    transition: all 0.18s ease;
+    cursor: pointer;
+    user-select: none;
+  }
+  @media (min-width: 640px) {
+    .btn-gym-primary {
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      border-radius: 0.875rem;
+      padding: 0.625rem 1.125rem;
+      min-height: 44px;
+    }
+  }
+  .btn-gym-primary:hover {
+    background-color: var(--brand-red-hover);
+    box-shadow: 0 6px 18px 0 var(--brand-red-glow);
+    transform: translateY(-1px);
+  }
+  .btn-gym-primary:active {
+    transform: translateY(0);
+  }
 
-/* Card Headings */
-.text-gym-card-title {
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.4;
-}
+  /* Secondary Action Button */
+  .btn-gym-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.8125rem;
+    border: 1px solid var(--border-main);
+    border-radius: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    min-height: 40px;
+    transition: all 0.18s ease;
+    cursor: pointer;
+    user-select: none;
+  }
+  @media (min-width: 640px) {
+    .btn-gym-secondary {
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      border-radius: 0.875rem;
+      padding: 0.625rem 1.125rem;
+      min-height: 44px;
+    }
+  }
+  .btn-gym-secondary:hover {
+    background-color: var(--bg-card-hover);
+    border-color: var(--brand-red-border);
+  }
 
-/* Body Text */
-.text-gym-body {
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  font-weight: 400;
-  line-height: 1.55;
-}
-
-/* Secondary Information */
-.text-gym-sub {
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  line-height: 1.45;
-  color: var(--text-secondary);
-}
-
-/* Metadata, Small Tags & Micro Labels */
-.text-gym-micro {
-  font-family: var(--font-sans);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-/* ----------------------------------------------------------- */
-/* CENTRALIZED GYM BRAND DESIGN TOKENS                         */
-/* ----------------------------------------------------------- */
-.bg-gym-main { background-color: var(--bg-main) !important; }
-.bg-gym-card { background-color: var(--bg-card) !important; }
-.bg-gym-card-hover:hover { background-color: var(--bg-card-hover) !important; }
-.bg-gym-input { background-color: var(--bg-input) !important; }
-.bg-gym-sidebar { background-color: var(--bg-sidebar) !important; }
-
-.border-gym { border-color: var(--border-main) !important; }
-.border-gym-subtle { border-color: var(--border-subtle) !important; }
-.divide-gym > :not([hidden]) ~ :not([hidden]) { border-color: var(--border-main) !important; }
-
-.text-gym-primary { color: var(--text-primary) !important; }
-.text-gym-secondary { color: var(--text-secondary) !important; }
-.text-gym-muted { color: var(--text-muted) !important; }
-
-/* Brand Red Buttons, Badges, Tabs, Highlights */
-.bg-gym-red {
-  background-color: var(--brand-red) !important;
-  color: #FFFFFF !important;
-}
-.bg-gym-red:hover {
-  background-color: var(--brand-red-hover) !important;
-}
-.text-gym-red { color: var(--brand-red) !important; }
-.border-gym-red { border-color: var(--brand-red-border) !important; }
-.bg-gym-red-subtle { background-color: var(--brand-red-subtle) !important; }
-.shadow-gym-red { box-shadow: 0 4px 14px 0 var(--brand-red-glow) !important; }
-
-/* ----------------------------------------------------------- */
-/* STANDARDIZED COMPONENT UTILITY CLASSES                      */
-/* ----------------------------------------------------------- */
-
-/* Primary Action Button (athletic, high contrast, prominent) */
-.btn-gym-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background-color: var(--brand-red) !important;
-  color: #FFFFFF !important;
-  font-weight: 700;
-  font-size: 0.875rem;
-  border-radius: 0.875rem;
-  padding: 0.625rem 1.125rem;
-  min-height: 44px;
-  box-shadow: 0 4px 14px 0 var(--brand-red-glow);
-  transition: all 0.18s ease;
-  cursor: pointer;
-  user-select: none;
-}
-.btn-gym-primary:hover {
-  background-color: var(--brand-red-hover) !important;
-  box-shadow: 0 6px 18px 0 var(--brand-red-glow);
-  transform: translateY(-1px);
-}
-.btn-gym-primary:active {
-  transform: translateY(0);
-}
-
-/* Secondary Action Button (subtle, clean, subordinate) */
-.btn-gym-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  background-color: var(--bg-card) !important;
-  color: var(--text-primary) !important;
-  font-weight: 600;
-  font-size: 0.875rem;
-  border: 1px solid var(--border-main) !important;
-  border-radius: 0.875rem;
-  padding: 0.625rem 1.125rem;
-  min-height: 44px;
-  transition: all 0.18s ease;
-  cursor: pointer;
-  user-select: none;
-}
-.btn-gym-secondary:hover {
-  background-color: var(--bg-card-hover) !important;
-  border-color: var(--brand-red-border) !important;
-}
-
-/* Standard Card Container (relaxed padding, soft border) */
-.card-gym {
-  background-color: var(--bg-card) !important;
-  border: 1px solid var(--border-main) !important;
-  border-radius: 1rem;
-  padding: 1.25rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
-}
-@media (min-width: 640px) {
+  /* Standard Card Container */
   .card-gym {
-    padding: 1.5rem;
-    border-radius: 1.25rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-main);
+    border-radius: 1rem;
+    padding: 0.875rem;
+    min-width: 0;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
   }
-}
+  @media (min-width: 640px) {
+    .card-gym {
+      padding: 1.5rem;
+      border-radius: 1.25rem;
+    }
+  }
 
-/* Interactive Clickable Card */
-.card-gym-interactive {
-  background-color: var(--bg-card) !important;
-  border: 1px solid var(--border-main) !important;
-  border-radius: 1rem;
-  padding: 1.25rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-  transition: border-color 0.18s ease, transform 0.18s ease, background-color 0.18s ease;
-  cursor: pointer;
-}
-@media (min-width: 640px) {
+  /* Interactive Clickable Card */
   .card-gym-interactive {
-    padding: 1.5rem;
-    border-radius: 1.25rem;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-main);
+    border-radius: 1rem;
+    padding: 0.875rem;
+    min-width: 0;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    transition: border-color 0.18s ease, transform 0.18s ease, background-color 0.18s ease;
+    cursor: pointer;
+  }
+  @media (min-width: 640px) {
+    .card-gym-interactive {
+      padding: 1.5rem;
+      border-radius: 1.25rem;
+    }
+  }
+  .card-gym-interactive:hover {
+    background-color: var(--bg-card-hover);
+    border-color: var(--brand-red-border);
+    transform: translateY(-1px);
+  }
+
+  /* Status Badges */
+  .badge-gym-red {
+    background-color: var(--brand-red-subtle);
+    color: var(--brand-red);
+    border: 1px solid var(--brand-red-border);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    padding: 0.1875rem 0.625rem;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+
+  .badge-gym-neutral {
+    background-color: var(--bg-card-hover);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-main);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    padding: 0.1875rem 0.625rem;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
   }
 }
-.card-gym-interactive:hover {
-  background-color: var(--bg-card-hover) !important;
-  border-color: var(--brand-red-border) !important;
-  transform: translateY(-1px);
-}
 
-/* Standard Form Input */
-input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-textarea,
-select {
-  background-color: var(--bg-input) !important;
-  color: var(--text-primary) !important;
-  border: 1px solid var(--border-main) !important;
-  border-radius: 0.75rem;
-  min-height: 44px;
-  padding: 0.625rem 0.875rem;
-  font-size: 0.875rem;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
-}
+@layer utilities {
+  /* Centralized Gym Design Tokens */
+  .bg-gym-main { background-color: var(--bg-main); }
+  .bg-gym-base { background-color: var(--bg-main); }
+  .bg-gym-card { background-color: var(--bg-card); }
+  .bg-gym-card-hover:hover { background-color: var(--bg-card-hover); }
+  .bg-gym-input { background-color: var(--bg-input); }
+  .bg-gym-sidebar { background-color: var(--bg-sidebar); }
+  .bg-gym-primary { background-color: var(--text-primary); }
 
-input:focus,
-textarea:focus,
-select:focus {
-  border-color: var(--brand-red) !important;
-  outline: none !important;
-  box-shadow: 0 0 0 2px var(--brand-red-subtle) !important;
-}
+  .border-gym { border-color: var(--border-main); }
+  .border-gym-subtle { border-color: var(--border-subtle); }
+  .border-gym-muted { border-color: var(--border-subtle); }
+  .divide-gym > :not([hidden]) ~ :not([hidden]) { border-color: var(--border-main); }
 
-/* Status Badges */
-.badge-gym-red {
-  background-color: var(--brand-red-subtle) !important;
-  color: var(--brand-red) !important;
-  border: 1px solid var(--brand-red-border) !important;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  padding: 0.1875rem 0.625rem;
-  border-radius: 9999px;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-}
+  .text-gym-primary { color: var(--text-primary); }
+  .text-gym-main { color: var(--text-primary); }
+  .text-gym-base { color: var(--bg-main); }
+  .text-gym-secondary { color: var(--text-secondary); }
+  .text-gym-muted { color: var(--text-muted); }
 
-.badge-gym-neutral {
-  background-color: var(--bg-card-hover) !important;
-  color: var(--text-secondary) !important;
-  border: 1px solid var(--border-main) !important;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  padding: 0.1875rem 0.625rem;
-  border-radius: 9999px;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-}
+  .bg-gym-red {
+    background-color: var(--brand-red);
+    color: #FFFFFF;
+  }
+  .bg-gym-red:hover,
+  .hover\:bg-gym-red-hover:hover {
+    background-color: var(--brand-red-hover);
+  }
+  .text-gym-red { color: var(--brand-red); }
+  .border-gym-red { border-color: var(--brand-red-border); }
+  .bg-gym-red-subtle { background-color: var(--brand-red-subtle); }
+  .shadow-gym-red { box-shadow: 0 4px 14px 0 var(--brand-red-glow); }
 
-/* ----------------------------------------------------------- */
-/* GLOBAL THEME MAPPINGS FOR UNIVERSAL COVERAGE               */
-/* ----------------------------------------------------------- */
+  /* Semantic Status Colors */
+  .status-paid,
+  .status-active,
+  .status-completed,
+  .status-success,
+  .semantic-green {
+    color: var(--semantic-success);
+  }
+  .bg-status-success {
+    background-color: rgba(34, 197, 94, 0.12);
+    border-color: rgba(34, 197, 94, 0.3);
+    color: var(--semantic-success);
+  }
 
-/* Surfaces */
-[class*="bg-[#090d16]"],
-[class*="bg-slate-950"] {
-  background-color: var(--bg-main) !important;
-}
+  .status-warning,
+  .status-pending,
+  .status-frozen,
+  .status-due,
+  .semantic-amber {
+    color: var(--semantic-warning);
+  }
+  .bg-status-warning {
+    background-color: rgba(245, 158, 11, 0.12);
+    border-color: rgba(245, 158, 11, 0.3);
+    color: var(--semantic-warning);
+  }
 
-[class*="bg-[#0f172a]"],
-[class*="bg-[#131b2e]"],
-[class*="bg-slate-900"] {
-  background-color: var(--bg-card) !important;
-}
+  .status-info,
+  .status-trial,
+  .semantic-blue {
+    color: var(--semantic-info);
+  }
 
-/* Borders */
-[class*="border-slate-800"],
-[class*="border-slate-700"] {
-  border-color: var(--border-main) !important;
-}
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
 
-/* Text Hierarchy in Light Mode */
-html.light [class*="text-slate-100"],
-html.light [class*="text-slate-200"],
-html.light [class*="text-slate-300"],
-html.light [class*="text-white"]:not(.text-white-fixed):not(.bg-gym-red *):not([class*="bg-red-"] *):not([class*="from-red-"] *) {
-  color: var(--text-primary);
-}
-
-html.light [class*="text-slate-400"],
-html.light [class*="text-slate-500"] {
-  color: var(--text-secondary);
-}
-
-/* ----------------------------------------------------------- */
-/* PRESERVED SEMANTIC STATUS COLORS                            */
-/* ----------------------------------------------------------- */
-.status-paid,
-.status-active,
-.status-completed,
-.status-success,
-.semantic-green {
-  color: var(--semantic-success) !important;
-}
-.bg-status-success {
-  background-color: rgba(34, 197, 94, 0.12) !important;
-  border-color: rgba(34, 197, 94, 0.3) !important;
-  color: var(--semantic-success) !important;
-}
-
-.status-warning,
-.status-pending,
-.status-frozen,
-.status-due,
-.semantic-amber {
-  color: var(--semantic-warning) !important;
-}
-.bg-status-warning {
-  background-color: rgba(245, 158, 11, 0.12) !important;
-  border-color: rgba(245, 158, 11, 0.3) !important;
-  color: var(--semantic-warning) !important;
-}
-
-.status-info,
-.status-trial,
-.semantic-blue {
-  color: var(--semantic-info) !important;
-}
-
-/* ----------------------------------------------------------- */
-/* CUSTOM MINIMAL SCROLLBAR (Theme-Aware)                      */
-/* ----------------------------------------------------------- */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: var(--bg-main);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--border-main);
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--brand-red);
-}
-
-/* Hide scrollbar utility for mobile carousels & tabs */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-/* Safe area inset support for mobile navigation */
-.safe-bottom {
-  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  .safe-bottom {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
 }

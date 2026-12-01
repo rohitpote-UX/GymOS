@@ -76,8 +76,8 @@ export const Login: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gym-main flex items-center justify-center p-4 md:p-8 transition-colors duration-200">
-      <div className="w-full max-w-md bg-gym-card border border-gym rounded-2xl shadow-2xl p-6 md:p-8 backdrop-blur-xl">
+    <div className="min-h-screen bg-gym-main flex items-center justify-center p-3 sm:p-4 md:p-8 transition-colors duration-200">
+      <div className="w-full max-w-md bg-gym-card border border-gym rounded-2xl shadow-2xl p-4 sm:p-6 md:p-8 backdrop-blur-xl min-w-0">
         {/* Top Controls Bar: Language + Theme Toggle */}
         <div className="flex justify-between items-center mb-6 pb-4 border-b border-gym">
           <LanguageSwitcher variant="pill" />
@@ -200,34 +200,34 @@ export const Login: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => fillDemo('owner@ironcore.in', 'password123')}
-                  className="p-2 rounded-lg bg-gym-main hover:bg-gym-card text-gym-primary text-left border border-gym transition-colors cursor-pointer"
+                  className="p-2.5 rounded-lg bg-gym-main hover:bg-gym-card text-gym-primary text-left border border-gym transition-colors cursor-pointer min-w-0"
                 >
-                  <span className="font-semibold text-gym-red block">Gym Owner</span>
-                  <span className="text-[10px] text-gym-secondary">owner@ironcore.in</span>
+                  <span className="font-semibold text-gym-red block truncate">Gym Owner</span>
+                  <span className="text-[10px] text-gym-secondary block truncate">owner@ironcore.in</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => fillDemo('manager@ironcore.in', 'password123')}
-                  className="p-2 rounded-lg bg-gym-main hover:bg-gym-card text-gym-primary text-left border border-gym transition-colors cursor-pointer"
+                  className="p-2.5 rounded-lg bg-gym-main hover:bg-gym-card text-gym-primary text-left border border-gym transition-colors cursor-pointer min-w-0"
                 >
-                  <span className="font-semibold text-gym-red block">Branch Manager</span>
-                  <span className="text-[10px] text-gym-secondary">manager@ironcore.in</span>
+                  <span className="font-semibold text-gym-red block truncate">Branch Manager</span>
+                  <span className="text-[10px] text-gym-secondary block truncate">manager@ironcore.in</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => fillDemo('reception@ironcore.in', 'password123')}
-                  className="p-2 rounded-lg bg-gym-main hover:bg-gym-card text-gym-primary text-left border border-gym transition-colors cursor-pointer"
+                  className="p-2.5 rounded-lg bg-gym-main hover:bg-gym-card text-gym-primary text-left border border-gym transition-colors cursor-pointer min-w-0"
                 >
-                  <span className="font-semibold text-sky-500 block">Front Desk</span>
-                  <span className="text-[10px] text-gym-secondary">reception@ironcore.in</span>
+                  <span className="font-semibold text-sky-500 block truncate">Front Desk</span>
+                  <span className="text-[10px] text-gym-secondary block truncate">reception@ironcore.in</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => fillDemo('admin@gymbusinessos.com', 'password123')}
-                  className="p-2 rounded-lg bg-gym-main hover:bg-gym-card text-gym-primary text-left border border-gym transition-colors cursor-pointer"
+                  className="p-2.5 rounded-lg bg-gym-main hover:bg-gym-card text-gym-primary text-left border border-gym transition-colors cursor-pointer min-w-0"
                 >
-                  <span className="font-semibold text-purple-500 block">Super Admin</span>
-                  <span className="text-[10px] text-gym-secondary">admin@gymbusinessos.com</span>
+                  <span className="font-semibold text-purple-500 block truncate">Super Admin</span>
+                  <span className="text-[10px] text-gym-secondary block truncate">admin@gymbusinessos.com</span>
                 </button>
               </div>
             </div>

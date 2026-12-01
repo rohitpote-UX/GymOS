@@ -269,14 +269,14 @@ export default function PendingPayments() {
   };
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto pb-16">
+    <div className="w-full min-w-0 p-3 sm:p-6 md:p-8 space-y-5 sm:space-y-6 max-w-7xl mx-auto pb-20 sm:pb-16">
       {/* Toast Notification */}
       {toastMsg && (
         <div
           className={`fixed top-4 right-4 z-50 p-4 rounded-2xl shadow-2xl flex items-center gap-3 border text-sm font-semibold transition-all ${
             toastMsg.type === 'error'
-              ? 'bg-rose-950/90 text-rose-200 border-rose-800'
-              : 'bg-emerald-950/90 text-emerald-200 border-emerald-800'
+              ? 'bg-rose-50 dark:bg-rose-950/90 text-rose-700 dark:text-rose-200 border-rose-200 dark:border-rose-800'
+              : 'bg-emerald-50 dark:bg-emerald-950/90 text-emerald-700 dark:text-emerald-200 border-emerald-200 dark:border-emerald-800'
           }`}
         >
           {toastMsg.type === 'error' ? <AlertTriangle className="w-5 h-5 text-rose-400" /> : <CheckCircle2 className="w-5 h-5 text-emerald-400" />}
@@ -483,7 +483,7 @@ export default function PendingPayments() {
                   setToDue('');
                   fetchPendingPayments();
                 }}
-                className="p-2 rounded-xl bg-slate-100 dark:bg-[#202020] text-slate-400 hover:text-white cursor-pointer"
+                className="p-2 rounded-xl bg-slate-100 dark:bg-[#202020] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
                 title="Clear filters"
               >
                 <X className="w-4 h-4" />
@@ -492,8 +492,8 @@ export default function PendingPayments() {
           </div>
         </form>
 
-        {/* INVOICES TABLE */}
-        <div className="overflow-x-auto">
+        {/* INVOICES LIST & TABLE */}
+        <div>
           {loading ? (
             <div className="p-12 text-center text-slate-400 text-xs">
               <RefreshCw className="w-6 h-6 animate-spin mx-auto text-rose-500 mb-2" />
@@ -506,137 +506,236 @@ export default function PendingPayments() {
               <p className="text-[11px]">All dues in this category are completely cleared. Keep up the great collection work.</p>
             </div>
           ) : (
-            <table className="w-full text-left text-xs">
-              <thead className="bg-slate-100/70 dark:bg-[#1b1b1b] text-slate-500 uppercase text-[10px] tracking-wider border-b border-slate-200 dark:border-[#282828]">
-                <tr>
-                  <th className="py-3 px-3">Member</th>
-                  <th className="py-3 px-3">Package / Plan</th>
-                  <th className="py-3 px-3">Invoice #</th>
-                  <th className="py-3 px-3 text-right">Total Payable</th>
-                  <th className="py-3 px-3 text-right">Paid</th>
-                  <th className="py-3 px-3 text-right">Pending (बाकी)</th>
-                  <th className="py-3 px-3">Due Date</th>
-                  <th className="py-3 px-3 text-center">Status</th>
-                  <th className="py-3 px-3 text-right">Action</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-[#252525] text-slate-700 dark:text-slate-300">
+            <>
+              {/* Mobile Card View */}
+              <div className="md:hidden divide-y divide-slate-200 dark:divide-[#252525]">
                 {invoices.map((inv) => {
                   const balance = Number(inv.balance_due || 0);
                   const isOverdue = inv.effective_status === 'overdue' || (inv.days_overdue && inv.days_overdue > 0);
 
                   return (
-                    <tr
+                    <div
                       key={inv.id}
-                      className={`hover:bg-slate-50 dark:hover:bg-[#1e1e1e] transition-colors ${
-                        isOverdue ? 'bg-rose-500/5' : ''
-                      }`}
+                      className={`p-3.5 space-y-3 ${isOverdue ? 'bg-rose-500/5' : ''}`}
                     >
-                      {/* Member */}
-                      <td className="py-3 px-3">
-                        <div className="flex items-center gap-2.5">
-                          <div className="w-7 h-7 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center font-bold text-xs">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <div className="w-8 h-8 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center font-bold text-xs shrink-0">
                             {inv.member?.first_name?.charAt(0) || 'M'}
                           </div>
-                          <div>
-                            <span className="font-bold text-slate-900 dark:text-white block">
+                          <div className="min-w-0">
+                            <span className="font-bold text-sm text-slate-900 dark:text-white block truncate">
                               {inv.member ? `${inv.member.first_name} ${inv.member.last_name || ''}` : 'Member'}
                             </span>
-                            <span className="text-[10px] text-slate-400 font-mono">
-                              {inv.member?.phone} • {inv.member?.member_code}
+                            <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono block truncate">
+                              {inv.member?.phone} • {inv.membership?.plan?.name || 'Plan'}
                             </span>
                           </div>
                         </div>
-                      </td>
+                        <div className="shrink-0">{getStatusBadge(inv.effective_status || inv.status)}</div>
+                      </div>
 
-                      {/* Package */}
-                      <td className="py-3 px-3">
-                        <span className="font-semibold text-slate-800 dark:text-slate-200 block">
-                          {inv.membership?.plan?.name || 'Membership Plan'}
-                        </span>
-                        <span className="text-[10px] text-slate-400">{inv.branch?.name || 'Main Club'}</span>
-                      </td>
-
-                      {/* Invoice No */}
-                      <td className="py-3 px-3 font-mono font-medium text-slate-500 dark:text-slate-400 text-[11px]">
-                        <div>{inv.invoice_number}</div>
-                        <div className="text-[10px] text-slate-400">{inv.invoice_date}</div>
-                      </td>
-
-                      {/* Total */}
-                      <td className="py-3 px-3 text-right font-mono font-bold text-slate-900 dark:text-white">
-                        ₹{Number(inv.total_amount).toLocaleString('en-IN')}
-                        {Number(inv.discount_amount) > 0 && (
-                          <div className="text-[9px] text-emerald-500 font-normal">
-                            (₹{Number(inv.discount_amount).toLocaleString('en-IN')} off)
-                          </div>
-                        )}
-                      </td>
-
-                      {/* Paid */}
-                      <td className="py-3 px-3 text-right font-mono text-emerald-600 dark:text-emerald-400 font-bold">
-                        ₹{Number(inv.paid_amount).toLocaleString('en-IN')}
-                      </td>
-
-                      {/* Pending Balance */}
-                      <td className="py-3 px-3 text-right font-mono font-black text-rose-600 dark:text-rose-400 text-sm">
-                        ₹{balance.toLocaleString('en-IN')}
-                      </td>
-
-                      {/* Due Date */}
-                      <td className="py-3 px-3">
-                        <div className="font-medium text-[11px] text-slate-700 dark:text-slate-300">
-                          {inv.due_date}
-                        </div>
-                        {isOverdue && (
-                          <span className="inline-block px-1.5 py-0.2 rounded text-[9px] font-bold bg-rose-500/20 text-rose-400">
-                            {inv.days_overdue} days overdue
+                      <div className="grid grid-cols-3 gap-2 rounded-xl bg-slate-50 dark:bg-[#1a1a1a] border border-slate-200/80 dark:border-[#282828] p-2.5 text-center">
+                        <div className="min-w-0">
+                          <span className="block text-[9px] uppercase font-bold text-slate-400">Total</span>
+                          <span className="font-mono font-bold text-xs text-slate-900 dark:text-white">
+                            ₹{Number(inv.total_amount).toLocaleString('en-IN')}
                           </span>
-                        )}
-                      </td>
+                        </div>
+                        <div className="min-w-0">
+                          <span className="block text-[9px] uppercase font-bold text-slate-400">Paid</span>
+                          <span className="font-mono font-bold text-xs text-emerald-600 dark:text-emerald-400">
+                            ₹{Number(inv.paid_amount).toLocaleString('en-IN')}
+                          </span>
+                        </div>
+                        <div className="min-w-0">
+                          <span className="block text-[9px] uppercase font-bold text-slate-400">Pending</span>
+                          <span className="font-mono font-black text-xs text-rose-600 dark:text-rose-400">
+                            ₹{balance.toLocaleString('en-IN')}
+                          </span>
+                        </div>
+                      </div>
 
-                      {/* Status */}
-                      <td className="py-3 px-3 text-center">{getStatusBadge(inv.effective_status || inv.status)}</td>
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                        <div className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5 flex-wrap">
+                          <span>Due: <strong className="text-slate-700 dark:text-slate-300">{inv.due_date}</strong></span>
+                          {isOverdue && (
+                            <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-rose-500/20 text-rose-600 dark:text-rose-400">
+                              {inv.days_overdue}d overdue
+                            </span>
+                          )}
+                        </div>
 
-                      {/* Action */}
-                      <td className="py-3 px-3 text-right">
-                        <div className="flex items-center justify-end gap-1.5">
+                        <div className="flex items-center gap-1.5 ml-auto">
                           {balance > 0 && (
                             <button
                               onClick={() => openCollectModal(inv)}
-                              className="px-2.5 py-1 rounded-lg bg-rose-500 hover:bg-rose-600 text-white font-bold text-[11px] flex items-center gap-1 cursor-pointer transition-colors shadow-sm"
+                              className="px-3 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs flex items-center gap-1 cursor-pointer transition-colors shadow-sm"
                             >
                               <span>Collect</span>
                             </button>
                           )}
-
                           {balance > 0 && (
                             <button
                               onClick={() => {
                                 setReminderModalInvoice(inv);
                                 setReminderLang(inv.member ? 'mr' : 'en');
                               }}
-                              className="p-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-500 border border-emerald-500/20 cursor-pointer transition-colors"
+                              className="p-2 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 cursor-pointer transition-colors"
                               title="Send WhatsApp Reminder"
                             >
-                              <MessageCircle className="w-3.5 h-3.5" />
+                              <MessageCircle className="w-4 h-4" />
                             </button>
                           )}
-
                           <button
                             onClick={() => setDetailsModalInvoice(inv)}
-                            className="p-1.5 rounded-lg bg-slate-100 dark:bg-[#252525] hover:bg-slate-200 dark:hover:bg-[#303030] text-slate-400 hover:text-white cursor-pointer transition-colors"
+                            className="p-2 rounded-lg bg-slate-100 dark:bg-[#252525] hover:bg-slate-200 dark:hover:bg-[#303030] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer transition-colors"
                             title="View Invoice & Receipts"
                           >
-                            <Eye className="w-3.5 h-3.5" />
+                            <Eye className="w-4 h-4" />
                           </button>
                         </div>
-                      </td>
-                    </tr>
+                      </div>
+                    </div>
                   );
                 })}
-              </tbody>
-            </table>
+              </div>
+
+              {/* Desktop Table */}
+              <div className="hidden md:block overflow-x-auto">
+                <table className="w-full min-w-[760px] text-left text-xs">
+                  <thead className="bg-slate-100/70 dark:bg-[#1b1b1b] text-slate-500 uppercase text-[10px] tracking-wider border-b border-slate-200 dark:border-[#282828]">
+                    <tr>
+                      <th className="py-3 px-3">Member</th>
+                      <th className="py-3 px-3">Package / Plan</th>
+                      <th className="py-3 px-3">Invoice #</th>
+                      <th className="py-3 px-3 text-right">Total Payable</th>
+                      <th className="py-3 px-3 text-right">Paid</th>
+                      <th className="py-3 px-3 text-right">Pending (बाकी)</th>
+                      <th className="py-3 px-3">Due Date</th>
+                      <th className="py-3 px-3 text-center">Status</th>
+                      <th className="py-3 px-3 text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 dark:divide-[#252525] text-slate-700 dark:text-slate-300">
+                    {invoices.map((inv) => {
+                      const balance = Number(inv.balance_due || 0);
+                      const isOverdue = inv.effective_status === 'overdue' || (inv.days_overdue && inv.days_overdue > 0);
+
+                      return (
+                        <tr
+                          key={inv.id}
+                          className={`hover:bg-slate-50 dark:hover:bg-[#1e1e1e] transition-colors ${
+                            isOverdue ? 'bg-rose-500/5' : ''
+                          }`}
+                        >
+                          {/* Member */}
+                          <td className="py-3 px-3">
+                            <div className="flex items-center gap-2.5">
+                              <div className="w-7 h-7 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center font-bold text-xs">
+                                {inv.member?.first_name?.charAt(0) || 'M'}
+                              </div>
+                              <div>
+                                <span className="font-bold text-slate-900 dark:text-white block">
+                                  {inv.member ? `${inv.member.first_name} ${inv.member.last_name || ''}` : 'Member'}
+                                </span>
+                                <span className="text-[10px] text-slate-400 font-mono">
+                                  {inv.member?.phone} • {inv.member?.member_code}
+                                </span>
+                              </div>
+                            </div>
+                          </td>
+
+                          {/* Package */}
+                          <td className="py-3 px-3">
+                            <span className="font-semibold text-slate-800 dark:text-slate-200 block">
+                              {inv.membership?.plan?.name || 'Membership Plan'}
+                            </span>
+                            <span className="text-[10px] text-slate-400">{inv.branch?.name || 'Main Club'}</span>
+                          </td>
+
+                          {/* Invoice No */}
+                          <td className="py-3 px-3 font-mono font-medium text-slate-500 dark:text-slate-400 text-[11px]">
+                            <div>{inv.invoice_number}</div>
+                            <div className="text-[10px] text-slate-400">{inv.invoice_date}</div>
+                          </td>
+
+                          {/* Total */}
+                          <td className="py-3 px-3 text-right font-mono font-bold text-slate-900 dark:text-white">
+                            ₹{Number(inv.total_amount).toLocaleString('en-IN')}
+                            {Number(inv.discount_amount) > 0 && (
+                              <div className="text-[9px] text-emerald-500 font-normal">
+                                (₹{Number(inv.discount_amount).toLocaleString('en-IN')} off)
+                              </div>
+                            )}
+                          </td>
+
+                          {/* Paid */}
+                          <td className="py-3 px-3 text-right font-mono text-emerald-600 dark:text-emerald-400 font-bold">
+                            ₹{Number(inv.paid_amount).toLocaleString('en-IN')}
+                          </td>
+
+                          {/* Pending Balance */}
+                          <td className="py-3 px-3 text-right font-mono font-black text-rose-600 dark:text-rose-400 text-sm">
+                            ₹{balance.toLocaleString('en-IN')}
+                          </td>
+
+                          {/* Due Date */}
+                          <td className="py-3 px-3">
+                            <div className="font-medium text-[11px] text-slate-700 dark:text-slate-300">
+                              {inv.due_date}
+                            </div>
+                            {isOverdue && (
+                              <span className="inline-block px-1.5 py-0.2 rounded text-[9px] font-bold bg-rose-500/20 text-rose-500 dark:text-rose-400">
+                                {inv.days_overdue} days overdue
+                              </span>
+                            )}
+                          </td>
+
+                          {/* Status */}
+                          <td className="py-3 px-3 text-center">{getStatusBadge(inv.effective_status || inv.status)}</td>
+
+                          {/* Action */}
+                          <td className="py-3 px-3 text-right">
+                            <div className="flex items-center justify-end gap-1.5">
+                              {balance > 0 && (
+                                <button
+                                  onClick={() => openCollectModal(inv)}
+                                  className="px-2.5 py-1 rounded-lg bg-rose-500 hover:bg-rose-600 text-white font-bold text-[11px] flex items-center gap-1 cursor-pointer transition-colors shadow-sm"
+                                >
+                                  <span>Collect</span>
+                                </button>
+                              )}
+
+                              {balance > 0 && (
+                                <button
+                                  onClick={() => {
+                                    setReminderModalInvoice(inv);
+                                    setReminderLang(inv.member ? 'mr' : 'en');
+                                  }}
+                                  className="p-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-500 border border-emerald-500/20 cursor-pointer transition-colors"
+                                  title="Send WhatsApp Reminder"
+                                >
+                                  <MessageCircle className="w-3.5 h-3.5" />
+                                </button>
+                              )}
+
+                              <button
+                                onClick={() => setDetailsModalInvoice(inv)}
+                                className="p-1.5 rounded-lg bg-slate-100 dark:bg-[#252525] hover:bg-slate-200 dark:hover:bg-[#303030] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer transition-colors"
+                                title="View Invoice & Receipts"
+                              >
+                                <Eye className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </>
           )}
         </div>
       </div>
@@ -659,7 +758,7 @@ export default function PendingPayments() {
               </div>
               <button
                 onClick={() => setCollectModalInvoice(null)}
-                className="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#202020] text-slate-400 hover:text-white cursor-pointer"
+                className="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#202020] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -800,7 +899,7 @@ export default function PendingPayments() {
                 <button
                   type="button"
                   onClick={() => setCollectModalInvoice(null)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white cursor-pointer"
+                  className="px-4 py-2 rounded-xl text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -845,7 +944,7 @@ export default function PendingPayments() {
               </div>
               <button
                 onClick={() => setReminderModalInvoice(null)}
-                className="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#202020] text-slate-400 hover:text-white cursor-pointer"
+                className="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#202020] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -870,8 +969,8 @@ export default function PendingPayments() {
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">Due Date:</span>
-                <span className="font-mono text-slate-300">{reminderModalInvoice.due_date}</span>
+                <span className="text-slate-500 dark:text-slate-400">Due Date:</span>
+                <span className="font-mono text-slate-800 dark:text-slate-300">{reminderModalInvoice.due_date}</span>
               </div>
             </div>
 
@@ -936,7 +1035,7 @@ export default function PendingPayments() {
               <button
                 type="button"
                 onClick={() => setReminderModalInvoice(null)}
-                className="px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white cursor-pointer"
+                className="px-4 py-2 rounded-xl text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
               >
                 Cancel
               </button>
@@ -987,7 +1086,7 @@ export default function PendingPayments() {
                 </button>
                 <button
                   onClick={() => setDetailsModalInvoice(null)}
-                  className="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#202020] text-slate-400 hover:text-white cursor-pointer"
+                  className="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#202020] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1112,7 +1211,7 @@ export default function PendingPayments() {
               <button
                 type="button"
                 onClick={() => setDetailsModalInvoice(null)}
-                className="px-5 py-2 rounded-xl bg-slate-100 dark:bg-[#202020] text-xs font-bold text-slate-700 dark:text-slate-300 hover:text-white cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-slate-100 dark:bg-[#202020] hover:bg-slate-200 dark:hover:bg-[#2a2a2a] text-xs font-bold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer"
               >
                 Close
               </button>

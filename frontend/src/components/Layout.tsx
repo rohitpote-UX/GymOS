@@ -8,13 +8,16 @@ import {
   ChevronDown,
   ChevronRight,
   Coins,
+  Dumbbell,
   LayoutDashboard,
+  LifeBuoy,
   LogOut,
   Menu,
   Receipt,
   Search,
   Sparkles,
   Users,
+  Utensils,
   Wifi,
   WifiOff,
   X,
@@ -113,7 +116,7 @@ export const Layout: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#101010] text-[#171717] dark:text-[#FFFFFF] flex flex-col md:flex-row transition-colors">
+    <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#101010] text-[#0F172A] dark:text-[#FFFFFF] flex flex-col md:flex-row transition-colors">
       {/* Impersonation Alert Banner */}
       {user?.impersonating && (
         <div className="fixed top-0 left-0 right-0 z-50 bg-amber-500/95 backdrop-blur-md text-slate-950 px-4 py-2 text-xs font-semibold flex items-center justify-between shadow-md">
@@ -134,7 +137,7 @@ export const Layout: React.FC = () => {
 
       {/* Desktop Sidebar (Red & White in Light Mode / Red & Black in Dark Mode) */}
       <aside
-        className={`w-64 bg-[#F7F7F7] dark:bg-[#1C1C1C] border-r border-[#E8E8E8] dark:border-[#303030] flex-col justify-between hidden md:flex shrink-0 transition-colors ${
+        className={`w-64 bg-white dark:bg-[#18181B] border-r border-slate-200 dark:border-[#2E2E33] flex-col justify-between hidden md:flex shrink-0 transition-colors ${
           user?.impersonating ? 'pt-10' : ''
         }`}
       >
@@ -155,17 +158,17 @@ export const Layout: React.FC = () => {
           </div>
 
           {/* Search & Quick Action Toolbar */}
-          <div className="p-3 border-b border-[#E8E8E8] dark:border-[#303030] bg-neutral-100/50 dark:bg-neutral-900/30 space-y-2">
+          <div className="p-3 border-b border-slate-200 dark:border-[#303030] bg-slate-50/80 dark:bg-neutral-900/30 space-y-2">
             {/* Global Search Trigger */}
             <button
               onClick={() => setSearchModalOpen(true)}
-              className="w-full bg-white dark:bg-[#141414] hover:bg-neutral-100 dark:hover:bg-neutral-800 border border-[#E8E8E8] dark:border-[#303030] rounded-xl px-3 py-2 text-xs text-[#707070] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-white transition-all flex items-center justify-between group cursor-pointer shadow-sm"
+              className="w-full bg-white dark:bg-[#141414] hover:bg-slate-100 dark:hover:bg-neutral-800 border border-slate-200 dark:border-[#303030] rounded-xl px-3 py-2 text-xs text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white transition-all flex items-center justify-between group cursor-pointer shadow-xs"
             >
               <div className="flex items-center gap-2">
-                <Search className="w-3.5 h-3.5 text-[#707070] dark:text-[#A3A3A3] group-hover:text-[#D92332] dark:group-hover:text-[#F02D3A] transition-colors" />
+                <Search className="w-3.5 h-3.5 text-slate-500 dark:text-[#A3A3A3] group-hover:text-[#D92332] dark:group-hover:text-[#F02D3A] transition-colors" />
                 <span className="truncate">{t('nav.global_search', 'Search...')}</span>
               </div>
-              <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 text-[#707070] dark:text-[#A3A3A3] border border-[#E8E8E8] dark:border-[#303030] font-mono">
+              <kbd className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-neutral-800 text-slate-600 dark:text-[#A3A3A3] border border-slate-200 dark:border-[#303030] font-mono">
                 ⌘K
               </kbd>
             </button>
@@ -173,7 +176,7 @@ export const Layout: React.FC = () => {
             {/* Quick Actions Trigger */}
             <button
               onClick={() => setQuickActionsOpen(true)}
-              className="w-full bg-[#D92332]/10 hover:bg-[#D92332]/20 dark:bg-[#F02D3A]/15 dark:hover:bg-[#F02D3A]/25 text-[#D92332] dark:text-[#F02D3A] border border-[#D92332]/30 dark:border-[#F02D3A]/30 rounded-xl px-3 py-1.5 text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-sm shadow-red-600/10"
+              className="w-full bg-[#D92332]/10 hover:bg-[#D92332]/20 dark:bg-[#F02D3A]/15 dark:hover:bg-[#F02D3A]/25 text-[#D92332] dark:text-[#F02D3A] border border-[#D92332]/30 dark:border-[#F02D3A]/30 rounded-xl px-3 py-1.5 text-xs font-semibold transition-all flex items-center justify-center gap-1.5 cursor-pointer shadow-xs shadow-red-600/10"
             >
               <Zap className="w-3.5 h-3.5" />
               <span>{t('nav.quick_actions', 'Quick Actions')}</span>
@@ -181,15 +184,15 @@ export const Layout: React.FC = () => {
           </div>
 
           {/* Language & Theme Switcher Row */}
-          <div className="px-3 py-2 border-b border-[#E8E8E8] dark:border-[#303030] bg-neutral-100/40 dark:bg-neutral-900/20 flex items-center justify-between gap-2">
+          <div className="px-3 py-2 border-b border-slate-200 dark:border-[#303030] bg-slate-50/50 dark:bg-neutral-900/20 flex items-center justify-between gap-2">
             <LanguageSwitcher variant="dropdown" />
             <ThemeSwitcher variant="pill" />
           </div>
 
           {/* Branch Switcher (Multi-Branch Selection) */}
           {user?.branches && user.branches.length > 0 && (
-            <div className="px-3.5 py-2.5 border-b border-[#E8E8E8] dark:border-[#303030] bg-neutral-100/30 dark:bg-neutral-900/20">
-              <label className="text-[10px] font-semibold tracking-wider text-[#707070] dark:text-[#A3A3A3] uppercase flex items-center gap-1.5 mb-1">
+            <div className="px-3.5 py-2.5 border-b border-slate-200 dark:border-[#303030] bg-slate-50/40 dark:bg-neutral-900/20">
+              <label className="text-[10px] font-semibold tracking-wider text-slate-600 dark:text-[#A3A3A3] uppercase flex items-center gap-1.5 mb-1">
                 <Building2 className="w-3 h-3 text-[#D92332] dark:text-[#F02D3A]" />
                 {t('members.assigned_branch', 'Active Branch')}
               </label>
@@ -197,7 +200,7 @@ export const Layout: React.FC = () => {
                 <select
                   value={activeBranchId || ''}
                   onChange={handleBranchChange}
-                  className="w-full bg-white dark:bg-[#141414] border border-[#E8E8E8] dark:border-[#303030] text-xs rounded-lg px-2.5 py-1.5 text-[#171717] dark:text-white focus:outline-none focus:border-[#D92332] dark:focus:border-[#F02D3A] transition-colors cursor-pointer"
+                  className="w-full bg-white dark:bg-[#141414] border border-slate-200 dark:border-[#303030] text-xs rounded-lg px-2.5 py-1.5 text-slate-900 dark:text-white focus:outline-none focus:border-[#D92332] dark:focus:border-[#F02D3A] transition-colors cursor-pointer"
                 >
                   {user.branches.map((branch) => (
                     <option key={branch.id} value={branch.id}>
@@ -210,7 +213,8 @@ export const Layout: React.FC = () => {
           )}
 
           {/* Collapsible Categorized Nav Links (8 Destinations) */}
-          <nav className="flex-1 overflow-y-auto p-2.5 space-y-1">
+      {/* Nav text clarity in light mode */}
+      <nav className="flex-1 overflow-y-auto p-2.5 space-y-1">
             {destinations.map((dest) => {
               const Icon = dest.icon;
               const hasSubItems = dest.subItems && dest.subItems.length > 0;
@@ -226,8 +230,8 @@ export const Layout: React.FC = () => {
                     className={({ isActive: directActive }) =>
                       `flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                         directActive
-                          ? 'bg-[#D92332]/10 dark:bg-[#F02D3A]/15 text-[#D92332] dark:text-[#F02D3A] font-bold border-l-2 border-[#D92332] dark:border-[#F02D3A] shadow-sm'
-                          : 'text-[#707070] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-white hover:bg-neutral-200/50 dark:hover:bg-neutral-800/40'
+                          ? 'bg-[#D92332]/10 dark:bg-[#F02D3A]/15 text-[#D92332] dark:text-[#F02D3A] font-bold border-l-2 border-[#D92332] dark:border-[#F02D3A] shadow-xs'
+                          : 'text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-neutral-800/40'
                       }`
                     }
                   >
@@ -244,20 +248,20 @@ export const Layout: React.FC = () => {
                     onClick={() => toggleGroup(dest.id)}
                     className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                       isActive
-                        ? 'text-[#171717] dark:text-white bg-neutral-200/60 dark:bg-neutral-800/60'
-                        : 'text-[#707070] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-white hover:bg-neutral-200/40 dark:hover:bg-neutral-800/40'
+                        ? 'text-slate-900 dark:text-white bg-slate-100 dark:bg-neutral-800/60'
+                        : 'text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white hover:bg-slate-100/70 dark:hover:bg-neutral-800/40'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       <Icon
                         className={`w-4 h-4 shrink-0 transition-colors ${
-                          isActive ? 'text-[#D92332] dark:text-[#F02D3A]' : 'text-[#707070] dark:text-[#A3A3A3]'
+                          isActive ? 'text-[#D92332] dark:text-[#F02D3A]' : 'text-slate-500 dark:text-[#A3A3A3]'
                         }`}
                       />
                       <span className="truncate">{t(dest.labelKey, dest.defaultLabel)}</span>
                     </div>
                     <ChevronDown
-                      className={`w-3.5 h-3.5 text-[#707070] dark:text-[#A3A3A3] transition-transform duration-200 shrink-0 ${
+                      className={`w-3.5 h-3.5 text-slate-500 dark:text-[#A3A3A3] transition-transform duration-200 shrink-0 ${
                         isExpanded ? 'rotate-180' : ''
                       }`}
                     />
@@ -265,7 +269,7 @@ export const Layout: React.FC = () => {
 
                   {/* Collapsible Submenu */}
                   {isExpanded && (
-                    <div className="pl-6 pr-1 py-0.5 space-y-0.5 border-l border-[#E8E8E8] dark:border-[#303030] ml-4 animate-in slide-in-from-top-1 duration-150">
+                    <div className="pl-6 pr-1 py-0.5 space-y-0.5 border-l border-slate-200 dark:border-[#303030] ml-4 animate-in slide-in-from-top-1 duration-150">
                       {dest.subItems!.map((sub) => {
                         const SubIcon = sub.icon;
                         return (
@@ -277,7 +281,7 @@ export const Layout: React.FC = () => {
                               `flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[11px] font-medium transition-colors cursor-pointer ${
                                 subActive
                                   ? 'bg-[#D92332]/10 dark:bg-[#F02D3A]/15 text-[#D92332] dark:text-[#F02D3A] font-semibold'
-                                  : 'text-[#707070] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-white hover:bg-neutral-200/40 dark:hover:bg-neutral-800/40'
+                                  : 'text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-neutral-800/40'
                               }`
                             }
                           >
@@ -295,19 +299,19 @@ export const Layout: React.FC = () => {
         </div>
 
         {/* User Card & Offline Status */}
-        <div className="p-3.5 border-t border-[#E8E8E8] dark:border-[#303030] bg-neutral-100/50 dark:bg-neutral-900/40 shrink-0">
+        <div className="p-3.5 border-t border-slate-200 dark:border-[#303030] bg-slate-50/70 dark:bg-neutral-900/40 shrink-0">
           {/* Sync / Offline Banner */}
           <div className="flex items-center justify-between mb-2.5 text-xs">
             <div className="flex items-center gap-1.5">
               {isOnline ? (
                 <>
                   <Wifi className="w-3 h-3 text-emerald-500" />
-                  <span className="text-[10px] text-[#707070] dark:text-[#A3A3A3]">Online</span>
+                  <span className="text-[10px] text-slate-600 dark:text-[#A3A3A3]">Online</span>
                 </>
               ) : (
                 <>
                   <WifiOff className="w-3 h-3 text-amber-500" />
-                  <span className="text-[10px] text-amber-500">Offline Mode</span>
+                  <span className="text-[10px] text-amber-600 dark:text-amber-500">Offline Mode</span>
                 </>
               )}
             </div>
@@ -326,8 +330,8 @@ export const Layout: React.FC = () => {
 
           <div className="flex items-center justify-between">
             <div className="overflow-hidden min-w-0 pr-2">
-              <p className="text-xs font-semibold text-[#171717] dark:text-white truncate">{user?.name}</p>
-              <p className="text-[10px] text-[#707070] dark:text-[#A3A3A3] capitalize truncate">
+              <p className="text-xs font-semibold text-slate-900 dark:text-white truncate">{user?.name}</p>
+              <p className="text-[10px] text-slate-600 dark:text-[#A3A3A3] capitalize truncate">
                 {user?.role?.replace('_', ' ')}
               </p>
             </div>
@@ -336,7 +340,7 @@ export const Layout: React.FC = () => {
               <button
                 onClick={() => logout()}
                 title={t('common.logout', 'Logout')}
-                className="p-1.5 rounded-lg text-[#707070] dark:text-[#A3A3A3] hover:text-rose-500 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-slate-600 dark:text-[#A3A3A3] hover:text-rose-600 dark:hover:text-rose-500 hover:bg-rose-500/10 transition-colors cursor-pointer"
               >
                 <LogOut className="w-4 h-4" />
               </button>
@@ -347,40 +351,34 @@ export const Layout: React.FC = () => {
 
       {/* Mobile Top Header (Red & White in Light Mode / Red & Black in Dark Mode) */}
       <header
-        className={`md:hidden bg-[#F7F7F7] dark:bg-[#1C1C1C] border-b border-[#E8E8E8] dark:border-[#303030] p-3.5 flex items-center justify-between sticky top-0 z-40 transition-colors ${
+        className={`md:hidden bg-white dark:bg-[#18181B] border-b border-slate-200 dark:border-[#2E2E33] px-3 py-2.5 flex items-center justify-between gap-2 sticky top-0 z-40 transition-colors ${
           user?.impersonating ? 'mt-8' : ''
         }`}
       >
-        <div className="flex items-center gap-2 min-w-0">
+        <div className="flex items-center gap-2 min-w-0 flex-1">
           <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#D92332] to-[#B91C2B] dark:from-[#F02D3A] dark:to-[#B91C2B] flex items-center justify-center font-bold text-white text-xs shrink-0 shadow-md shadow-red-600/20">
             {user?.gym?.name ? user.gym.name.substring(0, 2).toUpperCase() : 'OS'}
           </div>
           <div className="min-w-0">
-            <h1 className="text-xs font-bold text-[#171717] dark:text-white truncate max-w-[120px]">
-              {user?.gym?.name}
+            <h1 className="text-xs font-bold text-slate-900 dark:text-white truncate">
+              {user?.gym?.name || 'Gym Business OS'}
             </h1>
-            <p className="text-[10px] text-[#D92332] dark:text-[#F02D3A] font-medium truncate max-w-[120px]">
+            <p className="text-[10px] text-[#D92332] dark:text-[#F02D3A] font-medium truncate">
               {activeBranch?.name || 'All Branches'}
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5">
-          <button
-            onClick={() => setSearchModalOpen(true)}
-            className="p-2 rounded-lg bg-neutral-200/60 dark:bg-neutral-800/80 text-[#707070] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-white"
-            title={t('common.search', 'Search')}
-          >
-            <Search className="w-4 h-4" />
-          </button>
-
-          <button
-            onClick={() => setQuickActionsOpen(true)}
-            className="p-2 rounded-lg bg-[#D92332]/10 dark:bg-[#F02D3A]/15 text-[#D92332] dark:text-[#F02D3A] border border-[#D92332]/20 dark:border-[#F02D3A]/20"
-            title={t('common.quick_actions', 'Quick Actions')}
-          >
-            <Zap className="w-4 h-4" />
-          </button>
+        <div className="flex items-center gap-1.5 shrink-0">
+          {user?.role !== 'member' && (
+            <button
+              onClick={() => setSearchModalOpen(true)}
+              className="p-2 rounded-lg bg-slate-100 dark:bg-neutral-800/80 text-slate-600 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white cursor-pointer"
+              title={t('common.search', 'Search')}
+            >
+              <Search className="w-4 h-4" />
+            </button>
+          )}
 
           <ThemeSwitcher variant="icon" />
           <LanguageSwitcher variant="dropdown" />
@@ -389,7 +387,7 @@ export const Layout: React.FC = () => {
             <button
               onClick={() => triggerSync()}
               disabled={isSyncing || !isOnline}
-              className="bg-[#D92332]/20 text-[#D92332] dark:text-[#F02D3A] text-[10px] px-2 py-1 rounded-full flex items-center gap-1"
+              className="bg-[#D92332]/15 text-[#D92332] dark:text-[#F02D3A] text-[10px] px-2 py-1 rounded-full flex items-center gap-1"
             >
               <ArrowRightLeft className={`w-3 h-3 ${isSyncing ? 'animate-spin' : ''}`} />
               <span>{outboxCount}</span>
@@ -398,7 +396,8 @@ export const Layout: React.FC = () => {
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-lg bg-neutral-200/70 dark:bg-neutral-800 text-[#171717] dark:text-white ml-1"
+            className="p-2 rounded-lg bg-slate-100 dark:bg-neutral-800 text-slate-900 dark:text-white cursor-pointer"
+            aria-label="Open Navigation Menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -409,20 +408,27 @@ export const Layout: React.FC = () => {
       {mobileMenuOpen && (
         <div className="md:hidden fixed inset-0 z-50 bg-white/95 dark:bg-[#101010]/95 backdrop-blur-md flex flex-col justify-between p-4 overflow-y-auto animate-in fade-in duration-150">
           <div>
-            <div className="flex justify-between items-center pb-3 mb-3 border-b border-[#E8E8E8] dark:border-[#303030]">
-              <span className="text-sm font-bold text-[#171717] dark:text-white">{user?.gym?.name}</span>
+            <div className="flex justify-between items-center pb-3 mb-3 border-b border-slate-200 dark:border-[#303030]">
+              <span className="text-sm font-bold text-slate-900 dark:text-white">{user?.gym?.name}</span>
               <button
                 onClick={() => setMobileMenuOpen(false)}
-                className="p-2 text-[#707070] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-white"
+                className="p-2 text-slate-500 dark:text-[#A3A3A3] hover:text-slate-900 dark:hover:text-white cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            {/* Mobile Language & Branch Controls */}
-            <div className="space-y-3 mb-4 p-3 bg-neutral-100 dark:bg-[#1C1C1C] rounded-xl border border-[#E8E8E8] dark:border-[#303030]">
+            {/* Mobile Language, Theme & Branch Controls */}
+            <div className="space-y-3 mb-4 p-3 bg-slate-50 dark:bg-[#1C1C1C] rounded-xl border border-slate-200 dark:border-[#303030]">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[10px] font-semibold text-slate-500 dark:text-[#A3A3A3] uppercase tracking-wider">
+                  {t('common.theme', 'Appearance')}
+                </span>
+                <ThemeSwitcher variant="pill" />
+              </div>
+
               <div>
-                <label className="text-[10px] font-semibold text-[#707070] dark:text-[#A3A3A3] uppercase tracking-wider block mb-1">
+                <label className="text-[10px] font-semibold text-slate-500 dark:text-[#A3A3A3] uppercase tracking-wider block mb-1">
                   {t('auth.switch_language', 'Language')}
                 </label>
                 <LanguageSwitcher variant="pill" className="w-full justify-around" />
@@ -545,89 +551,202 @@ export const Layout: React.FC = () => {
       )}
 
       {/* Main Content Workspace Area */}
-      <main className="flex-1 overflow-x-hidden min-h-screen flex flex-col pb-32 sm:pb-36 md:pb-8">
+      <main className="w-full min-w-0 max-w-full flex-1 overflow-x-clip min-h-screen flex flex-col pb-24 sm:pb-28 md:pb-8">
         <Outlet />
       </main>
 
-      {/* Mobile Persistent Bottom Action Bar (Red & White in Light Mode / Red & Black in Dark Mode) */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#18181B]/95 backdrop-blur-md border-t border-[#E9ECEF] dark:border-[#2E2E33] px-3 py-1.5 flex items-center justify-around shadow-[0_-8px_25px_rgba(0,0,0,0.06)] dark:shadow-[0_-8px_25px_rgba(0,0,0,0.6)] safe-bottom transition-colors">
-        <NavLink
-          to="/"
-          end
-          className={({ isActive }) =>
-            `flex flex-col items-center justify-center min-w-[54px] py-1 text-[10px] font-semibold transition-colors cursor-pointer ${
-              isActive ? 'text-[#D92332] dark:text-[#F02D3A] font-bold' : 'text-[#707070] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white'
-            }`
-          }
-        >
-          {({ isActive }) => (
-            <>
-              <LayoutDashboard className="w-5 h-5 mb-0.5" />
-              <span>{t('nav.bottom_home', 'Home')}</span>
-              {isActive && <span className="w-1 h-1 rounded-full bg-[#D92332] dark:bg-[#F02D3A] mt-0.5" />}
-            </>
-          )}
-        </NavLink>
+      {/* Mobile Persistent Bottom Action Bar (Role-Aware, Clean & Responsive) */}
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#18181B]/95 backdrop-blur-md border-t border-slate-200 dark:border-[#2E2E33] px-2 py-1.5 flex items-center justify-around shadow-[0_-8px_25px_rgba(0,0,0,0.06)] dark:shadow-[0_-8px_25px_rgba(0,0,0,0.6)] safe-bottom transition-colors">
+        {user?.role === 'member' ? (
+          <>
+            <NavLink
+              to="/portal"
+              className={({ isActive }) =>
+                `flex flex-col items-center justify-center min-w-[64px] py-1 text-[10px] font-semibold transition-colors cursor-pointer ${
+                  isActive ? 'text-[#D92332] dark:text-[#F02D3A] font-bold' : 'text-slate-600 dark:text-[#A1A1AA]'
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <Dumbbell className="w-5 h-5 mb-0.5" />
+                  <span>{t('nav.member_portal', 'My Fitness')}</span>
+                  {isActive && <span className="w-1 h-1 rounded-full bg-[#D92332] dark:bg-[#F02D3A] mt-0.5" />}
+                </>
+              )}
+            </NavLink>
+            <NavLink
+              to="/support"
+              className={({ isActive }) =>
+                `flex flex-col items-center justify-center min-w-[64px] py-1 text-[10px] font-semibold transition-colors cursor-pointer ${
+                  isActive ? 'text-[#D92332] dark:text-[#F02D3A] font-bold' : 'text-slate-600 dark:text-[#A1A1AA]'
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <LifeBuoy className="w-5 h-5 mb-0.5" />
+                  <span>{t('nav.support', 'Help & Desk')}</span>
+                  {isActive && <span className="w-1 h-1 rounded-full bg-[#D92332] dark:bg-[#F02D3A] mt-0.5" />}
+                </>
+              )}
+            </NavLink>
+            <button
+              onClick={() => setMobileMenuOpen(true)}
+              className="flex flex-col items-center justify-center min-w-[64px] py-1 text-[10px] font-semibold text-slate-600 dark:text-[#A1A1AA] cursor-pointer"
+            >
+              <Menu className="w-5 h-5 mb-0.5" />
+              <span>{t('common.menu', 'Menu')}</span>
+            </button>
+          </>
+        ) : user?.role === 'trainer' ? (
+          <>
+            <NavLink
+              to="/trainer-portal"
+              className={({ isActive }) =>
+                `flex flex-col items-center justify-center min-w-[54px] py-1 text-[10px] font-semibold transition-colors cursor-pointer ${
+                  isActive ? 'text-[#D92332] dark:text-[#F02D3A] font-bold' : 'text-slate-600 dark:text-[#A1A1AA]'
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <LayoutDashboard className="w-5 h-5 mb-0.5" />
+                  <span>{t('nav.trainer_portal', 'Workspace')}</span>
+                  {isActive && <span className="w-1 h-1 rounded-full bg-[#D92332] dark:bg-[#F02D3A] mt-0.5" />}
+                </>
+              )}
+            </NavLink>
+            <NavLink
+              to="/workouts"
+              className={({ isActive }) =>
+                `flex flex-col items-center justify-center min-w-[54px] py-1 text-[10px] font-semibold transition-colors cursor-pointer ${
+                  isActive ? 'text-[#D92332] dark:text-[#F02D3A] font-bold' : 'text-slate-600 dark:text-[#A1A1AA]'
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <Dumbbell className="w-5 h-5 mb-0.5" />
+                  <span>{t('fitness.workout_plans', 'Workouts')}</span>
+                  {isActive && <span className="w-1 h-1 rounded-full bg-[#D92332] dark:bg-[#F02D3A] mt-0.5" />}
+                </>
+              )}
+            </NavLink>
+            <NavLink
+              to="/diets"
+              className={({ isActive }) =>
+                `flex flex-col items-center justify-center min-w-[54px] py-1 text-[10px] font-semibold transition-colors cursor-pointer ${
+                  isActive ? 'text-[#D92332] dark:text-[#F02D3A] font-bold' : 'text-slate-600 dark:text-[#A1A1AA]'
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <Utensils className="w-5 h-5 mb-0.5" />
+                  <span>{t('fitness.diet_plans', 'Diets')}</span>
+                  {isActive && <span className="w-1 h-1 rounded-full bg-[#D92332] dark:bg-[#F02D3A] mt-0.5" />}
+                </>
+              )}
+            </NavLink>
+            <NavLink
+              to="/members"
+              className={({ isActive }) =>
+                `flex flex-col items-center justify-center min-w-[54px] py-1 text-[10px] font-semibold transition-colors cursor-pointer ${
+                  isActive ? 'text-[#D92332] dark:text-[#F02D3A] font-bold' : 'text-slate-600 dark:text-[#A1A1AA]'
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <Users className="w-5 h-5 mb-0.5" />
+                  <span>{t('nav.bottom_members', 'Members')}</span>
+                  {isActive && <span className="w-1 h-1 rounded-full bg-[#D92332] dark:bg-[#F02D3A] mt-0.5" />}
+                </>
+              )}
+            </NavLink>
+          </>
+        ) : (
+          <>
+            <NavLink
+              to="/"
+              end
+              className={({ isActive }) =>
+                `flex flex-col items-center justify-center min-w-[52px] py-1 text-[10px] font-semibold transition-colors cursor-pointer ${
+                  isActive ? 'text-[#D92332] dark:text-[#F02D3A] font-bold' : 'text-slate-600 dark:text-[#A1A1AA] hover:text-slate-900 dark:hover:text-white'
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <LayoutDashboard className="w-5 h-5 mb-0.5" />
+                  <span>{t('nav.bottom_home', 'Home')}</span>
+                  {isActive && <span className="w-1 h-1 rounded-full bg-[#D92332] dark:bg-[#F02D3A] mt-0.5" />}
+                </>
+              )}
+            </NavLink>
 
-        <NavLink
-          to="/attendance"
-          className={({ isActive }) =>
-            `flex flex-col items-center justify-center min-w-[54px] py-1 text-[10px] font-semibold transition-colors cursor-pointer ${
-              isActive ? 'text-[#D92332] dark:text-[#F02D3A] font-bold' : 'text-[#707070] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white'
-            }`
-          }
-        >
-          {({ isActive }) => (
-            <>
-              <CalendarCheck className="w-5 h-5 mb-0.5" />
-              <span>{t('nav.bottom_attendance', 'Attendance')}</span>
-              {isActive && <span className="w-1 h-1 rounded-full bg-[#D92332] dark:bg-[#F02D3A] mt-0.5" />}
-            </>
-          )}
-        </NavLink>
+            <NavLink
+              to="/attendance"
+              className={({ isActive }) =>
+                `flex flex-col items-center justify-center min-w-[52px] py-1 text-[10px] font-semibold transition-colors cursor-pointer ${
+                  isActive ? 'text-[#D92332] dark:text-[#F02D3A] font-bold' : 'text-slate-600 dark:text-[#A1A1AA] hover:text-slate-900 dark:hover:text-white'
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <CalendarCheck className="w-5 h-5 mb-0.5" />
+                  <span>{t('nav.bottom_attendance', 'Attendance')}</span>
+                  {isActive && <span className="w-1 h-1 rounded-full bg-[#D92332] dark:bg-[#F02D3A] mt-0.5" />}
+                </>
+              )}
+            </NavLink>
 
-        {/* Center Floating Quick Action Button */}
-        <button
-          onClick={() => setQuickActionsOpen(true)}
-          className="flex flex-col items-center justify-center -mt-5 bg-gradient-to-tr from-[#D92332] to-[#B91C2B] dark:from-[#F02D3A] dark:to-[#FF4652] text-white w-12 h-12 rounded-full shadow-lg shadow-red-600/40 font-bold cursor-pointer hover:scale-105 active:scale-95 transition-all"
-          title={t('nav.bottom_quick', 'Quick Actions')}
-        >
-          <Zap className="w-6 h-6 fill-white text-white" />
-        </button>
+            {/* Center Floating Quick Action Button */}
+            <button
+              onClick={() => setQuickActionsOpen(true)}
+              className="flex flex-col items-center justify-center -mt-5 bg-gradient-to-tr from-[#D92332] to-[#B91C2B] dark:from-[#F02D3A] dark:to-[#FF4652] text-white w-12 h-12 rounded-full shadow-lg shadow-red-600/40 font-bold cursor-pointer hover:scale-105 active:scale-95 transition-all shrink-0"
+              title={t('nav.bottom_quick', 'Quick Actions')}
+            >
+              <Zap className="w-6 h-6 fill-white text-white" />
+            </button>
 
-        <NavLink
-          to="/members"
-          className={({ isActive }) =>
-            `flex flex-col items-center justify-center min-w-[54px] py-1 text-[10px] font-semibold transition-colors cursor-pointer ${
-              isActive ? 'text-[#D92332] dark:text-[#F02D3A] font-bold' : 'text-[#707070] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white'
-            }`
-          }
-        >
-          {({ isActive }) => (
-            <>
-              <Users className="w-5 h-5 mb-0.5" />
-              <span>{t('nav.bottom_members', 'Members')}</span>
-              {isActive && <span className="w-1 h-1 rounded-full bg-[#D92332] dark:bg-[#F02D3A] mt-0.5" />}
-            </>
-          )}
-        </NavLink>
+            <NavLink
+              to="/members"
+              className={({ isActive }) =>
+                `flex flex-col items-center justify-center min-w-[52px] py-1 text-[10px] font-semibold transition-colors cursor-pointer ${
+                  isActive ? 'text-[#D92332] dark:text-[#F02D3A] font-bold' : 'text-slate-600 dark:text-[#A1A1AA] hover:text-slate-900 dark:hover:text-white'
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <Users className="w-5 h-5 mb-0.5" />
+                  <span>{t('nav.bottom_members', 'Members')}</span>
+                  {isActive && <span className="w-1 h-1 rounded-full bg-[#D92332] dark:bg-[#F02D3A] mt-0.5" />}
+                </>
+              )}
+            </NavLink>
 
-        <NavLink
-          to="/payments"
-          className={({ isActive }) =>
-            `flex flex-col items-center justify-center min-w-[54px] py-1 text-[10px] font-semibold transition-colors cursor-pointer ${
-              isActive ? 'text-[#D92332] dark:text-[#F02D3A] font-bold' : 'text-[#707070] dark:text-[#A1A1AA] hover:text-[#171717] dark:hover:text-white'
-            }`
-          }
-        >
-          {({ isActive }) => (
-            <>
-              <Coins className="w-5 h-5 mb-0.5" />
-              <span>{t('nav.bottom_fees', 'Fees')}</span>
-              {isActive && <span className="w-1 h-1 rounded-full bg-[#D92332] dark:bg-[#F02D3A] mt-0.5" />}
-            </>
-          )}
-        </NavLink>
+            <NavLink
+              to="/pending-payments"
+              className={({ isActive }) =>
+                `flex flex-col items-center justify-center min-w-[52px] py-1 text-[10px] font-semibold transition-colors cursor-pointer ${
+                  isActive ? 'text-[#D92332] dark:text-[#F02D3A] font-bold' : 'text-slate-600 dark:text-[#A1A1AA] hover:text-slate-900 dark:hover:text-white'
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <Coins className="w-5 h-5 mb-0.5" />
+                  <span>{t('nav.bottom_fees', 'Fees')}</span>
+                  {isActive && <span className="w-1 h-1 rounded-full bg-[#D92332] dark:bg-[#F02D3A] mt-0.5" />}
+                </>
+              )}
+            </NavLink>
+          </>
+        )}
       </nav>
 
       {/* Global Modals */}

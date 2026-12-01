@@ -86,14 +86,14 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-neutral-100 dark:bg-[#18181B] hover:bg-neutral-200/70 dark:hover:bg-neutral-800/70 border border-[#E9ECEF] dark:border-[#2E2E33] text-xs font-semibold text-[#171717] dark:text-[#EDEDED] transition-colors cursor-pointer shadow-xs focus:outline-none focus:ring-1 focus:ring-[#D92332] dark:focus:ring-[#F02D3A] min-h-[36px]"
+        className="inline-flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#18181B] hover:bg-slate-200/70 dark:hover:bg-neutral-800/70 border border-slate-200 dark:border-[#2E2E33] text-[11px] sm:text-xs font-semibold text-slate-900 dark:text-[#EDEDED] transition-colors cursor-pointer shadow-xs focus:outline-none focus:ring-1 focus:ring-[#D92332] dark:focus:ring-[#F02D3A] min-h-[34px] sm:min-h-[36px]"
         aria-expanded={isOpen}
         aria-haspopup="true"
         title="Change Language"
       >
-        <Globe className="w-3.5 h-3.5 text-[#D92332] dark:text-[#F02D3A]" />
-        <span>{currentLang.nativeName}</span>
-        <ChevronDown className="w-3 h-3 text-[#707070] dark:text-[#A1A1AA]" />
+        <Globe className="w-3.5 h-3.5 text-[#D92332] dark:text-[#F02D3A] shrink-0" />
+        <span className="truncate max-w-[54px] sm:max-w-none">{currentLang.nativeName}</span>
+        <ChevronDown className="w-3 h-3 text-slate-500 dark:text-[#A1A1AA] shrink-0" />
       </button>
 
       {isOpen && (

@@ -409,23 +409,23 @@ export default function TrainerPortal() {
       </div>
 
       {/* PT Sessions Today / Scheduled */}
-      <div className="bg-[#0f172a] border border-slate-800 rounded-2xl p-5 space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+      <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+        <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
           <div>
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <Clock className="w-4 h-4 text-emerald-400" />
+            <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <Clock className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               <span>Personal Training Schedule</span>
             </h3>
-            <p className="text-[11px] text-slate-400">Log workout execution and client feedback</p>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">Log workout execution and client feedback</p>
           </div>
         </div>
 
         {sessions.length === 0 ? (
-          <div className="p-6 text-center text-slate-400 text-xs">No scheduled PT sessions for today.</div>
+          <div className="p-6 text-center text-slate-500 dark:text-slate-400 text-xs">No scheduled PT sessions for today.</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-900/60 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
+              <thead className="bg-slate-100/80 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-200 dark:border-slate-800">
                 <tr>
                   <th className="py-2.5 px-3">Member</th>
                   <th className="py-2.5 px-3">Scheduled Time</th>
@@ -434,19 +434,19 @@ export default function TrainerPortal() {
                   <th className="py-2.5 px-3 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60 text-slate-300">
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60 text-slate-700 dark:text-slate-300">
                 {sessions.map((sess) => (
-                  <tr key={sess.id} className="hover:bg-slate-800/30">
+                  <tr key={sess.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/30">
                     <td className="py-3 px-3">
-                      <div className="font-semibold text-white">
+                      <div className="font-semibold text-slate-900 dark:text-white">
                         {sess.member ? `${sess.member.first_name} ${sess.member.last_name || ''}` : 'Member'}
                       </div>
-                      <div className="text-[10px] text-slate-400 font-mono">
+                      <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">
                         {sess.member?.member_code} • {sess.member?.phone}
                       </div>
                     </td>
 
-                    <td className="py-3 px-3 text-slate-300 font-mono">
+                    <td className="py-3 px-3 text-slate-700 dark:text-slate-300 font-mono">
                       {new Date(sess.scheduled_at).toLocaleString([], {
                         dateStyle: 'short',
                         timeStyle: 'short',
@@ -457,15 +457,15 @@ export default function TrainerPortal() {
                       <span
                         className={`px-2 py-0.5 rounded-full text-[10px] font-bold capitalize ${
                           sess.status === 'completed'
-                            ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
-                            : 'bg-amber-500/10 text-amber-400 border border-amber-500/20'
+                            ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
+                            : 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20'
                         }`}
                       >
                         {sess.status}
                       </span>
                     </td>
 
-                    <td className="py-3 px-3 text-slate-400 text-[11px] max-w-xs truncate">
+                    <td className="py-3 px-3 text-slate-500 dark:text-slate-400 text-[11px] max-w-xs truncate">
                       {sess.notes || '—'}
                     </td>
 
@@ -481,7 +481,7 @@ export default function TrainerPortal() {
                           Mark Complete
                         </button>
                       ) : (
-                        <span className="text-emerald-400 text-[11px] font-semibold flex items-center justify-end gap-1">
+                        <span className="text-emerald-600 dark:text-emerald-400 text-[11px] font-semibold flex items-center justify-end gap-1">
                           <CheckCircle2 className="w-3.5 h-3.5" /> Done
                         </span>
                       )}
@@ -495,54 +495,54 @@ export default function TrainerPortal() {
       </div>
 
       {/* Assigned Members List */}
-      <div className="bg-[#0f172a] border border-slate-800 rounded-2xl p-5 space-y-4">
-        <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+      <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+        <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
           <div>
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <Users className="w-4 h-4 text-emerald-400" />
+            <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <Users className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               <span>Assigned Athletes & Members</span>
             </h3>
-            <p className="text-[11px] text-slate-400">Directly assign workouts & log biometric progress</p>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">Directly assign workouts & log biometric progress</p>
           </div>
         </div>
 
         {members.length === 0 ? (
-          <div className="p-6 text-center text-slate-400 text-xs">No members currently assigned to you.</div>
+          <div className="p-6 text-center text-slate-500 dark:text-slate-400 text-xs">No members currently assigned to you.</div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {members.map((m) => (
               <div
                 key={m.id}
-                className="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 flex flex-col justify-between space-y-3 hover:border-slate-700 transition-colors"
+                className="bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-col justify-between space-y-3 hover:border-slate-300 dark:hover:border-slate-700 transition-colors"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] text-slate-400">{m.member_code}</span>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 capitalize">
+                    <span className="font-mono text-[10px] text-slate-500 dark:text-slate-400">{m.member_code}</span>
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 capitalize">
                       {m.status}
                     </span>
                   </div>
 
-                  <h4 className="text-sm font-black text-white mt-1.5">
+                  <h4 className="text-sm font-black text-slate-900 dark:text-white mt-1.5">
                     {m.first_name} {m.last_name}
                   </h4>
-                  <p className="text-xs text-slate-400">{m.phone}</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">{m.phone}</p>
 
-                  <div className="mt-2.5 text-[11px] text-slate-300">
-                    <span className="text-slate-500">Plan:</span>{' '}
+                  <div className="mt-2.5 text-[11px] text-slate-700 dark:text-slate-300">
+                    <span className="text-slate-500 dark:text-slate-400">Plan:</span>{' '}
                     <strong>{m.active_membership?.plan?.name || 'Standard Package'}</strong>
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-slate-800 flex items-center justify-between gap-2">
+                <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
                   <button
                     onClick={() => {
                       setWorkoutModalMember(m);
                       setWorkoutTitle('Hypertrophy 4-Day Split');
                     }}
-                    className="flex-1 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center justify-center gap-1 border border-slate-700 cursor-pointer"
+                    className="flex-1 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-semibold flex items-center justify-center gap-1 border border-slate-300 dark:border-slate-700 cursor-pointer"
                   >
-                    <Dumbbell className="w-3.5 h-3.5 text-red-400" />
+                    <Dumbbell className="w-3.5 h-3.5 text-red-600 dark:text-red-400" />
                     <span>Workout</span>
                   </button>
 
@@ -551,9 +551,9 @@ export default function TrainerPortal() {
                       setDietModalMember(m);
                       setDietTitle('Personalized Nutrition Routine');
                     }}
-                    className="flex-1 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center justify-center gap-1 border border-slate-700 cursor-pointer"
+                    className="flex-1 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-semibold flex items-center justify-center gap-1 border border-slate-300 dark:border-slate-700 cursor-pointer"
                   >
-                    <Utensils className="w-3.5 h-3.5 text-emerald-400" />
+                    <Utensils className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                     <span>Diet</span>
                   </button>
 
@@ -562,9 +562,9 @@ export default function TrainerPortal() {
                       setProgressModalMember(m);
                       setProgressNotes('');
                     }}
-                    className="flex-1 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center justify-center gap-1 border border-slate-700 cursor-pointer"
+                    className="flex-1 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-semibold flex items-center justify-center gap-1 border border-slate-300 dark:border-slate-700 cursor-pointer"
                   >
-                    <Scale className="w-3.5 h-3.5 text-sky-400" />
+                    <Scale className="w-3.5 h-3.5 text-sky-600 dark:text-sky-400" />
                     <span>Metrics</span>
                   </button>
                 </div>
@@ -577,27 +577,27 @@ export default function TrainerPortal() {
       {/* Complete Session Modal */}
       {completeModalSession && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-[#0f172a] border border-slate-800 rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-              <h3 className="text-sm font-bold text-white">Complete PT Session</h3>
+          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">Complete PT Session</h3>
               <button
                 onClick={() => setCompleteModalSession(null)}
-                className="text-slate-400 hover:text-white cursor-pointer"
+                className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <p className="text-xs text-slate-300">
+            <p className="text-xs text-slate-700 dark:text-slate-300">
               Sign off workout session for:{' '}
-              <span className="font-bold text-white">
+              <span className="font-bold text-slate-900 dark:text-white">
                 {completeModalSession.member?.first_name} ({completeModalSession.member?.member_code})
               </span>
             </p>
 
             <form onSubmit={handleCompleteSession} className="space-y-3">
               <div>
-                <label className="block text-xs font-medium text-slate-400 mb-1">
+                <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">
                   Session Notes & Client Performance
                 </label>
                 <textarea
@@ -605,7 +605,7 @@ export default function TrainerPortal() {
                   placeholder="e.g. Completed heavy squats and leg presses. Great form, increase weight next time."
                   value={completionNotes}
                   onChange={(e) => setCompletionNotes(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
                 />
               </div>
 
@@ -613,7 +613,7 @@ export default function TrainerPortal() {
                 <button
                   type="button"
                   onClick={() => setCompleteModalSession(null)}
-                  className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -633,14 +633,14 @@ export default function TrainerPortal() {
       {/* Assign Workout Plan Modal */}
       {workoutModalMember && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-[#0f172a] border border-slate-800 rounded-2xl p-6 w-full max-w-lg shadow-2xl space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-              <h3 className="text-sm font-bold text-white">
+          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-lg shadow-2xl space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                 Assign Routine: {workoutModalMember.first_name} {workoutModalMember.last_name}
               </h3>
               <button
                 onClick={() => setWorkoutModalMember(null)}
-                className="text-slate-400 hover:text-white cursor-pointer"
+                className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -648,23 +648,23 @@ export default function TrainerPortal() {
 
             <form onSubmit={handleAssignWorkoutSubmit} className="space-y-3">
               <div>
-                <label className="block text-xs font-medium text-slate-400 mb-1">Routine Title</label>
+                <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Routine Title</label>
                 <input
                   type="text"
                   required
                   value={workoutTitle}
                   onChange={(e) => setWorkoutTitle(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-slate-400 mb-1">Training Goal</label>
+                  <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Training Goal</label>
                   <select
                     value={workoutGoal}
                     onChange={(e) => setWorkoutGoal(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white"
+                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
                   >
                     <option value="muscle_hypertrophy">Muscle Hypertrophy</option>
                     <option value="fat_loss">Fat Loss / Conditioning</option>
@@ -674,11 +674,11 @@ export default function TrainerPortal() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-400 mb-1">Difficulty</label>
+                  <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Difficulty</label>
                   <select
                     value={workoutDifficulty}
                     onChange={(e) => setWorkoutDifficulty(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white"
+                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
                   >
                     <option value="beginner">Beginner</option>
                     <option value="intermediate">Intermediate</option>
@@ -688,25 +688,25 @@ export default function TrainerPortal() {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-400 mb-1">Days Per Week</label>
+                <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Days Per Week</label>
                 <input
                   type="number"
                   min={1}
                   max={7}
                   value={daysCount}
                   onChange={(e) => setDaysCount(Number(e.target.value))}
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-400 mb-1">Coach Instructions</label>
+                <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Coach Instructions</label>
                 <textarea
                   rows={2}
                   placeholder="Focus on mind-muscle connection and progressive overload..."
                   value={coachNotes}
                   onChange={(e) => setCoachNotes(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
                 />
               </div>
 
@@ -714,7 +714,7 @@ export default function TrainerPortal() {
                 <button
                   type="button"
                   onClick={() => setWorkoutModalMember(null)}
-                  className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -734,14 +734,14 @@ export default function TrainerPortal() {
       {/* Log Progress Modal */}
       {progressModalMember && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-[#0f172a] border border-slate-800 rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-              <h3 className="text-sm font-bold text-white">
+          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                 Log Biometrics: {progressModalMember.first_name} {progressModalMember.last_name}
               </h3>
               <button
                 onClick={() => setProgressModalMember(null)}
-                className="text-slate-400 hover:text-white cursor-pointer"
+                className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -750,69 +750,69 @@ export default function TrainerPortal() {
             <form onSubmit={handleLogProgressSubmit} className="space-y-3">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-slate-400 mb-1">Body Weight (kg)</label>
+                  <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Body Weight (kg)</label>
                   <input
                     type="number"
                     step="0.1"
                     required
                     value={weightKg}
                     onChange={(e) => setWeightKg(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white"
+                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-400 mb-1">Body Fat (%)</label>
+                  <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Body Fat (%)</label>
                   <input
                     type="number"
                     step="0.1"
                     value={bodyFat}
                     onChange={(e) => setBodyFat(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white"
+                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-3 gap-2">
                 <div>
-                  <label className="block text-[11px] font-medium text-slate-400 mb-1">Chest (cm)</label>
+                  <label className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">Chest (cm)</label>
                   <input
                     type="number"
                     step="0.5"
                     value={chestCm}
                     onChange={(e) => setChestCm(e.target.value)}
-                    className="w-full px-2 py-1.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white"
+                    className="w-full px-2 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-medium text-slate-400 mb-1">Waist (cm)</label>
+                  <label className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">Waist (cm)</label>
                   <input
                     type="number"
                     step="0.5"
                     value={waistCm}
                     onChange={(e) => setWaistCm(e.target.value)}
-                    className="w-full px-2 py-1.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white"
+                    className="w-full px-2 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-medium text-slate-400 mb-1">Arms (cm)</label>
+                  <label className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">Arms (cm)</label>
                   <input
                     type="number"
                     step="0.5"
                     value={armsCm}
                     onChange={(e) => setArmsCm(e.target.value)}
-                    className="w-full px-2 py-1.5 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white"
+                    className="w-full px-2 py-1.5 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-400 mb-1">Coach Notes</label>
+                <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Coach Notes</label>
                 <textarea
                   rows={2}
                   placeholder="e.g. Body fat dropped by 1.2%, visible vascularity improvement."
                   value={progressNotes}
                   onChange={(e) => setProgressNotes(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
                 />
               </div>
 
@@ -820,7 +820,7 @@ export default function TrainerPortal() {
                 <button
                   type="button"
                   onClick={() => setProgressModalMember(null)}
-                  className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -840,15 +840,15 @@ export default function TrainerPortal() {
       {/* Assign Diet Plan Modal */}
       {dietModalMember && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-[#0f172a] border border-slate-800 rounded-2xl p-6 w-full max-w-lg shadow-2xl space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-              <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <Utensils className="w-4 h-4 text-emerald-400" />
+          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-lg shadow-2xl space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <Utensils className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                 <span>Assign Diet Plan — {dietModalMember.first_name}</span>
               </h3>
               <button
                 onClick={() => setDietModalMember(null)}
-                className="text-slate-400 hover:text-white cursor-pointer"
+                className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -856,23 +856,23 @@ export default function TrainerPortal() {
 
             <form onSubmit={handleAssignDietSubmit} className="space-y-3">
               <div>
-                <label className="block text-xs font-medium text-slate-400 mb-1">Diet Title *</label>
+                <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Diet Title *</label>
                 <input
                   type="text"
                   required
                   value={dietTitle}
                   onChange={(e) => setDietTitle(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-slate-400 mb-1">Goal</label>
+                  <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Goal</label>
                   <select
                     value={dietGoal}
                     onChange={(e) => setDietGoal(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white"
+                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
                   >
                     <option value="muscle_gain">Muscle Gain</option>
                     <option value="fat_loss">Fat Loss</option>
@@ -881,11 +881,11 @@ export default function TrainerPortal() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-400 mb-1">Dietary Preference</label>
+                  <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Dietary Preference</label>
                   <select
                     value={dietaryPref}
                     onChange={(e) => setDietaryPref(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white"
+                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
                   >
                     <option value="vegetarian">Vegetarian</option>
                     <option value="non_vegetarian">Non-Vegetarian</option>
@@ -895,34 +895,34 @@ export default function TrainerPortal() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-400 mb-1">Target Calories (kcal)</label>
+                  <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Target Calories (kcal)</label>
                   <input
                     type="number"
                     value={dietCals}
                     onChange={(e) => setDietCals(Number(e.target.value))}
-                    className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white font-mono"
+                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white font-mono"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-400 mb-1">Protein (g)</label>
+                  <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Protein (g)</label>
                   <input
                     type="number"
                     value={dietProtein}
                     onChange={(e) => setDietProtein(Number(e.target.value))}
-                    className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white font-mono"
+                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white font-mono"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-400 mb-1">Coach Nutrition Guidelines</label>
+                <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Coach Nutrition Guidelines</label>
                 <textarea
                   rows={2}
                   placeholder="e.g. Drink 3.5L water daily. Have post-workout shake within 30 mins."
                   value={dietNotes}
                   onChange={(e) => setDietNotes(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white"
+                  className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
                 />
               </div>
 
@@ -930,7 +930,7 @@ export default function TrainerPortal() {
                 <button
                   type="button"
                   onClick={() => setDietModalMember(null)}
-                  className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold cursor-pointer"
                 >
                   Cancel
                 </button>

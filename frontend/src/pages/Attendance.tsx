@@ -429,13 +429,13 @@ export default function Attendance() {
   const publicUrl = selectedQr ? `${window.location.origin}/check-in/${selectedQr.token}` : '';
 
   return (
-    <div className="p-4 md:p-8 max-w-7xl mx-auto space-y-6">
+    <div className="w-full min-w-0 p-3 sm:p-6 md:p-8 max-w-7xl mx-auto space-y-5 sm:space-y-6">
       {/* Top Header & Tab Navigation */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-[#E8E8E8] dark:border-[#303030]">
-        <div>
-          <h2 className="text-xl md:text-2xl font-black text-[#171717] dark:text-white tracking-tight flex items-center gap-2">
-            <CalendarCheck className="w-6 h-6 text-[#D92332] dark:text-[#F02D3A]" />
-            <span>{t('attendance.title', 'Attendance & Access Control')}</span>
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 pb-2 border-b border-[#E8E8E8] dark:border-[#303030]">
+        <div className="min-w-0">
+          <h2 className="text-lg sm:text-xl md:text-2xl font-black text-[#171717] dark:text-white tracking-tight flex items-center gap-2">
+            <CalendarCheck className="w-5 h-5 sm:w-6 sm:h-6 text-[#D92332] dark:text-[#F02D3A] shrink-0" />
+            <span className="truncate">{t('attendance.title', 'Attendance & Access Control')}</span>
           </h2>
           <p className="text-xs text-[#707070] dark:text-[#A3A3A3] mt-0.5">
             {t('attendance.subtitle', 'Live branch occupancy, front-desk verification and self-attendance QR posters')}
@@ -443,7 +443,7 @@ export default function Attendance() {
         </div>
 
         {/* Tab Switcher */}
-        <div className="flex items-center gap-1.5 p-1 bg-white dark:bg-neutral-900 border border-[#E8E8E8] dark:border-[#303030] rounded-2xl self-start md:self-auto">
+        <div className="flex items-center gap-1.5 p-1 bg-white dark:bg-neutral-900 border border-[#E8E8E8] dark:border-[#303030] rounded-2xl self-start md:self-auto max-w-full overflow-x-auto no-scrollbar">
           <button
             onClick={() => setActiveTab('daily')}
             className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 cursor-pointer ${
@@ -473,12 +473,12 @@ export default function Attendance() {
       </div>
 
       {toastMessage && (
-        <div className="p-3 bg-slate-800 border border-emerald-500/40 rounded-xl text-xs text-emerald-300 flex items-center justify-between shadow-lg">
+        <div className="p-3 bg-slate-100 dark:bg-slate-800 border border-emerald-500/40 rounded-xl text-xs text-emerald-700 dark:text-emerald-300 flex items-center justify-between shadow-lg">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-emerald-400 shrink-0" />
+            <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
             <span>{toastMessage}</span>
           </div>
-          <button onClick={() => setToastMessage(null)} className="text-slate-400 hover:text-white cursor-pointer ml-3">✕</button>
+          <button onClick={() => setToastMessage(null)} className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer ml-3">✕</button>
         </div>
       )}
 
@@ -489,57 +489,57 @@ export default function Attendance() {
         <div className="space-y-6">
           {/* Live Counter Badges */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            <div className="bg-[#0f172a] border border-slate-800 p-4 rounded-2xl flex items-center gap-3.5 shadow-sm">
-              <div className="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400">
+            <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 p-4 rounded-2xl flex items-center gap-3.5 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-600 dark:text-sky-400">
                 <Activity className="w-5 h-5 animate-pulse" />
               </div>
               <div>
-                <span className="text-slate-400 uppercase tracking-wider block text-[10px] font-semibold">
+                <span className="text-slate-500 dark:text-slate-400 uppercase tracking-wider block text-[10px] font-semibold">
                   {t('attendance.inside_now', 'On Floor')}
                 </span>
-                <span className="text-2xl font-black text-white">
+                <span className="text-2xl font-black text-slate-900 dark:text-white">
                   {formatNumber(stats.currently_inside, i18n.language)}
                 </span>
               </div>
             </div>
 
-            <div className="bg-[#0f172a] border border-slate-800 p-4 rounded-2xl flex items-center gap-3.5 shadow-sm">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+            <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 p-4 rounded-2xl flex items-center gap-3.5 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
                 <Users className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-slate-400 uppercase tracking-wider block text-[10px] font-semibold">
+                <span className="text-slate-500 dark:text-slate-400 uppercase tracking-wider block text-[10px] font-semibold">
                   {t('dashboard.today_attendance', "Today's Total")}
                 </span>
-                <span className="text-2xl font-black text-white">
+                <span className="text-2xl font-black text-slate-900 dark:text-white">
                   {formatNumber(stats.total_check_ins, i18n.language)}
                 </span>
               </div>
             </div>
 
-            <div className="bg-[#0f172a] border border-slate-800 p-4 rounded-2xl flex items-center gap-3.5 shadow-sm">
-              <div className="w-10 h-10 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-400">
+            <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 p-4 rounded-2xl flex items-center gap-3.5 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-600 dark:text-teal-400">
                 <Smartphone className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-slate-400 uppercase tracking-wider block text-[10px] font-semibold">
+                <span className="text-slate-500 dark:text-slate-400 uppercase tracking-wider block text-[10px] font-semibold">
                   {t('attendance.qr_self', 'Self QR Scans')}
                 </span>
-                <span className="text-2xl font-black text-white">
+                <span className="text-2xl font-black text-slate-900 dark:text-white">
                   {formatNumber(stats.qr_self_check_ins || 0, i18n.language)}
                 </span>
               </div>
             </div>
 
-            <div className="bg-[#0f172a] border border-slate-800 p-4 rounded-2xl flex items-center gap-3.5 shadow-sm">
-              <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+            <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 p-4 rounded-2xl flex items-center gap-3.5 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-600 dark:text-purple-400">
                 <Clock className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-slate-400 uppercase tracking-wider block text-[10px] font-semibold">
+                <span className="text-slate-500 dark:text-slate-400 uppercase tracking-wider block text-[10px] font-semibold">
                   {t('attendance.morning_eve', 'Morning / Eve')}
                 </span>
-                <span className="text-base font-bold text-white">
+                <span className="text-base font-bold text-slate-900 dark:text-white">
                   {formatNumber(stats.morning_check_ins, i18n.language)} / {formatNumber(stats.evening_check_ins, i18n.language)}
                 </span>
               </div>
@@ -549,15 +549,15 @@ export default function Attendance() {
           {/* QR Scanner & Quick Search Console */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
             {/* Box 1: Receptionist Barcode/QR Reader Input */}
-            <div className="bg-gradient-to-br from-[#0f172a] to-[#131b2e] border border-emerald-500/30 p-4 sm:p-5 rounded-2xl shadow-xl space-y-3">
+            <div className="bg-gradient-to-br from-white to-emerald-50/40 dark:from-[#0f172a] dark:to-[#131b2e] border border-emerald-500/30 p-4 sm:p-5 rounded-2xl shadow-xl space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <QrCode className="w-5 h-5 text-emerald-400" />
-                  <h3 className="font-bold text-white text-sm sm:text-base">
+                  <QrCode className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                  <h3 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">
                     {t('attendance.scan_member_pass', 'Front Desk Barcode / QR Scanner')}
                   </h3>
                 </div>
-                <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono">
+                <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-mono">
                   {t('attendance.usb_camera', 'USB / Scanner Ready')}
                 </span>
               </div>
@@ -568,7 +568,7 @@ export default function Attendance() {
                   value={qrInput}
                   onChange={(e) => setQrInput(e.target.value)}
                   placeholder={t('attendance.scan_input_placeholder', 'Scan digital card or enter member code...')}
-                  className="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 font-mono"
+                  className="flex-1 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-500 font-mono"
                   disabled={checkInLoading}
                 />
                 <button
@@ -579,16 +579,16 @@ export default function Attendance() {
                   {checkInLoading ? <RotateCcw className="w-4 h-4 animate-spin" /> : t('attendance.btn_check_in', 'Check In')}
                 </button>
               </form>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
                 {t('attendance.scan_tip', 'Works with standard hardware USB laser scanners and digital member wallet cards.')}
               </p>
             </div>
 
             {/* Box 2: Manual Member Search */}
-            <div className="bg-[#0f172a] border border-slate-800 p-4 sm:p-5 rounded-2xl shadow-xl space-y-3 relative">
+            <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 p-4 sm:p-5 rounded-2xl shadow-xl space-y-3 relative">
               <div className="flex items-center gap-2">
-                <Search className="w-5 h-5 text-sky-400" />
-                <h3 className="font-bold text-white text-sm sm:text-base">
+                <Search className="w-5 h-5 text-sky-600 dark:text-sky-400" />
+                <h3 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">
                   {t('attendance.manual_lookup', 'Manual Receptionist Lookup')}
                 </h3>
               </div>
@@ -599,31 +599,31 @@ export default function Attendance() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder={t('attendance.search_placeholder', 'Search by athlete name, mobile or member code...')}
-                  className="w-full bg-slate-900 border border-slate-700 rounded-xl pl-9 pr-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-500"
+                  className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl pl-9 pr-3.5 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-sky-500"
                 />
-                <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Search className="w-4 h-4 text-slate-500 dark:text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               </div>
 
               {/* Autocomplete dropdown */}
               {searchResults.length > 0 && (
-                <div className="absolute left-4 right-4 top-[105px] z-20 bg-slate-900 border border-slate-700 rounded-xl shadow-2xl overflow-hidden max-h-60 overflow-y-auto divide-y divide-slate-800">
+                <div className="absolute left-4 right-4 top-[105px] z-20 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl shadow-2xl overflow-hidden max-h-60 overflow-y-auto divide-y divide-slate-200 dark:divide-slate-800">
                   {searchResults.map((m) => (
                     <div
                       key={m.id}
                       onClick={() => handleManualCheckIn(m)}
-                      className="p-3 hover:bg-slate-800 flex items-center justify-between cursor-pointer transition text-xs"
+                      className="p-3 hover:bg-slate-200 dark:hover:bg-slate-800 flex items-center justify-between cursor-pointer transition text-xs"
                     >
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center font-bold text-emerald-400">
+                        <div className="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 flex items-center justify-center font-bold text-emerald-600 dark:text-emerald-400">
                           {m.first_name[0]}
                         </div>
                         <div>
-                          <div className="font-semibold text-white">{m.first_name} {m.last_name}</div>
-                          <div className="text-[10px] text-slate-400 font-mono">{m.member_code} • {m.phone}</div>
+                          <div className="font-semibold text-slate-900 dark:text-white">{m.first_name} {m.last_name}</div>
+                          <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">{m.member_code} • {m.phone}</div>
                         </div>
                       </div>
                       <button
-                        className="px-2.5 py-1 bg-emerald-500/20 hover:bg-emerald-500 text-emerald-400 hover:text-slate-950 font-bold rounded-lg text-[10px] transition"
+                        className="px-2.5 py-1 bg-emerald-500/20 hover:bg-emerald-500 text-emerald-600 dark:text-emerald-400 hover:text-slate-950 font-bold rounded-lg text-[10px] transition"
                       >
                         {t('attendance.btn_check_in', 'Check In')}
                       </button>
@@ -632,26 +632,26 @@ export default function Attendance() {
                 </div>
               )}
 
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
                 {t('attendance.manual_tip', 'Quick check-in when members forget their digital pass or smartphone.')}
               </p>
             </div>
           </div>
 
           {/* Today's Attendance Punch Logs */}
-          <div className="bg-[#0f172a] border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
-            <div className="p-4 border-b border-slate-800 flex items-center justify-between">
+          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+            <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
               <div>
-                <h3 className="font-bold text-white text-sm sm:text-base">
+                <h3 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">
                   {t('attendance.today_log', "Today's Floor Punch Log")}
                 </h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   {t('attendance.log_subtitle', 'Real-time record of members currently checked in or completed')}
                 </p>
               </div>
               <button
                 onClick={fetchAttendance}
-                className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition cursor-pointer"
+                className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 transition cursor-pointer"
                 title="Refresh"
               >
                 <RotateCcw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
@@ -659,44 +659,44 @@ export default function Attendance() {
             </div>
 
             {loading ? (
-              <div className="p-8 text-center text-slate-400 text-xs">
+              <div className="p-8 text-center text-slate-500 dark:text-slate-400 text-xs">
                 {t('common.loading', 'Loading live attendance feed...')}
               </div>
             ) : logs.length === 0 ? (
-              <div className="p-12 text-center text-slate-500 text-xs space-y-2">
+              <div className="p-12 text-center text-slate-500 dark:text-slate-400 text-xs space-y-2">
                 <CalendarCheck className="w-8 h-8 mx-auto text-slate-600" />
                 <p>{t('attendance.no_checkins', 'No check-ins recorded yet today.')}</p>
               </div>
             ) : (
               <>
                 {/* Mobile Cards View (< md) */}
-                <div className="md:hidden divide-y divide-slate-800/70">
+                <div className="md:hidden divide-y divide-slate-200 dark:divide-slate-800/70">
                   {logs.map((item) => {
                     const isInside = !item.check_out_at;
                     return (
-                      <div key={item.id} className="p-4 hover:bg-slate-800/30 transition-colors space-y-2.5">
+                      <div key={item.id} className="p-4 hover:bg-slate-100/80 dark:hover:bg-slate-800/30 transition-colors space-y-2.5">
                         <div className="flex items-center justify-between">
                           <div>
-                            <h4 className="font-bold text-sm text-white">
+                            <h4 className="font-bold text-sm text-slate-900 dark:text-white">
                               {item.member?.first_name} {item.member?.last_name}
                             </h4>
-                            <div className="text-[10px] text-slate-400 font-mono mt-0.5">
+                            <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono mt-0.5">
                               {item.member?.member_code} • {item.member?.phone}
                             </div>
                           </div>
                           <span className={`px-2 py-0.5 rounded-md text-[10px] font-medium capitalize ${
                             item.method === 'qr_self_check_in'
-                              ? 'bg-teal-500/20 text-teal-300 border border-teal-500/30'
-                              : 'bg-slate-800 text-slate-300'
+                              ? 'bg-teal-500/20 text-teal-700 dark:text-teal-300 border border-teal-500/30'
+                              : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
                           }`}>
                             {item.method === 'qr_self_check_in' ? 'Self QR' : item.method.replace('_', ' ')}
                           </span>
                         </div>
 
-                        <div className="flex items-center justify-between text-xs pt-1 border-t border-slate-800/60">
+                        <div className="flex items-center justify-between text-xs pt-1 border-t border-slate-200 dark:border-slate-800/60">
                           <div className="space-y-0.5">
-                            <span className="text-[10px] text-slate-400 uppercase font-semibold block">In: {item.check_in_at}</span>
-                            <span className="text-[10px] text-slate-500 font-mono block">
+                            <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold block">In: {item.check_in_at}</span>
+                            <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono block">
                               Out: {item.check_out_at || 'Currently on floor'}
                             </span>
                           </div>
@@ -705,13 +705,13 @@ export default function Attendance() {
                             {isInside ? (
                               <button
                                 onClick={() => handleCheckOut(item.id)}
-                                className="px-3.5 py-2 bg-sky-500/20 hover:bg-sky-500 text-sky-400 hover:text-slate-950 font-bold rounded-xl text-xs cursor-pointer transition-colors inline-flex items-center gap-1.5 min-h-[40px]"
+                                className="px-3.5 py-2 bg-sky-500/20 hover:bg-sky-500 text-sky-600 dark:text-sky-400 hover:text-slate-950 font-bold rounded-xl text-xs cursor-pointer transition-colors inline-flex items-center gap-1.5 min-h-[40px]"
                               >
                                 <LogOut className="w-3.5 h-3.5" />
                                 <span>Check Out</span>
                               </button>
                             ) : (
-                              <span className="text-xs text-slate-500 font-medium px-2 py-1 bg-slate-900 rounded-lg border border-slate-800">
+                              <span className="text-xs text-slate-500 dark:text-slate-400 font-medium px-2 py-1 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-800">
                                 Completed
                               </span>
                             )}
@@ -725,7 +725,7 @@ export default function Attendance() {
                 {/* Desktop Table View (>= md) */}
                 <div className="hidden md:block overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-900/60 text-slate-400 uppercase tracking-wider text-[10px] border-b border-slate-800">
+                    <thead className="bg-slate-100/80 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[10px] border-b border-slate-200 dark:border-slate-800">
                       <tr>
                         <th className="py-3 px-4">{t('attendance.col_member_name', 'Member Name')}</th>
                         <th className="py-3 px-4">{t('attendance.col_member_code', 'Member Code')}</th>
@@ -736,46 +736,46 @@ export default function Attendance() {
                         <th className="py-3 px-4 text-right">{t('attendance.col_floor_status', 'Floor Status')}</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-800/60 text-slate-200">
+                    <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60 text-slate-800 dark:text-slate-200">
                       {logs.map((item) => {
                         const isInside = !item.check_out_at;
                         return (
-                          <tr key={item.id} className="hover:bg-slate-800/30 transition-colors">
-                            <td className="py-3 px-4 font-semibold text-white">
+                          <tr key={item.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/30 transition-colors">
+                            <td className="py-3 px-4 font-semibold text-slate-900 dark:text-white">
                               {item.member?.first_name} {item.member?.last_name}
                             </td>
-                            <td className="py-3 px-4 font-mono text-slate-400">
+                            <td className="py-3 px-4 font-mono text-slate-500 dark:text-slate-400">
                               {item.member?.member_code}
                             </td>
-                            <td className="py-3 px-4 font-mono text-slate-300">
+                            <td className="py-3 px-4 font-mono text-slate-700 dark:text-slate-300">
                               {item.member?.phone}
                             </td>
-                            <td className="py-3 px-4 font-mono text-emerald-400">
+                            <td className="py-3 px-4 font-mono text-emerald-600 dark:text-emerald-400">
                               {item.check_in_at}
                             </td>
                             <td className="py-3 px-4">
                               <span className={`px-2 py-0.5 rounded-md text-[10px] font-medium capitalize ${
                                 item.method === 'qr_self_check_in'
-                                  ? 'bg-teal-500/20 text-teal-300 border border-teal-500/30'
-                                  : 'bg-slate-800 text-slate-300'
+                                  ? 'bg-teal-500/20 text-teal-700 dark:text-teal-300 border border-teal-500/30'
+                                  : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
                               }`}>
                                 {item.method === 'qr_self_check_in' ? 'Self QR' : item.method.replace('_', ' ')}
                               </span>
                             </td>
-                            <td className="py-3 px-4 font-mono text-slate-400">
+                            <td className="py-3 px-4 font-mono text-slate-500 dark:text-slate-400">
                               {item.check_out_at || '—'}
                             </td>
                             <td className="py-3 px-4 text-right">
                               {isInside ? (
                                 <button
                                   onClick={() => handleCheckOut(item.id)}
-                                  className="px-2.5 py-1 bg-sky-500/20 hover:bg-sky-500 text-sky-400 hover:text-slate-950 font-bold rounded-lg text-[10px] cursor-pointer transition-colors inline-flex items-center gap-1"
+                                  className="px-2.5 py-1 bg-sky-500/20 hover:bg-sky-500 text-sky-600 dark:text-sky-400 hover:text-slate-950 font-bold rounded-lg text-[10px] cursor-pointer transition-colors inline-flex items-center gap-1"
                                 >
                                   <LogOut className="w-3 h-3" />
                                   Check Out
                                 </button>
                               ) : (
-                                <span className="text-[10px] text-slate-500 font-medium">Completed</span>
+                                <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">Completed</span>
                               )}
                             </td>
                           </tr>
@@ -796,16 +796,16 @@ export default function Attendance() {
       {activeTab === 'self_qr' && (
         <div className="space-y-6">
           {/* Branch Filter & Quick Creation Bar */}
-          <div className="bg-[#0f172a] border border-slate-800 p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
+          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
                 <QrCode className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="font-bold text-white text-sm sm:text-base">
+                <h3 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">
                   {t('attendance.branch_qrs', 'Branch Self Check-In QR Posters')}
                 </h3>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   {t('attendance.branch_qrs_subtitle', 'Generate high-resolution printable posters for gym entrance')}
                 </p>
               </div>
@@ -820,7 +820,7 @@ export default function Attendance() {
                     const val = e.target.value === 'all' ? 'all' : parseInt(e.target.value);
                     setSelectedBranchId(val);
                   }}
-                  className="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500 font-medium"
+                  className="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 font-medium"
                 >
                   <option value="all">All Gym Branches</option>
                   {user.branches.map((b) => (
@@ -842,15 +842,15 @@ export default function Attendance() {
 
           {/* Main QR Workbench */}
           {qrCodes.length === 0 ? (
-            <div className="bg-slate-900/60 border border-slate-800 rounded-3xl p-12 text-center shadow-xl space-y-4">
-              <div className="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mx-auto text-emerald-400">
+            <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-3xl p-12 text-center shadow-xl space-y-4">
+              <div className="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mx-auto text-emerald-600 dark:text-emerald-400">
                 <QrCode className="w-8 h-8" />
               </div>
               <div className="max-w-md mx-auto">
-                <h3 className="text-lg font-bold text-white">
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white">
                   No Self Check-in QR Codes Generated Yet
                 </h3>
-                <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
                   Generate a unique QR code for your gym branches. Print it on A4 paper and stick it at your front entrance so members can scan with their smartphone camera to mark attendance.
                 </p>
               </div>
@@ -865,10 +865,10 @@ export default function Attendance() {
           ) : (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               {/* Left Column: QR Code Visual & Actions (7 cols) */}
-              <div className="lg:col-span-7 bg-[#0f172a] border border-slate-800 rounded-2xl p-5 shadow-xl space-y-5">
+              <div className="lg:col-span-7 bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xl space-y-5">
                 {/* QR Selector Pills if multiple */}
                 {qrCodes.length > 1 && (
-                  <div className="flex gap-2 overflow-x-auto pb-2 border-b border-slate-800">
+                  <div className="flex gap-2 overflow-x-auto pb-2 border-b border-slate-200 dark:border-slate-800">
                     {qrCodes.map((q) => (
                       <button
                         key={q.id}
@@ -883,7 +883,7 @@ export default function Attendance() {
                         className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer flex items-center gap-1.5 ${
                           selectedQr?.id === q.id
                             ? 'bg-emerald-600 text-white font-bold'
-                            : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
+                            : 'bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800'
                         }`}
                       >
                         <MapPin className="w-3.5 h-3.5" />
@@ -899,33 +899,33 @@ export default function Attendance() {
                     <div className="flex items-start justify-between">
                       <div>
                         <div className="flex items-center gap-2">
-                          <h3 className="font-extrabold text-white text-base">
+                          <h3 className="font-extrabold text-slate-900 dark:text-white text-base">
                             {selectedQr.name}
                           </h3>
                           <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${
                             selectedQr.is_active
-                              ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-                              : 'bg-rose-500/20 text-rose-400 border border-rose-500/30'
+                              ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
+                              : 'bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/30'
                           }`}>
                             {selectedQr.is_active ? 'Active' : 'Deactivated'}
                           </span>
                         </div>
-                        <p className="text-xs text-slate-400 mt-1 flex items-center gap-1">
-                          <MapPin className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1">
+                          <MapPin className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                           <span>{selectedQr.branch?.name} • {selectedQr.branch?.city || 'Main Branch'}</span>
                         </p>
                       </div>
 
                       <div className="text-right">
-                        <span className="text-[10px] text-slate-500 font-mono block">Code</span>
-                        <span className="text-xs font-mono font-bold text-slate-300 bg-slate-900 px-2 py-0.5 rounded border border-slate-800">
+                        <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono block">Code</span>
+                        <span className="text-xs font-mono font-bold text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-800">
                           {selectedQr.code}
                         </span>
                       </div>
                     </div>
 
                     {/* QR Code Presentation Box */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center bg-slate-950/70 border border-slate-800/80 p-5 rounded-2xl">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800/80 p-5 rounded-2xl">
                       {/* Live Canvas / SVG Preview */}
                       <div className="flex flex-col items-center justify-center p-4 bg-white rounded-2xl shadow-xl w-fit mx-auto sm:mx-0">
                         <QRCodeCanvas
@@ -940,14 +940,14 @@ export default function Attendance() {
                       {/* Details & Direct URL */}
                       <div className="space-y-3">
                         <div>
-                          <label className="text-[10px] uppercase font-bold text-slate-400 block mb-1">
+                          <label className="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400 block mb-1">
                             Public Self Check-In URL
                           </label>
-                          <div className="flex items-center gap-1.5 bg-slate-900 border border-slate-800 p-2 rounded-xl text-xs font-mono text-emerald-400 overflow-hidden">
+                          <div className="flex items-center gap-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2 rounded-xl text-xs font-mono text-emerald-600 dark:text-emerald-400 overflow-hidden">
                             <span className="truncate flex-1">{publicUrl}</span>
                             <button
                               onClick={copyCheckInUrl}
-                              className="px-2 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded font-sans text-[11px] font-semibold cursor-pointer shrink-0 transition"
+                              className="px-2 py-1 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 rounded font-sans text-[11px] font-semibold cursor-pointer shrink-0 transition"
                             >
                               Copy
                             </button>
@@ -955,15 +955,15 @@ export default function Attendance() {
                         </div>
 
                         <div className="grid grid-cols-2 gap-2 text-xs">
-                          <div className="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800/60">
-                            <span className="text-[10px] text-slate-400 block">Total Scans</span>
-                            <span className="text-base font-black text-white">
+                          <div className="bg-white/95 dark:bg-slate-900/90 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800/60">
+                            <span className="text-[10px] text-slate-500 dark:text-slate-400 block">Total Scans</span>
+                            <span className="text-base font-black text-slate-900 dark:text-white">
                               {selectedQr.scan_count || 0}
                             </span>
                           </div>
-                          <div className="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800/60">
-                            <span className="text-[10px] text-slate-400 block">GPS Shield</span>
-                            <span className={`text-xs font-bold ${selectedQr.require_location ? 'text-emerald-400' : 'text-slate-400'}`}>
+                          <div className="bg-white/95 dark:bg-slate-900/90 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800/60">
+                            <span className="text-[10px] text-slate-500 dark:text-slate-400 block">GPS Shield</span>
+                            <span className={`text-xs font-bold ${selectedQr.require_location ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'}`}>
                               {selectedQr.require_location ? `Active (${selectedQr.radius_meters}m)` : 'Disabled'}
                             </span>
                           </div>
@@ -983,7 +983,7 @@ export default function Attendance() {
 
                       <button
                         onClick={handleDownloadPng}
-                        className="py-2.5 px-3 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 transition cursor-pointer border border-slate-700"
+                        className="py-2.5 px-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 transition cursor-pointer border border-slate-300 dark:border-slate-700"
                       >
                         <Download className="w-4 h-4" />
                         <span>Download PNG</span>
@@ -993,8 +993,8 @@ export default function Attendance() {
                         onClick={handleToggleQrStatus}
                         className={`py-2.5 px-3 font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 transition cursor-pointer border ${
                           selectedQr.is_active
-                            ? 'bg-rose-950/30 border-rose-500/30 text-rose-300 hover:bg-rose-900/40'
-                            : 'bg-emerald-950/30 border-emerald-500/30 text-emerald-300 hover:bg-emerald-900/40'
+                            ? 'bg-rose-50 dark:bg-rose-950/30 border-rose-500/30 text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-900/40'
+                            : 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-500/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/40'
                         }`}
                       >
                         <Power className="w-4 h-4" />
@@ -1003,7 +1003,7 @@ export default function Attendance() {
 
                       <button
                         onClick={handleRegenerateQr}
-                        className="py-2.5 px-3 bg-amber-950/30 hover:bg-amber-900/40 border border-amber-500/30 text-amber-300 font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 transition cursor-pointer"
+                        className="py-2.5 px-3 bg-amber-50 dark:bg-amber-950/30 hover:bg-amber-100 dark:hover:bg-amber-900/40 border border-amber-500/30 text-amber-700 dark:text-amber-300 font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 transition cursor-pointer"
                         title="Invalidates previous token if compromised"
                       >
                         <RotateCcw className="w-4 h-4" />
@@ -1015,28 +1015,28 @@ export default function Attendance() {
               </div>
 
               {/* Right Column: Security & Fraud Prevention (5 cols) */}
-              <div className="lg:col-span-5 bg-[#0f172a] border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+              <div className="lg:col-span-5 bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                   <div className="flex items-center gap-2">
-                    <ShieldCheck className="w-5 h-5 text-emerald-400" />
-                    <h3 className="font-bold text-white text-sm">
+                    <ShieldCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+                    <h3 className="font-bold text-slate-900 dark:text-white text-sm">
                       Entrance Geofence & Fraud Shield
                     </h3>
                   </div>
-                  <span className="text-[10px] text-slate-400">Optional</span>
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400">Optional</span>
                 </div>
 
-                <p className="text-xs text-slate-400 leading-relaxed">
+                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                   Prevent members from marking attendance remotely by sharing photos of the QR poster. Require physical presence within your gym entrance radius.
                 </p>
 
                 <form onSubmit={handleSaveGeofence} className="space-y-4">
-                  <label className="flex items-center justify-between p-3 rounded-xl bg-slate-950/70 border border-slate-800/80 cursor-pointer">
+                  <label className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800/80 cursor-pointer">
                     <div>
-                      <span className="text-xs font-bold text-white block">
+                      <span className="text-xs font-bold text-slate-900 dark:text-white block">
                         Require GPS Geofencing
                       </span>
-                      <span className="text-[10px] text-slate-400 block">
+                      <span className="text-[10px] text-slate-500 dark:text-slate-400 block">
                         Member mobile browser will verify entrance coordinates
                       </span>
                     </div>
@@ -1049,15 +1049,15 @@ export default function Attendance() {
                   </label>
 
                   {geoReqLocation && (
-                    <div className="space-y-3 p-3 bg-slate-950/50 rounded-xl border border-slate-800 animate-in fade-in duration-200">
+                    <div className="space-y-3 p-3 bg-slate-50 dark:bg-slate-950/50 rounded-xl border border-slate-200 dark:border-slate-800 animate-in fade-in duration-200">
                       <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-semibold text-slate-300">
+                        <span className="text-[11px] font-semibold text-slate-700 dark:text-slate-300">
                           Gym Entrance Coordinates
                         </span>
                         <button
                           type="button"
                           onClick={handleDetectCoordinates}
-                          className="text-[10px] text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1 cursor-pointer"
+                          className="text-[10px] text-emerald-600 dark:text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1 cursor-pointer"
                         >
                           <Navigation className="w-3 h-3" />
                           <span>Detect Location</span>
@@ -1066,31 +1066,31 @@ export default function Attendance() {
 
                       <div className="grid grid-cols-2 gap-2">
                         <div>
-                          <label className="text-[10px] text-slate-400 block mb-0.5">Latitude</label>
+                          <label className="text-[10px] text-slate-500 dark:text-slate-400 block mb-0.5">Latitude</label>
                           <input
                             type="text"
                             value={geoLat}
                             onChange={(e) => setGeoLat(e.target.value)}
                             placeholder="e.g. 18.5204"
-                            className="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono"
+                            className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-white font-mono"
                           />
                         </div>
                         <div>
-                          <label className="text-[10px] text-slate-400 block mb-0.5">Longitude</label>
+                          <label className="text-[10px] text-slate-500 dark:text-slate-400 block mb-0.5">Longitude</label>
                           <input
                             type="text"
                             value={geoLon}
                             onChange={(e) => setGeoLon(e.target.value)}
                             placeholder="e.g. 73.8567"
-                            className="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono"
+                            className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-white font-mono"
                           />
                         </div>
                       </div>
 
                       <div>
                         <div className="flex items-center justify-between text-[11px] mb-1">
-                          <span className="text-slate-400">Allowed Distance Radius</span>
-                          <span className="font-bold text-emerald-400">{geoRadius} meters</span>
+                          <span className="text-slate-500 dark:text-slate-400">Allowed Distance Radius</span>
+                          <span className="font-bold text-emerald-600 dark:text-emerald-400">{geoRadius} meters</span>
                         </div>
                         <input
                           type="range"
@@ -1101,7 +1101,7 @@ export default function Attendance() {
                           onChange={(e) => setGeoRadius(parseInt(e.target.value))}
                           className="w-full accent-emerald-500 cursor-pointer"
                         />
-                        <div className="flex justify-between text-[9px] text-slate-500 mt-0.5">
+                        <div className="flex justify-between text-[9px] text-slate-500 dark:text-slate-400 mt-0.5">
                           <span>30m (Strict entrance)</span>
                           <span>150m (Building floor)</span>
                           <span>500m (Campus)</span>
@@ -1113,27 +1113,27 @@ export default function Attendance() {
                   <button
                     type="submit"
                     disabled={updatingGeo}
-                    className="w-full py-2.5 px-4 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold rounded-xl text-xs transition cursor-pointer border border-slate-700 flex items-center justify-center gap-2"
+                    className="w-full py-2.5 px-4 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold rounded-xl text-xs transition cursor-pointer border border-slate-300 dark:border-slate-700 flex items-center justify-center gap-2"
                   >
-                    {updatingGeo ? <RotateCcw className="w-3.5 h-3.5 animate-spin" /> : <Shield className="w-3.5 h-3.5 text-emerald-400" />}
+                    {updatingGeo ? <RotateCcw className="w-3.5 h-3.5 animate-spin" /> : <Shield className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />}
                     <span>Save Security Policy</span>
                   </button>
                 </form>
               </div>
 
               {/* Bottom Row: Today's Self Check-in Activity Log (12 cols) */}
-              <div className="lg:col-span-12 bg-[#0f172a] border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
-                <div className="p-4 border-b border-slate-800 flex items-center justify-between">
+              <div className="lg:col-span-12 bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+                <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Smartphone className="w-4 h-4 text-emerald-400" />
-                    <h3 className="font-bold text-white text-sm">
+                    <Smartphone className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                    <h3 className="font-bold text-slate-900 dark:text-white text-sm">
                       Today's Self Check-In Activity Feed
                     </h3>
                   </div>
                   {selectedQr && (
                     <button
                       onClick={() => loadQrActivity(selectedQr.id)}
-                      className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition cursor-pointer"
+                      className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 transition cursor-pointer"
                       title="Refresh"
                     >
                       <RotateCcw className={`w-3.5 h-3.5 ${loadingQrActivity ? 'animate-spin' : ''}`} />
@@ -1142,17 +1142,17 @@ export default function Attendance() {
                 </div>
 
                 {loadingQrActivity ? (
-                  <div className="p-8 text-center text-slate-400 text-xs">
+                  <div className="p-8 text-center text-slate-500 dark:text-slate-400 text-xs">
                     Loading scan activity...
                   </div>
                 ) : qrActivityLogs.length === 0 ? (
-                  <div className="p-8 text-center text-slate-500 text-xs">
+                  <div className="p-8 text-center text-slate-500 dark:text-slate-400 text-xs">
                     No members have checked in via this QR code yet today.
                   </div>
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-slate-900/60 text-slate-400 uppercase tracking-wider text-[10px] border-b border-slate-800">
+                      <thead className="bg-slate-100/80 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[10px] border-b border-slate-200 dark:border-slate-800">
                         <tr>
                           <th className="py-2.5 px-4">Member Name</th>
                           <th className="py-2.5 px-4">Member Code</th>
@@ -1162,26 +1162,26 @@ export default function Attendance() {
                           <th className="py-2.5 px-4 text-right">Method</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-800/60 text-slate-200">
+                      <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60 text-slate-800 dark:text-slate-200">
                         {qrActivityLogs.map((log) => (
-                          <tr key={log.id} className="hover:bg-slate-800/30">
-                            <td className="py-2.5 px-4 font-semibold text-white">
+                          <tr key={log.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/30">
+                            <td className="py-2.5 px-4 font-semibold text-slate-900 dark:text-white">
                               {log.member?.first_name} {log.member?.last_name}
                             </td>
-                            <td className="py-2.5 px-4 font-mono text-slate-400">
+                            <td className="py-2.5 px-4 font-mono text-slate-500 dark:text-slate-400">
                               {log.member?.member_code}
                             </td>
-                            <td className="py-2.5 px-4 font-mono text-slate-300">
+                            <td className="py-2.5 px-4 font-mono text-slate-700 dark:text-slate-300">
                               {log.member?.phone}
                             </td>
-                            <td className="py-2.5 px-4 font-mono text-emerald-400">
+                            <td className="py-2.5 px-4 font-mono text-emerald-600 dark:text-emerald-400">
                               {log.check_in_at}
                             </td>
-                            <td className="py-2.5 px-4 font-mono text-slate-400">
+                            <td className="py-2.5 px-4 font-mono text-slate-500 dark:text-slate-400">
                               {log.check_out_at || 'Currently inside'}
                             </td>
                             <td className="py-2.5 px-4 text-right">
-                              <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-teal-500/20 text-teal-300 border border-teal-500/30">
+                              <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-teal-500/20 text-teal-700 dark:text-teal-300 border border-teal-500/30">
                                 Mobile Camera Scan
                               </span>
                             </td>
@@ -1201,29 +1201,29 @@ export default function Attendance() {
       {/* PRINTABLE A4 POSTER MODAL                                      */}
       {/* ============================================================== */}
       {posterModalOpen && selectedQr && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-md overflow-y-auto">
           {/* Print container with screen controls */}
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col my-auto max-h-[92vh]">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col my-auto max-h-[92vh]">
             {/* Modal Screen-only Toolbar */}
-            <div className="p-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/90 print:hidden">
+            <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-white/95 dark:bg-slate-950/90 print:hidden">
               <div className="flex items-center gap-3">
-                <Printer className="w-5 h-5 text-emerald-400" />
+                <Printer className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                 <div>
-                  <h3 className="font-bold text-white text-sm">
+                  <h3 className="font-bold text-slate-900 dark:text-white text-sm">
                     Printable A4 QR Attendance Poster
                   </h3>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
                     High contrast, print-ready design for entrance doors and front desks
                   </p>
                 </div>
               </div>
 
               {/* Poster Language Switcher */}
-              <div className="flex items-center gap-1 bg-slate-900 p-0.5 rounded-lg border border-slate-800 text-xs">
+              <div className="flex items-center gap-1 bg-white dark:bg-slate-900 p-0.5 rounded-lg border border-slate-200 dark:border-slate-800 text-xs">
                 <button
                   onClick={() => setPosterLanguage('all')}
                   className={`px-2 py-1 rounded font-medium transition cursor-pointer ${
-                    posterLanguage === 'all' ? 'bg-emerald-600 text-white font-bold' : 'text-slate-400 hover:text-white'
+                    posterLanguage === 'all' ? 'bg-emerald-600 text-white font-bold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   All (3-in-1)
@@ -1231,7 +1231,7 @@ export default function Attendance() {
                 <button
                   onClick={() => setPosterLanguage('en')}
                   className={`px-2 py-1 rounded font-medium transition cursor-pointer ${
-                    posterLanguage === 'en' ? 'bg-emerald-600 text-white font-bold' : 'text-slate-400 hover:text-white'
+                    posterLanguage === 'en' ? 'bg-emerald-600 text-white font-bold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   EN
@@ -1239,7 +1239,7 @@ export default function Attendance() {
                 <button
                   onClick={() => setPosterLanguage('mr')}
                   className={`px-2 py-1 rounded font-medium transition cursor-pointer ${
-                    posterLanguage === 'mr' ? 'bg-emerald-600 text-white font-bold' : 'text-slate-400 hover:text-white'
+                    posterLanguage === 'mr' ? 'bg-emerald-600 text-white font-bold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   मराठी
@@ -1247,7 +1247,7 @@ export default function Attendance() {
                 <button
                   onClick={() => setPosterLanguage('hi')}
                   className={`px-2 py-1 rounded font-medium transition cursor-pointer ${
-                    posterLanguage === 'hi' ? 'bg-emerald-600 text-white font-bold' : 'text-slate-400 hover:text-white'
+                    posterLanguage === 'hi' ? 'bg-emerald-600 text-white font-bold' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   हिंदी
@@ -1255,11 +1255,11 @@ export default function Attendance() {
               </div>
 
               {/* Format Toggle A4 / A5 */}
-              <div className="flex items-center gap-1 bg-slate-900 p-0.5 rounded-lg border border-slate-800 text-xs">
+              <div className="flex items-center gap-1 bg-white dark:bg-slate-900 p-0.5 rounded-lg border border-slate-200 dark:border-slate-800 text-xs">
                 <button
                   onClick={() => setPosterFormat('a4')}
                   className={`px-2.5 py-1 rounded font-bold transition cursor-pointer ${
-                    posterFormat === 'a4' ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-white'
+                    posterFormat === 'a4' ? 'bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-white' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   A4
@@ -1267,7 +1267,7 @@ export default function Attendance() {
                 <button
                   onClick={() => setPosterFormat('a5')}
                   className={`px-2.5 py-1 rounded font-bold transition cursor-pointer ${
-                    posterFormat === 'a5' ? 'bg-slate-700 text-white' : 'text-slate-400 hover:text-white'
+                    posterFormat === 'a5' ? 'bg-slate-200 dark:bg-slate-700 text-slate-900 dark:text-white' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   A5
@@ -1284,7 +1284,7 @@ export default function Attendance() {
                 </button>
                 <button
                   onClick={() => setPosterModalOpen(false)}
-                  className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition cursor-pointer"
+                  className="p-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 transition cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1292,7 +1292,7 @@ export default function Attendance() {
             </div>
 
             {/* The Print Area (Clean white background for sharp printer output) */}
-            <div className="p-6 md:p-10 overflow-y-auto bg-slate-950 flex justify-center print:p-0 print:bg-white print:overflow-visible">
+            <div className="p-6 md:p-10 overflow-y-auto bg-slate-50 dark:bg-slate-950 flex justify-center print:p-0 print:bg-white print:overflow-visible">
               <div
                 id="printable-poster"
                 className={`w-full ${
@@ -1410,11 +1410,11 @@ export default function Attendance() {
       {/* INSTANT VERIFICATION MODAL (FRONT DESK)                         */}
       {/* ============================================================== */}
       {verificationModal && verificationModal.open && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-150">
-          <div className="bg-[#0f172a] border border-slate-700 rounded-3xl max-w-sm w-full p-6 shadow-2xl relative space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-150">
+          <div className="bg-white dark:bg-[#0f172a] border border-slate-300 dark:border-slate-700 rounded-3xl max-w-sm w-full p-6 shadow-2xl relative space-y-4">
             <button
               onClick={() => setVerificationModal(null)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-white"
+              className="absolute top-4 right-4 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
             >
               <X className="w-5 h-5" />
             </button>
@@ -1422,47 +1422,47 @@ export default function Attendance() {
             {/* Status Header Icon */}
             <div className="text-center space-y-2">
               {verificationModal.is_expired ? (
-                <div className="w-14 h-14 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center mx-auto text-rose-400">
+                <div className="w-14 h-14 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center mx-auto text-rose-600 dark:text-rose-400">
                   <ShieldAlert className="w-8 h-8" />
                 </div>
               ) : verificationModal.is_frozen ? (
-                <div className="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center mx-auto text-amber-400">
+                <div className="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center mx-auto text-amber-600 dark:text-amber-400">
                   <AlertTriangle className="w-8 h-8" />
                 </div>
               ) : verificationModal.already_inside ? (
-                <div className="w-14 h-14 rounded-2xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center mx-auto text-sky-400">
+                <div className="w-14 h-14 rounded-2xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center mx-auto text-sky-600 dark:text-sky-400">
                   <UserCheck className="w-8 h-8" />
                 </div>
               ) : (
-                <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center mx-auto text-emerald-400">
+                <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center mx-auto text-emerald-600 dark:text-emerald-400">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
               )}
 
-              <h3 className="text-lg font-black text-white">
+              <h3 className="text-lg font-black text-slate-900 dark:text-white">
                 {verificationModal.member?.first_name} {verificationModal.member?.last_name}
               </h3>
-              <p className="text-xs text-slate-400 font-mono">
+              <p className="text-xs text-slate-500 dark:text-slate-400 font-mono">
                 {verificationModal.member?.member_code} • {verificationModal.member?.phone}
               </p>
             </div>
 
             {/* Badges / Details */}
-            <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-4 space-y-2.5 text-xs">
+            <div className="bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 space-y-2.5 text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-slate-400">Package:</span>
-                <span className="font-semibold text-white">{verificationModal.plan_name}</span>
+                <span className="text-slate-500 dark:text-slate-400">Package:</span>
+                <span className="font-semibold text-slate-900 dark:text-white">{verificationModal.plan_name}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-400">Days Remaining:</span>
+                <span className="text-slate-500 dark:text-slate-400">Days Remaining:</span>
                 <span className={`font-bold ${
-                  (verificationModal.remaining_days ?? 0) <= 5 ? 'text-amber-400' : 'text-emerald-400'
+                  (verificationModal.remaining_days ?? 0) <= 5 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'
                 }`}>
                   {verificationModal.remaining_days} days
                 </span>
               </div>
               {(verificationModal.outstanding_balance ?? 0) > 0 && (
-                <div className="flex items-center justify-between pt-2 border-t border-slate-800 text-rose-400 font-bold">
+                <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-800 text-rose-600 dark:text-rose-400 font-bold">
                   <span>Balance Due:</span>
                   <span>₹{verificationModal.outstanding_balance}</span>
                 </div>

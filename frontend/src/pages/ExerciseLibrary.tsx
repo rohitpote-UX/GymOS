@@ -221,7 +221,7 @@ export const ExerciseLibrary: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="w-full min-w-0 p-3 sm:p-6 md:p-8 max-w-7xl mx-auto space-y-5 sm:space-y-6">
       {/* Toast Alert */}
       {toastMessage && (
         <div
@@ -557,7 +557,7 @@ export const ExerciseLibrary: React.FC = () => {
                       Gym Video
                     </span>
                   ) : (
-                    <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-neutral-800 text-neutral-200 border border-neutral-700">
+                    <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-neutral-200 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700">
                       Platform Tutorial
                     </span>
                   )}

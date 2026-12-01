@@ -666,15 +666,15 @@ export default function Members() {
   };
 
   return (
-    <div className="p-4 md:p-8 max-w-7xl mx-auto space-y-6">
+    <div className="w-full min-w-0 p-3 sm:p-6 md:p-8 max-w-7xl mx-auto space-y-5 sm:space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-800">
-        <div>
-          <h2 className="text-xl md:text-2xl font-black text-white tracking-tight flex items-center gap-2">
-            <Users className="w-6 h-6 text-emerald-400" />
-            <span>{t('members.title', 'Gym Members Directory')}</span>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-2 border-b border-slate-200 dark:border-slate-800">
+        <div className="min-w-0">
+          <h2 className="text-lg sm:text-xl md:text-2xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+            <Users className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-600 dark:text-emerald-400 shrink-0" />
+            <span className="truncate">{t('members.title', 'Gym Members Directory')}</span>
           </h2>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             {t('members.subtitle', 'Profiles, assigned trainers, outstanding dues, subscription freezing/extension & ledger audit')}
           </p>
         </div>
@@ -684,7 +684,7 @@ export default function Members() {
             resetForm();
             setModalOpen(true);
           }}
-          className="px-4 py-2 rounded-xl bg-[#D92332] hover:bg-[#B91C2B] dark:bg-[#F02D3A] dark:hover:bg-[#FF4652] text-white text-xs font-bold flex items-center gap-1.5 transition-colors shadow-lg shadow-red-600/30 cursor-pointer self-start sm:self-auto"
+          className="px-4 py-2 rounded-xl bg-[#D92332] hover:bg-[#B91C2B] dark:bg-[#F02D3A] dark:hover:bg-[#FF4652] text-white text-xs font-bold flex items-center gap-1.5 transition-colors shadow-lg shadow-red-600/30 cursor-pointer self-start sm:self-auto shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>{t('members.add_member', 'Register Member')}</span>
@@ -692,22 +692,22 @@ export default function Members() {
       </div>
 
       {success && (
-        <div className="bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 px-4 py-3 rounded-xl text-xs flex items-center gap-2">
+        <div className="bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 px-4 py-3 rounded-xl text-xs flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{success}</span>
         </div>
       )}
 
       {/* Filter / Search Bar */}
-      <div className="bg-[#0f172a] border border-slate-800 p-3.5 rounded-2xl flex flex-col md:flex-row gap-3 items-center justify-between">
+      <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 p-3.5 rounded-2xl flex flex-col md:flex-row gap-3 items-center justify-between">
         <form onSubmit={handleSearchSubmit} className="relative w-full md:w-96">
-          <Search className="w-4 h-4 text-slate-500 absolute left-3 top-3" />
+          <Search className="w-4 h-4 text-slate-500 dark:text-slate-400 absolute left-3 top-3" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t('members.search_placeholder', 'Search by name, phone, or MEM-xxxx...')}
-            className="w-full bg-[#131b2e] border border-slate-700 text-xs rounded-xl pl-9 pr-3 py-2 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+            className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 text-xs rounded-xl pl-9 pr-3 py-2 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-500"
           />
         </form>
 
@@ -715,7 +715,7 @@ export default function Members() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="bg-[#131b2e] border border-slate-700 text-xs rounded-xl px-3 py-2 text-slate-300 focus:outline-none focus:border-emerald-500"
+            className="bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 text-xs rounded-xl px-3 py-2 text-slate-700 dark:text-slate-300 focus:outline-none focus:border-emerald-500"
           >
             <option value="">{t('common.all', 'All Statuses')}</option>
             <option value="active">{t('common.active', 'Active Members')}</option>
@@ -728,8 +728,8 @@ export default function Members() {
             onClick={() => setHasDueFilter(!hasDueFilter)}
             className={`px-3 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer flex items-center gap-1.5 ${
               hasDueFilter
-                ? 'bg-rose-500/20 text-rose-400 border-rose-500/50'
-                : 'bg-[#131b2e] text-slate-400 border-slate-700 hover:text-white'
+                ? 'bg-rose-500/20 text-rose-600 dark:text-rose-400 border-rose-500/50'
+                : 'bg-slate-50 dark:bg-[#131b2e] text-slate-500 dark:text-slate-400 border-slate-300 dark:border-slate-700 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             <Coins className="w-3.5 h-3.5" />
@@ -739,11 +739,11 @@ export default function Members() {
       </div>
 
       {/* Members Table (Desktop) / Cards (Mobile) */}
-      <div className="bg-[#0f172a] border border-slate-800 rounded-2xl overflow-hidden">
+      <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
         {members.length > 0 ? (
           <>
             {/* Mobile Cards View (< md) */}
-            <div className="md:hidden divide-y divide-slate-800/70">
+            <div className="md:hidden divide-y divide-slate-200 dark:divide-slate-800/70">
               {members.map((m) => {
                 const hasActivePlan = Boolean(m.active_membership);
                 const isFrozen = m.active_membership?.status === 'frozen';
@@ -753,12 +753,12 @@ export default function Members() {
                   <div
                     key={m.id}
                     onClick={() => openMemberDetail(m.id)}
-                    className="p-4 hover:bg-slate-800/40 transition-colors cursor-pointer space-y-3"
+                    className="p-4 hover:bg-slate-100 dark:hover:bg-slate-800/40 transition-colors cursor-pointer space-y-3"
                   >
                     {/* Top Row: Avatar, Name, Member Code, Status */}
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="w-10 h-10 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center font-bold text-xs text-emerald-400 overflow-hidden shrink-0">
+                        <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 flex items-center justify-center font-bold text-xs text-emerald-600 dark:text-emerald-400 overflow-hidden shrink-0">
                           {m.photo_data ? (
                             <img src={m.photo_data} alt="" className="w-full h-full object-cover" />
                           ) : (
@@ -766,20 +766,20 @@ export default function Members() {
                           )}
                         </div>
                         <div className="min-w-0">
-                          <h4 className="font-bold text-sm text-white truncate">
+                          <h4 className="font-bold text-sm text-slate-900 dark:text-white truncate">
                             {m.first_name} {m.last_name}
                           </h4>
-                          <span className="text-[10px] font-mono text-slate-400">{m.member_code}</span>
+                          <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">{m.member_code}</span>
                         </div>
                       </div>
 
                       <span
                         className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase shrink-0 ${
                           isFrozen
-                            ? 'bg-blue-500/15 text-blue-400 border border-blue-500/30'
+                            ? 'bg-blue-500/15 text-blue-600 dark:text-blue-400 border border-blue-500/30'
                             : m.status === 'active'
-                            ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
-                            : 'bg-rose-500/15 text-rose-400 border border-rose-500/30'
+                            ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
+                            : 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30'
                         }`}
                       >
                         {isFrozen ? 'FROZEN' : m.status}
@@ -787,27 +787,27 @@ export default function Members() {
                     </div>
 
                     {/* Middle Row: Plan details, Phone & Trainer */}
-                    <div className="grid grid-cols-2 gap-2 text-xs bg-slate-900/60 p-2.5 rounded-xl border border-slate-800/60">
+                    <div className="grid grid-cols-2 gap-2 text-xs bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none p-2.5 rounded-xl border border-slate-200 dark:border-slate-800/60">
                       <div>
-                        <span className="text-[10px] text-slate-400 uppercase font-semibold block">Plan</span>
-                        <span className="text-white font-medium truncate block">
+                        <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold block">Plan</span>
+                        <span className="text-slate-900 dark:text-white font-medium truncate block">
                           {hasActivePlan ? m.active_membership?.plan.name : '—'}
                         </span>
-                        <span className="text-[10px] text-slate-400 font-mono">
+                        <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">
                           Exp: {m.active_membership?.end_date ? formatDate(m.active_membership.end_date, i18n.language) : '—'}
                         </span>
                       </div>
                       <div>
-                        <span className="text-[10px] text-slate-400 uppercase font-semibold block">Contact / Trainer</span>
+                        <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold block">Contact / Trainer</span>
                         <a
                           href={`tel:${m.phone}`}
                           onClick={(e) => e.stopPropagation()}
-                          className="text-emerald-400 font-mono text-xs flex items-center gap-1 hover:underline truncate"
+                          className="text-emerald-600 dark:text-emerald-400 font-mono text-xs flex items-center gap-1 hover:underline truncate"
                         >
                           <Phone className="w-3 h-3 shrink-0" />
                           {m.phone}
                         </a>
-                        <span className="text-[10px] text-slate-400 truncate block">
+                        <span className="text-[10px] text-slate-500 dark:text-slate-400 truncate block">
                           {m.trainer?.name ? `Coach: ${m.trainer.name}` : 'No trainer'}
                         </span>
                       </div>
@@ -817,11 +817,11 @@ export default function Members() {
                     <div className="flex items-center justify-between pt-1" onClick={(e) => e.stopPropagation()}>
                       <div>
                         {due > 0 ? (
-                          <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-500/15 text-rose-400 border border-rose-500/30 font-mono inline-block">
+                          <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-500/30 font-mono inline-block">
                             {t('dashboard.outstanding_dues', 'Due')}: {formatCurrency(due, i18n.language)}
                           </span>
                         ) : (
-                          <span className="text-slate-500 text-xs font-medium">Fees Cleared</span>
+                          <span className="text-slate-500 dark:text-slate-400 text-xs font-medium">Fees Cleared</span>
                         )}
                       </div>
 
@@ -829,9 +829,9 @@ export default function Members() {
                         <button
                           onClick={() => sendWelcome(m)}
                           title="WhatsApp"
-                          className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-emerald-400 border border-slate-700 text-xs cursor-pointer min-h-[38px] min-w-[38px] flex items-center justify-center"
+                          className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-emerald-400 border border-slate-300 dark:border-slate-700 text-xs cursor-pointer min-h-[38px] min-w-[38px] flex items-center justify-center"
                         >
-                          <MessageCircle className="w-4 h-4 text-emerald-400" />
+                          <MessageCircle className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                         </button>
                         <button
                           onClick={() => openMemberDetail(m.id)}
@@ -849,7 +849,7 @@ export default function Members() {
             {/* Desktop Table View (>= md) */}
             <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-900/60 text-slate-400 uppercase tracking-wider text-[10px] border-b border-slate-800">
+                <thead className="bg-slate-100/80 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[10px] border-b border-slate-200 dark:border-slate-800">
                   <tr>
                     <th className="py-3.5 px-4">{t('members.full_name', 'Member')}</th>
                     <th className="py-3.5 px-4">{t('auth.phone', 'Contact')}</th>
@@ -861,7 +861,7 @@ export default function Members() {
                     <th className="py-3.5 px-4 text-right">{t('common.actions', 'Actions')}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/60 text-slate-200">
+                <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60 text-slate-800 dark:text-slate-200">
                   {members.map((m) => {
                     const hasActivePlan = Boolean(m.active_membership);
                     const isFrozen = m.active_membership?.status === 'frozen';
@@ -870,12 +870,12 @@ export default function Members() {
                     return (
                       <tr
                         key={m.id}
-                        className="hover:bg-slate-800/30 transition-colors cursor-pointer"
+                        className="hover:bg-slate-100/80 dark:hover:bg-slate-800/30 transition-colors cursor-pointer"
                         onClick={() => openMemberDetail(m.id)}
                       >
                         <td className="py-3.5 px-4">
                           <div className="flex items-center gap-2.5">
-                            <div className="w-9 h-9 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center font-bold text-xs text-emerald-400 overflow-hidden shrink-0">
+                            <div className="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 flex items-center justify-center font-bold text-xs text-emerald-600 dark:text-emerald-400 overflow-hidden shrink-0">
                               {m.photo_data ? (
                                 <img src={m.photo_data} alt="" className="w-full h-full object-cover" />
                               ) : (
@@ -883,53 +883,53 @@ export default function Members() {
                               )}
                             </div>
                             <div>
-                              <span className="font-semibold text-white block hover:text-emerald-400 transition-colors">
+                              <span className="font-semibold text-slate-900 dark:text-white block hover:text-emerald-400 transition-colors">
                                 {m.first_name} {m.last_name}
                               </span>
-                              <span className="text-[10px] font-mono text-slate-400">{m.member_code}</span>
+                              <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400">{m.member_code}</span>
                             </div>
                           </div>
                         </td>
-                        <td className="py-3.5 px-4 text-slate-300 font-mono">{m.phone}</td>
-                        <td className="py-3.5 px-4 text-slate-300">
+                        <td className="py-3.5 px-4 text-slate-700 dark:text-slate-300 font-mono">{m.phone}</td>
+                        <td className="py-3.5 px-4 text-slate-700 dark:text-slate-300">
                           {m.trainer?.name ? (
-                            <span className="text-emerald-400 font-medium flex items-center gap-1">
+                            <span className="text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-1">
                               <Dumbbell className="w-3 h-3" />
                               {m.trainer.name}
                             </span>
                           ) : (
-                            <span className="text-slate-500 italic">—</span>
+                            <span className="text-slate-500 dark:text-slate-400 italic">—</span>
                           )}
                         </td>
                         <td className="py-3.5 px-4">
                           {hasActivePlan ? (
-                            <span className="font-medium text-emerald-400">
+                            <span className="font-medium text-emerald-600 dark:text-emerald-400">
                               {m.active_membership?.plan.name}
                             </span>
                           ) : (
-                            <span className="text-slate-500 italic">—</span>
+                            <span className="text-slate-500 dark:text-slate-400 italic">—</span>
                           )}
                         </td>
-                        <td className="py-3.5 px-4 text-slate-300 font-mono">
+                        <td className="py-3.5 px-4 text-slate-700 dark:text-slate-300 font-mono">
                           {m.active_membership?.end_date ? formatDate(m.active_membership.end_date, i18n.language) : '—'}
                         </td>
                         <td className="py-3.5 px-4">
                           {due > 0 ? (
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/10 text-rose-400 border border-rose-500/30 font-mono">
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/30 font-mono">
                               {t('dashboard.outstanding_dues', 'Due')}: {formatCurrency(due, i18n.language)}
                             </span>
                           ) : (
-                            <span className="text-slate-500 text-[10px] font-medium">Cleared</span>
+                            <span className="text-slate-500 dark:text-slate-400 text-[10px] font-medium">Cleared</span>
                           )}
                         </td>
                         <td className="py-3.5 px-4">
                           <span
                             className={`px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase ${
                               isFrozen
-                                ? 'bg-blue-500/15 text-blue-400'
+                                ? 'bg-blue-500/15 text-blue-600 dark:text-blue-400'
                                 : m.status === 'active'
-                                ? 'bg-emerald-500/15 text-emerald-400'
-                                : 'bg-rose-500/15 text-rose-400'
+                                ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                                : 'bg-rose-500/15 text-rose-600 dark:text-rose-400'
                             }`}
                           >
                             {isFrozen ? 'FROZEN' : m.status}
@@ -940,13 +940,13 @@ export default function Members() {
                             <button
                               onClick={() => sendWelcome(m)}
                               title="Send WhatsApp Welcome"
-                              className="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-emerald-400 border border-slate-700 text-xs inline-flex items-center gap-1 cursor-pointer"
+                              className="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-emerald-400 border border-slate-300 dark:border-slate-700 text-xs inline-flex items-center gap-1 cursor-pointer"
                             >
-                              <MessageCircle className="w-3.5 h-3.5 text-emerald-400" />
+                              <MessageCircle className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                             </button>
                             <button
                               onClick={() => openMemberDetail(m.id)}
-                              className="px-2.5 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 text-xs font-semibold cursor-pointer"
+                              className="px-2.5 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-semibold cursor-pointer"
                             >
                               View
                             </button>
@@ -961,14 +961,14 @@ export default function Members() {
           </>
         ) : (
           <div className="py-16 text-center flex flex-col items-center justify-center space-y-3">
-            <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center">
+            <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
               <Users className="w-7 h-7" />
             </div>
             <div className="max-w-md">
-              <h3 className="text-sm font-bold text-white">
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                 {t('members.empty_title', 'No members added yet')}
               </h3>
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                 {t('members.empty_desc', 'Start by registering your first gym member with their mobile number and plan.')}
               </p>
             </div>
@@ -988,12 +988,12 @@ export default function Members() {
 
       {/* Member Detail Drawer / Modal */}
       {selectedMember && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex justify-end">
-          <div className="bg-[#0f172a] border-l border-slate-800 w-full max-w-2xl h-full flex flex-col shadow-2xl animate-in slide-in-from-right duration-200">
+        <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex justify-end">
+          <div className="bg-white dark:bg-[#0f172a] border-l border-slate-200 dark:border-slate-800 w-full max-w-2xl h-full flex flex-col shadow-2xl animate-in slide-in-from-right duration-200">
             {/* Drawer Header */}
-            <div className="p-5 border-b border-slate-800 flex items-center justify-between bg-slate-900/60">
+            <div className="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center font-bold text-white text-base overflow-hidden">
+                <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center font-bold text-slate-900 dark:text-white text-base overflow-hidden">
                   {selectedMember.photo_data ? (
                     <img src={selectedMember.photo_data} alt="" className="w-full h-full object-cover" />
                   ) : (
@@ -1001,11 +1001,11 @@ export default function Members() {
                   )}
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-white">
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white">
                     {selectedMember.first_name} {selectedMember.last_name}
                   </h3>
-                  <div className="flex items-center gap-2 text-xs text-slate-400">
-                    <span className="font-mono text-emerald-400">{selectedMember.member_code}</span>
+                  <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                    <span className="font-mono text-emerald-600 dark:text-emerald-400">{selectedMember.member_code}</span>
                     <span>•</span>
                     <span>{selectedMember.phone}</span>
                   </div>
@@ -1022,7 +1022,7 @@ export default function Members() {
                 </button>
                 <button
                   onClick={() => setSelectedMember(null)}
-                  className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 cursor-pointer"
+                  className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1030,23 +1030,23 @@ export default function Members() {
             </div>
 
             {/* Financial Overview Banner */}
-            <div className="grid grid-cols-3 gap-3 p-4 bg-[#131b2e] border-b border-slate-800 text-xs">
+            <div className="grid grid-cols-3 gap-3 p-4 bg-slate-50 dark:bg-[#131b2e] border-b border-slate-200 dark:border-slate-800 text-xs">
               <div>
-                <span className="text-[10px] text-slate-400 uppercase font-semibold block">Total Billed</span>
-                <span className="font-mono font-bold text-white text-sm">
+                <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold block">Total Billed</span>
+                <span className="font-mono font-bold text-slate-900 dark:text-white text-sm">
                   ₹{Number(selectedMember.total_fees_billed || 0).toLocaleString('en-IN')}
                 </span>
               </div>
               <div>
-                <span className="text-[10px] text-slate-400 uppercase font-semibold block">Total Paid</span>
-                <span className="font-mono font-bold text-emerald-400 text-sm">
+                <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold block">Total Paid</span>
+                <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400 text-sm">
                   ₹{Number(selectedMember.total_fees_paid || 0).toLocaleString('en-IN')}
                 </span>
               </div>
               <div className="flex items-center justify-between col-span-1">
                 <div>
-                  <span className="text-[10px] text-slate-400 uppercase font-semibold block">Outstanding Due</span>
-                  <span className={`font-mono font-bold text-sm ${Number(selectedMember.outstanding_balance) > 0 ? 'text-rose-400' : 'text-slate-400'}`}>
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold block">Outstanding Due</span>
+                  <span className={`font-mono font-bold text-sm ${Number(selectedMember.outstanding_balance) > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-500 dark:text-slate-400'}`}>
                     ₹{Number(selectedMember.outstanding_balance || 0).toLocaleString('en-IN')}
                   </span>
                 </div>
@@ -1065,11 +1065,11 @@ export default function Members() {
             </div>
 
             {/* Drawer Tabs */}
-            <div className="flex border-b border-slate-800 px-5 gap-5 text-xs font-semibold bg-slate-900/30 overflow-x-auto no-scrollbar">
+            <div className="flex border-b border-slate-200 dark:border-slate-800 px-5 gap-5 text-xs font-semibold bg-slate-50 dark:bg-slate-900/30 overflow-x-auto no-scrollbar">
               <button
                 onClick={() => setDrawerTab('profile')}
                 className={`py-3 border-b-2 transition-colors cursor-pointer shrink-0 ${
-                  drawerTab === 'profile' ? 'border-emerald-500 text-emerald-400' : 'border-transparent text-slate-400 hover:text-white'
+                  drawerTab === 'profile' ? 'border-emerald-500 text-emerald-600 dark:text-emerald-400' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 {t('members.tab_profile', 'Profile & Trainer')}
@@ -1077,7 +1077,7 @@ export default function Members() {
               <button
                 onClick={() => setDrawerTab('memberships')}
                 className={`py-3 border-b-2 transition-colors cursor-pointer shrink-0 ${
-                  drawerTab === 'memberships' ? 'border-emerald-500 text-emerald-400' : 'border-transparent text-slate-400 hover:text-white'
+                  drawerTab === 'memberships' ? 'border-emerald-500 text-emerald-600 dark:text-emerald-400' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 {t('members.tab_memberships', 'Memberships Lifecycle')}
@@ -1085,7 +1085,7 @@ export default function Members() {
               <button
                 onClick={() => setDrawerTab('ledger')}
                 className={`py-3 border-b-2 transition-colors cursor-pointer shrink-0 ${
-                  drawerTab === 'ledger' ? 'border-emerald-500 text-emerald-400' : 'border-transparent text-slate-400 hover:text-white'
+                  drawerTab === 'ledger' ? 'border-emerald-500 text-emerald-600 dark:text-emerald-400' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 {t('members.tab_ledger', 'Financial Ledger')}
@@ -1093,7 +1093,7 @@ export default function Members() {
               <button
                 onClick={() => setDrawerTab('attendance')}
                 className={`py-3 border-b-2 transition-colors cursor-pointer shrink-0 ${
-                  drawerTab === 'attendance' ? 'border-emerald-500 text-emerald-400' : 'border-transparent text-slate-400 hover:text-white'
+                  drawerTab === 'attendance' ? 'border-emerald-500 text-emerald-600 dark:text-emerald-400' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 {t('members.tab_attendance', 'Attendance Log')}
@@ -1101,7 +1101,7 @@ export default function Members() {
               <button
                 onClick={() => setDrawerTab('store')}
                 className={`py-3 border-b-2 transition-colors cursor-pointer shrink-0 ${
-                  drawerTab === 'store' ? 'border-emerald-500 text-emerald-400' : 'border-transparent text-slate-400 hover:text-white'
+                  drawerTab === 'store' ? 'border-emerald-500 text-emerald-600 dark:text-emerald-400' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 {t('members.tab_store', 'Store Purchases')}
@@ -1109,7 +1109,7 @@ export default function Members() {
               <button
                 onClick={() => setDrawerTab('qr')}
                 className={`py-3 border-b-2 transition-colors cursor-pointer shrink-0 flex items-center gap-1 ${
-                  drawerTab === 'qr' ? 'border-emerald-500 text-emerald-400' : 'border-transparent text-slate-400 hover:text-white'
+                  drawerTab === 'qr' ? 'border-emerald-500 text-emerald-600 dark:text-emerald-400' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 <QrCode className="w-3.5 h-3.5" />
@@ -1121,42 +1121,42 @@ export default function Members() {
             <div className="flex-1 overflow-y-auto p-5 space-y-4">
               {drawerTab === 'profile' && (
                 <div className="space-y-4 text-xs">
-                  <div className="bg-[#131b2e] border border-slate-800 rounded-xl p-4 space-y-3">
-                    <h4 className="font-bold text-white uppercase text-[10px] tracking-wider">Contact & Personal Details</h4>
+                  <div className="bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
+                    <h4 className="font-bold text-slate-900 dark:text-white uppercase text-[10px] tracking-wider">Contact & Personal Details</h4>
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <span className="text-slate-400 block">Email</span>
-                        <span className="text-white font-medium">{selectedMember.email || 'None'}</span>
+                        <span className="text-slate-500 dark:text-slate-400 block">Email</span>
+                        <span className="text-slate-900 dark:text-white font-medium">{selectedMember.email || 'None'}</span>
                       </div>
                       <div>
-                        <span className="text-slate-400 block">Phone</span>
-                        <span className="text-white font-mono">{selectedMember.phone}</span>
+                        <span className="text-slate-500 dark:text-slate-400 block">Phone</span>
+                        <span className="text-slate-900 dark:text-white font-mono">{selectedMember.phone}</span>
                       </div>
                       <div>
-                        <span className="text-slate-400 block">Gender</span>
-                        <span className="text-white capitalize">{selectedMember.gender || '—'}</span>
+                        <span className="text-slate-500 dark:text-slate-400 block">Gender</span>
+                        <span className="text-slate-900 dark:text-white capitalize">{selectedMember.gender || '—'}</span>
                       </div>
                       <div>
-                        <span className="text-slate-400 block">Joined Date</span>
-                        <span className="text-white font-mono">{selectedMember.joined_date || '—'}</span>
+                        <span className="text-slate-500 dark:text-slate-400 block">Joined Date</span>
+                        <span className="text-slate-900 dark:text-white font-mono">{selectedMember.joined_date || '—'}</span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="bg-[#131b2e] border border-slate-800 rounded-xl p-4 space-y-2">
-                    <h4 className="font-bold text-white uppercase text-[10px] tracking-wider">Assigned Personal Trainer</h4>
+                  <div className="bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
+                    <h4 className="font-bold text-slate-900 dark:text-white uppercase text-[10px] tracking-wider">Assigned Personal Trainer</h4>
                     {selectedMember.trainer ? (
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold">
+                        <div className="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
                           <Dumbbell className="w-5 h-5" />
                         </div>
                         <div>
-                          <div className="font-bold text-white">{selectedMember.trainer.name}</div>
-                          <div className="text-[11px] text-emerald-400">{selectedMember.trainer.specialization || 'Fitness Coach'}</div>
+                          <div className="font-bold text-slate-900 dark:text-white">{selectedMember.trainer.name}</div>
+                          <div className="text-[11px] text-emerald-600 dark:text-emerald-400">{selectedMember.trainer.specialization || 'Fitness Coach'}</div>
                         </div>
                       </div>
                     ) : (
-                      <p className="text-slate-500 italic">No trainer assigned.</p>
+                      <p className="text-slate-500 dark:text-slate-400 italic">No trainer assigned.</p>
                     )}
                   </div>
                 </div>
@@ -1168,31 +1168,31 @@ export default function Members() {
                     const isActive = sub.status === 'active';
                     const isFrozen = sub.status === 'frozen';
                     return (
-                      <div key={sub.id} className="bg-[#131b2e] border border-slate-800 rounded-xl p-4 space-y-3 text-xs">
+                      <div key={sub.id} className="bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3 text-xs">
                         <div className="flex justify-between items-start">
                           <div>
-                            <h4 className="font-bold text-white text-sm">{sub.plan?.name || 'Membership'}</h4>
-                            <p className="text-slate-400 font-mono mt-0.5">
+                            <h4 className="font-bold text-slate-900 dark:text-white text-sm">{sub.plan?.name || 'Membership'}</h4>
+                            <p className="text-slate-500 dark:text-slate-400 font-mono mt-0.5">
                               {sub.start_date} to {sub.end_date}
                             </p>
                           </div>
                           <span
                             className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
                               isFrozen
-                                ? 'bg-blue-500/10 text-blue-400 border-blue-500/30'
+                                ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/30'
                                 : isActive
-                                ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
-                                : 'bg-slate-800 text-slate-400 border-slate-700'
+                                ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
+                                : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-300 dark:border-slate-700'
                             }`}
                           >
                             {sub.status.toUpperCase()}
                           </span>
                         </div>
 
-                        <div className="grid grid-cols-3 gap-2 py-2 border-y border-slate-800/80 font-mono text-[11px]">
-                          <div>Price: <strong className="text-white">₹{sub.final_price}</strong></div>
-                          <div>Paid: <strong className="text-emerald-400">₹{sub.price_paid}</strong></div>
-                          <div>Due: <strong className={sub.balance_due > 0 ? 'text-rose-400' : 'text-slate-400'}>₹{sub.balance_due}</strong></div>
+                        <div className="grid grid-cols-3 gap-2 py-2 border-y border-slate-200 dark:border-slate-800/80 font-mono text-[11px]">
+                          <div>Price: <strong className="text-slate-900 dark:text-white">₹{sub.final_price}</strong></div>
+                          <div>Paid: <strong className="text-emerald-600 dark:text-emerald-400">₹{sub.price_paid}</strong></div>
+                          <div>Due: <strong className={sub.balance_due > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-500 dark:text-slate-400'}>₹{sub.balance_due}</strong></div>
                         </div>
 
                         {/* Lifecycle Actions */}
@@ -1201,7 +1201,7 @@ export default function Members() {
                             {isActive && (
                               <button
                                 onClick={() => setFreezeModalOpen(true)}
-                                className="px-3 py-1.5 bg-blue-500/15 hover:bg-blue-500/25 text-blue-400 font-semibold rounded-lg flex items-center gap-1 cursor-pointer transition-colors"
+                                className="px-3 py-1.5 bg-blue-500/15 hover:bg-blue-500/25 text-blue-600 dark:text-blue-400 font-semibold rounded-lg flex items-center gap-1 cursor-pointer transition-colors"
                               >
                                 <PauseCircle className="w-3.5 h-3.5" />
                                 Freeze
@@ -1210,7 +1210,7 @@ export default function Members() {
                             {isFrozen && (
                               <button
                                 onClick={() => handleUnfreezeMembership(sub.id)}
-                                className="px-3 py-1.5 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 font-semibold rounded-lg flex items-center gap-1 cursor-pointer transition-colors"
+                                className="px-3 py-1.5 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-600 dark:text-emerald-400 font-semibold rounded-lg flex items-center gap-1 cursor-pointer transition-colors"
                               >
                                 <PlayCircle className="w-3.5 h-3.5" />
                                 Unfreeze & Resume
@@ -1218,14 +1218,14 @@ export default function Members() {
                             )}
                             <button
                               onClick={() => setExtendModalOpen(true)}
-                              className="px-3 py-1.5 bg-amber-500/15 hover:bg-amber-500/25 text-amber-400 font-semibold rounded-lg flex items-center gap-1 cursor-pointer transition-colors"
+                              className="px-3 py-1.5 bg-amber-500/15 hover:bg-amber-500/25 text-amber-600 dark:text-amber-400 font-semibold rounded-lg flex items-center gap-1 cursor-pointer transition-colors"
                             >
                               <Clock className="w-3.5 h-3.5" />
                               Extend Days
                             </button>
                             <button
                               onClick={() => setCancelModalOpen(true)}
-                              className="px-3 py-1.5 bg-rose-500/15 hover:bg-rose-500/25 text-rose-400 font-semibold rounded-lg flex items-center gap-1 cursor-pointer transition-colors ml-auto"
+                              className="px-3 py-1.5 bg-rose-500/15 hover:bg-rose-500/25 text-rose-600 dark:text-rose-400 font-semibold rounded-lg flex items-center gap-1 cursor-pointer transition-colors ml-auto"
                             >
                               <XCircle className="w-3.5 h-3.5" />
                               Cancel & Refund
@@ -1240,12 +1240,12 @@ export default function Members() {
 
               {drawerTab === 'ledger' && (
                 <div className="space-y-3">
-                  <h4 className="font-bold text-white text-xs uppercase tracking-wider">
+                  <h4 className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wider">
                     Member Financial Ledger & Transaction Audit
                   </h4>
-                  <div className="bg-[#131b2e] border border-slate-800 rounded-xl overflow-hidden">
-                    <table className="w-full text-left text-xs">
-                      <thead className="bg-slate-900/60 text-slate-400 uppercase text-[10px] border-b border-slate-800">
+                  <div className="bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-800 rounded-xl overflow-x-auto">
+                    <table className="w-full min-w-[420px] text-left text-xs">
+                      <thead className="bg-slate-100/80 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 uppercase text-[10px] border-b border-slate-200 dark:border-slate-800">
                         <tr>
                           <th className="py-2.5 px-3">{t('members.col_date', 'Date')}</th>
                           <th className="py-2.5 px-3">{t('members.col_description', 'Description')}</th>
@@ -1254,18 +1254,18 @@ export default function Members() {
                           <th className="py-2.5 px-3 text-right">{t('members.col_balance', 'Balance')}</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-800/60 font-mono">
+                      <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60 font-mono">
                         {selectedMember.ledger?.map((tx) => (
-                          <tr key={tx.id} className="hover:bg-slate-800/30">
-                            <td className="py-2 px-3 text-slate-400">{tx.transaction_date}</td>
-                            <td className="py-2 px-3 text-white font-sans">{tx.description}</td>
-                            <td className="py-2 px-3 text-rose-400">
+                          <tr key={tx.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/30">
+                            <td className="py-2 px-3 text-slate-500 dark:text-slate-400">{tx.transaction_date}</td>
+                            <td className="py-2 px-3 text-slate-900 dark:text-white font-sans">{tx.description}</td>
+                            <td className="py-2 px-3 text-rose-600 dark:text-rose-400">
                               {tx.debit > 0 ? `₹${tx.debit}` : '—'}
                             </td>
-                            <td className="py-2 px-3 text-emerald-400">
+                            <td className="py-2 px-3 text-emerald-600 dark:text-emerald-400">
                               {tx.credit > 0 ? `₹${tx.credit}` : '—'}
                             </td>
-                            <td className="py-2 px-3 text-right font-bold text-white">
+                            <td className="py-2 px-3 text-right font-bold text-slate-900 dark:text-white">
                               ₹{tx.running_balance}
                             </td>
                           </tr>
@@ -1278,24 +1278,24 @@ export default function Members() {
 
               {drawerTab === 'attendance' && (
                 <div className="space-y-3">
-                  <h4 className="font-bold text-white text-xs uppercase tracking-wider">
+                  <h4 className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wider">
                     Recent Check-in Records
                   </h4>
-                  <div className="bg-[#131b2e] border border-slate-800 rounded-xl overflow-hidden">
-                    <table className="w-full text-left text-xs">
-                      <thead className="bg-slate-900/60 text-slate-400 uppercase text-[10px] border-b border-slate-800">
+                  <div className="bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-800 rounded-xl overflow-x-auto">
+                    <table className="w-full min-w-[420px] text-left text-xs">
+                      <thead className="bg-slate-100/80 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 uppercase text-[10px] border-b border-slate-200 dark:border-slate-800">
                         <tr>
                           <th className="py-2.5 px-3">{t('members.col_check_in', 'Check-in Time')}</th>
                           <th className="py-2.5 px-3">{t('members.col_method', 'Method')}</th>
                           <th className="py-2.5 px-3 text-right">{t('members.col_check_out', 'Check-out Time')}</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-800/60 font-mono">
+                      <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60 font-mono">
                         {selectedMember.attendance?.map((att) => (
-                          <tr key={att.id} className="hover:bg-slate-800/30">
-                            <td className="py-2 px-3 text-emerald-400">{att.check_in_at}</td>
-                            <td className="py-2 px-3 capitalize font-sans text-slate-300">{att.method.replace('_', ' ')}</td>
-                            <td className="py-2 px-3 text-right text-slate-400">{att.check_out_at || 'Inside'}</td>
+                          <tr key={att.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/30">
+                            <td className="py-2 px-3 text-emerald-600 dark:text-emerald-400">{att.check_in_at}</td>
+                            <td className="py-2 px-3 capitalize font-sans text-slate-700 dark:text-slate-300">{att.method.replace('_', ' ')}</td>
+                            <td className="py-2 px-3 text-right text-slate-500 dark:text-slate-400">{att.check_out_at || 'Inside'}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -1307,39 +1307,39 @@ export default function Members() {
               {drawerTab === 'store' && (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <h4 className="font-bold text-white text-xs uppercase tracking-wider">
+                    <h4 className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wider">
                       Supplement & Store POS Orders
                     </h4>
-                    <span className="text-xs text-emerald-400 font-bold">
+                    <span className="text-xs text-emerald-600 dark:text-emerald-400 font-bold">
                       {selectedMember.pos_orders?.length || 0} Orders
                     </span>
                   </div>
 
                   <div className="space-y-2">
                     {(!selectedMember.pos_orders || selectedMember.pos_orders.length === 0) ? (
-                      <div className="text-center py-8 text-slate-500 text-xs bg-[#131b2e] border border-slate-800 rounded-xl">
+                      <div className="text-center py-8 text-slate-500 dark:text-slate-400 text-xs bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-800 rounded-xl">
                         No supplement or gear purchases recorded for this member.
                       </div>
                     ) : (
                       selectedMember.pos_orders.map((ord) => (
-                        <div key={ord.id} className="p-3 bg-[#131b2e] border border-slate-800 rounded-xl space-y-2 text-xs">
+                        <div key={ord.id} className="p-3 bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-800 rounded-xl space-y-2 text-xs">
                           <div className="flex items-center justify-between">
-                            <span className="font-mono font-bold text-emerald-400">{ord.order_number}</span>
-                            <span className="text-slate-500 text-[10px]">{ord.order_date}</span>
+                            <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">{ord.order_number}</span>
+                            <span className="text-slate-500 dark:text-slate-400 text-[10px]">{ord.order_date}</span>
                           </div>
 
                           <div className="space-y-1">
                             {ord.items?.map((item) => (
-                              <div key={item.id} className="flex justify-between text-slate-300 text-[11px]">
+                              <div key={item.id} className="flex justify-between text-slate-700 dark:text-slate-300 text-[11px]">
                                 <span>{item.quantity}x {item.product?.name}</span>
-                                <span className="font-medium text-white">₹{item.total_amount}</span>
+                                <span className="font-medium text-slate-900 dark:text-white">₹{item.total_amount}</span>
                               </div>
                             ))}
                           </div>
 
-                          <div className="pt-2 border-t border-slate-800 flex items-center justify-between text-[11px]">
-                            <span className="text-slate-400">Total: <strong className="text-white">₹{ord.total_amount}</strong> ({ord.payment_method.toUpperCase()})</span>
-                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${parseFloat(ord.balance_due as any) > 0 ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300'}`}>
+                          <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px]">
+                            <span className="text-slate-500 dark:text-slate-400">Total: <strong className="text-slate-900 dark:text-white">₹{ord.total_amount}</strong> ({ord.payment_method.toUpperCase()})</span>
+                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${parseFloat(ord.balance_due as any) > 0 ? 'bg-amber-500/20 text-amber-700 dark:text-amber-300' : 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'}`}>
                               {parseFloat(ord.balance_due as any) > 0 ? `Due: ₹${ord.balance_due}` : 'Paid'}
                             </span>
                           </div>
@@ -1351,19 +1351,19 @@ export default function Members() {
               )}
 
               {drawerTab === 'qr' && (
-                <div className="flex flex-col items-center justify-center p-8 bg-[#131b2e] border border-slate-800 rounded-2xl space-y-4 text-center">
+                <div className="flex flex-col items-center justify-center p-8 bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-800 rounded-2xl space-y-4 text-center">
                   <div className="w-48 h-48 bg-white p-4 rounded-2xl shadow-xl flex items-center justify-center">
-                    <div className="border-4 border-slate-950 p-3 rounded-lg text-slate-950 font-mono text-center">
+                    <div className="border-4 border-slate-200 dark:border-slate-950 p-3 rounded-lg text-slate-950 font-mono text-center">
                       <QrCode className="w-28 h-28 mx-auto" />
                       <div className="text-[10px] font-bold mt-1 tracking-widest">{selectedMember.member_code}</div>
                     </div>
                   </div>
                   <div>
-                    <h4 className="font-bold text-white text-base">
+                    <h4 className="font-bold text-slate-900 dark:text-white text-base">
                       {selectedMember.first_name} {selectedMember.last_name}
                     </h4>
-                    <p className="text-xs text-emerald-400 font-mono">{selectedMember.member_code}</p>
-                    <p className="text-[11px] text-slate-400 mt-1">
+                    <p className="text-xs text-emerald-600 dark:text-emerald-400 font-mono">{selectedMember.member_code}</p>
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
                       Scan this digital pass at the front desk for instant automated check-in.
                     </p>
                   </div>
@@ -1376,37 +1376,37 @@ export default function Members() {
 
       {/* Freeze Membership Modal */}
       {freezeModalOpen && selectedMember?.active_membership && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#0f172a] border border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
-            <h3 className="font-bold text-white text-sm flex items-center gap-2">
-              <PauseCircle className="w-5 h-5 text-blue-400" />
+        <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
+            <h3 className="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
+              <PauseCircle className="w-5 h-5 text-blue-600 dark:text-blue-400" />
               Freeze Membership: {selectedMember.first_name}
             </h3>
             <div className="space-y-3 text-xs">
               <div>
-                <label className="block text-slate-400 font-medium mb-1">Freeze Duration (Days) *</label>
+                <label className="block text-slate-500 dark:text-slate-400 font-medium mb-1">Freeze Duration (Days) *</label>
                 <input
                   type="number"
                   min="1"
                   max="180"
                   value={freezeDays}
                   onChange={(e) => setFreezeDays(parseInt(e.target.value, 10))}
-                  className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
                 />
               </div>
               <div>
-                <label className="block text-slate-400 font-medium mb-1">Reason for Freezing *</label>
+                <label className="block text-slate-500 dark:text-slate-400 font-medium mb-1">Reason for Freezing *</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Vacation, injury recovery..."
                   value={freezeReason}
                   onChange={(e) => setFreezeReason(e.target.value)}
-                  className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                 />
               </div>
-              <div className="flex justify-end gap-2 pt-2 border-t border-slate-800">
-                <button onClick={() => setFreezeModalOpen(false)} className="px-4 py-2 text-slate-400 hover:text-white cursor-pointer">Cancel</button>
+              <div className="flex justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+                <button onClick={() => setFreezeModalOpen(false)} className="px-4 py-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">Cancel</button>
                 <button
                   onClick={() => handleFreezeMembership(selectedMember.active_membership!.id)}
                   disabled={saving}
@@ -1422,37 +1422,37 @@ export default function Members() {
 
       {/* Extend Membership Modal */}
       {extendModalOpen && selectedMember?.active_membership && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#0f172a] border border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
-            <h3 className="font-bold text-white text-sm flex items-center gap-2">
-              <Clock className="w-5 h-5 text-amber-400" />
+        <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
+            <h3 className="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
+              <Clock className="w-5 h-5 text-amber-600 dark:text-amber-400" />
               Extend Membership Expiry: {selectedMember.first_name}
             </h3>
             <div className="space-y-3 text-xs">
               <div>
-                <label className="block text-slate-400 font-medium mb-1">Number of Days to Add *</label>
+                <label className="block text-slate-500 dark:text-slate-400 font-medium mb-1">Number of Days to Add *</label>
                 <input
                   type="number"
                   min="1"
                   max="365"
                   value={extendDays}
                   onChange={(e) => setExtendDays(parseInt(e.target.value, 10))}
-                  className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
                 />
               </div>
               <div>
-                <label className="block text-slate-400 font-medium mb-1">Reason / Goodwill Note *</label>
+                <label className="block text-slate-500 dark:text-slate-400 font-medium mb-1">Reason / Goodwill Note *</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Festival complimentary extension"
                   value={extendReason}
                   onChange={(e) => setExtendReason(e.target.value)}
-                  className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                 />
               </div>
-              <div className="flex justify-end gap-2 pt-2 border-t border-slate-800">
-                <button onClick={() => setExtendModalOpen(false)} className="px-4 py-2 text-slate-400 hover:text-white cursor-pointer">Cancel</button>
+              <div className="flex justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+                <button onClick={() => setExtendModalOpen(false)} className="px-4 py-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">Cancel</button>
                 <button
                   onClick={() => handleExtendMembership(selectedMember.active_membership!.id)}
                   disabled={saving}
@@ -1468,42 +1468,42 @@ export default function Members() {
 
       {/* Cancel Membership Modal */}
       {cancelModalOpen && selectedMember?.active_membership && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#0f172a] border border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
-            <h3 className="font-bold text-white text-sm flex items-center gap-2">
+        <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
+            <h3 className="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
               <XCircle className="w-5 h-5 text-rose-500" />
               Cancel Membership: {selectedMember.first_name}
             </h3>
             <div className="space-y-3 text-xs">
               <div>
-                <label className="block text-slate-400 font-medium mb-1">Cancellation Reason *</label>
+                <label className="block text-slate-500 dark:text-slate-400 font-medium mb-1">Cancellation Reason *</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Relocating, medical issue..."
                   value={cancelReason}
                   onChange={(e) => setCancelReason(e.target.value)}
-                  className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-slate-400 font-medium mb-1">Refund Amount (₹)</label>
+                  <label className="block text-slate-500 dark:text-slate-400 font-medium mb-1">Refund Amount (₹)</label>
                   <input
                     type="number"
                     min="0"
                     step="0.01"
                     value={refundAmount}
                     onChange={(e) => setRefundAmount(e.target.value)}
-                    className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-400 font-medium mb-1">Refund Mode</label>
+                  <label className="block text-slate-500 dark:text-slate-400 font-medium mb-1">Refund Mode</label>
                   <select
                     value={refundMode}
                     onChange={(e) => setRefundMode(e.target.value)}
-                    className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                   >
                     <option value="cash">Cash</option>
                     <option value="upi">UPI</option>
@@ -1511,8 +1511,8 @@ export default function Members() {
                   </select>
                 </div>
               </div>
-              <div className="flex justify-end gap-2 pt-2 border-t border-slate-800">
-                <button onClick={() => setCancelModalOpen(false)} className="px-4 py-2 text-slate-400 hover:text-white cursor-pointer">Back</button>
+              <div className="flex justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+                <button onClick={() => setCancelModalOpen(false)} className="px-4 py-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">Back</button>
                 <button
                   onClick={() => handleCancelMembership(selectedMember.active_membership!.id)}
                   disabled={saving}
@@ -1528,31 +1528,31 @@ export default function Members() {
 
       {/* Renew Membership Modal (Phase 3D: Fast Renew Workflow) */}
       {renewModalOpen && selectedMember && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#0f172a] border border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
-            <div className="flex justify-between items-center pb-3 border-b border-slate-800">
-              <h3 className="font-bold text-white text-base flex items-center gap-2">
-                <RotateCcw className="w-5 h-5 text-emerald-400" />
+        <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
+            <div className="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-slate-800">
+              <h3 className="font-bold text-slate-900 dark:text-white text-base flex items-center gap-2">
+                <RotateCcw className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                 <span>{t('members.renew_membership', 'Renew Membership')}</span>
               </h3>
-              <button onClick={() => setRenewModalOpen(false)} className="text-slate-400 hover:text-white cursor-pointer">
+              <button onClick={() => setRenewModalOpen(false)} className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="p-3 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-xs space-y-1">
-              <span className="text-slate-400 block">{t('common.member', 'Member')}:</span>
-              <span className="text-white font-bold text-sm">
+              <span className="text-slate-500 dark:text-slate-400 block">{t('common.member', 'Member')}:</span>
+              <span className="text-slate-900 dark:text-white font-bold text-sm">
                 {selectedMember.first_name} {selectedMember.last_name} ({selectedMember.member_code})
               </span>
-              <span className="text-emerald-400 font-mono text-[11px] block">
+              <span className="text-emerald-600 dark:text-emerald-400 font-mono text-[11px] block">
                 {t('common.phone', 'Phone')}: {selectedMember.phone}
               </span>
             </div>
 
             <form onSubmit={handleRenewMembership} className="space-y-3.5 text-xs">
               <div>
-                <label className="block text-slate-300 font-medium mb-1">
+                <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">
                   {t('memberships.plan_name', 'Select Renewal Plan')} *
                 </label>
                 <select
@@ -1564,7 +1564,7 @@ export default function Members() {
                     const p = plans.find((x) => x.id === parseInt(id, 10));
                     if (p) setRenewPaidAmount(p.price.toString());
                   }}
-                  className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                 >
                   <option value="">Select Plan...</option>
                   {plans.map((p) => (
@@ -1577,7 +1577,7 @@ export default function Members() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">
+                  <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">
                     {t('payments.amount_to_collect', 'Paid Amount (₹)')} *
                   </label>
                   <input
@@ -1587,11 +1587,11 @@ export default function Members() {
                     step="0.01"
                     value={renewPaidAmount}
                     onChange={(e) => setRenewPaidAmount(e.target.value)}
-                    className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">
+                  <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">
                     {t('payments.discount', 'Discount (₹)')}
                   </label>
                   <input
@@ -1600,7 +1600,7 @@ export default function Members() {
                     step="0.01"
                     value={renewDiscountAmount}
                     onChange={(e) => setRenewDiscountAmount(e.target.value)}
-                    className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               </div>
@@ -1615,26 +1615,26 @@ export default function Members() {
                 const pendingDue = Math.max(0, finalPrice - paid);
 
                 return (
-                  <div className="p-3 bg-slate-900/80 border border-slate-800 rounded-xl space-y-1.5 text-xs">
-                    <div className="flex justify-between text-slate-400">
+                  <div className="p-3 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-xl space-y-1.5 text-xs">
+                    <div className="flex justify-between text-slate-500 dark:text-slate-400">
                       <span>Base Plan Fee:</span>
-                      <span className="font-mono text-white">₹{basePrice.toLocaleString('en-IN')}</span>
+                      <span className="font-mono text-slate-900 dark:text-white">₹{basePrice.toLocaleString('en-IN')}</span>
                     </div>
                     {disc > 0 && (
-                      <div className="flex justify-between text-emerald-400">
+                      <div className="flex justify-between text-emerald-600 dark:text-emerald-400">
                         <span>Discount:</span>
                         <span className="font-mono font-bold">-₹{disc.toLocaleString('en-IN')}</span>
                       </div>
                     )}
-                    <div className="flex justify-between font-bold text-slate-200 pt-1 border-t border-slate-800">
+                    <div className="flex justify-between font-bold text-slate-800 dark:text-slate-200 pt-1 border-t border-slate-200 dark:border-slate-800">
                       <span>Final Net Payable:</span>
-                      <span className="font-mono text-white">₹{finalPrice.toLocaleString('en-IN')}</span>
+                      <span className="font-mono text-slate-900 dark:text-white">₹{finalPrice.toLocaleString('en-IN')}</span>
                     </div>
-                    <div className="flex justify-between text-emerald-400">
+                    <div className="flex justify-between text-emerald-600 dark:text-emerald-400">
                       <span>Collected Today:</span>
                       <span className="font-mono font-bold">₹{paid.toLocaleString('en-IN')}</span>
                     </div>
-                    <div className={`flex justify-between font-bold p-2 rounded-lg ${pendingDue > 0 ? 'bg-red-500/15 text-red-400 border border-red-500/30' : 'bg-emerald-500/15 text-emerald-400'}`}>
+                    <div className={`flex justify-between font-bold p-2 rounded-lg ${pendingDue > 0 ? 'bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/30' : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'}`}>
                       <span>{pendingDue > 0 ? 'Pending Balance (बाकी रक्कम):' : 'Status:'}</span>
                       <span className="font-mono text-sm">{pendingDue > 0 ? `₹${pendingDue.toLocaleString('en-IN')}` : 'PAID IN FULL'}</span>
                     </div>
@@ -1644,7 +1644,7 @@ export default function Members() {
 
               {parseFloat(renewDiscountAmount || '0') > 0 && (
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">
+                  <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">
                     Discount Reason (सूट देण्याचे कारण)
                   </label>
                   <input
@@ -1652,7 +1652,7 @@ export default function Members() {
                     placeholder="e.g. Concession / Festival offer"
                     value={renewDiscountReason}
                     onChange={(e) => setRenewDiscountReason(e.target.value)}
-                    className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               )}
@@ -1667,7 +1667,7 @@ export default function Members() {
                 if (pendingDue <= 0) return null;
                 return (
                   <div>
-                    <label className="block text-slate-300 font-medium mb-1">
+                    <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">
                       Payment Due Date (बाकी देय तारीख) *
                     </label>
                     <input
@@ -1675,20 +1675,20 @@ export default function Members() {
                       required
                       value={renewPaymentDueDate}
                       onChange={(e) => setRenewPaymentDueDate(e.target.value)}
-                      className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-red-500"
+                      className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-red-500"
                     />
                   </div>
                 );
               })()}
 
               <div>
-                <label className="block text-slate-300 font-medium mb-1">
+                <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">
                   {t('common.payment_mode', 'Payment Method')} *
                 </label>
                 <select
                   value={renewPaymentMethod}
                   onChange={(e) => setRenewPaymentMethod(e.target.value)}
-                  className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                 >
                   <option value="upi">UPI (GPay / PhonePe / Paytm)</option>
                   <option value="cash">Cash (रोख)</option>
@@ -1697,11 +1697,11 @@ export default function Members() {
                 </select>
               </div>
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-slate-800">
+              <div className="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
                 <button
                   type="button"
                   onClick={() => setRenewModalOpen(false)}
-                  className="px-4 py-2 text-slate-400 hover:text-white cursor-pointer"
+                  className="px-4 py-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
                 >
                   {t('common.close', 'Cancel')}
                 </button>
@@ -1720,34 +1720,34 @@ export default function Members() {
 
       {/* Add Member Modal (Phase 3A: Fast Registration Experience) */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#0f172a] border border-slate-800 rounded-2xl w-full max-w-lg p-6 space-y-4 shadow-2xl">
-            <div className="flex justify-between items-center pb-3 border-b border-slate-800">
-              <h3 className="font-bold text-white text-base flex items-center gap-2">
-                <Users className="w-5 h-5 text-emerald-400" />
+        <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg p-6 space-y-4 shadow-2xl">
+            <div className="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-slate-800">
+              <h3 className="font-bold text-slate-900 dark:text-white text-base flex items-center gap-2">
+                <Users className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                 <span>{t('members.add_member', 'Register New Member')}</span>
               </h3>
-              <button onClick={() => setModalOpen(false)} className="text-slate-400 hover:text-white cursor-pointer">
+              <button onClick={() => setModalOpen(false)} className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {error && (
-              <div className="p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl text-xs text-rose-300">
+              <div className="p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl text-xs text-rose-700 dark:text-rose-300">
                 {error}
               </div>
             )}
 
             {contactPickerNotice && (
-              <div className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-xl text-xs text-amber-300 flex items-start justify-between gap-2">
+              <div className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-xl text-xs text-amber-700 dark:text-amber-300 flex items-start justify-between gap-2">
                 <div className="flex items-start gap-2">
-                  <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                  <AlertCircle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                   <span>{contactPickerNotice}</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setContactPickerNotice(null)}
-                  className="text-amber-400 hover:text-white cursor-pointer"
+                  className="text-amber-600 dark:text-amber-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -1755,18 +1755,18 @@ export default function Members() {
             )}
 
             {duplicateMember && (
-              <div className="p-3.5 bg-rose-950/40 border border-rose-500/40 rounded-xl text-xs text-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+              <div className="p-3.5 bg-rose-50 dark:bg-rose-950/40 border border-rose-500/40 rounded-xl text-xs text-rose-800 dark:text-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                 <div className="flex items-start gap-2">
-                  <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                  <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
                   <div>
-                    <span className="font-bold text-white block">
+                    <span className="font-bold text-slate-900 dark:text-white block">
                       {t('members.duplicate_member_warning', {
                         name: `${duplicateMember.first_name} ${duplicateMember.last_name || ''}`.trim(),
                         code: duplicateMember.member_code,
                         defaultValue: `A member with this mobile number already exists: ${duplicateMember.first_name} ${duplicateMember.last_name || ''} (${duplicateMember.member_code})`,
                       })}
                     </span>
-                    <span className="text-[11px] text-rose-300">
+                    <span className="text-[11px] text-rose-700 dark:text-rose-300">
                       Avoid creating duplicate profiles for the same member.
                     </span>
                   </div>
@@ -1777,7 +1777,7 @@ export default function Members() {
                     setModalOpen(false);
                     openMemberDetail(duplicateMember.id);
                   }}
-                  className="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500 text-rose-200 hover:text-white font-bold text-xs transition cursor-pointer flex items-center gap-1.5 self-start sm:self-auto shrink-0"
+                  className="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500 text-rose-800 dark:text-rose-200 hover:text-white font-bold text-xs transition cursor-pointer flex items-center gap-1.5 self-start sm:self-auto shrink-0"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                   <span>{t('members.view_existing_member', 'View Member Profile')}</span>
@@ -1786,9 +1786,9 @@ export default function Members() {
             )}
 
             {matchedLead && (
-              <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-xs text-emerald-300 flex items-center justify-between gap-2">
+              <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-xs text-emerald-700 dark:text-emerald-300 flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                   <span>
                     {t('members.lead_matched', {
                       name: matchedLead.name,
@@ -1796,7 +1796,7 @@ export default function Members() {
                     })}
                   </span>
                 </div>
-                <span className="px-2 py-0.5 rounded text-[10px] bg-emerald-500/20 text-emerald-200 font-semibold uppercase">
+                <span className="px-2 py-0.5 rounded text-[10px] bg-emerald-500/20 text-emerald-800 dark:text-emerald-200 font-semibold uppercase">
                   Lead Match
                 </span>
               </div>
@@ -1806,16 +1806,16 @@ export default function Members() {
               {/* Step 1: Mobile Number with Contact Picker & Auto-Lookup */}
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="block text-slate-300 font-medium">
+                  <label className="block text-slate-700 dark:text-slate-300 font-medium">
                     {t('auth.phone', 'Mobile Number')} *
                   </label>
                   <button
                     type="button"
                     onClick={handleChooseContact}
-                    className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 hover:text-emerald-200 border border-emerald-500/30 text-[11px] font-bold transition active:scale-95 cursor-pointer"
+                    className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 hover:text-emerald-200 border border-emerald-500/30 text-[11px] font-bold transition active:scale-95 cursor-pointer"
                     title={t('members.choose_contact_desc', 'Pick directly from mobile phonebook')}
                   >
-                    <BookUser className="w-3.5 h-3.5 text-emerald-400" />
+                    <BookUser className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                     <span>{t('members.choose_contact', 'Choose Contact')}</span>
                   </button>
                 </div>
@@ -1832,7 +1832,7 @@ export default function Members() {
                     }}
                     onBlur={handlePhoneBlur}
                     placeholder="98200XXXXX (10 digits)"
-                    className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
                   />
                 </div>
 
@@ -1841,14 +1841,14 @@ export default function Members() {
                   <button
                     type="button"
                     onClick={handleChooseContact}
-                    className="w-full inline-flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 active:bg-slate-600 text-emerald-400 border border-emerald-500/30 text-xs font-bold transition shadow-sm cursor-pointer"
+                    className="w-full inline-flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:bg-slate-600 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 text-xs font-bold transition shadow-sm cursor-pointer"
                   >
-                    <BookUser className="w-4 h-4 text-emerald-400" />
+                    <BookUser className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                     <span>{t('members.choose_contact', 'Choose from Contacts')}</span>
                   </button>
                 </div>
 
-                <span className="text-[10px] text-slate-500 mt-1 block">
+                <span className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 block">
                   Tip: Choose from phonebook or enter number (auto-detects leads)
                 </span>
               </div>
@@ -1856,7 +1856,7 @@ export default function Members() {
               {/* Step 2: Member Name */}
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">
+                  <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">
                     {t('members.first_name', 'First Name')} *
                   </label>
                   <input
@@ -1865,11 +1865,11 @@ export default function Members() {
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
                     placeholder="e.g. Aarav"
-                    className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-slate-300 font-medium mb-1">
+                  <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">
                     {t('members.last_name', 'Last Name')}
                   </label>
                   <input
@@ -1877,14 +1877,14 @@ export default function Members() {
                     value={lastName}
                     onChange={(e) => setLastName(e.target.value)}
                     placeholder="e.g. Sharma"
-                    className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               </div>
 
               {/* Step 3: Membership Plan Selection */}
               <div>
-                <label className="block text-slate-300 font-medium mb-1">
+                <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">
                   {t('memberships.plan_name', 'Membership Plan')} (Optional)
                 </label>
                 <select
@@ -1897,7 +1897,7 @@ export default function Members() {
                       setPaidAmount(p.price.toString());
                     }
                   }}
-                  className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                 >
                   <option value="">No Plan (Add Plan Later)</option>
                   {plans.map((p) => (
@@ -1910,10 +1910,10 @@ export default function Members() {
 
               {/* Step 4: Payment Details (Only when plan selected) */}
               {planId && (
-                <div className="p-3 bg-slate-900/60 border border-slate-800 rounded-xl space-y-3">
+                <div className="p-3 bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-xl space-y-3">
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="block text-slate-300 font-medium mb-1">
+                      <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">
                         {t('payments.amount_to_collect', 'Paid Amount (₹)')}
                       </label>
                       <input
@@ -1922,11 +1922,11 @@ export default function Members() {
                         step="0.01"
                         value={paidAmount}
                         onChange={(e) => setPaidAmount(e.target.value)}
-                        className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-emerald-500"
+                        className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
                       />
                     </div>
                     <div>
-                      <label className="block text-slate-300 font-medium mb-1">
+                      <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">
                         {t('payments.discount', 'Discount (₹)')}
                       </label>
                       <input
@@ -1935,7 +1935,7 @@ export default function Members() {
                         step="0.01"
                         value={discountAmount}
                         onChange={(e) => setDiscountAmount(e.target.value)}
-                        className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-emerald-500"
+                        className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
                       />
                     </div>
                   </div>
@@ -1950,26 +1950,26 @@ export default function Members() {
                     const pendingDue = Math.max(0, finalPrice - paid);
 
                     return (
-                      <div className="p-3 bg-slate-900/90 border border-slate-800 rounded-xl space-y-1.5 text-xs">
-                        <div className="flex justify-between text-slate-400">
+                      <div className="p-3 bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-xl space-y-1.5 text-xs">
+                        <div className="flex justify-between text-slate-500 dark:text-slate-400">
                           <span>Base Plan Fee:</span>
-                          <span className="font-mono text-white">₹{basePrice.toLocaleString('en-IN')}</span>
+                          <span className="font-mono text-slate-900 dark:text-white">₹{basePrice.toLocaleString('en-IN')}</span>
                         </div>
                         {disc > 0 && (
-                          <div className="flex justify-between text-emerald-400">
+                          <div className="flex justify-between text-emerald-600 dark:text-emerald-400">
                             <span>Discount:</span>
                             <span className="font-mono font-bold">-₹{disc.toLocaleString('en-IN')}</span>
                           </div>
                         )}
-                        <div className="flex justify-between font-bold text-slate-200 pt-1 border-t border-slate-800">
+                        <div className="flex justify-between font-bold text-slate-800 dark:text-slate-200 pt-1 border-t border-slate-200 dark:border-slate-800">
                           <span>Final Net Payable:</span>
-                          <span className="font-mono text-white">₹{finalPrice.toLocaleString('en-IN')}</span>
+                          <span className="font-mono text-slate-900 dark:text-white">₹{finalPrice.toLocaleString('en-IN')}</span>
                         </div>
-                        <div className="flex justify-between text-emerald-400">
+                        <div className="flex justify-between text-emerald-600 dark:text-emerald-400">
                           <span>Collected Today:</span>
                           <span className="font-mono font-bold">₹{paid.toLocaleString('en-IN')}</span>
                         </div>
-                        <div className={`flex justify-between font-bold p-2 rounded-lg ${pendingDue > 0 ? 'bg-red-500/15 text-red-400 border border-red-500/30' : 'bg-emerald-500/15 text-emerald-400'}`}>
+                        <div className={`flex justify-between font-bold p-2 rounded-lg ${pendingDue > 0 ? 'bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/30' : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'}`}>
                           <span>{pendingDue > 0 ? 'Pending Balance (बाकी रक्कम):' : 'Status:'}</span>
                           <span className="font-mono text-sm">{pendingDue > 0 ? `₹${pendingDue.toLocaleString('en-IN')}` : 'PAID IN FULL'}</span>
                         </div>
@@ -1979,7 +1979,7 @@ export default function Members() {
 
                   {parseFloat(discountAmount || '0') > 0 && (
                     <div>
-                      <label className="block text-slate-300 font-medium mb-1">
+                      <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">
                         Discount Reason (सूट देण्याचे कारण)
                       </label>
                       <input
@@ -1987,7 +1987,7 @@ export default function Members() {
                         placeholder="e.g. Student concession / Festival offer"
                         value={discountReason}
                         onChange={(e) => setDiscountReason(e.target.value)}
-                        className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500"
+                        className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                       />
                     </div>
                   )}
@@ -2002,7 +2002,7 @@ export default function Members() {
                     if (pendingDue <= 0) return null;
                     return (
                       <div>
-                        <label className="block text-slate-300 font-medium mb-1">
+                        <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">
                           Payment Due Date (बाकी देय तारीख) *
                         </label>
                         <input
@@ -2010,20 +2010,20 @@ export default function Members() {
                           required
                           value={paymentDueDate}
                           onChange={(e) => setPaymentDueDate(e.target.value)}
-                          className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-red-500"
+                          className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-red-500"
                         />
                       </div>
                     );
                   })()}
 
                   <div>
-                    <label className="block text-slate-300 font-medium mb-1">
+                    <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">
                       {t('common.payment_mode', 'Payment Method')}
                     </label>
                     <select
                       value={paymentMethod}
                       onChange={(e) => setPaymentMethod(e.target.value)}
-                      className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500"
+                      className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                     >
                       <option value="cash">Cash (रोख)</option>
                       <option value="upi">UPI (GPay / PhonePe / Paytm)</option>
@@ -2035,11 +2035,11 @@ export default function Members() {
               )}
 
               {/* Optional Collapsible Details */}
-              <div className="pt-2 border-t border-slate-800">
+              <div className="pt-2 border-t border-slate-200 dark:border-slate-800">
                 <button
                   type="button"
                   onClick={() => setShowMoreOptions(!showMoreOptions)}
-                  className="text-xs text-slate-400 hover:text-emerald-400 flex items-center justify-between w-full py-1 cursor-pointer font-semibold"
+                  className="text-xs text-slate-500 dark:text-slate-400 hover:text-emerald-400 flex items-center justify-between w-full py-1 cursor-pointer font-semibold"
                 >
                   <span>{showMoreOptions ? '− Less Options' : '+ More Options (Email, Gender, Trainer)'}</span>
                 </button>
@@ -2047,23 +2047,23 @@ export default function Members() {
                 {showMoreOptions && (
                   <div className="space-y-3 mt-3 animate-in fade-in duration-150">
                     <div>
-                      <label className="block text-slate-400 mb-1">{t('common.email', 'Email Address')}</label>
+                      <label className="block text-slate-500 dark:text-slate-400 mb-1">{t('common.email', 'Email Address')}</label>
                       <input
                         type="email"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="aarav@gmail.com"
-                        className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500"
+                        className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                       />
                     </div>
 
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-slate-400 mb-1">{t('members.gender', 'Gender')}</label>
+                        <label className="block text-slate-500 dark:text-slate-400 mb-1">{t('members.gender', 'Gender')}</label>
                         <select
                           value={gender}
                           onChange={(e) => setGender(e.target.value)}
-                          className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500"
+                          className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                         >
                           <option value="male">Male</option>
                           <option value="female">Female</option>
@@ -2071,11 +2071,11 @@ export default function Members() {
                         </select>
                       </div>
                       <div>
-                        <label className="block text-slate-400 mb-1">{t('members.assigned_trainer', 'Assign Trainer')}</label>
+                        <label className="block text-slate-500 dark:text-slate-400 mb-1">{t('members.assigned_trainer', 'Assign Trainer')}</label>
                         <select
                           value={assignedTrainerId}
                           onChange={(e) => setAssignedTrainerId(e.target.value)}
-                          className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500"
+                          className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                         >
                           <option value="">None (General)</option>
                           {trainers.map((t) => (
@@ -2088,11 +2088,11 @@ export default function Members() {
                 )}
               </div>
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-slate-800">
+              <div className="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-4 py-2 rounded-xl text-slate-400 hover:text-white cursor-pointer"
+                  className="px-4 py-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
                 >
                   {t('common.close', 'Cancel')}
                 </button>
@@ -2110,29 +2110,29 @@ export default function Members() {
       )}
       {/* Multiple Phone Numbers Selection Modal */}
       {multiPhoneModal && (
-        <div className="fixed inset-0 z-60 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#0f172a] border border-slate-700 rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl">
-            <div className="flex items-center justify-between pb-2 border-b border-slate-800">
+        <div className="fixed inset-0 z-60 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-[#0f172a] border border-slate-300 dark:border-slate-700 rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl">
+            <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-emerald-400" />
-                <h4 className="font-bold text-white text-sm">
+                <Phone className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                <h4 className="font-bold text-slate-900 dark:text-white text-sm">
                   {t('members.select_phone_number', 'Select Phone Number')}
                 </h4>
               </div>
               <button
                 type="button"
                 onClick={() => setMultiPhoneModal(null)}
-                className="text-slate-400 hover:text-white cursor-pointer"
+                className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div>
-              <p className="text-xs text-slate-200 font-bold">
+              <p className="text-xs text-slate-800 dark:text-slate-200 font-bold">
                 {multiPhoneModal.name || 'Selected Contact'}
               </p>
-              <p className="text-[11px] text-slate-400 mt-0.5">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                 {t('members.select_phone_desc', 'This contact has multiple phone numbers. Choose which one to use:')}
               </p>
             </div>
@@ -2148,19 +2148,19 @@ export default function Members() {
                       applyContactDetails(multiPhoneModal.name, num);
                       setMultiPhoneModal(null);
                     }}
-                    className="w-full p-3 rounded-xl bg-slate-900 hover:bg-emerald-500/20 border border-slate-800 hover:border-emerald-500/40 text-left transition flex items-center justify-between group cursor-pointer"
+                    className="w-full p-3 rounded-xl bg-white dark:bg-slate-900 hover:bg-emerald-500/20 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/40 text-left transition flex items-center justify-between group cursor-pointer"
                   >
                     <div>
-                      <span className="font-mono text-xs font-bold text-white group-hover:text-emerald-400 block">
+                      <span className="font-mono text-xs font-bold text-slate-900 dark:text-white group-hover:text-emerald-400 block">
                         {num}
                       </span>
                       {clean !== num && (
-                        <span className="font-mono text-[10px] text-slate-500 block">
+                        <span className="font-mono text-[10px] text-slate-500 dark:text-slate-400 block">
                           Cleaned: {clean}
                         </span>
                       )}
                     </div>
-                    <span className="text-xs font-semibold text-emerald-400 opacity-0 group-hover:opacity-100 transition">
+                    <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 opacity-0 group-hover:opacity-100 transition">
                       Select →
                     </span>
                   </button>
@@ -2171,7 +2171,7 @@ export default function Members() {
             <button
               type="button"
               onClick={() => setMultiPhoneModal(null)}
-              className="w-full py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-semibold cursor-pointer transition"
+              className="w-full py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-xl text-xs font-semibold cursor-pointer transition"
             >
               {t('common.close', 'Cancel')}
             </button>
@@ -2181,36 +2181,36 @@ export default function Members() {
 
       {/* Drawer Collect Payment Modal */}
       {collectModalOpen && selectedMember && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#0f172a] border border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
-            <div className="flex justify-between items-center pb-3 border-b border-slate-800">
-              <h3 className="font-bold text-white text-base flex items-center gap-2">
-                <Receipt className="w-5 h-5 text-emerald-400" />
+        <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
+            <div className="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-slate-800">
+              <h3 className="font-bold text-slate-900 dark:text-white text-base flex items-center gap-2">
+                <Receipt className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                 <span>Collect Due Payment / बाकी जमा करा</span>
               </h3>
               <button
                 type="button"
                 onClick={() => setCollectModalOpen(false)}
-                className="text-slate-400 hover:text-white cursor-pointer"
+                className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="p-3 bg-red-500/10 border border-red-500/20 rounded-xl text-xs space-y-1">
-              <span className="text-slate-400 block">Member:</span>
-              <span className="text-white font-bold text-sm">
+              <span className="text-slate-500 dark:text-slate-400 block">Member:</span>
+              <span className="text-slate-900 dark:text-white font-bold text-sm">
                 {selectedMember.first_name} {selectedMember.last_name} ({selectedMember.member_code})
               </span>
               <div className="flex justify-between pt-1 font-mono">
-                <span className="text-red-300">Total Outstanding:</span>
-                <span className="text-red-400 font-bold text-sm">₹{Number(selectedMember.outstanding_balance || 0).toLocaleString('en-IN')}</span>
+                <span className="text-red-700 dark:text-red-300">Total Outstanding:</span>
+                <span className="text-red-600 dark:text-red-400 font-bold text-sm">₹{Number(selectedMember.outstanding_balance || 0).toLocaleString('en-IN')}</span>
               </div>
             </div>
 
             <form onSubmit={handleCollectMemberPayment} className="space-y-3.5 text-xs">
               <div>
-                <label className="block text-slate-300 font-medium mb-1">
+                <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">
                   Collection Amount (₹) *
                 </label>
                 <input
@@ -2221,7 +2221,7 @@ export default function Members() {
                   max={Number(selectedMember.outstanding_balance || 0)}
                   value={collectAmount}
                   onChange={(e) => setCollectAmount(e.target.value)}
-                  className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white font-mono text-sm font-bold focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono text-sm font-bold focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
@@ -2230,7 +2230,7 @@ export default function Members() {
                 <button
                   type="button"
                   onClick={() => setCollectAmount(String(selectedMember.outstanding_balance || ''))}
-                  className="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-bold text-[11px] hover:bg-emerald-500/25 cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 font-bold text-[11px] hover:bg-emerald-500/25 cursor-pointer"
                 >
                   Full (₹{Number(selectedMember.outstanding_balance || 0).toLocaleString('en-IN')})
                 </button>
@@ -2238,7 +2238,7 @@ export default function Members() {
                   <button
                     type="button"
                     onClick={() => setCollectAmount(String(Math.round(Number(selectedMember.outstanding_balance || 0) / 2)))}
-                    className="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 font-bold text-[11px] hover:bg-slate-700 cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold text-[11px] hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer"
                   >
                     50% (₹{Math.round(Number(selectedMember.outstanding_balance || 0) / 2).toLocaleString('en-IN')})
                   </button>
@@ -2246,14 +2246,14 @@ export default function Members() {
                 <button
                   type="button"
                   onClick={() => setCollectAmount('1000')}
-                  className="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 font-bold text-[11px] hover:bg-slate-700 cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold text-[11px] hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer"
                 >
                   ₹1,000
                 </button>
                 <button
                   type="button"
                   onClick={() => setCollectAmount('2000')}
-                  className="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 font-bold text-[11px] hover:bg-slate-700 cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold text-[11px] hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer"
                 >
                   ₹2,000
                 </button>
@@ -2265,9 +2265,9 @@ export default function Members() {
                 const totalDue = Number(selectedMember.outstanding_balance || 0);
                 const remaining = Math.max(0, totalDue - paying);
                 return (
-                  <div className="flex justify-between items-center p-2.5 rounded-xl bg-slate-900 border border-slate-800 font-mono text-[11px]">
-                    <span className="text-slate-400">Remaining After Collection:</span>
-                    <span className={`font-bold ${remaining > 0 ? 'text-amber-400' : 'text-emerald-400'}`}>
+                  <div className="flex justify-between items-center p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-[11px]">
+                    <span className="text-slate-500 dark:text-slate-400">Remaining After Collection:</span>
+                    <span className={`font-bold ${remaining > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
                       ₹{remaining.toLocaleString('en-IN')}
                     </span>
                   </div>
@@ -2275,13 +2275,13 @@ export default function Members() {
               })()}
 
               <div>
-                <label className="block text-slate-300 font-medium mb-1">
+                <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">
                   Payment Mode *
                 </label>
                 <select
                   value={collectMethod}
                   onChange={(e) => setCollectMethod(e.target.value)}
-                  className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                 >
                   <option value="upi">UPI (GPay / PhonePe / Paytm)</option>
                   <option value="cash">Cash (रोख)</option>
@@ -2291,7 +2291,7 @@ export default function Members() {
               </div>
 
               <div>
-                <label className="block text-slate-300 font-medium mb-1">
+                <label className="block text-slate-700 dark:text-slate-300 font-medium mb-1">
                   Receipt / Collection Notes
                 </label>
                 <input
@@ -2299,15 +2299,15 @@ export default function Members() {
                   placeholder="e.g. Installment collected at front desk"
                   value={collectNotes}
                   onChange={(e) => setCollectNotes(e.target.value)}
-                  className="w-full bg-[#131b2e] border border-slate-700 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-slate-800">
+              <div className="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
                 <button
                   type="button"
                   onClick={() => setCollectModalOpen(false)}
-                  className="px-4 py-2 text-slate-400 hover:text-white cursor-pointer"
+                  className="px-4 py-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
                 >
                   Cancel
                 </button>
