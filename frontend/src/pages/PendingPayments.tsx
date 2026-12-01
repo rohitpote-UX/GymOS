@@ -65,6 +65,7 @@ interface InvoiceItem {
     first_name: string;
     last_name?: string;
     phone: string;
+    language?: string;
   };
   branch?: {
     id: number;
@@ -122,7 +123,9 @@ export default function PendingPayments() {
   const [collecting, setCollecting] = useState(false);
 
   // Reminder Form state
-  const [reminderLang, setReminderLang] = useState(i18n.language || 'mr');
+  const [reminderLang, setReminderLang] = useState(i18n.language || 'en');
+  // Member's own language when the API provides it, otherwise the staff member's current language
+  const reminderLanguageFor = (inv: InvoiceItem) => inv.member?.language || i18n.language || 'en';
   const [sendingReminder, setSendingReminder] = useState(false);
   const [toastMsg, setToastMsg] = useState<{ text: string; type: 'success' | 'error' } | null>(null);
 
@@ -579,7 +582,7 @@ export default function PendingPayments() {
                             <button
                               onClick={() => {
                                 setReminderModalInvoice(inv);
-                                setReminderLang(inv.member ? 'mr' : 'en');
+                                setReminderLang(reminderLanguageFor(inv));
                               }}
                               className="p-2 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 cursor-pointer transition-colors"
                               title="Send WhatsApp Reminder"
@@ -711,7 +714,7 @@ export default function PendingPayments() {
                                 <button
                                   onClick={() => {
                                     setReminderModalInvoice(inv);
-                                    setReminderLang(inv.member ? 'mr' : 'en');
+                                    setReminderLang(reminderLanguageFor(inv));
                                   }}
                                   className="p-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-500 border border-emerald-500/20 cursor-pointer transition-colors"
                                   title="Send WhatsApp Reminder"

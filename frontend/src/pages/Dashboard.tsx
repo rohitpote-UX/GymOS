@@ -27,8 +27,7 @@ import { formatCurrency, formatNumber } from '../lib/formatters';
 
 interface OwnerDashboardData {
   period: string;
-  from: string;
-  to: string;
+  date_range?: { from: string; to: string };
   executive_kpis: {
     total_members: number;
     active_members: number;
@@ -37,9 +36,10 @@ interface OwnerDashboardData {
     today_attendance: number;
     currently_inside: number;
     membership_collections: number;
+    revenue_growth_percent: number;
     outstanding_dues: number;
-    supplement_revenue: number;
-    supplement_collected: number;
+    supplement_sales: number;
+    supplement_collections: number;
     supplement_cogs: number;
     supplement_gross_profit: number;
     supplement_gross_margin_percent: number;
@@ -60,10 +60,29 @@ interface OwnerDashboardData {
     expenses: number;
     operating_profit: number;
   }>;
-  growth_trend: {
-    revenue_growth_percent: number;
-    profit_growth_percent: number;
-  };
+}
+
+function DashboardSkeleton() {
+  return (
+    <div className="space-y-5 sm:space-y-6 animate-pulse" aria-busy="true">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+        {[0, 1, 2, 3].map((i) => (
+          <div key={i} className="card-gym h-36 space-y-3">
+            <div className="h-3 w-2/3 rounded bg-slate-200 dark:bg-neutral-800" />
+            <div className="h-8 w-1/2 rounded bg-slate-200 dark:bg-neutral-800" />
+            <div className="h-3 w-3/4 rounded bg-slate-200 dark:bg-neutral-800" />
+          </div>
+        ))}
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-4">
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="card-gym h-16">
+            <div className="h-4 w-2/3 rounded bg-slate-200 dark:bg-neutral-800" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 export default function Dashboard() {
@@ -120,7 +139,80 @@ export default function Dashboard() {
   const expiringCount = kpis?.expiring_memberships ?? 0;
   const duesCount = (kpis?.outstanding_dues ?? 0) > 0 ? 1 : 0;
   const leadsCount = kpis?.total_leads ?? 0;
+  const revenueGrowth = kpis?.revenue_growth_percent ?? 0;
+  const isNewGym = kpis?.total_members === 0;
   const totalAttentionCount = (expiringCount > 0 ? 1 : 0) + duesCount;
+
+  // Guide a brand-new gym through setup: open the checklist once we know there are no members
+  useEffect(() => {
+    if (isNewGym) setSetupExpanded(true);
+  }, [isNewGym]);
+
+  const setupGuide = showSetupGuide && (
+        <div className="card-gym p-3.5 sm:p-5 bg-gradient-to-r from-red-500/5 via-transparent to-transparent border-[#D92332]/25 dark:border-[#F02D3A]/25 relative">
+          <div className="flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => setSetupExpanded(!setupExpanded)}
+              className="flex items-center gap-2.5 text-left min-w-0 flex-1 cursor-pointer"
+            >
+              <div className="w-8 h-8 rounded-xl bg-gym-red-subtle text-gym-red flex items-center justify-center font-bold shrink-0">
+                <Sparkles className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-[#EDEDED] truncate">
+                  {t('dashboard.setup_checklist_title', 'Quick Start: Set Up Your Gym')}
+                </h3>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate hidden sm:block">
+                  {t('dashboard.setup_checklist_sub', 'Follow these simple steps to start running your gym effortlessly')}
+                </p>
+              </div>
+              <ChevronDown
+                className={`w-4 h-4 text-slate-400 shrink-0 transition-transform ${
+                  setupExpanded ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
+
+            <button
+              onClick={dismissSetupGuide}
+              className="text-slate-400 hover:text-slate-900 dark:hover:text-white p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-neutral-800/60 transition-colors shrink-0 cursor-pointer"
+              title={t('dashboard.dismiss_guide', 'Dismiss')}
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+
+          {setupExpanded && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 mt-3 pt-3 border-t border-slate-100 dark:border-[#2E2E33]">
+              {[
+                { num: '1', titleKey: 'dashboard.step_plans', defaultTitle: 'Add Membership Plans', descKey: 'dashboard.step_plans_desc', defaultDesc: 'Monthly, 3-Month, or Annual fees', to: '/plans' },
+                { num: '2', titleKey: 'dashboard.step_staff', defaultTitle: 'Add Staff & Trainers', descKey: 'dashboard.step_staff_desc', defaultDesc: 'Login access for staff & coaches', to: '/staff' },
+                { num: '3', titleKey: 'dashboard.step_member', defaultTitle: 'Add First Member', descKey: 'dashboard.step_member_desc', defaultDesc: 'Register with phone & plan', to: '/members?action=new' },
+                { num: '4', titleKey: 'dashboard.step_attendance', defaultTitle: 'Daily Attendance', descKey: 'dashboard.step_attendance_desc', defaultDesc: 'Name search or QR pass scan', to: '/attendance' },
+              ].map((step) => (
+                <Link
+                  key={step.num}
+                  to={step.to}
+                  className="bg-slate-50 dark:bg-[#141416] hover:bg-slate-100 dark:hover:bg-neutral-800/60 border border-slate-200 dark:border-[#2E2E33] hover:border-gym-red/40 rounded-xl p-2.5 sm:p-3.5 transition-all group flex items-center sm:items-start gap-2.5"
+                >
+                  <div className="w-6 h-6 rounded-lg bg-gym-red-subtle text-gym-red flex items-center justify-center shrink-0 font-display font-bold text-xs">
+                    {step.num}
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-[#EDEDED] group-hover:text-gym-red transition-colors truncate">
+                      {t(step.titleKey, step.defaultTitle)}
+                    </div>
+                    <div className="text-slate-500 dark:text-slate-400 text-[11px] mt-0.5 line-clamp-1 hidden sm:block">
+                      {t(step.descKey, step.defaultDesc)}
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+      );
 
   return (
     <div className="w-full min-w-0 p-3 sm:p-6 md:p-8 max-w-7xl mx-auto space-y-5 sm:space-y-6">
@@ -164,11 +256,11 @@ export default function Dashboard() {
               <span className="truncate">{t('common.attendance', 'Attendance')}</span>
             </Link>
             <Link
-              to="/pending-payments"
+              to="/payments?action=new"
               className="btn-gym-secondary w-full sm:w-auto min-w-0 justify-center px-2.5 sm:px-4"
             >
               <Receipt className="w-4 h-4 text-[#D92332] dark:text-[#F02D3A] shrink-0" />
-              <span className="truncate">{t('members.collect_due', 'Collect Fee')}</span>
+              <span className="truncate">{t('nav.bottom_fees', 'Collect Fee')}</span>
             </Link>
           </div>
         </div>
@@ -189,6 +281,8 @@ export default function Dashboard() {
         </div>
       )}
 
+      {isNewGym && setupGuide}
+
       {/* 2. PERIOD SELECTION STRIP (Strictly Contained) */}
       <div className="card-gym p-2.5 sm:p-3.5 w-full min-w-0 overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-2.5">
         <div className="flex items-center gap-1.5 w-full min-w-0 overflow-x-auto no-scrollbar pb-0.5 md:pb-0">
@@ -205,7 +299,7 @@ export default function Dashboard() {
             <button
               key={btn.id}
               onClick={() => setPeriod(btn.id)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 min-h-[34px] flex items-center justify-center ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 min-h-[44px] flex items-center justify-center ${
                 period === btn.id
                   ? 'bg-gym-red text-white shadow-gym-red'
                   : 'bg-slate-50 dark:bg-[#141416] text-slate-600 dark:text-[#A1A1AA] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#2E2E33]'
@@ -233,7 +327,7 @@ export default function Dashboard() {
             />
             <button
               onClick={fetchDashboard}
-              className="btn-gym-primary px-3 py-1.5 text-xs min-h-[34px]"
+              className="btn-gym-primary px-3 py-1.5 text-xs"
             >
               {t('common.apply', 'Apply')}
             </button>
@@ -241,10 +335,15 @@ export default function Dashboard() {
         )}
 
         <div className="text-gym-sub text-[11px] font-mono hidden md:block shrink-0">
-          {data ? `${data.from} → ${data.to}` : ''}
+          {data?.date_range ? `${data.date_range.from} → ${data.date_range.to}` : ''}
         </div>
       </div>
 
+      {/* Never show zero figures or "all clear" before real data has arrived */}
+      {!data && loading && <DashboardSkeleton />}
+
+      {data && (
+        <>
       {/* 3. HERO KPI CARDS FIRST (Above the Fold on Mobile!) */}
       <div className="space-y-3 sm:space-y-4">
         <div className="flex items-center justify-between">
@@ -325,8 +424,8 @@ export default function Dashboard() {
               <div className="text-xl sm:text-gym-hero font-display font-bold text-gym-red mt-1.5 font-mono truncate">
                 {formatCurrency(kpis?.membership_collections ?? 0, i18n.language)}
               </div>
-              <p className="text-[11px] sm:text-xs text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5 truncate">
-                +{data?.growth_trend?.revenue_growth_percent ?? 0}%
+              <p className={`text-[11px] sm:text-xs font-semibold mt-0.5 truncate ${revenueGrowth >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
+                {revenueGrowth >= 0 ? '+' : ''}{revenueGrowth}%
               </p>
             </div>
             <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-[#2E2E33]">
@@ -334,7 +433,7 @@ export default function Dashboard() {
                 to="/payments?action=new"
                 className="text-[11px] sm:text-xs text-gym-red hover:opacity-80 font-semibold flex items-center gap-1"
               >
-                <span className="truncate">{t('members.collect_due', 'Collect Fee')}</span>
+                <span className="truncate">{t('quickActions.collect_payment', 'Collect Fee')}</span>
                 <ArrowRight className="w-3 h-3 shrink-0" />
               </Link>
             </div>
@@ -460,6 +559,9 @@ export default function Dashboard() {
         )}
       </div>
 
+        </>
+      )}
+
       {/* 5. QUICK NEXT ACTIONS GRID */}
       <div className="space-y-3 sm:space-y-4">
         <h2 className="text-base sm:text-gym-section text-slate-900 dark:text-[#EDEDED] font-bold flex items-center gap-2">
@@ -493,14 +595,14 @@ export default function Dashboard() {
           </Link>
 
           <Link
-            to="/pending-payments"
+            to="/payments?action=new"
             className="card-gym-interactive p-2.5 sm:p-4 flex flex-col items-center justify-center text-center space-y-1.5 group min-h-[78px] sm:min-h-[106px]"
           >
             <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-amber-500/10 group-hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center transition-colors shrink-0">
               <Receipt className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <span className="text-[11px] sm:text-xs font-bold text-slate-900 dark:text-[#EDEDED] group-hover:text-amber-500 transition-colors line-clamp-1">
-              {t('members.collect_due', 'Fees / Udhar')}
+              {t('nav.bottom_fees', 'Collect Fee')}
             </span>
           </Link>
 
@@ -542,74 +644,11 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* 6. COLLAPSIBLE GUIDED ONBOARDING CHECKLIST (Clean & Non-Cluttered) */}
-      {showSetupGuide && (
-        <div className="card-gym p-3.5 sm:p-5 bg-gradient-to-r from-red-500/5 via-transparent to-transparent border-[#D92332]/25 dark:border-[#F02D3A]/25 relative">
-          <div className="flex items-center justify-between gap-2">
-            <button
-              type="button"
-              onClick={() => setSetupExpanded(!setupExpanded)}
-              className="flex items-center gap-2.5 text-left min-w-0 flex-1 cursor-pointer"
-            >
-              <div className="w-8 h-8 rounded-xl bg-gym-red-subtle text-gym-red flex items-center justify-center font-bold shrink-0">
-                <Sparkles className="w-4 h-4" />
-              </div>
-              <div className="min-w-0">
-                <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-[#EDEDED] truncate">
-                  {t('dashboard.setup_checklist_title', 'Quick Start: Set Up Your Gym')}
-                </h3>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate hidden sm:block">
-                  {t('dashboard.setup_checklist_sub', 'Follow these simple steps to start running your gym effortlessly')}
-                </p>
-              </div>
-              <ChevronDown
-                className={`w-4 h-4 text-slate-400 shrink-0 transition-transform ${
-                  setupExpanded ? 'rotate-180' : ''
-                }`}
-              />
-            </button>
-
-            <button
-              onClick={dismissSetupGuide}
-              className="text-slate-400 hover:text-slate-900 dark:hover:text-white p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-neutral-800/60 transition-colors shrink-0 cursor-pointer"
-              title={t('dashboard.dismiss_guide', 'Dismiss')}
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-
-          {setupExpanded && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 mt-3 pt-3 border-t border-slate-100 dark:border-[#2E2E33]">
-              {[
-                { num: '1', titleKey: 'dashboard.step_plans', defaultTitle: 'Add Membership Plans', descKey: 'dashboard.step_plans_desc', defaultDesc: 'Monthly, 3-Month, or Annual fees', to: '/plans' },
-                { num: '2', titleKey: 'dashboard.step_staff', defaultTitle: 'Add Staff & Trainers', descKey: 'dashboard.step_staff_desc', defaultDesc: 'Login access for staff & coaches', to: '/staff' },
-                { num: '3', titleKey: 'dashboard.step_member', defaultTitle: 'Add First Member', descKey: 'dashboard.step_member_desc', defaultDesc: 'Register with phone & plan', to: '/members?action=new' },
-                { num: '4', titleKey: 'dashboard.step_attendance', defaultTitle: 'Daily Attendance', descKey: 'dashboard.step_attendance_desc', defaultDesc: 'Name search or QR pass scan', to: '/attendance' },
-              ].map((step) => (
-                <Link
-                  key={step.num}
-                  to={step.to}
-                  className="bg-slate-50 dark:bg-[#141416] hover:bg-slate-100 dark:hover:bg-neutral-800/60 border border-slate-200 dark:border-[#2E2E33] hover:border-gym-red/40 rounded-xl p-2.5 sm:p-3.5 transition-all group flex items-center sm:items-start gap-2.5"
-                >
-                  <div className="w-6 h-6 rounded-lg bg-gym-red-subtle text-gym-red flex items-center justify-center shrink-0 font-display font-bold text-xs">
-                    {step.num}
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-[#EDEDED] group-hover:text-gym-red transition-colors truncate">
-                      {t(step.titleKey, step.defaultTitle)}
-                    </div>
-                    <div className="text-slate-500 dark:text-slate-400 text-[11px] mt-0.5 line-clamp-1 hidden sm:block">
-                      {t(step.descKey, step.defaultDesc)}
-                    </div>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
+      {/* 6. COLLAPSIBLE GUIDED ONBOARDING CHECKLIST (shown first for a brand-new gym, see above) */}
+      {data && !isNewGym && setupGuide}
 
       {/* 7. FINANCIAL FORMULA BREAKDOWN */}
+      {data && (
       <div className="card-gym p-3.5 sm:p-5 space-y-3 sm:space-y-4">
         <div className="flex items-center justify-between pb-2.5 border-b border-slate-200 dark:border-[#2E2E33]">
           <div>
@@ -647,7 +686,7 @@ export default function Dashboard() {
               {formatCurrency(kpis?.supplement_gross_profit ?? 0, i18n.language)}
             </div>
             <span className="text-slate-500 dark:text-slate-400 text-[10px] hidden sm:block">
-              Sales {formatCurrency(kpis?.supplement_revenue ?? 0, i18n.language)}
+              Sales {formatCurrency(kpis?.supplement_sales ?? 0, i18n.language)}
             </span>
           </div>
 
@@ -672,6 +711,7 @@ export default function Dashboard() {
           </div>
         </div>
       </div>
+      )}
 
       {/* 8. MULTI-BRANCH PERFORMANCE MATRIX (Cards on Mobile, Table on Desktop) */}
       {data?.branch_performance && data.branch_performance.length > 0 && (

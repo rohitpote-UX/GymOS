@@ -17,7 +17,6 @@ import {
   Search,
   Sparkles,
   Users,
-  Utensils,
   Wifi,
   WifiOff,
   X,
@@ -618,7 +617,7 @@ export const Layout: React.FC = () => {
               )}
             </NavLink>
             <NavLink
-              to="/workouts"
+              to="/attendance"
               className={({ isActive }) =>
                 `flex flex-col items-center justify-center min-w-[54px] py-1 text-[10px] font-semibold transition-colors cursor-pointer ${
                   isActive ? 'text-[#D92332] dark:text-[#F02D3A] font-bold' : 'text-slate-600 dark:text-[#A1A1AA]'
@@ -627,24 +626,8 @@ export const Layout: React.FC = () => {
             >
               {({ isActive }) => (
                 <>
-                  <Dumbbell className="w-5 h-5 mb-0.5" />
-                  <span>{t('fitness.workout_plans', 'Workouts')}</span>
-                  {isActive && <span className="w-1 h-1 rounded-full bg-[#D92332] dark:bg-[#F02D3A] mt-0.5" />}
-                </>
-              )}
-            </NavLink>
-            <NavLink
-              to="/diets"
-              className={({ isActive }) =>
-                `flex flex-col items-center justify-center min-w-[54px] py-1 text-[10px] font-semibold transition-colors cursor-pointer ${
-                  isActive ? 'text-[#D92332] dark:text-[#F02D3A] font-bold' : 'text-slate-600 dark:text-[#A1A1AA]'
-                }`
-              }
-            >
-              {({ isActive }) => (
-                <>
-                  <Utensils className="w-5 h-5 mb-0.5" />
-                  <span>{t('fitness.diet_plans', 'Diets')}</span>
+                  <CalendarCheck className="w-5 h-5 mb-0.5" />
+                  <span>{t('nav.bottom_attendance', 'Attendance')}</span>
                   {isActive && <span className="w-1 h-1 rounded-full bg-[#D92332] dark:bg-[#F02D3A] mt-0.5" />}
                 </>
               )}
@@ -661,6 +644,22 @@ export const Layout: React.FC = () => {
                 <>
                   <Users className="w-5 h-5 mb-0.5" />
                   <span>{t('nav.bottom_members', 'Members')}</span>
+                  {isActive && <span className="w-1 h-1 rounded-full bg-[#D92332] dark:bg-[#F02D3A] mt-0.5" />}
+                </>
+              )}
+            </NavLink>
+            <NavLink
+              to="/workouts"
+              className={({ isActive }) =>
+                `flex flex-col items-center justify-center min-w-[54px] py-1 text-[10px] font-semibold transition-colors cursor-pointer ${
+                  isActive ? 'text-[#D92332] dark:text-[#F02D3A] font-bold' : 'text-slate-600 dark:text-[#A1A1AA]'
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <Dumbbell className="w-5 h-5 mb-0.5" />
+                  <span>{t('fitness.workout_plans', 'Workouts')}</span>
                   {isActive && <span className="w-1 h-1 rounded-full bg-[#D92332] dark:bg-[#F02D3A] mt-0.5" />}
                 </>
               )}
@@ -730,7 +729,7 @@ export const Layout: React.FC = () => {
             </NavLink>
 
             <NavLink
-              to="/pending-payments"
+              to="/payments"
               className={({ isActive }) =>
                 `flex flex-col items-center justify-center min-w-[52px] py-1 text-[10px] font-semibold transition-colors cursor-pointer ${
                   isActive ? 'text-[#D92332] dark:text-[#F02D3A] font-bold' : 'text-slate-600 dark:text-[#A1A1AA] hover:text-slate-900 dark:hover:text-white'
