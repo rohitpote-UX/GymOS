@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Middleware\EnsureGymAccess;
+use App\Http\Middleware\EnsurePermission;
+use App\Http\Middleware\EnsureStaff;
 use App\Http\Middleware\EnsureSuperAdmin;
 use App\Http\Middleware\ResolveGymBranch;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -31,6 +33,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'super.admin' => EnsureSuperAdmin::class,
             'branch' => ResolveGymBranch::class,
             'module' => \App\Http\Middleware\CheckGymModule::class,
+            'staff' => EnsureStaff::class,
+            'permission' => EnsurePermission::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
