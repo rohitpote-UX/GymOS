@@ -38,6 +38,8 @@ class Invoice extends Model
         'status',
         'notes',
         'razorpay_order_id',
+        'online_order_amount',
+        'online_order_created_at',
         'created_by_user_id',
     ];
 
@@ -54,6 +56,8 @@ class Invoice extends Model
             'total_amount' => 'decimal:2',
             'paid_amount' => 'decimal:2',
             'balance_due' => 'decimal:2',
+            'online_order_amount' => 'decimal:2',
+            'online_order_created_at' => 'datetime',
         ];
     }
 

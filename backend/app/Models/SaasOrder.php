@@ -25,6 +25,8 @@ class SaasOrder extends Model
     protected function casts(): array
     {
         return [
+            'gym_id' => 'integer',
+            'saas_plan_id' => 'integer',
             'amount' => 'decimal:2',
             'meta' => 'array',
         ];
