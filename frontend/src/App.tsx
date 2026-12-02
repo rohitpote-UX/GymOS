@@ -37,6 +37,36 @@ import DietPlans from './pages/DietPlans';
 import ExerciseLibrary from './pages/ExerciseLibrary';
 import VisitorPasses from './pages/VisitorPasses';
 
+const hasGymModule = (user: ReturnType<typeof useAuth>['user'], key: string): boolean => {
+  const mods = (user?.gym as { modules?: string[] | Record<string, boolean> | null } | undefined)?.modules;
+  if (!mods) return true;
+  if (Array.isArray(mods)) return mods.includes(key);
+  if (typeof mods === 'object') return mods[key] !== false;
+  return true;
+};
+
+const StaffIndexRoute: React.FC = () => {
+  const { user } = useAuth();
+  const role = user?.role;
+
+  if (role === 'front_desk' || role === 'receptionist') {
+    const target = hasGymModule(user, 'attendance') ? '/attendance' : '/members';
+    return <Navigate to={target} replace />;
+  }
+
+  if (role === 'accountant') {
+    const target = hasGymModule(user, 'finance') ? '/payments' : '/members';
+    return <Navigate to={target} replace />;
+  }
+
+  if (role === 'inventory_manager') {
+    const target = hasGymModule(user, 'pos_inventory') ? '/inventory' : '/members';
+    return <Navigate to={target} replace />;
+  }
+
+  return <Dashboard />;
+};
+
 const AppRoutes: React.FC = () => {
   const { user } = useAuth();
 
@@ -84,7 +114,7 @@ const AppRoutes: React.FC = () => {
         /* Regular Staff & Owner Dashboard Routes */
         <Route element={<Layout />}>
           {/* Core BI & Action Center */}
-          <Route index element={<Dashboard />} />
+          <Route index element={<StaffIndexRoute />} />
           <Route path="/action-center" element={<ActionCenter />} />
           <Route path="/ai-advisor" element={<AiAdvisor />} />
           <Route path="/whatsapp" element={<WhatsAppAutomation />} />

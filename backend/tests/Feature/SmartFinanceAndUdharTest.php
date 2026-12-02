@@ -770,8 +770,7 @@ class SmartFinanceAndUdharTest extends TestCase
             'refund_amount' => 1000.00,
             'notes' => 'Attempted refund',
         ]);
-        // Expect either 403 or handled via permission policy
-        $this->assertTrue(in_array($res->status(), [200, 201, 403]));
+        $res->assertStatus(403)->assertJsonPath('code', 'forbidden');
     }
 
     public function test_26_sequential_receipt_and_invoice_numbering(): void
