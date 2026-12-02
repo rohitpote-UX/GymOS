@@ -58,7 +58,7 @@ class WhatsAppController extends Controller
 
         $templates = $query->get();
 
-        $metaConfigured = !empty(env('WHATSAPP_TOKEN')) && !empty(env('WHATSAPP_PHONE_NUMBER_ID'));
+        $metaConfigured = !empty(config('services.whatsapp.token')) && !empty(config('services.whatsapp.phone_number_id'));
 
         return response()->json([
             'templates' => $templates,
@@ -172,32 +172,59 @@ class WhatsAppController extends Controller
     }
 
     /**
-     * Meta Cloud API Webhook for live delivery status updates.
+     * Meta Cloud API Webhook for challenge verification & HMAC-verified status updates.
      */
     public function webhook(Request $request)
     {
-        // Meta webhook challenge verification
-        if ($request->isMethod('get') && $request->has('hub_challenge')) {
-            return response($request->query('hub_challenge'), 200);
+        if ($request->isMethod('get')) {
+            $verifyToken = trim((string) config('services.whatsapp.verify_token', ''));
+            $mode = (string) $request->query('hub_mode', '');
+            $incomingToken = (string) $request->query('hub_verify_token', '');
+            $challenge = (string) $request->query('hub_challenge', '');
+
+            if ($verifyToken !== '' && $mode === 'subscribe' && hash_equals($verifyToken, $incomingToken)) {
+                return response($challenge, 200);
+            }
+
+            return response()->json(['message' => 'Forbidden'], 403);
         }
 
-        $payload = $request->all();
+        $appSecret = trim((string) config('services.whatsapp.app_secret', ''));
+        if ($appSecret === '') {
+            return response()->json(['message' => 'Forbidden'], 403);
+        }
 
-        // Process message status updates
+        $sigHeader = (string) $request->header('X-Hub-Signature-256', '');
+        $expected = 'sha256=' . hash_hmac('sha256', $request->getContent(), $appSecret);
+
+        if (!str_starts_with($sigHeader, 'sha256=') || !hash_equals($expected, $sigHeader)) {
+            return response()->json(['message' => 'Invalid signature.'], 401);
+        }
+
+        $payload = json_decode($request->getContent(), true) ?: $request->all();
+
         if (isset($payload['entry'][0]['changes'][0]['value']['statuses'][0])) {
             $statusObj = $payload['entry'][0]['changes'][0]['value']['statuses'][0];
             $msgId = $statusObj['id'] ?? null;
-            $status = $statusObj['status'] ?? null; // delivered, read, failed
+            $status = $statusObj['status'] ?? null;
 
             if ($msgId && $status) {
-                $log = WhatsAppLog::where('provider_message_id', $msgId)->first();
+                $log = WhatsAppLog::withoutGlobalScopes()->where('provider_message_id', $msgId)->first();
                 if ($log) {
-                    $updates = ['status' => $status];
-                    if ($status === 'delivered') $updates['delivered_at'] = now();
-                    if ($status === 'read') $updates['read_at'] = now();
-                    if ($status === 'failed') $updates['error_message'] = $statusObj['errors'][0]['title'] ?? 'Delivery failed';
+                    CurrentGym::run($log->gym_id, function () use ($log, $status, $statusObj) {
+                        $updates = ['status' => $status];
+                        if ($status === 'delivered') {
+                            $updates['delivered_at'] = now();
+                        }
+                        if ($status === 'read') {
+                            $updates['read_at'] = now();
+                        }
+                        if ($status === 'failed') {
+                            $updates['error_message'] = $statusObj['errors'][0]['title'] ?? 'Delivery failed';
+                        }
 
-                    $log->update($updates);
+                        $log->update($updates);
+                    });
                 }
             }
         }

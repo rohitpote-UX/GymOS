@@ -582,17 +582,24 @@ class SelfCheckInController extends Controller
             ], 404);
         }
 
+        $gym = Gym::withoutGlobalScopes()->findOrFail($branch->gym_id);
+        $gateway = app(\App\Services\PaymentGatewayResolver::class)->forGym($gym);
+        if (!$gateway) {
+            return response()->json([
+                'code' => 'online_pay_off',
+                'message' => 'Online payment is not available at this gym. Please pay at the counter.',
+            ], 422);
+        }
+
         try {
             $pass = $this->visitorPassService->createPendingPass($branch, $validated);
 
-            $razorpayKeyId = config('services.razorpay.key_id') ?: env('RAZORPAY_KEY_ID', 'rzp_test_public_demo');
-
-            return response()->json([
+            $payload = [
                 'success' => true,
                 'pass_code' => $pass->pass_code,
                 'pass_id' => $pass->id,
                 'order_id' => $pass->razorpay_order_id,
-                'razorpay_key_id' => $razorpayKeyId,
+                'razorpay_key_id' => $gateway->keyId(),
                 'amount_paise' => (int) round($pass->total_amount * 100),
                 'pricing' => [
                     'base_price' => $pass->base_amount,
@@ -608,7 +615,13 @@ class SelfCheckInController extends Controller
                 ],
                 'gym_name' => $branch->gym?->name ?? 'Gym Facility',
                 'branch_name' => $branch->name,
-            ], 201);
+            ];
+
+            if ($gateway->isFake()) {
+                $payload['fake'] = true;
+            }
+
+            return response()->json($payload, 201);
         } catch (\Throwable $e) {
             return response()->json([
                 'message' => $e->getMessage(),
@@ -624,15 +637,16 @@ class SelfCheckInController extends Controller
         $validated = $request->validate([
             'pass_code' => ['required', 'string'],
             'razorpay_payment_id' => ['required', 'string'],
-            'razorpay_order_id' => ['nullable', 'string'],
-            'razorpay_signature' => ['nullable', 'string'],
+            'razorpay_order_id' => ['required', 'string'],
+            'razorpay_signature' => ['required', 'string'],
         ]);
 
         try {
             $result = $this->visitorPassService->verifyAndConfirmPayment(
                 passCode: $validated['pass_code'],
+                orderId: $validated['razorpay_order_id'],
                 paymentId: $validated['razorpay_payment_id'],
-                signature: $validated['razorpay_signature'] ?? null
+                signature: $validated['razorpay_signature']
             );
 
             return response()->json($result);
@@ -645,16 +659,11 @@ class SelfCheckInController extends Controller
     }
 
     /**
-     * Razorpay Server-to-Server Webhook
+     * Razorpay Server-to-Server Webhook (legacy route delegates to unified RazorpayWebhookController)
      */
     public function razorpayWebhook(Request $request): JsonResponse
     {
-        $payload = $request->all();
-        $signature = $request->header('X-Razorpay-Signature');
-
-        $handled = $this->visitorPassService->handleWebhook($payload, $signature);
-
-        return response()->json(['status' => $handled ? 'success' : 'ignored']);
+        return app(RazorpayWebhookController::class)->visitorPass($request);
     }
 
     /**

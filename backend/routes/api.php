@@ -26,6 +26,7 @@ use App\Http\Controllers\Api\MemberController;
 use App\Http\Controllers\Api\MemberMembershipController;
 use App\Http\Controllers\Api\MemberPortalController;
 use App\Http\Controllers\Api\MembershipPlanController;
+use App\Http\Controllers\Api\OnlinePaymentSettingsController;
 use App\Http\Controllers\Api\OwnerDashboardController;
 use App\Http\Controllers\Api\PaymentController;
 use App\Http\Controllers\Api\PendingPaymentController;
@@ -33,6 +34,7 @@ use App\Http\Controllers\Api\PosController;
 use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\ProfitabilityController;
 use App\Http\Controllers\Api\PurchaseInvoiceController;
+use App\Http\Controllers\Api\RazorpayWebhookController;
 use App\Http\Controllers\Api\ReportController;
 use App\Http\Controllers\Api\SelfCheckInController;
 use App\Http\Controllers\Api\SettingsController;
@@ -51,7 +53,7 @@ use Illuminate\Support\Facades\Route;
 // -------------------------------------------------------------
 Route::post('/register', [AuthController::class, 'registerGym'])->middleware('throttle:15,1');
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:20,1');
-Route::post('/billing/webhook', [BillingController::class, 'webhook']);
+Route::post('/billing/webhook', [RazorpayWebhookController::class, 'platform'])->middleware('throttle:120,1');
 Route::match(['get', 'post'], '/whatsapp/webhook', [WhatsAppController::class, 'webhook']);
 
 // Public branding & PWA manifest endpoints
@@ -72,7 +74,11 @@ Route::prefix('self-check-in')->middleware('throttle:60,1')->group(function () {
 });
 
 // Razorpay Webhooks (Public)
-Route::post('/webhooks/razorpay/visitor-pass', [SelfCheckInController::class, 'razorpayWebhook']);
+Route::prefix('webhooks/razorpay')->middleware('throttle:120,1')->group(function () {
+    Route::post('/platform', [RazorpayWebhookController::class, 'platform']);
+    Route::post('/gym/{gymSlug}', [RazorpayWebhookController::class, 'gym']);
+    Route::post('/visitor-pass', [RazorpayWebhookController::class, 'visitorPass']);
+});
 
 // -------------------------------------------------------------
 // 2. AUTHENTICATED COMMON ROUTES
@@ -489,6 +495,13 @@ Route::middleware(['auth:sanctum', 'gym', 'branch'])->group(function () {
             Route::put('/settings/modules', [SettingsController::class, 'updateModules']);
             Route::post('/settings/logo', [SettingsController::class, 'uploadLogo']);
             Route::delete('/settings/logo', [SettingsController::class, 'removeLogo']);
+        });
+
+        // Gym Razorpay Gateway Settings (Owner only)
+        Route::middleware('permission:settings.edit')->prefix('settings/online-payments')->group(function () {
+            Route::get('/', [OnlinePaymentSettingsController::class, 'show']);
+            Route::put('/', [OnlinePaymentSettingsController::class, 'update']);
+            Route::post('/test', [OnlinePaymentSettingsController::class, 'test']);
         });
 
         // Tenant Audit Trail

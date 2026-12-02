@@ -8,6 +8,8 @@ use App\Models\Gym;
 use App\Models\SaasOrder;
 use App\Models\SaasPayment;
 use App\Models\SaasPlan;
+use App\Services\PaymentGatewayException;
+use App\Services\PaymentGatewayResolver;
 use App\Support\CurrentGym;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -18,11 +20,12 @@ class BillingController extends Controller
     /**
      * Show Gym SaaS Subscription status & available plans.
      */
-    public function index()
+    public function index(PaymentGatewayResolver $resolver)
     {
         $gym = CurrentGym::get();
         $plans = SaasPlan::where('is_active', true)->orderBy('sort_order')->get();
         $payments = SaasPayment::where('gym_id', $gym->id)->latest()->take(10)->get();
+        $platformGateway = $resolver->forPlatform();
 
         return response()->json([
             'gym' => [
@@ -37,165 +40,218 @@ class BillingController extends Controller
             ],
             'plans' => $plans,
             'recent_payments' => $payments,
-            'razorpay_key_id' => config('services.razorpay.key_id', env('RAZORPAY_KEY_ID', 'rzp_test_placeholder')),
+            'online_pay_available' => $platformGateway !== null,
+            'razorpay_key_id' => $platformGateway?->keyId(),
+            'fake' => $platformGateway?->isFake() ?? false,
         ]);
     }
 
     /**
-     * Create Razorpay Order for plan upgrade/renewal.
+     * Create Razorpay Order for plan upgrade/renewal on the platform account.
      */
-    public function order(Request $request)
+    public function order(Request $request, PaymentGatewayResolver $resolver)
     {
         $validated = $request->validate([
             'plan_id' => ['required', 'exists:saas_plans,id'],
             'interval' => ['nullable', 'in:month,year'],
         ]);
 
+        $platformGateway = $resolver->forPlatform();
+        if (!$platformGateway) {
+            return response()->json([
+                'code' => 'online_pay_off',
+                'message' => 'Online payment is not set up yet. Please contact support to renew.',
+            ], 503);
+        }
+
         $gym = CurrentGym::get();
         $plan = SaasPlan::findOrFail($validated['plan_id']);
         $interval = $validated['interval'] ?? $plan->interval;
 
-        // Calculate amount (convert to paise for Razorpay)
-        $amount = $interval === 'year' ? round($plan->price * 10, 2) : $plan->price;
-        $orderId = 'order_' . Str::random(14); // In live mode, created via Razorpay API
+        $amount = $interval === 'year' ? round((float) $plan->price * 10, 2) : round((float) $plan->price, 2);
+        $amountPaise = (int) round($amount * 100);
+        $receipt = 'SAAS-' . $gym->id . '-' . strtoupper(Str::random(8));
 
         $saasOrder = SaasOrder::create([
             'gym_id' => $gym->id,
             'saas_plan_id' => $plan->id,
-            'razorpay_order_id' => $orderId,
+            'razorpay_order_id' => 'pending_' . Str::random(14),
             'amount' => $amount,
             'currency' => 'INR',
             'interval' => $interval,
             'status' => 'created',
-            'receipt' => 'SAAS-' . strtoupper(Str::random(8)),
+            'receipt' => $receipt,
         ]);
 
-        return response()->json([
-            'order' => $saasOrder,
+        try {
+            $rpOrder = $platformGateway->createOrder($amountPaise, $receipt, [
+                'type' => 'saas',
+                'gym_id' => (string) $gym->id,
+                'saas_order_id' => (string) $saasOrder->id,
+            ]);
+        } catch (PaymentGatewayException $e) {
+            $saasOrder->delete();
+
+            return response()->json([
+                'code' => 'gateway_error',
+                'message' => $e->getMessage(),
+            ], 502);
+        }
+
+        $orderId = $rpOrder['id'];
+        $saasOrder->update(['razorpay_order_id' => $orderId]);
+
+        $payload = [
+            'order' => $saasOrder->fresh(),
             'razorpay_order_id' => $orderId,
-            'amount_in_paise' => (int) ($amount * 100),
+            'razorpay_key_id' => $platformGateway->keyId(),
+            'amount_in_paise' => $amountPaise,
             'currency' => 'INR',
             'plan' => $plan,
-        ]);
+        ];
+
+        if ($platformGateway->isFake()) {
+            $payload['fake'] = true;
+        }
+
+        return response()->json($payload);
     }
 
     /**
-     * Verify payment and extend gym subscription.
+     * Verify checkout signature and extend gym subscription atomically.
      */
-    public function verify(Request $request)
+    public function verify(Request $request, PaymentGatewayResolver $resolver)
     {
         $validated = $request->validate([
             'razorpay_order_id' => ['required', 'string'],
             'razorpay_payment_id' => ['required', 'string'],
-            'razorpay_signature' => ['nullable', 'string'],
+            'razorpay_signature' => ['required', 'string'],
         ]);
 
-        // Idempotency: If this payment was already recorded, don't extend twice
-        $existing = SaasPayment::where('razorpay_payment_id', $validated['razorpay_payment_id'])->first();
-        if ($existing) {
-            return response()->json(['message' => 'Payment already processed.', 'payment' => $existing]);
+        $platformGateway = $resolver->forPlatform();
+        if (!$platformGateway) {
+            return response()->json([
+                'code' => 'online_pay_off',
+                'message' => 'Online payment is not set up yet. Please contact support to renew.',
+            ], 503);
         }
 
-        return DB::transaction(function () use ($validated, $request) {
-            $order = SaasOrder::where('razorpay_order_id', $validated['razorpay_order_id'])->firstOrFail();
-            $gym = CurrentGym::get();
-            $plan = $order->plan;
+        $gymId = CurrentGym::require();
 
-            // Calculate period extension
-            $baseDate = ($gym->subscription_expires_at && $gym->subscription_expires_at->isFuture())
-                ? $gym->subscription_expires_at
-                : now();
+        return DB::transaction(function () use ($validated, $platformGateway, $gymId) {
+            $order = SaasOrder::where('gym_id', $gymId)
+                ->where('razorpay_order_id', $validated['razorpay_order_id'])
+                ->lockForUpdate()
+                ->firstOrFail();
 
-            $periodEnd = $order->interval === 'year'
-                ? $baseDate->copy()->addYear()
-                : $baseDate->copy()->addMonth();
+            if ($order->status === 'paid') {
+                $existing = SaasPayment::where('saas_order_id', $order->id)->first();
+                if ($existing) {
+                    return response()->json([
+                        'message' => 'Payment already processed.',
+                        'gym' => CurrentGym::get()?->fresh('plan'),
+                        'payment' => $existing,
+                    ]);
+                }
+            }
 
-            // Create SaaS payment record
-            $payment = SaasPayment::create([
-                'gym_id' => $gym->id,
-                'saas_order_id' => $order->id,
-                'saas_plan_id' => $plan->id,
-                'razorpay_payment_id' => $validated['razorpay_payment_id'],
-                'razorpay_order_id' => $validated['razorpay_order_id'],
-                'amount' => $order->amount,
-                'currency' => $order->currency,
-                'period_start' => now(),
-                'period_end' => $periodEnd,
-                'payload' => $validated,
-            ]);
+            if (!$platformGateway->verifyCheckoutSignature(
+                $validated['razorpay_order_id'],
+                $validated['razorpay_payment_id'],
+                $validated['razorpay_signature']
+            )) {
+                return response()->json([
+                    'message' => 'Payment could not be verified.',
+                ], 422);
+            }
 
-            $order->update(['status' => 'paid']);
-
-            // Update Gym Status
-            $gym->update([
-                'status' => Gym::STATUS_ACTIVE,
-                'saas_plan_id' => $plan->id,
-                'subscription_expires_at' => $periodEnd,
-            ]);
-
-            AuditLog::record('gym.subscription_renewed', [
-                'plan' => $plan->name,
-                'amount' => $order->amount,
-                'period_end' => $periodEnd->toIso8601String(),
-            ]);
+            $applied = $this->applySaasPayment($order, $validated['razorpay_payment_id'], $validated);
 
             return response()->json([
-                'message' => "Payment successful. Gym subscription active until {$periodEnd->toDateString()}.",
-                'gym' => $gym->fresh('plan'),
-                'payment' => $payment,
+                'message' => "Payment successful. Gym subscription active until {$applied['payment']->period_end->toDateString()}.",
+                'gym' => $applied['gym'],
+                'payment' => $applied['payment'],
             ]);
         });
     }
 
     /**
-     * Razorpay Webhook endpoint.
+     * Authoritative, idempotent SaaS subscription fulfillment shared by verify & webhook.
      */
-    public function webhook(Request $request)
+    public function applySaasPayment(SaasOrder $order, string $paymentId, array $payload = []): array
     {
-        $payload = $request->all();
-        $event = $payload['event'] ?? '';
+        return CurrentGym::run($order->gym_id, function () use ($order, $paymentId, $payload) {
+            return DB::transaction(function () use ($order, $paymentId, $payload) {
+                $lockedOrder = SaasOrder::withoutGlobalScopes()
+                    ->where('id', $order->id)
+                    ->lockForUpdate()
+                    ->firstOrFail();
 
-        if ($event === 'order.paid' || $event === 'payment.captured') {
-            $paymentEntity = $payload['payload']['payment']['entity'] ?? [];
-            $paymentId = $paymentEntity['id'] ?? null;
-            $orderId = $paymentEntity['order_id'] ?? null;
+                $existingPayment = SaasPayment::withoutGlobalScopes()
+                    ->where('razorpay_payment_id', $paymentId)
+                    ->first();
 
-            if ($paymentId && $orderId) {
-                $order = SaasOrder::withoutGlobalScope('gym')->where('razorpay_order_id', $orderId)->first();
-                if ($order && !SaasPayment::withoutGlobalScope('gym')->where('razorpay_payment_id', $paymentId)->exists()) {
-                    CurrentGym::run($order->gym_id, function () use ($order, $paymentId, $paymentEntity) {
-                        $gym = CurrentGym::get();
-                        $baseDate = ($gym->subscription_expires_at && $gym->subscription_expires_at->isFuture())
-                            ? $gym->subscription_expires_at
-                            : now();
+                if ($existingPayment) {
+                    $gym = Gym::withoutGlobalScopes()->with('plan')->findOrFail($lockedOrder->gym_id);
 
-                        $periodEnd = $order->interval === 'year'
-                            ? $baseDate->copy()->addYear()
-                            : $baseDate->copy()->addMonth();
-
-                        SaasPayment::create([
-                            'gym_id' => $gym->id,
-                            'saas_order_id' => $order->id,
-                            'saas_plan_id' => $order->saas_plan_id,
-                            'razorpay_payment_id' => $paymentId,
-                            'razorpay_order_id' => $order->razorpay_order_id,
-                            'amount' => $order->amount,
-                            'currency' => $order->currency,
-                            'period_start' => now(),
-                            'period_end' => $periodEnd,
-                            'payload' => $paymentEntity,
-                        ]);
-
-                        $order->update(['status' => 'paid']);
-                        $gym->update([
-                            'status' => Gym::STATUS_ACTIVE,
-                            'subscription_expires_at' => $periodEnd,
-                        ]);
-                    });
+                    return [
+                        'already_processed' => true,
+                        'payment' => $existingPayment,
+                        'gym' => $gym,
+                    ];
                 }
-            }
-        }
 
-        return response()->json(['status' => 'ok']);
+                $gym = Gym::withoutGlobalScopes()->lockForUpdate()->findOrFail($lockedOrder->gym_id);
+                $plan = SaasPlan::findOrFail($lockedOrder->saas_plan_id);
+
+                $baseDate = ($gym->subscription_expires_at && $gym->subscription_expires_at->isFuture())
+                    ? $gym->subscription_expires_at
+                    : now();
+
+                $periodEnd = $lockedOrder->interval === 'year'
+                    ? $baseDate->copy()->addYear()
+                    : $baseDate->copy()->addMonth();
+
+                $payment = SaasPayment::create([
+                    'gym_id' => $gym->id,
+                    'saas_order_id' => $lockedOrder->id,
+                    'saas_plan_id' => $plan->id,
+                    'razorpay_payment_id' => $paymentId,
+                    'razorpay_order_id' => $lockedOrder->razorpay_order_id,
+                    'amount' => $lockedOrder->amount,
+                    'currency' => $lockedOrder->currency,
+                    'period_start' => now(),
+                    'period_end' => $periodEnd,
+                    'payload' => $payload,
+                ]);
+
+                $lockedOrder->update(['status' => 'paid']);
+
+                $gym->update([
+                    'status' => Gym::STATUS_ACTIVE,
+                    'saas_plan_id' => $plan->id,
+                    'subscription_expires_at' => $periodEnd,
+                ]);
+
+                AuditLog::withoutGlobalScope('gym')->create([
+                    'gym_id' => $gym->id,
+                    'branch_id' => null,
+                    'user_id' => auth()->id(),
+                    'event' => 'gym.subscription_renewed',
+                    'payload' => [
+                        'plan' => $plan->name,
+                        'amount' => $lockedOrder->amount,
+                        'period_end' => $periodEnd->toIso8601String(),
+                        'payment_id' => $paymentId,
+                    ],
+                ]);
+
+                return [
+                    'already_processed' => false,
+                    'payment' => $payment,
+                    'gym' => $gym->fresh('plan'),
+                ];
+            });
+        });
     }
 }

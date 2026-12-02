@@ -172,8 +172,8 @@ class WhatsAppService
             $body = str_replace("{{$key}}", (string) $val, $body);
         }
 
-        $metaToken = config('services.whatsapp.token') ?: env('WHATSAPP_TOKEN');
-        $phoneId = config('services.whatsapp.phone_number_id') ?: env('WHATSAPP_PHONE_NUMBER_ID');
+        $metaToken = config('services.whatsapp.token');
+        $phoneId = config('services.whatsapp.phone_number_id');
 
         $status = 'queued';
         $providerMsgId = null;

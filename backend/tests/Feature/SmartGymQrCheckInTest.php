@@ -15,6 +15,7 @@ use App\Models\VisitorPass;
 use App\Support\CurrentGym;
 use App\Support\ModuleRegistry;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 class SmartGymQrCheckInTest extends TestCase
@@ -32,6 +33,8 @@ class SmartGymQrCheckInTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+
+        config(['services.payments.fake' => false]);
 
         $allModules = array_keys(ModuleRegistry::all());
 
@@ -56,6 +59,9 @@ class SmartGymQrCheckInTest extends TestCase
             'phone' => '9876543210',
             'email' => 'owner@ironcore.in',
             'status' => Gym::STATUS_ACTIVE,
+            'razorpay_key_id' => 'rzp_test_dummy',
+            'razorpay_key_secret' => 'test_secret',
+            'online_payments_enabled' => true,
             'modules' => $allModules,
             'settings' => [
                 'dues_policy' => 'allow_with_warning',
@@ -287,6 +293,14 @@ class SmartGymQrCheckInTest extends TestCase
 
     public function test_visitor_pass_order_creation_with_pricing_and_taxes(): void
     {
+        Http::fake([
+            'https://api.razorpay.com/v1/orders' => Http::response([
+                'id' => 'order_TEST123',
+                'amount' => 35400,
+                'currency' => 'INR',
+            ], 200),
+        ]);
+
         $response = $this->postJson('/api/self-check-in/visitor-order', [
             'token' => $this->qrCode->token,
             'full_name' => 'Kunal Deshmukh',
@@ -298,6 +312,8 @@ class SmartGymQrCheckInTest extends TestCase
         $response->assertStatus(201)
             ->assertJson([
                 'success' => true,
+                'order_id' => 'order_TEST123',
+                'razorpay_key_id' => 'rzp_test_dummy',
                 'pricing' => [
                     'base_price' => 300,
                     'gst_rate' => 18,
@@ -321,6 +337,14 @@ class SmartGymQrCheckInTest extends TestCase
 
     public function test_visitor_payment_verification_activates_pass_and_records_attendance(): void
     {
+        Http::fake([
+            'https://api.razorpay.com/v1/orders' => Http::response([
+                'id' => 'order_TEST123',
+                'amount' => 35400,
+                'currency' => 'INR',
+            ], 200),
+        ]);
+
         // 1. Order pending pass
         $orderRes = $this->postJson('/api/self-check-in/visitor-order', [
             'token' => $this->qrCode->token,
@@ -331,12 +355,14 @@ class SmartGymQrCheckInTest extends TestCase
 
         $passCode = $orderRes->json('pass_code');
         $orderId = $orderRes->json('order_id');
+        $signature = hash_hmac('sha256', "{$orderId}|pay_test_998811", 'test_secret');
 
         // 2. Verify payment
         $verifyRes = $this->postJson('/api/self-check-in/visitor-verify-payment', [
             'pass_code' => $passCode,
             'razorpay_payment_id' => 'pay_test_998811',
             'razorpay_order_id' => $orderId,
+            'razorpay_signature' => $signature,
         ]);
 
         $verifyRes->assertStatus(200)
@@ -381,17 +407,21 @@ class SmartGymQrCheckInTest extends TestCase
             'currency' => 'INR',
             'payment_method' => 'razorpay',
             'payment_status' => 'paid',
+            'razorpay_order_id' => 'order_TEST123',
             'valid_on' => now()->toDateString(),
             'check_in_at' => now(),
             'expires_at' => now()->endOfDay(),
         ]);
 
         $initialLogsCount = AttendanceLog::count();
+        $signature = hash_hmac('sha256', 'order_TEST123|pay_dup_001', 'test_secret');
 
         // Calling verify again on already-paid pass
         $response = $this->postJson('/api/self-check-in/visitor-verify-payment', [
             'pass_code' => 'VP-MAIN-TEST99',
+            'razorpay_order_id' => 'order_TEST123',
             'razorpay_payment_id' => 'pay_dup_001',
+            'razorpay_signature' => $signature,
         ]);
 
         $response->assertStatus(200)

@@ -17,6 +17,7 @@ use App\Services\FinanceService;
 use App\Support\CurrentGym;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use Tests\TestCase;
 
@@ -38,6 +39,8 @@ class SmartFinanceAndUdharTest extends TestCase
     {
         parent::setUp();
 
+        config(['services.payments.fake' => false]);
+
         $saasPlan = SaasPlan::create([
             'name' => 'Enterprise Pro',
             'code' => 'enterprise',
@@ -56,6 +59,9 @@ class SmartFinanceAndUdharTest extends TestCase
             'status' => Gym::STATUS_ACTIVE,
             'saas_plan_id' => $saasPlan->id,
             'subscription_expires_at' => now()->addYear(),
+            'razorpay_key_id' => 'rzp_test_dummy',
+            'razorpay_key_secret' => 'test_secret',
+            'online_payments_enabled' => true,
         ]);
 
         $this->gymB = Gym::create([
@@ -469,6 +475,14 @@ class SmartFinanceAndUdharTest extends TestCase
 
     public function test_15_online_razorpay_order_creation_and_verification(): void
     {
+        Http::fake([
+            'https://api.razorpay.com/v1/orders' => Http::response([
+                'id' => 'order_TEST123',
+                'amount' => 200000,
+                'currency' => 'INR',
+            ], 200),
+        ]);
+
         $this->actingAs($this->ownerA)->postJson('/api/memberships/renew', [
             'member_id' => $this->memberRahul->id,
             'membership_plan_id' => $this->plan6000->id,
@@ -484,13 +498,14 @@ class SmartFinanceAndUdharTest extends TestCase
         ]);
         $orderRes->assertStatus(200);
         $orderId = $orderRes->json('order_id');
-        $this->assertNotEmpty($orderId);
+        $this->assertEquals('order_TEST123', $orderId);
 
-        // Member verifies payment
+        // Member verifies payment with valid HMAC signature
+        $signature = hash_hmac('sha256', "{$orderId}|pay_rzp_mock_12345", 'test_secret');
         $verifyRes = $this->actingAs($this->ownerA)->postJson("/api/member-portal/invoices/{$invoice->id}/verify-payment", [
-            'amount' => 2000.00,
             'razorpay_order_id' => $orderId,
             'razorpay_payment_id' => 'pay_rzp_mock_12345',
+            'razorpay_signature' => $signature,
         ]);
         $verifyRes->assertStatus(200);
 
@@ -499,6 +514,14 @@ class SmartFinanceAndUdharTest extends TestCase
 
     public function test_16_duplicate_razorpay_verification_is_idempotent(): void
     {
+        Http::fake([
+            'https://api.razorpay.com/v1/orders' => Http::response([
+                'id' => 'order_TEST123',
+                'amount' => 150000,
+                'currency' => 'INR',
+            ], 200),
+        ]);
+
         $this->actingAs($this->ownerA)->postJson('/api/memberships/renew', [
             'member_id' => $this->memberRahul->id,
             'membership_plan_id' => $this->plan6000->id,
@@ -508,16 +531,25 @@ class SmartFinanceAndUdharTest extends TestCase
 
         $invoice = Invoice::where('member_id', $this->memberRahul->id)->first();
 
-        $this->actingAs($this->ownerA)->postJson("/api/member-portal/invoices/{$invoice->id}/verify-payment", [
+        $orderRes = $this->actingAs($this->ownerA)->postJson("/api/member-portal/invoices/{$invoice->id}/create-order", [
             'amount' => 1500.00,
+        ])->assertStatus(200);
+
+        $orderId = $orderRes->json('order_id');
+        $signature = hash_hmac('sha256', "{$orderId}|pay_dup_check_99", 'test_secret');
+
+        $this->actingAs($this->ownerA)->postJson("/api/member-portal/invoices/{$invoice->id}/verify-payment", [
+            'razorpay_order_id' => $orderId,
             'razorpay_payment_id' => 'pay_dup_check_99',
-        ]);
+            'razorpay_signature' => $signature,
+        ])->assertStatus(200);
 
         // Duplicate call
         $this->actingAs($this->ownerA)->postJson("/api/member-portal/invoices/{$invoice->id}/verify-payment", [
-            'amount' => 1500.00,
+            'razorpay_order_id' => $orderId,
             'razorpay_payment_id' => 'pay_dup_check_99',
-        ]);
+            'razorpay_signature' => $signature,
+        ])->assertStatus(200);
 
         // Balance should only be deducted once!
         $this->assertEquals(2500.00, (float) $invoice->fresh()->balance_due);

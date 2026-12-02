@@ -9,8 +9,6 @@ use App\Models\Gym;
 use App\Models\User;
 use App\Models\VisitorPass;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Str;
 
 class VisitorPassService
 {
@@ -19,8 +17,9 @@ class VisitorPassService
      */
     public function getPassPricing(Branch $branch): array
     {
-        $gym = $branch->gym;
+        $gym = $branch->gym ?? Gym::withoutGlobalScopes()->find($branch->gym_id);
         $gymSettings = $gym?->settings ?? [];
+        $gateway = $gym ? app(PaymentGatewayResolver::class)->forGym($gym) : null;
 
         $enabled = (bool) ($branch->visitor_pass_enabled ?? true);
         if (isset($gymSettings['visitor_pass_enabled'])) {
@@ -35,6 +34,8 @@ class VisitorPassService
 
         return [
             'enabled' => $enabled,
+            'online_pay_available' => $gateway !== null,
+            'fake' => $gateway?->isFake() ?? false,
             'base_price' => $basePrice,
             'gst_rate' => $gstRate,
             'gst_amount' => $gstAmount,
@@ -46,7 +47,7 @@ class VisitorPassService
     }
 
     /**
-     * Create a pending visitor pass and initialize payment order
+     * Create a pending visitor pass and initialize a real Razorpay order on the gym's account.
      */
     public function createPendingPass(Branch $branch, array $data): VisitorPass
     {
@@ -56,33 +57,21 @@ class VisitorPassService
             throw new \RuntimeException('One-day visitor passes are currently not available at this branch.');
         }
 
-        $passCode = VisitorPass::generatePassCode($branch->id);
-
-        // Generate Razorpay Order ID (or sandbox order token)
-        $razorpayKeyId = config('services.razorpay.key_id') ?: env('RAZORPAY_KEY_ID');
-        $razorpayKeySecret = config('services.razorpay.key_secret') ?: env('RAZORPAY_KEY_SECRET');
-
-        $orderId = 'order_' . Str::random(14);
-        if ($razorpayKeyId && $razorpayKeySecret && class_exists(\Razorpay\Api\Api::class)) {
-            try {
-                $api = new \Razorpay\Api\Api($razorpayKeyId, $razorpayKeySecret);
-                $order = $api->order->create([
-                    'receipt' => $passCode,
-                    'amount' => (int) round($pricing['total_amount'] * 100), // in paise
-                    'currency' => 'INR',
-                    'notes' => [
-                        'gym_id' => $branch->gym_id,
-                        'branch_id' => $branch->id,
-                        'pass_code' => $passCode,
-                        'visitor_name' => $data['full_name'],
-                        'visitor_phone' => $data['phone'],
-                    ],
-                ]);
-                $orderId = $order['id'];
-            } catch (\Throwable $e) {
-                Log::warning('Razorpay order creation fallback to sandbox token: ' . $e->getMessage());
-            }
+        $gym = $branch->gym ?? Gym::withoutGlobalScopes()->findOrFail($branch->gym_id);
+        $gateway = app(PaymentGatewayResolver::class)->forGym($gym);
+        if (!$gateway) {
+            throw new PaymentGatewayException('Online payment is not available at this gym. Please pay at the counter.');
         }
+
+        $passCode = VisitorPass::generatePassCode($branch->id);
+        $amountPaise = (int) round($pricing['total_amount'] * 100);
+
+        $order = $gateway->createOrder($amountPaise, $passCode, [
+            'type' => 'visitor_pass',
+            'gym_id' => (string) $branch->gym_id,
+            'branch_id' => (string) $branch->id,
+            'pass_code' => $passCode,
+        ]);
 
         return VisitorPass::create([
             'gym_id' => $branch->gym_id,
@@ -100,24 +89,31 @@ class VisitorPassService
             'currency' => 'INR',
             'payment_method' => 'razorpay',
             'payment_status' => 'pending',
-            'razorpay_order_id' => $orderId,
+            'razorpay_order_id' => $order['id'],
             'valid_on' => now()->toDateString(),
             'notes' => $data['notes'] ?? 'Public QR self-service purchase',
         ]);
     }
 
     /**
-     * Verify payment signature server-side and confirm pass + attendance
+     * Verify checkout signature against the gym's Razorpay secret and confirm pass + attendance.
      */
-    public function verifyAndConfirmPayment(string $passCode, string $paymentId, ?string $signature = null): array
-    {
-        return DB::transaction(function () use ($passCode, $paymentId, $signature) {
+    public function verifyAndConfirmPayment(
+        string $passCode,
+        string $orderId,
+        string $paymentId,
+        string $signature
+    ): array {
+        return DB::transaction(function () use ($passCode, $orderId, $paymentId, $signature) {
             $pass = VisitorPass::withoutGlobalScopes()
                 ->where('pass_code', $passCode)
                 ->lockForUpdate()
                 ->firstOrFail();
 
-            // Idempotency: If pass is already paid, return existing confirmed pass
+            if (!$pass->razorpay_order_id || !hash_equals((string) $pass->razorpay_order_id, $orderId)) {
+                throw new \RuntimeException('Order ID does not match this visitor pass.');
+            }
+
             if ($pass->isPaid()) {
                 $pass->load(['branch', 'attendanceLog']);
                 return [
@@ -128,21 +124,47 @@ class VisitorPassService
                 ];
             }
 
-            // Verify Razorpay signature if secret is configured
-            $keySecret = config('services.razorpay.key_secret') ?: env('RAZORPAY_KEY_SECRET');
-            if ($keySecret && $signature && $pass->razorpay_order_id) {
-                $expectedSignature = hash_hmac('sha256', $pass->razorpay_order_id . '|' . $paymentId, $keySecret);
-                if (!hash_equals($expectedSignature, $signature)) {
-                    $pass->update(['payment_status' => 'failed']);
-                    throw new \RuntimeException('Invalid payment signature. Verification failed.');
-                }
+            if ($pass->created_at && $pass->created_at->lt(now()->subMinutes(30))) {
+                throw new \RuntimeException('Order expired, please try again.');
+            }
+
+            $gym = Gym::withoutGlobalScopes()->findOrFail($pass->gym_id);
+            $gateway = app(PaymentGatewayResolver::class)->forGym($gym);
+
+            if (!$gateway || !$gateway->verifyCheckoutSignature($orderId, $paymentId, $signature)) {
+                $pass->update(['payment_status' => 'failed']);
+                throw new \RuntimeException('Invalid payment signature. Verification failed.');
+            }
+
+            return $this->markPassPaid($pass, $paymentId, $signature);
+        });
+    }
+
+    /**
+     * Authoritative, idempotent pass confirmation + visitor attendance recording.
+     */
+    public function markPassPaid(VisitorPass $pass, string $paymentId, ?string $signature = null): array
+    {
+        return DB::transaction(function () use ($pass, $paymentId, $signature) {
+            $lockedPass = VisitorPass::withoutGlobalScopes()
+                ->where('id', $pass->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if ($lockedPass->isPaid()) {
+                $lockedPass->load(['branch', 'attendanceLog']);
+                return [
+                    'success' => true,
+                    'already_confirmed' => true,
+                    'pass' => $lockedPass,
+                    'message' => 'Visitor pass is already active and verified.',
+                ];
             }
 
             $now = now();
             $expiresAt = now()->endOfDay();
 
-            // 1. Mark pass paid
-            $pass->update([
+            $lockedPass->update([
                 'payment_status' => 'paid',
                 'razorpay_payment_id' => $paymentId,
                 'razorpay_signature' => $signature,
@@ -150,42 +172,40 @@ class VisitorPassService
                 'expires_at' => $expiresAt,
             ]);
 
-            // 2. Automatically record visitor attendance in attendance_logs
             $log = AttendanceLog::create([
-                'gym_id' => $pass->gym_id,
-                'branch_id' => $pass->branch_id,
+                'gym_id' => $lockedPass->gym_id,
+                'branch_id' => $lockedPass->branch_id,
                 'member_id' => null,
                 'person_type' => 'visitor',
-                'visitor_pass_id' => $pass->id,
+                'visitor_pass_id' => $lockedPass->id,
                 'check_in_at' => $now,
                 'method' => 'qr_scan',
-                'qr_reference' => $pass->pass_code,
-                'notes' => "Visitor 1-Day Pass: {$pass->full_name}",
+                'qr_reference' => $lockedPass->pass_code,
+                'notes' => "Visitor 1-Day Pass: {$lockedPass->full_name}",
             ]);
 
-            $pass->update(['attendance_log_id' => $log->id]);
+            $lockedPass->update(['attendance_log_id' => $log->id]);
 
-            // 3. Log audit event
             AuditLog::withoutGlobalScope('gym')->create([
-                'gym_id' => $pass->gym_id,
-                'branch_id' => $pass->branch_id,
+                'gym_id' => $lockedPass->gym_id,
+                'branch_id' => $lockedPass->branch_id,
                 'user_id' => null,
                 'event' => 'visitor_pass.paid_and_checked_in',
                 'payload' => [
-                    'pass_code' => $pass->pass_code,
-                    'visitor_name' => $pass->full_name,
-                    'phone' => $pass->phone,
-                    'amount' => $pass->total_amount,
+                    'pass_code' => $lockedPass->pass_code,
+                    'visitor_name' => $lockedPass->full_name,
+                    'phone' => $lockedPass->phone,
+                    'amount' => $lockedPass->total_amount,
                     'payment_id' => $paymentId,
                     'attendance_log_id' => $log->id,
                 ],
             ]);
 
-            $pass->load(['branch', 'attendanceLog']);
+            $lockedPass->load(['branch', 'attendanceLog']);
 
             return [
                 'success' => true,
-                'pass' => $pass,
+                'pass' => $lockedPass,
                 'attendance_log' => $log,
                 'message' => 'Payment verified successfully. Welcome to the gym!',
             ];
@@ -262,12 +282,12 @@ class VisitorPassService
     }
 
     /**
-     * Process Razorpay Webhook Event with signature & duplicate prevention
+     * Process Razorpay Webhook Event using verified gym webhook signature.
      */
-    public function handleWebhook(array $payload, ?string $signature = null): bool
+    public function handleWebhook(array $payload, ?string $signature = null, ?string $rawBody = null): bool
     {
         $event = $payload['event'] ?? '';
-        if (!in_array($event, ['payment.captured', 'order.paid'])) {
+        if (!in_array($event, ['payment.captured', 'order.paid'], true)) {
             return false;
         }
 
@@ -291,11 +311,14 @@ class VisitorPassService
             return false;
         }
 
-        if ($pass->isPaid()) {
-            return true; // Already processed idempotently
+        $gym = Gym::withoutGlobalScopes()->find($pass->gym_id);
+        $webhookGateway = $gym ? app(PaymentGatewayResolver::class)->forGymWebhook($gym) : null;
+        if (!$webhookGateway || $rawBody === null || !$webhookGateway->verifyWebhookSignature($rawBody, $signature)) {
+            throw new PaymentGatewayException('Invalid webhook signature.');
         }
 
-        $this->verifyAndConfirmPayment($pass->pass_code, $paymentId, null);
+        $this->markPassPaid($pass, $paymentId, null);
+
         return true;
     }
 }

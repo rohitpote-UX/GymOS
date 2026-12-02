@@ -213,6 +213,8 @@ class MemberPortalController extends Controller
     public function payments(Request $request)
     {
         $member = $this->resolveMember($request);
+        $gym = \App\Models\Gym::withoutGlobalScopes()->findOrFail($member->gym_id);
+        $gateway = app(\App\Services\PaymentGatewayResolver::class)->forGym($gym);
 
         app(FinanceService::class)->ensureInvoicesForMemberships($member->gym_id);
 
@@ -242,6 +244,8 @@ class MemberPortalController extends Controller
             'total_billed' => (float) $member->total_fees_billed,
             'total_paid' => (float) $member->total_fees_paid,
             'outstanding_balance' => (float) $member->outstanding_balance,
+            'online_pay_available' => $gateway !== null,
+            'fake' => $gateway?->isFake() ?? false,
             'invoices' => $invoices,
             'membership_payments' => $payments,
             'supplement_orders' => $posOrders,
@@ -257,60 +261,230 @@ class MemberPortalController extends Controller
             return response()->json(['message' => 'No outstanding balance for this invoice.'], 422);
         }
 
-        $amount = $request->input('amount') ? min((float) $invoice->balance_due, (float) $request->input('amount')) : (float) $invoice->balance_due;
+        $gym = \App\Models\Gym::withoutGlobalScopes()->findOrFail($member->gym_id);
+        $gateway = app(\App\Services\PaymentGatewayResolver::class)->forGym($gym);
+        if (!$gateway) {
+            return response()->json([
+                'code' => 'online_pay_off',
+                'message' => 'Online payment is not enabled for this gym.',
+            ], 422);
+        }
 
-        $orderId = 'order_' . Str::random(16);
-        $invoice->update(['razorpay_order_id' => $orderId]);
+        $requestedAmount = $request->input('amount');
+        $amount = ($requestedAmount !== null && $requestedAmount !== '')
+            ? min((float) $invoice->balance_due, (float) $requestedAmount)
+            : (float) $invoice->balance_due;
+        $amount = round($amount, 2);
 
-        $keyId = config('services.razorpay.key_id') ?: env('RAZORPAY_KEY_ID', 'rzp_test_public_demo');
+        if ($amount < 1.00) {
+            return response()->json(['message' => 'Minimum online payment amount is ₹1.'], 422);
+        }
 
-        return response()->json([
-            'order_id' => $orderId,
-            'amount' => $amount,
-            'currency' => 'INR',
-            'razorpay_key_id' => $keyId,
-            'invoice_number' => $invoice->invoice_number,
+        $amountPaise = (int) round($amount * 100);
+        $receipt = $invoice->invoice_number ?: ('INV-' . $invoice->id);
+
+        try {
+            $order = $gateway->createOrder($amountPaise, $receipt, [
+                'type' => 'invoice',
+                'gym_id' => (string) $gym->id,
+                'invoice_id' => (string) $invoice->id,
+            ]);
+        } catch (\App\Services\PaymentGatewayException $e) {
+            return response()->json([
+                'code' => 'gateway_error',
+                'message' => $e->getMessage(),
+            ], 502);
+        }
+
+        $invoice->update([
+            'razorpay_order_id' => $order['id'],
+            'online_order_amount' => $amount,
+            'online_order_created_at' => now(),
         ]);
+
+        $payload = [
+            'order_id' => $order['id'],
+            'amount' => $amount,
+            'amount_paise' => $amountPaise,
+            'currency' => 'INR',
+            'razorpay_key_id' => $gateway->keyId(),
+            'invoice_number' => $invoice->invoice_number,
+        ];
+
+        if ($gateway->isFake()) {
+            $payload['fake'] = true;
+        }
+
+        return response()->json($payload);
     }
 
     public function verifyDuePayment(Request $request, int $invoiceId)
     {
         $member = $this->resolveMember($request);
-        $invoice = Invoice::where('member_id', $member->id)->findOrFail($invoiceId);
 
         $validated = $request->validate([
-            'amount' => ['required', 'numeric', 'min:1'],
             'razorpay_payment_id' => ['required', 'string'],
-            'razorpay_order_id' => ['nullable', 'string'],
-            'razorpay_signature' => ['nullable', 'string'],
+            'razorpay_order_id' => ['required', 'string'],
+            'razorpay_signature' => ['required', 'string'],
         ]);
 
-        // Signature check if secret configured
-        $keySecret = config('services.razorpay.key_secret') ?: env('RAZORPAY_KEY_SECRET');
-        if ($keySecret && !empty($validated['razorpay_signature']) && !empty($validated['razorpay_order_id'])) {
-            $expectedSignature = hash_hmac('sha256', $validated['razorpay_order_id'] . '|' . $validated['razorpay_payment_id'], $keySecret);
-            if (!hash_equals($expectedSignature, $validated['razorpay_signature'])) {
-                return response()->json(['message' => 'Payment signature verification failed.'], 400);
-            }
+        $gym = \App\Models\Gym::withoutGlobalScopes()->findOrFail($member->gym_id);
+        $gateway = app(\App\Services\PaymentGatewayResolver::class)->forGym($gym);
+        if (!$gateway) {
+            return response()->json([
+                'code' => 'online_pay_off',
+                'message' => 'Online payment is not enabled for this gym.',
+            ], 422);
         }
 
-        $financeService = app(FinanceService::class);
-        $result = $financeService->collectInstallment(
-            invoiceId: $invoice->id,
-            amount: (float) $validated['amount'],
-            paymentMethod: 'online',
-            paymentDate: now()->toDateString(),
-            referenceId: $validated['razorpay_payment_id'],
-            notes: "Online payment via Razorpay ({$validated['razorpay_payment_id']})",
-            user: $request->user(),
-            clientUuid: $validated['razorpay_payment_id']
-        );
+        if (!$gateway->verifyCheckoutSignature(
+            $validated['razorpay_order_id'],
+            $validated['razorpay_payment_id'],
+            $validated['razorpay_signature']
+        )) {
+            return response()->json(['message' => 'Payment signature verification failed.'], 422);
+        }
+
+        $invoice = Invoice::where('member_id', $member->id)->findOrFail($invoiceId);
+
+        // Idempotent replay before order match check (order fields are cleared on first capture)
+        $existingPayment = Payment::where('gym_id', $invoice->gym_id)
+            ->where('invoice_id', $invoice->id)
+            ->where('reference_id', $validated['razorpay_payment_id'])
+            ->first();
+
+        if ($existingPayment) {
+            return response()->json([
+                'message' => 'Payment confirmed and receipt generated.',
+                'payment' => $existingPayment,
+                'invoice' => $invoice->fresh(['branch:id,name', 'membership.plan:id,name', 'allocations.payment']),
+            ]);
+        }
+
+        if (!$invoice->razorpay_order_id || !hash_equals((string) $invoice->razorpay_order_id, $validated['razorpay_order_id'])) {
+            return response()->json(['message' => 'Order ID does not match this invoice.'], 422);
+        }
+
+        $result = $this->fulfillOnlineInvoicePayment($invoice, $validated['razorpay_payment_id'], $request->user());
 
         return response()->json([
             'message' => 'Payment confirmed and receipt generated.',
             'payment' => $result['payment'],
             'invoice' => $result['invoice'],
         ]);
+    }
+
+    /**
+     * Authoritative, idempotent invoice due collection from verified online payment (checkout or webhook).
+     */
+    public function fulfillOnlineInvoicePayment(Invoice $invoice, string $paymentId, $actor = null): array
+    {
+        return \Illuminate\Support\Facades\DB::transaction(function () use ($invoice, $paymentId, $actor) {
+            $locked = Invoice::withoutGlobalScopes()->where('id', $invoice->id)->lockForUpdate()->firstOrFail();
+
+            $existingPayment = Payment::withoutGlobalScopes()
+                ->where('gym_id', $locked->gym_id)
+                ->where('reference_id', $paymentId)
+                ->first();
+
+            if ($existingPayment) {
+                return [
+                    'payment' => $existingPayment,
+                    'invoice' => $locked->fresh(['branch:id,name', 'membership.plan:id,name', 'allocations.payment']),
+                ];
+            }
+
+            $orderedAmount = round((float) ($locked->online_order_amount ?? 0), 2);
+            if ($orderedAmount <= 0) {
+                throw new \RuntimeException('No active online payment amount stored for this invoice.');
+            }
+
+            $currentBalance = round((float) $locked->balance_due, 2);
+            $financeService = app(FinanceService::class);
+            $baseNotes = "Online payment via Razorpay ({$paymentId})";
+
+            if ($currentBalance > 0) {
+                $collectAmount = min($currentBalance, $orderedAmount);
+                $excess = round($orderedAmount - $collectAmount, 2);
+                $notes = $baseNotes;
+
+                if ($excess > 0.001) {
+                    $excessText = 'Excess ₹' . number_format($excess, 2, '.', '') . ' paid online, refund or adjust';
+                    $notes .= " | {$excessText}";
+
+                    ActionItem::create([
+                        'gym_id' => $locked->gym_id,
+                        'branch_id' => $locked->branch_id,
+                        'type' => 'online_overpayment',
+                        'severity' => 'critical',
+                        'title' => "Overpayment on {$locked->invoice_number}",
+                        'description' => $excessText,
+                        'reference_type' => 'invoice',
+                        'reference_id' => $locked->id,
+                        'status' => 'pending',
+                        'due_date' => now()->toDateString(),
+                    ]);
+                }
+
+                $result = $financeService->collectInstallment(
+                    invoiceId: $locked->id,
+                    amount: $collectAmount,
+                    paymentMethod: 'online',
+                    paymentDate: now()->toDateString(),
+                    referenceId: $paymentId,
+                    notes: $notes,
+                    user: $actor,
+                    clientUuid: $paymentId
+                );
+
+                $payment = $result['payment'];
+                $freshInvoice = $result['invoice'];
+            } else {
+                // Invoice already settled at the counter before online capture finished; preserve money record & flag excess
+                $excessText = 'Excess ₹' . number_format($orderedAmount, 2, '.', '') . ' paid online, refund or adjust';
+                $payment = Payment::create([
+                    'gym_id' => $locked->gym_id,
+                    'branch_id' => $locked->branch_id,
+                    'member_id' => $locked->member_id,
+                    'invoice_id' => $locked->id,
+                    'receipt_number' => 'ONL-' . strtoupper(Str::random(8)),
+                    'payment_date' => now()->toDateString(),
+                    'amount' => $orderedAmount,
+                    'payment_method' => 'online',
+                    'reference_id' => $paymentId,
+                    'client_uuid' => $paymentId,
+                    'status' => 'completed',
+                    'notes' => "{$baseNotes} | {$excessText}",
+                    'received_by' => $actor?->id,
+                ]);
+
+                ActionItem::create([
+                    'gym_id' => $locked->gym_id,
+                    'branch_id' => $locked->branch_id,
+                    'type' => 'online_overpayment',
+                    'severity' => 'critical',
+                    'title' => "Overpayment on {$locked->invoice_number}",
+                    'description' => $excessText,
+                    'reference_type' => 'invoice',
+                    'reference_id' => $locked->id,
+                    'status' => 'pending',
+                    'due_date' => now()->toDateString(),
+                ]);
+
+                $freshInvoice = $locked->fresh();
+            }
+
+            $locked->update([
+                'razorpay_order_id' => null,
+                'online_order_amount' => null,
+                'online_order_created_at' => null,
+            ]);
+
+            return [
+                'payment' => $payment,
+                'invoice' => $freshInvoice->fresh(['branch:id,name', 'membership.plan:id,name', 'allocations.payment']),
+            ];
+        });
     }
 
     public function workouts(Request $request)
