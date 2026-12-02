@@ -48,19 +48,20 @@ const hasGymModule = (user: ReturnType<typeof useAuth>['user'], key: string): bo
 const StaffIndexRoute: React.FC = () => {
   const { user } = useAuth();
   const role = user?.role;
+  const fallback = hasGymModule(user, 'members') ? '/members' : '/support';
 
   if (role === 'front_desk' || role === 'receptionist') {
-    const target = hasGymModule(user, 'attendance') ? '/attendance' : '/members';
+    const target = hasGymModule(user, 'attendance') ? '/attendance' : fallback;
     return <Navigate to={target} replace />;
   }
 
   if (role === 'accountant') {
-    const target = hasGymModule(user, 'finance') ? '/payments' : '/members';
+    const target = hasGymModule(user, 'finance') ? '/payments' : fallback;
     return <Navigate to={target} replace />;
   }
 
   if (role === 'inventory_manager') {
-    const target = hasGymModule(user, 'pos_inventory') ? '/inventory' : '/members';
+    const target = hasGymModule(user, 'pos_inventory') ? '/inventory' : fallback;
     return <Navigate to={target} replace />;
   }
 

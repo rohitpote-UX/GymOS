@@ -524,6 +524,14 @@ class RolePermissionTest extends TestCase
             ])
             ->assertStatus(200);
         $this->assertEquals(0, $this->frontDesk->tokens()->count());
+
+        // Deleting staff revokes tokens
+        $this->trainer->createToken('trainer-device');
+        $this->assertGreaterThan(0, $this->trainer->tokens()->count());
+        $this->actingAs($this->owner)
+            ->deleteJson("/api/staff/{$this->trainer->id}")
+            ->assertStatus(200);
+        $this->assertEquals(0, $this->trainer->tokens()->count());
     }
 
     public function test_keep_working_workflows_for_all_roles(): void
@@ -628,5 +636,15 @@ class RolePermissionTest extends TestCase
         // 5. Expired gym owner reaches /billing
         $this->gym->update(['subscription_expires_at' => now()->subDays(5)]);
         $this->actingAs($this->owner)->getJson('/api/billing')->assertStatus(200);
+
+        // 6. Staff can submit own leave request (applyLeave route binding)
+        $this->gym->update(['subscription_expires_at' => now()->addYear()]);
+        $this->actingAs($this->trainer)->postJson('/api/staff-leaves', [
+            'leave_type' => 'casual',
+            'start_date' => now()->addDays(2)->toDateString(),
+            'end_date' => now()->addDays(2)->toDateString(),
+            'days_count' => 1,
+            'reason' => 'Family work',
+        ])->assertStatus(201);
     }
 }

@@ -292,14 +292,20 @@ class SupportTicketController extends Controller
         $email = trim((string) $user->email);
 
         if ($phone !== '') {
-            $matched = Member::where('gym_id', $user->gym_id)->where('phone', $phone)->first();
-            if ($matched) {
-                return $matched;
+            $matches = Member::where('gym_id', $user->gym_id)->where('phone', $phone)->get();
+            if ($matches->count() === 1) {
+                return $matches->first();
+            }
+            if ($matches->count() > 1) {
+                return null;
             }
         }
 
         if ($email !== '') {
-            return Member::where('gym_id', $user->gym_id)->where('email', $email)->first();
+            $matches = Member::where('gym_id', $user->gym_id)->where('email', $email)->get();
+            if ($matches->count() === 1) {
+                return $matches->first();
+            }
         }
 
         return null;
