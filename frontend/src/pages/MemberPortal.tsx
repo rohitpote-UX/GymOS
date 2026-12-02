@@ -58,6 +58,7 @@ import api, { errorMessage } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { LanguageSwitcher } from '../components/LanguageSwitcher';
 import { formatCurrency, formatDate, formatNumber } from '../lib/formatters';
+import { openCheckout } from '../lib/razorpay';
 
 interface MemberProfile {
   id: number;
@@ -272,6 +273,8 @@ export default function MemberPortal() {
   const [payments, setPayments] = useState<PaymentRecord[]>([]);
   const [invoices, setInvoices] = useState<MemberInvoice[]>([]);
   const [portalBalance, setPortalBalance] = useState<number>(0);
+  const [onlinePayAvailable, setOnlinePayAvailable] = useState(false);
+  const [fakePayMode, setFakePayMode] = useState(false);
   const [payOnlineLoading, setPayOnlineLoading] = useState(false);
   const [payingInvoiceId, setPayingInvoiceId] = useState<number | null>(null);
   const [onlinePaySuccess, setOnlinePaySuccess] = useState<string | null>(null);
@@ -373,6 +376,8 @@ export default function MemberPortal() {
       setPayments(payRes.data.membership_payments || payRes.data.payments || []);
       setInvoices(payRes.data.invoices || []);
       setPortalBalance(payRes.data.outstanding_balance ?? mem?.outstanding_balance ?? 0);
+      setOnlinePayAvailable(Boolean(payRes.data.online_pay_available));
+      setFakePayMode(Boolean(payRes.data.fake));
 
       // Fitness today data
       const fitData = fitnessRes.data;
@@ -579,55 +584,61 @@ export default function MemberPortal() {
       setPayingInvoiceId(invoice.id);
       setPayOnlineLoading(true);
       setError(null);
+      setOnlinePaySuccess(null);
+
       const orderRes = await api.post(`/member-portal/invoices/${invoice.id}/create-order`);
       const orderData = orderRes.data;
 
-      if (typeof (window as any).Razorpay !== 'undefined') {
-        const rzpOptions = {
-          key: orderData.razorpay_key_id,
-          amount: orderData.amount_paise,
-          currency: 'INR',
-          name: profile?.branch?.name || 'IronCore Fitness',
-          description: `Clear Balance for ${invoice.invoice_number}`,
-          order_id: orderData.razorpay_order_id,
-          prefill: {
-            name: `${profile?.first_name} ${profile?.last_name || ''}`.trim(),
-            contact: profile?.phone || '',
-            email: profile?.email || '',
-          },
-          theme: {
-            color: '#D92332',
-          },
-          handler: async (resp: any) => {
-            await api.post(`/member-portal/invoices/${invoice.id}/verify-payment`, {
-              razorpay_payment_id: resp.razorpay_payment_id,
-              razorpay_order_id: resp.razorpay_order_id,
-              razorpay_signature: resp.razorpay_signature,
-            });
-            setOnlinePaySuccess(`Payment of ₹${Number(invoice.balance_due).toLocaleString('en-IN')} received successfully!`);
-            fetchPortalData();
-          },
-          modal: {
-            ondismiss: () => {
-              setPayOnlineLoading(false);
-              setPayingInvoiceId(null);
-            },
-          },
-        };
-        const rzp = new (window as any).Razorpay(rzpOptions);
-        rzp.open();
-      } else {
-        // Direct simulation in test/sandbox environments
-        await api.post(`/member-portal/invoices/${invoice.id}/verify-payment`, {
-          razorpay_payment_id: 'pay_sim_' + Date.now(),
-          razorpay_order_id: orderData.razorpay_order_id,
-          razorpay_signature: 'sig_mock_verified',
-        });
-        setOnlinePaySuccess(`Payment of ₹${Number(invoice.balance_due).toLocaleString('en-IN')} verified successfully!`);
-        fetchPortalData();
+      const paymentResponse = await openCheckout({
+        key: orderData.razorpay_key_id,
+        amount_paise: orderData.amount_paise,
+        order_id: orderData.order_id,
+        name: profile?.branch?.name || 'Gym Business OS',
+        description: `Clear Balance for ${invoice.invoice_number}`,
+        prefill: {
+          name: `${profile?.first_name || ''} ${profile?.last_name || ''}`.trim(),
+          contact: profile?.phone || '',
+          email: profile?.email || '',
+        },
+        fake: Boolean(orderData.fake ?? fakePayMode),
+        confirmText: t(
+          'member_portal.confirm_test_payment',
+          'Test payment: Confirm simulated dues payment?'
+        ),
+      });
+
+      if (!paymentResponse) {
+        return;
       }
-    } catch (err: any) {
-      alert(errorMessage(err));
+
+      const verifyRes = await api.post(`/member-portal/invoices/${invoice.id}/verify-payment`, {
+        razorpay_payment_id: paymentResponse.razorpay_payment_id,
+        razorpay_order_id: paymentResponse.razorpay_order_id,
+        razorpay_signature: paymentResponse.razorpay_signature,
+      });
+
+      const paidAmount = Number(
+        verifyRes.data?.payment?.amount ?? orderData.amount ?? invoice.balance_due
+      );
+      setOnlinePaySuccess(
+        t('member_portal.payment_received', 'Payment of ₹{{amount}} received successfully!', {
+          amount: paidAmount.toLocaleString('en-IN'),
+        })
+      );
+      fetchPortalData();
+    } catch (err: unknown) {
+      const code = (err as { response?: { data?: { code?: string } } })?.response?.data?.code;
+      if (code === 'online_pay_off') {
+        setOnlinePayAvailable(false);
+        setError(
+          t(
+            'member_portal.online_pay_unavailable_dues',
+            'Online payment is not enabled right now. Please pay at the gym reception counter.'
+          )
+        );
+      } else {
+        setError(errorMessage(err));
+      }
     } finally {
       setPayOnlineLoading(false);
       setPayingInvoiceId(null);
@@ -1947,21 +1958,35 @@ export default function MemberPortal() {
                   ₹{Number(portalBalance).toLocaleString('en-IN')}
                 </h2>
                 <p className="text-xs text-red-100 max-w-md">
-                  You have an outstanding membership balance. Clear your dues easily online via UPI, Credit/Debit Cards, or NetBanking.
+                  {onlinePayAvailable
+                    ? t(
+                        'member_portal.outstanding_online_desc',
+                        'You have an outstanding membership balance. Clear your dues easily online via UPI, Credit/Debit Cards, or NetBanking.'
+                      )
+                    : t(
+                        'member_portal.pay_at_counter_dues',
+                        'You have an outstanding membership balance. Please pay at the gym reception counter.'
+                      )}
                 </p>
               </div>
 
-              {invoices.find((inv) => Number(inv.balance_due) > 0) && (
+              {onlinePayAvailable && invoices.find((inv) => Number(inv.balance_due) > 0) && (
                 <button
                   onClick={() => {
                     const firstDue = invoices.find((inv) => Number(inv.balance_due) > 0);
                     if (firstDue) handlePayInvoiceOnline(firstDue);
                   }}
                   disabled={payOnlineLoading}
-                  className="px-6 py-3.5 bg-white text-red-600 hover:bg-red-50 font-black text-sm rounded-2xl shadow-xl flex items-center justify-center gap-2 transition-all transform active:scale-95 cursor-pointer shrink-0"
+                  className="min-h-[44px] px-6 py-3 bg-white text-red-600 hover:bg-red-50 font-black text-sm rounded-2xl shadow-xl flex items-center justify-center gap-2 transition-all transform active:scale-95 cursor-pointer shrink-0"
                 >
                   <CreditCard className="w-4 h-4" />
-                  <span>{payOnlineLoading ? 'Opening Payment Gateway...' : `Pay Dues (₹${Number(portalBalance).toLocaleString('en-IN')})`}</span>
+                  <span>
+                    {payOnlineLoading
+                      ? t('member_portal.opening_gateway', 'Opening Payment Gateway...')
+                      : t('member_portal.pay_dues_amount', 'Pay Dues (₹{{amount}})', {
+                          amount: Number(portalBalance).toLocaleString('en-IN'),
+                        })}
+                  </span>
                 </button>
               )}
             </div>
@@ -2057,13 +2082,17 @@ export default function MemberPortal() {
                             </span>
                           </td>
                           <td className="py-2.5 px-3 text-right space-x-1.5 whitespace-nowrap">
-                            {hasDue && (
+                            {hasDue && onlinePayAvailable && (
                               <button
                                 onClick={() => handlePayInvoiceOnline(inv)}
                                 disabled={payOnlineLoading && payingInvoiceId === inv.id}
-                                className="px-2.5 py-1 rounded-lg bg-[#D92332] hover:bg-[#B91C2B] text-white font-bold text-[11px] transition-colors cursor-pointer"
+                                className="min-h-[44px] px-3 py-1.5 rounded-lg bg-[#D92332] hover:bg-[#B91C2B] text-white font-bold text-[11px] transition-colors cursor-pointer"
                               >
-                                {payOnlineLoading && payingInvoiceId === inv.id ? 'Loading...' : `Pay ₹${Number(inv.balance_due).toLocaleString('en-IN')}`}
+                                {payOnlineLoading && payingInvoiceId === inv.id
+                                  ? t('common.loading', 'Loading...')
+                                  : t('member_portal.pay_invoice_amount', 'Pay ₹{{amount}}', {
+                                      amount: Number(inv.balance_due).toLocaleString('en-IN'),
+                                    })}
                               </button>
                             )}
                             <button

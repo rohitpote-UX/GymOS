@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { Check, CheckCircle2, Clock, CreditCard, Sparkles, Zap } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { Check, CheckCircle2, Clock, CreditCard, Info, Sparkles, Zap } from 'lucide-react';
 import api, { errorMessage } from '../api/client';
 import { useAuth } from '../context/AuthContext';
+import { openCheckout } from '../lib/razorpay';
 
 interface SaasPlan {
   id: number;
@@ -23,21 +25,32 @@ interface BillingPayment {
 }
 
 export const Billing: React.FC = () => {
+  const { t } = useTranslation();
   const { user, refreshMe } = useAuth();
   const [plans, setPlans] = useState<SaasPlan[]>([]);
   const [payments, setPayments] = useState<BillingPayment[]>([]);
   const [loading, setLoading] = useState(true);
   const [interval, setInterval] = useState<'month' | 'year'>('month');
   const [processingPlanId, setProcessingPlanId] = useState<number | null>(null);
+  const [onlinePayAvailable, setOnlinePayAvailable] = useState(false);
+  const [fakeMode, setFakeMode] = useState(false);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const fetchBilling = async () => {
     try {
       setLoading(true);
-      const res = await api.get<{ plans: SaasPlan[]; recent_payments: BillingPayment[] }>('/billing');
+      const res = await api.get<{
+        plans: SaasPlan[];
+        recent_payments: BillingPayment[];
+        online_pay_available?: boolean;
+        razorpay_key_id?: string | null;
+        fake?: boolean;
+      }>('/billing');
       setPlans(res.data.plans);
       setPayments(res.data.recent_payments);
+      setOnlinePayAvailable(Boolean(res.data.online_pay_available));
+      setFakeMode(Boolean(res.data.fake));
     } catch (err) {
       setError(errorMessage(err));
     } finally {
@@ -54,27 +67,61 @@ export const Billing: React.FC = () => {
     setError(null);
     setSuccessMessage(null);
     try {
-      // 1. Create order
-      const orderRes = await api.post<{ razorpay_order_id: string }>('/billing/order', {
+      const orderRes = await api.post<{
+        razorpay_order_id: string;
+        razorpay_key_id: string;
+        amount_in_paise: number;
+        fake?: boolean;
+      }>('/billing/order', {
         plan_id: plan.id,
         interval,
       });
 
-      const orderId = orderRes.data.razorpay_order_id;
-      const fakePaymentId = 'pay_' + Math.random().toString(36).substring(2, 14);
+      const orderData = orderRes.data;
+      const paymentResponse = await openCheckout({
+        key: orderData.razorpay_key_id,
+        amount_paise: orderData.amount_in_paise,
+        order_id: orderData.razorpay_order_id,
+        name: user?.gym?.name || 'Gym Business OS',
+        description: `${plan.name} (${interval})`,
+        prefill: {
+          name: user?.name || '',
+          email: user?.email || '',
+          contact: user?.phone || '',
+        },
+        fake: Boolean(orderData.fake ?? fakeMode),
+        confirmText: t(
+          'billing.confirm_test_payment',
+          'Test payment: Confirm simulated subscription renewal?'
+        ),
+      });
 
-      // 2. Verify payment (Razorpay handler simulation)
+      if (!paymentResponse) {
+        return;
+      }
+
       const verifyRes = await api.post<{ message: string }>('/billing/verify', {
-        razorpay_order_id: orderId,
-        razorpay_payment_id: fakePaymentId,
-        razorpay_signature: 'sig_mock_verified',
+        razorpay_order_id: paymentResponse.razorpay_order_id,
+        razorpay_payment_id: paymentResponse.razorpay_payment_id,
+        razorpay_signature: paymentResponse.razorpay_signature,
       });
 
       setSuccessMessage(verifyRes.data.message);
       await refreshMe();
       await fetchBilling();
-    } catch (err) {
-      setError(errorMessage(err));
+    } catch (err: unknown) {
+      const code = (err as { response?: { data?: { code?: string } } })?.response?.data?.code;
+      if (code === 'online_pay_off') {
+        setOnlinePayAvailable(false);
+        setError(
+          t(
+            'billing.online_pay_unavailable',
+            'Online payment is not set up yet. Contact support to renew.'
+          )
+        );
+      } else {
+        setError(errorMessage(err));
+      }
     } finally {
       setProcessingPlanId(null);
     }
@@ -120,24 +167,36 @@ export const Billing: React.FC = () => {
         </div>
       )}
 
+      {!loading && !onlinePayAvailable && (
+        <div className="p-4 bg-amber-500/10 border border-amber-500/30 rounded-2xl text-xs text-amber-800 dark:text-amber-200 flex items-center gap-2.5">
+          <Info className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
+          <span>
+            {t(
+              'billing.online_pay_unavailable',
+              'Online payment is not set up yet. Contact support to renew.'
+            )}
+          </span>
+        </div>
+      )}
+
       {/* Interval Selector */}
       <div className="flex justify-center my-4">
         <div className="bg-white dark:bg-slate-900 p-1 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center">
           <button
             onClick={() => setInterval('month')}
-            className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-              interval === 'month' ? 'bg-emerald-500 text-slate-950 shadow-sm' : 'text-slate-500 dark:text-slate-400'
+            className={`px-4 min-h-[44px] py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+              interval === 'month' ? 'bg-emerald-500 text-slate-950 shadow-sm' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
-            Monthly Billing
+            {t('billing.monthly_billing', 'Monthly Billing')}
           </button>
           <button
             onClick={() => setInterval('year')}
-            className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${
-              interval === 'year' ? 'bg-emerald-500 text-slate-950 shadow-sm' : 'text-slate-500 dark:text-slate-400'
+            className={`px-4 min-h-[44px] py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
+              interval === 'year' ? 'bg-emerald-500 text-slate-950 shadow-sm' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
-            <span>Annual (Save 17%)</span>
+            <span>{t('billing.annual_save', 'Annual (Save 17%)')}</span>
             <Sparkles className="w-3 h-3 text-amber-600 dark:text-amber-400" />
           </button>
         </div>
@@ -188,17 +247,27 @@ export const Billing: React.FC = () => {
                 </ul>
               </div>
 
-              <button
-                onClick={() => handleCheckout(p)}
-                disabled={processingPlanId === p.id}
-                className={`w-full py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 ${
-                  isCurrent
-                    ? 'bg-slate-100 dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 hover:bg-slate-200 dark:hover:bg-slate-700 border border-emerald-500/30'
-                    : 'bg-emerald-500 text-slate-950 hover:bg-emerald-400 shadow-lg shadow-emerald-950/30'
-                }`}
-              >
-                {processingPlanId === p.id ? 'Processing via Razorpay...' : isCurrent ? 'Renew Current Plan' : 'Upgrade License'}
-              </button>
+              {onlinePayAvailable ? (
+                <button
+                  onClick={() => handleCheckout(p)}
+                  disabled={processingPlanId === p.id}
+                  className={`w-full min-h-[44px] py-2.5 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 ${
+                    isCurrent
+                      ? 'bg-slate-100 dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 hover:bg-slate-200 dark:hover:bg-slate-700 border border-emerald-500/30'
+                      : 'bg-emerald-500 text-slate-950 hover:bg-emerald-400 shadow-lg shadow-emerald-950/30'
+                  }`}
+                >
+                  {processingPlanId === p.id
+                    ? t('billing.processing_razorpay', 'Processing via Razorpay...')
+                    : isCurrent
+                    ? t('billing.renew_current_plan', 'Renew Current Plan')
+                    : t('billing.upgrade_license', 'Upgrade License')}
+                </button>
+              ) : (
+                <div className="w-full min-h-[44px] py-2.5 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/60 text-[11px] font-medium text-slate-600 dark:text-slate-400 flex items-center justify-center text-center">
+                  {t('billing.contact_support_renew', 'Contact support to renew')}
+                </div>
+              )}
             </div>
           );
         })}

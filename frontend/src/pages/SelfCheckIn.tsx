@@ -30,6 +30,7 @@ import api, { errorMessage } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { ThemeSwitcher } from '../components/ThemeSwitcher';
 import { formatDate, formatCurrency } from '../lib/formatters';
+import { openCheckout } from '../lib/razorpay';
 
 interface QrInfo {
   valid: boolean;
@@ -59,6 +60,8 @@ interface QrInfo {
     currency: string;
     access_hours: string;
     valid_for: string;
+    online_pay_available?: boolean;
+    fake?: boolean;
   };
   settings?: {
     dues_policy?: string;
@@ -147,7 +150,6 @@ export default function SelfCheckIn() {
   const [visitorSubmitting, setVisitorSubmitting] = useState(false);
   const [visitorError, setVisitorError] = useState<string | null>(null);
   const [visitorPassReceipt, setVisitorPassReceipt] = useState<VisitorPassReceipt | null>(null);
-  const [simulatingPayment, setSimulatingPayment] = useState(false);
 
   // Keep live time updated
   useEffect(() => {
@@ -365,56 +367,47 @@ export default function SelfCheckIn() {
 
       const orderData = orderRes.data;
 
-      // 2. Launch Razorpay Checkout if window.Razorpay is available
-      if (typeof (window as any).Razorpay !== 'undefined') {
-        const rzpOptions = {
-          key: orderData.razorpay_key_id,
-          amount: orderData.amount_paise,
-          currency: 'INR',
-          name: qrInfo?.gym?.name || 'GymOS Fitness',
-          description: `1-Day Visitor Pass (${orderData.pass_code})`,
-          image: qrInfo?.gym?.logo_url,
-          order_id: orderData.order_id.startsWith('order_') ? orderData.order_id : undefined,
-          prefill: {
-            name: visitorForm.full_name,
-            contact: visitorForm.phone,
-            email: visitorForm.email,
-          },
-          theme: {
-            color: '#D92332',
-          },
-          handler: async (response: any) => {
-            await verifyVisitorPayment(
-              orderData.pass_code,
-              response.razorpay_payment_id,
-              response.razorpay_order_id,
-              response.razorpay_signature
-            );
-          },
-          modal: {
-            ondismiss: () => {
-              setVisitorSubmitting(false);
-            },
-          },
-        };
+      const paymentResponse = await openCheckout({
+        key: orderData.razorpay_key_id,
+        amount_paise: orderData.amount_paise,
+        order_id: orderData.order_id,
+        name: orderData.gym_name || qrInfo?.gym?.name || 'GymOS Fitness',
+        description: `1-Day Visitor Pass (${orderData.pass_code})`,
+        prefill: {
+          name: visitorForm.full_name,
+          contact: visitorForm.phone,
+          email: visitorForm.email,
+        },
+        fake: Boolean(orderData.fake ?? pricing.fake),
+        confirmText: t(
+          'checkin.confirm_test_payment',
+          'Test payment: Confirm simulated 1-Day Visitor Pass payment?'
+        ),
+      });
 
-        const rzp = new (window as any).Razorpay(rzpOptions);
-        rzp.on('payment.failed', (resp: any) => {
-          setVisitorError(`Payment failed: ${resp.error?.description || 'Transaction cancelled.'}`);
-          setVisitorSubmitting(false);
-        });
-        rzp.open();
-      } else {
-        // Fallback test simulator: Automatically prompt test completion
-        setSimulatingPayment(true);
-        setTimeout(async () => {
-          const testPaymentId = 'pay_sim_' + Math.random().toString(36).substring(2, 12);
-          await verifyVisitorPayment(orderData.pass_code, testPaymentId, orderData.order_id, null);
-          setSimulatingPayment(false);
-        }, 1200);
+      if (!paymentResponse) {
+        setVisitorSubmitting(false);
+        return;
       }
+
+      await verifyVisitorPayment(
+        orderData.pass_code,
+        paymentResponse.razorpay_payment_id,
+        paymentResponse.razorpay_order_id,
+        paymentResponse.razorpay_signature
+      );
     } catch (err: any) {
-      setVisitorError(err.response?.data?.message || 'Failed to initiate pass order. Please check with reception.');
+      const code = err?.response?.data?.code;
+      if (code === 'online_pay_off') {
+        setVisitorError(
+          t('checkin.pay_at_reception', 'Please pay at the reception counter')
+        );
+      } else {
+        setVisitorError(
+          errorMessage(err) ||
+            'Failed to initiate pass order. Please check with reception.'
+        );
+      }
       setVisitorSubmitting(false);
     }
   };
@@ -454,7 +447,10 @@ export default function SelfCheckIn() {
     currency: 'INR',
     access_hours: '06:00 AM - 10:00 PM',
     valid_for: 'Today until facility closing',
+    online_pay_available: false,
+    fake: false,
   };
+  const visitorOnlinePayAvailable = Boolean(pricing.online_pay_available);
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white flex flex-col justify-between selection:bg-[#D92332] selection:text-white font-sans overflow-x-clip">
@@ -1075,30 +1071,33 @@ export default function SelfCheckIn() {
                     </div>
                   )}
 
-                  {simulatingPayment && (
-                    <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-amber-300 text-xs flex items-center justify-center gap-2">
-                      <RefreshCw className="w-4 h-4 animate-spin" />
-                      <span>Simulating secure sandbox payment & issuing pass...</span>
+                  {visitorOnlinePayAvailable ? (
+                    <button
+                      type="submit"
+                      disabled={visitorSubmitting}
+                      className="w-full min-h-[44px] py-3.5 px-4 rounded-xl bg-[#D92332] hover:bg-[#B91C2B] active:scale-[0.98] disabled:opacity-50 text-white font-black text-sm shadow-lg shadow-red-600/30 transition flex items-center justify-center gap-2 cursor-pointer mt-2"
+                    >
+                      {visitorSubmitting ? (
+                        <>
+                          <RefreshCw className="w-4 h-4 animate-spin" />
+                          <span>{t('checkin.processing_order', 'Processing Order...')}</span>
+                        </>
+                      ) : (
+                        <>
+                          <CreditCard className="w-4 h-4" />
+                          <span>
+                            {t('checkin.pay_and_get_pass', 'Pay ₹{{amount}} & Get 1-Day Pass', {
+                              amount: pricing.total_amount,
+                            })}
+                          </span>
+                        </>
+                      )}
+                    </button>
+                  ) : (
+                    <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-200 text-xs font-medium text-center">
+                      {t('checkin.pay_at_reception', 'Please pay at the reception counter')}
                     </div>
                   )}
-
-                  <button
-                    type="submit"
-                    disabled={visitorSubmitting || simulatingPayment}
-                    className="w-full py-3.5 px-4 rounded-xl bg-[#D92332] hover:bg-[#B91C2B] active:scale-[0.98] disabled:opacity-50 text-white font-black text-sm shadow-lg shadow-red-600/30 transition flex items-center justify-center gap-2 cursor-pointer mt-2"
-                  >
-                    {visitorSubmitting ? (
-                      <>
-                        <RefreshCw className="w-4 h-4 animate-spin" />
-                        <span>Processing Order...</span>
-                      </>
-                    ) : (
-                      <>
-                        <CreditCard className="w-4 h-4" />
-                        <span>Pay ₹{pricing.total_amount} & Get 1-Day Pass</span>
-                      </>
-                    )}
-                  </button>
                 </form>
               </div>
             )}

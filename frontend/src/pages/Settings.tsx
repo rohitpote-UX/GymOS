@@ -5,13 +5,17 @@ import {
   Building,
   Check,
   CheckCircle2,
+  Copy,
+  CreditCard,
   Globe,
   Image,
   Layers,
   Lock,
   Palette,
+  RefreshCw,
   Save,
   Settings as SettingsIcon,
+  ShieldCheck,
   SlidersHorizontal,
   Upload,
 } from 'lucide-react';
@@ -42,6 +46,21 @@ export const Settings: React.FC = () => {
 
   // Module Configuration State
   const [modulesLoading, setModulesLoading] = useState(false);
+
+  // Owner-only Razorpay Online Payments State
+  const [opLoading, setOpLoading] = useState(false);
+  const [opSaving, setOpSaving] = useState(false);
+  const [opTesting, setOpTesting] = useState(false);
+  const [opEnabled, setOpEnabled] = useState(false);
+  const [opKeyIdMasked, setOpKeyIdMasked] = useState<string | null>(null);
+  const [opHasSecret, setOpHasSecret] = useState(false);
+  const [opHasWebhookSecret, setOpHasWebhookSecret] = useState(false);
+  const [opWebhookUrl, setOpWebhookUrl] = useState('');
+  const [opKeyIdInput, setOpKeyIdInput] = useState('');
+  const [opKeySecretInput, setOpKeySecretInput] = useState('');
+  const [opWebhookSecretInput, setOpWebhookSecretInput] = useState('');
+  const [opStatus, setOpStatus] = useState<{ ok: boolean; text: string } | null>(null);
+  const [opCopiedWebhook, setOpCopiedWebhook] = useState(false);
   const [allModules, setAllModules] = useState<
     Record<string, { key: string; name: string; description: string; is_core: boolean; dependencies: string[] }>
   >({});
@@ -119,10 +138,94 @@ export const Settings: React.FC = () => {
     }
   };
 
+  const fetchOnlinePayments = async () => {
+    try {
+      setOpLoading(true);
+      const res = await api.get<{
+        enabled: boolean;
+        key_id_masked: string | null;
+        has_secret: boolean;
+        has_webhook_secret: boolean;
+        webhook_url: string;
+      }>('/settings/online-payments');
+      setOpEnabled(Boolean(res.data.enabled));
+      setOpKeyIdMasked(res.data.key_id_masked);
+      setOpHasSecret(Boolean(res.data.has_secret));
+      setOpHasWebhookSecret(Boolean(res.data.has_webhook_secret));
+      setOpWebhookUrl(res.data.webhook_url || '');
+    } catch {
+      // ignore if user role cannot manage online payments
+    } finally {
+      setOpLoading(false);
+    }
+  };
+
+  const handleSaveOnlinePayments = async () => {
+    try {
+      setOpSaving(true);
+      setOpStatus(null);
+      const res = await api.put<{
+        message: string;
+        enabled: boolean;
+        key_id_masked: string | null;
+        has_secret: boolean;
+        has_webhook_secret: boolean;
+        webhook_url: string;
+      }>('/settings/online-payments', {
+        razorpay_key_id: opKeyIdInput,
+        razorpay_key_secret: opKeySecretInput,
+        razorpay_webhook_secret: opWebhookSecretInput,
+        online_payments_enabled: opEnabled,
+      });
+
+      setOpEnabled(Boolean(res.data.enabled));
+      setOpKeyIdMasked(res.data.key_id_masked);
+      setOpHasSecret(Boolean(res.data.has_secret));
+      setOpHasWebhookSecret(Boolean(res.data.has_webhook_secret));
+      setOpWebhookUrl(res.data.webhook_url || '');
+      setOpKeyIdInput('');
+      setOpKeySecretInput('');
+      setOpWebhookSecretInput('');
+      setOpStatus({
+        ok: true,
+        text: res.data.message || t('settings.online_payments_saved', 'Online payment settings saved.'),
+      });
+    } catch (err) {
+      setOpStatus({ ok: false, text: errorMessage(err) });
+    } finally {
+      setOpSaving(false);
+    }
+  };
+
+  const handleTestOnlinePayments = async () => {
+    try {
+      setOpTesting(true);
+      setOpStatus(null);
+      const res = await api.post<{ ok: boolean; message: string }>('/settings/online-payments/test');
+      setOpStatus({ ok: Boolean(res.data.ok), text: res.data.message });
+    } catch (err) {
+      setOpStatus({ ok: false, text: errorMessage(err) });
+    } finally {
+      setOpTesting(false);
+    }
+  };
+
+  const handleCopyWebhook = async () => {
+    if (!opWebhookUrl) return;
+    try {
+      await navigator.clipboard?.writeText(opWebhookUrl);
+      setOpCopiedWebhook(true);
+      setTimeout(() => setOpCopiedWebhook(false), 2000);
+    } catch {
+      // ignore clipboard errors on restricted contexts
+    }
+  };
+
   useEffect(() => {
     fetchSettings();
     if (user?.role === 'gym_owner') {
       fetchModules();
+      fetchOnlinePayments();
     }
   }, [user?.role]);
 
@@ -527,13 +630,207 @@ export const Settings: React.FC = () => {
           <button
             type="submit"
             disabled={saving}
-            className="px-6 py-2.5 rounded-xl bg-[#D92332] hover:bg-[#B91C2B] dark:bg-[#F02D3A] dark:hover:bg-[#FF4652] text-white font-bold text-xs flex items-center gap-2 cursor-pointer disabled:opacity-50 shadow-lg shadow-red-600/30"
+            className="min-h-[44px] px-6 py-2.5 rounded-xl bg-[#D92332] hover:bg-[#B91C2B] dark:bg-[#F02D3A] dark:hover:bg-[#FF4652] text-white font-bold text-xs flex items-center gap-2 cursor-pointer disabled:opacity-50 shadow-lg shadow-red-600/30"
           >
             <Save className="w-4 h-4" />
-            <span>{saving ? 'Saving...' : 'Save Configuration'}</span>
+            <span>{saving ? t('common.saving', 'Saving...') : t('settings.save_config', 'Save Configuration')}</span>
           </button>
         </div>
       </form>
+
+      {user?.role === 'gym_owner' && (
+        <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+          <div className="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <CreditCard className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                <span>{t('settings.online_payments_title', 'Online payments (Razorpay)')}</span>
+              </h3>
+              <p className="text-xs text-slate-600 dark:text-slate-400 mt-1">
+                {t(
+                  'settings.online_payments_subtitle',
+                  'Money from members and visitors goes directly to this Razorpay account.'
+                )}
+              </p>
+            </div>
+            <span
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border ${
+                opEnabled
+                  ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-300 dark:border-slate-700'
+              }`}
+            >
+              <ShieldCheck className="w-3.5 h-3.5" />
+              {opEnabled
+                ? t('settings.online_pay_enabled', 'Enabled')
+                : t('settings.online_pay_disabled', 'Disabled')}
+            </span>
+          </div>
+
+          {!opLoading && (opKeyIdMasked || opHasSecret || opHasWebhookSecret) && (
+            <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2">
+              {opKeyIdMasked && (
+                <span className="font-mono text-slate-800 dark:text-slate-200">
+                  Key: {opKeyIdMasked}
+                </span>
+              )}
+              {opHasSecret && (
+                <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                  {t('settings.secret_saved', 'Key secret saved')}
+                </span>
+              )}
+              {opHasWebhookSecret && (
+                <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                  {t('settings.webhook_secret_saved', 'Webhook secret saved')}
+                </span>
+              )}
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                {t('settings.razorpay_key_id', 'Razorpay Key ID')}
+              </label>
+              <input
+                type="text"
+                value={opKeyIdInput}
+                onChange={(e) => setOpKeyIdInput(e.target.value)}
+                placeholder={opKeyIdMasked || 'rzp_live_...'}
+                autoComplete="off"
+                className="w-full min-h-[44px] bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                {t('settings.razorpay_key_secret', 'Razorpay Key Secret')}
+              </label>
+              <input
+                type="password"
+                value={opKeySecretInput}
+                onChange={(e) => setOpKeySecretInput(e.target.value)}
+                placeholder={
+                  opHasSecret
+                    ? t('settings.saved_leave_empty', 'Saved, leave empty to keep')
+                    : t('settings.enter_key_secret', 'Enter Key Secret')
+                }
+                autoComplete="new-password"
+                className="w-full min-h-[44px] bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                {t('settings.razorpay_webhook_secret', 'Webhook Secret')}
+              </label>
+              <input
+                type="password"
+                value={opWebhookSecretInput}
+                onChange={(e) => setOpWebhookSecretInput(e.target.value)}
+                placeholder={
+                  opHasWebhookSecret
+                    ? t('settings.saved_leave_empty', 'Saved, leave empty to keep')
+                    : t('settings.enter_webhook_secret', 'Enter Webhook Secret')
+                }
+                autoComplete="new-password"
+                className="w-full min-h-[44px] bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+              />
+            </div>
+
+            <div className="flex items-end">
+              <button
+                type="button"
+                role="switch"
+                aria-checked={opEnabled}
+                onClick={() => setOpEnabled((prev) => !prev)}
+                className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#131b2e] flex items-center justify-between gap-3 cursor-pointer"
+              >
+                <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 text-left">
+                  {t('settings.enable_online_payments', 'Accept online payments')}
+                </span>
+                <span
+                  className={`w-10 h-6 rounded-full transition-colors flex items-center px-1 shrink-0 ${
+                    opEnabled ? 'bg-emerald-500 justify-end' : 'bg-slate-300 dark:bg-slate-700 justify-start'
+                  }`}
+                >
+                  <span className="w-4 h-4 rounded-full bg-white shadow-sm" />
+                </span>
+              </button>
+            </div>
+          </div>
+
+          {opWebhookUrl && (
+            <div className="space-y-1.5">
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
+                {t('settings.webhook_url', 'Razorpay Webhook URL')}
+              </label>
+              <div className="flex flex-col sm:flex-row gap-2">
+                <input
+                  type="text"
+                  readOnly
+                  value={opWebhookUrl}
+                  className="flex-1 min-w-0 min-h-[44px] bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-slate-700 dark:text-slate-300"
+                />
+                <button
+                  type="button"
+                  onClick={handleCopyWebhook}
+                  className="min-h-[44px] px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
+                >
+                  {opCopiedWebhook ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>
+                    {opCopiedWebhook
+                      ? t('common.copied', 'Copied')
+                      : t('common.copy', 'Copy')}
+                  </span>
+                </button>
+              </div>
+            </div>
+          )}
+
+          {opStatus && (
+            <div
+              className={`p-3 rounded-xl text-xs border ${
+                opStatus.ok
+                  ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300'
+                  : 'bg-rose-500/10 border-rose-500/30 text-rose-700 dark:text-rose-300'
+              }`}
+            >
+              {opStatus.text}
+            </div>
+          )}
+
+          <div className="flex flex-col sm:flex-row sm:justify-end gap-3 pt-1">
+            <button
+              type="button"
+              onClick={handleTestOnlinePayments}
+              disabled={opTesting || opSaving}
+              className="min-h-[44px] px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+            >
+              <RefreshCw className={`w-4 h-4 ${opTesting ? 'animate-spin' : ''}`} />
+              <span>
+                {opTesting
+                  ? t('settings.testing_connection', 'Testing...')
+                  : t('settings.test_connection', 'Test connection')}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleSaveOnlinePayments}
+              disabled={opSaving || opTesting}
+              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+            >
+              <Save className="w-4 h-4" />
+              <span>
+                {opSaving
+                  ? t('common.saving', 'Saving...')
+                  : t('settings.save_razorpay_settings', 'Save payment settings')}
+              </span>
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
