@@ -260,7 +260,7 @@ class LeadController extends Controller
                     'member_id' => $member->id,
                     'membership_plan_id' => $plan->id,
                     'start_date' => now()->toDateString(),
-                    'end_date' => now()->addDays($plan->duration_days)->toDateString(),
+                    'end_date' => MemberMembership::endDateFor(now(), (int) $plan->duration_days)->toDateString(),
                     'status' => 'active',
                     'category' => $plan->category,
                     'total_price' => $totalPrice,

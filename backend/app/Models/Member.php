@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\BelongsToGym;
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -67,10 +68,68 @@ class Member extends Model
 
     public function activeMembership(): HasOne
     {
+        $today = now()->toDateString();
+
         return $this->hasOne(MemberMembership::class)
             ->where('status', 'active')
-            ->where('end_date', '>=', now()->toDateString())
+            ->whereDate('start_date', '<=', $today)
+            ->whereDate('end_date', '>=', $today)
             ->latestOfMany('end_date');
+    }
+
+    public function currentMembership(): HasOne
+    {
+        $today = now()->toDateString();
+
+        return $this->hasOne(MemberMembership::class)
+            ->whereIn('status', ['active', 'frozen'])
+            ->whereDate('start_date', '<=', $today)
+            ->whereDate('end_date', '>=', $today)
+            ->latestOfMany('end_date');
+    }
+
+    public function nextMembership(): HasOne
+    {
+        $today = now()->toDateString();
+
+        return $this->hasOne(MemberMembership::class)
+            ->whereIn('status', ['active', 'frozen'])
+            ->whereDate('start_date', '>', $today)
+            ->oldestOfMany('start_date');
+    }
+
+    /**
+     * Recompute member.status from current/upcoming memberships unless manually set inactive.
+     */
+    public function syncStatusFromMemberships(?CarbonInterface $on = null): void
+    {
+        if ($this->status === 'inactive') {
+            return;
+        }
+
+        $day = ($on ? $on->copy() : now())->toDateString();
+
+        $current = $this->memberships()
+            ->whereIn('status', ['active', 'frozen'])
+            ->whereDate('start_date', '<=', $day)
+            ->whereDate('end_date', '>=', $day)
+            ->orderByDesc('end_date')
+            ->first();
+
+        if ($current) {
+            $nextStatus = $current->status === 'frozen' ? 'frozen' : 'active';
+        } else {
+            $hasFuture = $this->memberships()
+                ->where('status', 'active')
+                ->whereDate('start_date', '>', $day)
+                ->exists();
+
+            $nextStatus = $hasFuture ? 'active' : 'expired';
+        }
+
+        if ($this->status !== $nextStatus) {
+            $this->update(['status' => $nextStatus]);
+        }
     }
 
     public function payments(): HasMany

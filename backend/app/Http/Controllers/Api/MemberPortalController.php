@@ -112,10 +112,8 @@ class MemberPortalController extends Controller
         $isExpiringSoon = false;
 
         if ($activeSub) {
-            $endDate = Carbon::parse($activeSub->end_date);
-            $today = Carbon::today();
-            $daysRemaining = max(0, $today->diffInDays($endDate, false));
-            $isExpiringSoon = $daysRemaining <= 7 && $daysRemaining >= 0;
+            $daysRemaining = $activeSub->daysLeft();
+            $isExpiringSoon = $activeSub->isValidOn() && $daysRemaining <= 7;
         }
 
         return response()->json([

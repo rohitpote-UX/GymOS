@@ -56,7 +56,7 @@ class MemberMembershipController extends Controller
                     ? $activeMembership->end_date->copy()->addDay()
                     : now());
 
-            $endDate = $startDate->copy()->addDays($plan->duration_days);
+            $endDate = MemberMembership::endDateFor($startDate, (int) $plan->duration_days);
 
             $totalPrice = (float) $plan->price;
 
@@ -254,10 +254,10 @@ class MemberMembershipController extends Controller
      */
     public function freeze(Request $request, int $id)
     {
-        $membership = MemberMembership::with('plan')->findOrFail($id);
+        $membership = MemberMembership::with(['plan', 'member'])->findOrFail($id);
 
-        if ($membership->status !== 'active') {
-            return response()->json(['message' => 'Only active memberships can be frozen.'], 422);
+        if (!$membership->isValidOn(now())) {
+            return response()->json(['message' => 'Only currently active, non-expired memberships can be frozen.'], 422);
         }
 
         $validated = $request->validate([
@@ -273,16 +273,24 @@ class MemberMembershipController extends Controller
         }
 
         return DB::transaction(function () use ($membership, $validated, $request) {
+            $today = now()->startOfDay();
+            $plannedEndDate = MemberMembership::endDateFor($today, (int) $validated['freeze_days'])->toDateString();
+
             $membership->update([
                 'status' => 'frozen',
-                'freeze_start_date' => now()->toDateString(),
+                'freeze_start_date' => $today->toDateString(),
+                'freeze_end_date' => $plannedEndDate,
                 'freeze_reason' => $validated['reason'],
             ]);
+
+            if ($membership->member) {
+                $membership->member->syncStatusFromMemberships($today);
+            }
 
             MemberMembershipFreeze::create([
                 'gym_id' => CurrentGym::require(),
                 'member_membership_id' => $membership->id,
-                'freeze_date' => now()->toDateString(),
+                'freeze_date' => $today->toDateString(),
                 'days' => $validated['freeze_days'],
                 'reason' => $validated['reason'],
                 'processed_by_user_id' => $request->user()->id,
@@ -291,6 +299,7 @@ class MemberMembershipController extends Controller
             AuditLog::record('membership.frozen', [
                 'membership_id' => $membership->id,
                 'days' => $validated['freeze_days'],
+                'freeze_end_date' => $plannedEndDate,
                 'reason' => $validated['reason'],
             ], $membership->branch_id);
 
@@ -312,44 +321,12 @@ class MemberMembershipController extends Controller
             return response()->json(['message' => 'Membership is not currently frozen.'], 422);
         }
 
-        return DB::transaction(function () use ($membership, $request) {
-            $freezeStart = Carbon::parse($membership->freeze_start_date ?: now());
-            $frozenDays = max(1, $freezeStart->diffInDays(now()));
+        $result = $membership->endFreeze(now(), $request->user());
 
-            // Push end date forward by frozen days
-            $newEndDate = $membership->end_date->copy()->addDays($frozenDays);
-
-            $membership->update([
-                'status' => 'active',
-                'end_date' => $newEndDate->toDateString(),
-                'freeze_end_date' => now()->toDateString(),
-                'freeze_days_used' => $membership->freeze_days_used + $frozenDays,
-            ]);
-
-            // Update freeze audit record
-            $lastFreeze = MemberMembershipFreeze::where('member_membership_id', $membership->id)
-                ->whereNull('unfreeze_date')
-                ->latest('id')
-                ->first();
-
-            if ($lastFreeze) {
-                $lastFreeze->update([
-                    'unfreeze_date' => now()->toDateString(),
-                    'days' => $frozenDays,
-                ]);
-            }
-
-            AuditLog::record('membership.unfrozen', [
-                'membership_id' => $membership->id,
-                'frozen_days_added' => $frozenDays,
-                'new_end_date' => $newEndDate->toDateString(),
-            ], $membership->branch_id);
-
-            return response()->json([
-                'message' => "Membership unfreezed. Expiry date extended by {$frozenDays} days to {$newEndDate->toDateString()}.",
-                'membership' => $membership->fresh(['plan', 'freezes']),
-            ]);
-        });
+        return response()->json([
+            'message' => "Membership unfreezed. Expiry date extended by {$result['frozen_days']} days to {$result['new_end_date']}.",
+            'membership' => $result['membership'],
+        ]);
     }
 
     /**

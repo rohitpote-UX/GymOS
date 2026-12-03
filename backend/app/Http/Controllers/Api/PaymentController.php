@@ -129,7 +129,7 @@ class PaymentController extends Controller
                     ? $activeMembership->end_date->copy()->addDay()
                     : now();
 
-                $endDate = $startDate->copy()->addDays($plan->duration_days);
+                $endDate = MemberMembership::endDateFor($startDate, (int) $plan->duration_days);
                 $finalPrice = max(0, (float) $plan->price - $discount);
                 $balanceDue = max(0, $finalPrice - (float) $validated['amount']);
 

@@ -133,7 +133,7 @@ class MemberController extends Controller
             if (!empty($validated['membership_plan_id'])) {
                 $plan = MembershipPlan::findOrFail($validated['membership_plan_id']);
                 $startDate = now();
-                $endDate = now()->addDays($plan->duration_days);
+                $endDate = MemberMembership::endDateFor($startDate, (int) $plan->duration_days);
 
                 $totalPrice = (float) $plan->price;
 
