@@ -97,7 +97,7 @@ Award juries reward one strong idea done precisely. For a counter tool that idea
 | 01 | Server-side roles | Staff can take over the gym |
 | 02 | Real or disabled online payments | Free plans and passes |
 | 03 | Correct dates, automation, safe QR | Wrong refusals, no reminders |
-| 04 | One money engine | Wrong totals |
+| 04A, 04B | One money engine (two chats): sales and numbering, then dues, cash and GST | Wrong totals |
 | 05 | Fast load, offline shell, toasts, i18n script | Slow on cheap phones |
 | 06 | Design system | Pages redesigned twice |
 | 07 | Simple Mode, Today | Still confusing |
