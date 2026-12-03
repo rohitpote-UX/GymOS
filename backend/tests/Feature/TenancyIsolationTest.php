@@ -213,6 +213,14 @@ class TenancyIsolationTest extends TestCase
     {
         Sanctum::actingAs($this->ownerA);
 
+        // Since Phase 04A a plain payment must settle an open due, so first bill a plan with nothing paid
+        $this->postJson('/api/member-memberships/renew', [
+            'member_id' => $this->memberA->id,
+            'membership_plan_id' => $this->planA->id,
+            'paid_amount' => 0,
+            'payment_method' => 'cash',
+        ])->assertCreated();
+
         $clientUuid = (string) Str::uuid();
 
         $res1 = $this->postJson('/api/payments', [

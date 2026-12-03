@@ -604,6 +604,7 @@ class LifecycleAutomationTest extends TestCase
                 'status' => 'active',
                 'joined_date' => '2026-05-14',
             ]);
+            // Bought on its start date, not "just now", so the 04A double-sale guard (120 s) does not apply to the renewal below
             MemberMembership::create([
                 'gym_id' => $this->gymA->id,
                 'branch_id' => $this->branchA->id,
@@ -613,7 +614,7 @@ class LifecycleAutomationTest extends TestCase
                 'end_date' => '2026-05-18',
                 'status' => 'active',
                 'price_paid' => 1500,
-            ]);
+            ])->forceFill(['created_at' => '2026-04-19 10:00:00'])->saveQuietly();
             AttendanceLog::create([
                 'gym_id' => $this->gymA->id,
                 'branch_id' => $this->branchA->id,
