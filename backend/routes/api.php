@@ -67,8 +67,8 @@ Route::get('/gyms/{slug}/icons/{kind}.png', [BrandingController::class, 'icon'])
 Route::prefix('self-check-in')->middleware('throttle:60,1')->group(function () {
     Route::get('/resolve/{gymSlug}/{branchCode}', [SelfCheckInController::class, 'resolveBySlug']);
     Route::get('/info/{token}', [SelfCheckInController::class, 'info']);
-    Route::post('/verify-member', [SelfCheckInController::class, 'verifyMember'])->middleware('throttle:30,1');
-    Route::post('/confirm', [SelfCheckInController::class, 'confirm'])->middleware('throttle:20,1');
+    Route::post('/verify-member', [SelfCheckInController::class, 'verifyMember'])->middleware('throttle:10,1');
+    Route::post('/confirm', [SelfCheckInController::class, 'confirm'])->middleware('throttle:10,1');
     Route::post('/visitor-order', [SelfCheckInController::class, 'visitorOrder'])->middleware('throttle:20,1');
     Route::post('/visitor-verify-payment', [SelfCheckInController::class, 'visitorVerifyPayment'])->middleware('throttle:20,1');
 });

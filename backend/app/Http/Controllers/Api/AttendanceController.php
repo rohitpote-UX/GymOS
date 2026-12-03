@@ -56,6 +56,8 @@ class AttendanceController extends Controller
             'check_in_at' => ['nullable', 'date'],
             'method' => ['nullable', 'in:front_desk,qr_scan,biometric,manual'],
             'client_uuid' => ['nullable', 'uuid'],
+            'override' => ['nullable', 'boolean'],
+            'reason_note' => ['nullable', 'string', 'max:255'],
         ]);
 
         // Idempotency: If check-in with this client_uuid exists, return it
@@ -83,9 +85,27 @@ class AttendanceController extends Controller
             ], 200);
         }
 
-        $activeMembership = $member->activeMembership;
-        $isExpired = !$activeMembership || $activeMembership->end_date->isPast();
-        $isFrozen = $activeMembership && $activeMembership->status === 'frozen';
+        $eligibility = $member->attendanceEligibility();
+        $isOverride = false;
+        $reasonNote = trim((string) ($validated['reason_note'] ?? ''));
+
+        if (!$eligibility['valid']) {
+            if (!$request->boolean('override') || $reasonNote === '') {
+                return response()->json([
+                    'success' => false,
+                    'reason' => $eligibility['reason'],
+                    'first_name' => $member->first_name,
+                    'message' => ($request->boolean('override') && $reasonNote === '')
+                        ? 'Please provide reason_note to override check-in.'
+                        : $eligibility['message'],
+                ], 422);
+            }
+            $isOverride = true;
+        }
+
+        $activeMembership = $eligibility['membership'];
+        $isExpired = $eligibility['is_expired'];
+        $isFrozen = $eligibility['is_frozen'];
 
         $log = AttendanceLog::create([
             'gym_id' => CurrentGym::require(),
@@ -95,12 +115,23 @@ class AttendanceController extends Controller
             'check_in_at' => $validated['check_in_at'] ?? now(),
             'method' => $validated['method'] ?? 'front_desk',
             'verified_by_user_id' => $request->user()->id,
+            'notes' => $isOverride ? "Override ({$eligibility['reason']}): {$reasonNote}" : null,
         ]);
+
+        if ($isOverride) {
+            AuditLog::record('attendance.override', [
+                'member_id' => $member->id,
+                'branch_id' => $branchId,
+                'reason' => $eligibility['reason'],
+                'reason_note' => $reasonNote,
+                'log_id' => $log->id,
+            ], $branchId);
+        }
 
         return response()->json([
             'message' => __('messages.checkin_recorded'),
             'log' => $log->load('member'),
-            'membership_status' => $activeMembership ? 'active' : 'expired_or_none',
+            'membership_status' => $eligibility['valid'] ? 'active' : 'expired_or_none',
             'is_expired' => $isExpired,
             'is_frozen' => $isFrozen,
             'outstanding_balance' => (float) $member->outstanding_balance,
@@ -115,6 +146,8 @@ class AttendanceController extends Controller
         $validated = $request->validate([
             'qr_data' => ['required', 'string'],
             'branch_id' => ['nullable', 'exists:branches,id'],
+            'override' => ['nullable', 'boolean'],
+            'reason_note' => ['nullable', 'string', 'max:255'],
         ]);
 
         $query = Member::with(['activeMembership.plan', 'primaryBranch']);
@@ -148,23 +181,11 @@ class AttendanceController extends Controller
 
         $branchId = $validated['branch_id'] ?? CurrentBranch::id() ?? $member->primary_branch_id;
 
-        // Check active membership
-        $activeMembership = $member->activeMembership;
-        $isExpired = false;
-        $isFrozen = false;
-        $remainingDays = 0;
-
-        if (!$activeMembership) {
-            $isExpired = true;
-        } else {
-            $remainingDays = (int) now()->startOfDay()->diffInDays($activeMembership->end_date->startOfDay(), false);
-            if ($remainingDays < 0) {
-                $isExpired = true;
-            }
-            if ($activeMembership->status === 'frozen') {
-                $isFrozen = true;
-            }
-        }
+        $eligibility = $member->attendanceEligibility();
+        $activeMembership = $eligibility['membership'];
+        $isExpired = $eligibility['is_expired'];
+        $isFrozen = $eligibility['is_frozen'];
+        $remainingDays = $eligibility['remaining_days'];
 
         // Check duplicate check-in
         $alreadyCheckedIn = AttendanceLog::where('member_id', $member->id)
@@ -197,6 +218,23 @@ class AttendanceController extends Controller
             ], 200);
         }
 
+        $isOverride = false;
+        $reasonNote = trim((string) ($validated['reason_note'] ?? ''));
+
+        if (!$eligibility['valid']) {
+            if (!$request->boolean('override') || $reasonNote === '') {
+                return response()->json([
+                    'success' => false,
+                    'reason' => $eligibility['reason'],
+                    'first_name' => $member->first_name,
+                    'message' => ($request->boolean('override') && $reasonNote === '')
+                        ? 'Please provide reason_note to override check-in.'
+                        : $eligibility['message'],
+                ], 422);
+            }
+            $isOverride = true;
+        }
+
         $log = AttendanceLog::create([
             'gym_id' => CurrentGym::require(),
             'branch_id' => $branchId,
@@ -204,7 +242,18 @@ class AttendanceController extends Controller
             'check_in_at' => now(),
             'method' => 'qr_scan',
             'verified_by_user_id' => $request->user()->id,
+            'notes' => $isOverride ? "Override ({$eligibility['reason']}): {$reasonNote}" : null,
         ]);
+
+        if ($isOverride) {
+            AuditLog::record('attendance.override', [
+                'member_id' => $member->id,
+                'branch_id' => $branchId,
+                'reason' => $eligibility['reason'],
+                'reason_note' => $reasonNote,
+                'log_id' => $log->id,
+            ], $branchId);
+        }
 
         return response()->json([
             'success' => true,

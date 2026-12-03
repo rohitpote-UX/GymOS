@@ -287,7 +287,7 @@ class GymQrSelfCheckInTest extends TestCase
         ]);
         $verifyRes->assertStatus(200);
         $this->assertTrue($verifyRes->json('success'));
-        $this->assertEquals('Rahul Sharma', $verifyRes->json('member.name'));
+        $this->assertEquals('Rahul', $verifyRes->json('member.first_name'));
         $this->assertEquals('Annual Gold Membership', $verifyRes->json('member.plan_name'));
         $confirmationToken = $verifyRes->json('confirmation_token');
         $this->assertNotEmpty($confirmationToken);
@@ -347,7 +347,7 @@ class GymQrSelfCheckInTest extends TestCase
             'phone' => '9822011223',
         ]);
         $frozenRes->assertStatus(422);
-        $this->assertStringContainsString('frozen', strtolower($frozenRes->json('message')));
+        $this->assertStringContainsString('hold', strtolower($frozenRes->json('message')));
     }
 
     public function test_multi_tenant_isolation_cross_gym_member_blocked(): void
@@ -361,8 +361,8 @@ class GymQrSelfCheckInTest extends TestCase
             'phone' => $this->memberB->phone,
         ]);
 
-        $verifyRes->assertStatus(404);
-        $this->assertStringContainsString('No active member record found', $verifyRes->json('message'));
+        $verifyRes->assertStatus(422);
+        $this->assertStringContainsString('We could not check you in', $verifyRes->json('message'));
     }
 
     public function test_geofencing_location_verification(): void

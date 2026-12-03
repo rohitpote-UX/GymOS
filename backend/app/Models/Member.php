@@ -132,6 +132,101 @@ class Member extends Model
         }
     }
 
+    /**
+     * Evaluate whether this member can check in on $on and why if not.
+     *
+     * @return array{valid: bool, membership: ?MemberMembership, reason: ?string, is_expired: bool, is_frozen: bool, remaining_days: int, message: string}
+     */
+    public function attendanceEligibility(?\Carbon\CarbonInterface $on = null): array
+    {
+        $now = $on ?? now();
+
+        if ($this->status === 'inactive') {
+            return [
+                'valid' => false,
+                'membership' => null,
+                'reason' => 'none',
+                'is_expired' => true,
+                'is_frozen' => false,
+                'remaining_days' => 0,
+                'message' => "{$this->first_name}'s profile is inactive.",
+            ];
+        }
+
+        $current = $this->currentMembership()->with('plan')->first();
+        if ($current && $current->isValidOn($now)) {
+            return [
+                'valid' => true,
+                'membership' => $current,
+                'reason' => null,
+                'is_expired' => false,
+                'is_frozen' => false,
+                'remaining_days' => $current->daysLeft($now),
+                'message' => 'Active',
+            ];
+        }
+
+        if ($current && $current->status === 'frozen') {
+            return [
+                'valid' => false,
+                'membership' => $current,
+                'reason' => 'frozen',
+                'is_expired' => false,
+                'is_frozen' => true,
+                'remaining_days' => 0,
+                'message' => "{$this->first_name}'s membership is on hold.",
+            ];
+        }
+
+        $next = $this->nextMembership()->with('plan')->first();
+        if ($next) {
+            return [
+                'valid' => false,
+                'membership' => $next,
+                'reason' => 'not_started',
+                'is_expired' => false,
+                'is_frozen' => $next->status === 'frozen',
+                'remaining_days' => 0,
+                'message' => "{$this->first_name}'s membership starts on {$next->start_date->toDateString()}.",
+            ];
+        }
+
+        $latest = $this->memberships()->orderByDesc('end_date')->first();
+        if ($latest && $latest->status === 'frozen') {
+            return [
+                'valid' => false,
+                'membership' => $latest,
+                'reason' => 'frozen',
+                'is_expired' => false,
+                'is_frozen' => true,
+                'remaining_days' => 0,
+                'message' => "{$this->first_name}'s membership is on hold.",
+            ];
+        }
+
+        if ($latest && $latest->end_date && $latest->end_date->toDateString() < $now->toDateString()) {
+            return [
+                'valid' => false,
+                'membership' => $latest,
+                'reason' => 'expired',
+                'is_expired' => true,
+                'is_frozen' => false,
+                'remaining_days' => 0,
+                'message' => "{$this->first_name}'s membership has expired.",
+            ];
+        }
+
+        return [
+            'valid' => false,
+            'membership' => $latest,
+            'reason' => 'none',
+            'is_expired' => true,
+            'is_frozen' => false,
+            'remaining_days' => 0,
+            'message' => "{$this->first_name} does not have an active membership.",
+        ];
+    }
+
     public function payments(): HasMany
     {
         return $this->hasMany(Payment::class);

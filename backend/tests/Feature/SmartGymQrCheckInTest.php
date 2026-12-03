@@ -209,10 +209,11 @@ class SmartGymQrCheckInTest extends TestCase
             ->assertJson([
                 'success' => true,
                 'member' => [
-                    'id' => $this->member->id,
+                    'first_name' => 'Aarav',
                     'outstanding_balance' => 500,
                 ],
             ]);
+        $this->assertNull($response->json('member.id'));
 
         $this->assertNotNull($response->json('confirmation_token'));
         $this->assertStringContainsString('500', $response->json('member.dues_warning'));
@@ -256,7 +257,8 @@ class SmartGymQrCheckInTest extends TestCase
         $confirmRes->assertStatus(201)
             ->assertJson([
                 'success' => true,
-                'member_name' => 'Aarav Sharma',
+                'first_name' => 'Aarav',
+                'member_name' => 'Aarav',
             ]);
 
         $this->assertDatabaseHas('attendance_logs', [

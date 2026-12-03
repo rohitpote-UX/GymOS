@@ -31,20 +31,10 @@ class SelfCheckInController extends Controller
      */
     public function resolveBySlug(Request $request, string $gymSlug, string $branchCode): JsonResponse
     {
-        // 1. Locate gym by slug or sanitized identifier
-        $cleanGymSlug = Str::slug($gymSlug);
+        // 1. Locate gym by exact slug only
         $gym = Gym::withoutGlobalScopes()
             ->where('slug', $gymSlug)
-            ->orWhere('slug', $cleanGymSlug)
-            ->orWhere('id', is_numeric($gymSlug) ? (int)$gymSlug : 0)
             ->first();
-
-        if (!$gym) {
-            // Also try matching normalized name
-            $gym = Gym::withoutGlobalScopes()
-                ->whereRaw('LOWER(REPLACE(name, " ", "-")) = ?', [strtolower($gymSlug)])
-                ->first();
-        }
 
         if (!$gym) {
             return response()->json([
@@ -60,25 +50,14 @@ class SelfCheckInController extends Controller
             ], 403);
         }
 
-        // 2. Locate branch by code, slug or ID
+        // 2. Locate branch by exact code (case-insensitive) only — never guess or fall back
         $cleanBranchCode = strtoupper(trim($branchCode));
-        $branch = Branch::withoutGlobalScopes()
-            ->where('gym_id', $gym->id)
-            ->where(function ($q) use ($cleanBranchCode, $branchCode) {
-                $q->where('code', $cleanBranchCode)
-                  ->orWhere('code', $branchCode)
-                  ->orWhere('id', is_numeric($branchCode) ? (int)$branchCode : 0);
-            })
-            ->first();
-
-        if (!$branch) {
-            // Fallback to primary branch or first active branch
-            $branch = Branch::withoutGlobalScopes()
+        $branch = $cleanBranchCode !== ''
+            ? Branch::withoutGlobalScopes()
                 ->where('gym_id', $gym->id)
-                ->where('is_primary', true)
+                ->whereRaw('UPPER(code) = ?', [$cleanBranchCode])
                 ->first()
-                ?? Branch::withoutGlobalScopes()->where('gym_id', $gym->id)->first();
-        }
+            : null;
 
         if (!$branch) {
             return response()->json([
@@ -230,6 +209,7 @@ class SelfCheckInController extends Controller
         $validated = $request->validate([
             'token' => ['required', 'string'],
             'phone' => ['nullable', 'string', 'max:50'],
+            'member_code' => ['nullable', 'string', 'max:40'],
         ]);
 
         $qr = GymQrCode::withoutGlobalScopes()
@@ -246,12 +226,12 @@ class SelfCheckInController extends Controller
         return CurrentGym::run($qr->gym_id, function () use ($request, $qr, $validated) {
             $qr->load(['gym', 'branch']);
 
-            // 1. Check if user is authenticated as member
+            $relations = ['activeMembership.plan', 'currentMembership.plan', 'nextMembership.plan', 'primaryBranch'];
             $authUser = $request->user();
             $member = null;
 
             if ($authUser && $authUser->role === 'member' && $authUser->gym_id === $qr->gym_id) {
-                $member = Member::with(['activeMembership.plan', 'primaryBranch'])
+                $member = Member::with($relations)
                     ->where('gym_id', $qr->gym_id)
                     ->where(function ($q) use ($authUser) {
                         $q->where('phone', $authUser->phone)->orWhere('email', $authUser->email);
@@ -259,89 +239,106 @@ class SelfCheckInController extends Controller
                     ->first();
             }
 
-            // 2. Lookup by phone or member code input
             if (!$member) {
-                $phoneInput = trim($validated['phone'] ?? '');
-                if (!$phoneInput) {
+                $rawInput = trim((string) ($validated['member_code'] ?? $validated['phone'] ?? ''));
+                if ($rawInput === '') {
                     return response()->json([
-                        'message' => 'Please provide your registered mobile number or Member ID.',
+                        'message' => 'Enter your 10-digit mobile number or Member ID.',
                     ], 422);
                 }
 
-                $cleanPhone = preg_replace('/[^0-9]/', '', $phoneInput);
-                $last10 = strlen($cleanPhone) >= 10 ? substr($cleanPhone, -10) : $cleanPhone;
+                $phone10 = $this->extractIndianPhone10($rawInput);
 
-                $member = Member::with(['activeMembership.plan', 'primaryBranch'])
-                    ->where('gym_id', $qr->gym_id)
-                    ->where(function ($q) use ($phoneInput, $last10) {
-                        $q->where('phone', $phoneInput)
-                          ->orWhere('phone', 'like', "%{$last10}")
-                          ->orWhere('member_code', $phoneInput);
-                    })
-                    ->first();
+                if ($phone10 !== null) {
+                    $matches = Member::with($relations)
+                        ->where('gym_id', $qr->gym_id)
+                        ->whereIn(
+                            DB::raw("REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(phone, ' ', ''), '-', ''), '+', ''), '(', ''), ')', '')"),
+                            [$phone10, "91{$phone10}", "0{$phone10}"]
+                        )
+                        ->get();
+
+                    if ($matches->count() > 1) {
+                        return response()->json([
+                            'message' => 'Multiple members use this number. Please enter your Member ID.',
+                        ], 422);
+                    }
+
+                    $member = $matches->first();
+                } elseif ($this->looksLikeMemberCode($rawInput)) {
+                    $member = Member::with($relations)
+                        ->where('gym_id', $qr->gym_id)
+                        ->whereRaw('LOWER(member_code) = ?', [strtolower($rawInput)])
+                        ->first();
+                } else {
+                    return response()->json([
+                        'message' => 'Enter your 10-digit mobile number or Member ID.',
+                    ], 422);
+                }
             }
 
-            if (!$member) {
+            // Do not reveal whether an unknown number exists vs is inactive
+            if (!$member || $member->status === 'inactive') {
                 return response()->json([
-                    'message' => 'No active member record found matching this mobile number or Member ID at ' . ($qr->gym?->name ?? 'this gym') . '.',
-                ], 404);
-            }
-
-            if ($member->status === 'inactive') {
-                return response()->json([
-                    'message' => 'Your membership profile is currently inactive. Please speak with gym staff.',
+                    'message' => 'We could not check you in. Please see the front desk.',
                 ], 422);
             }
 
-            // Membership validation
             $activeMembership = $member->activeMembership;
 
-            if (!$activeMembership) {
-                $latestMembership = $member->memberships()->latest('end_date')->first();
-                if ($latestMembership) {
-                    if ($latestMembership->status === 'frozen') {
-                        return response()->json([
-                            'message' => 'Your membership is currently frozen. Please unfreeze it before marking floor attendance.',
-                        ], 422);
-                    }
-                    if ($latestMembership->end_date && $latestMembership->end_date->isPast()) {
-                        return response()->json([
-                            'message' => "Your membership expired on {$latestMembership->end_date->toDateString()}. Please renew at the front desk.",
-                        ], 422);
-                    }
+            if (!$activeMembership || !$activeMembership->isValidOn()) {
+                $current = $member->currentMembership;
+                if ($current && $current->status === 'frozen') {
+                    $until = $current->freeze_end_date?->toDateString();
+
+                    return response()->json([
+                        'message' => $until
+                            ? "Your membership is on hold until {$until}."
+                            : 'Your membership is on hold. Please see the front desk.',
+                    ], 422);
+                }
+
+                $next = $member->nextMembership;
+                if ($next) {
+                    return response()->json([
+                        'message' => "Your membership starts on {$next->start_date->toDateString()}. Please see the front desk.",
+                    ], 422);
+                }
+
+                $latest = $member->memberships()->orderByDesc('end_date')->first();
+                if ($latest && $latest->status === 'frozen') {
+                    $until = $latest->freeze_end_date?->toDateString();
+
+                    return response()->json([
+                        'message' => $until
+                            ? "Your membership is on hold until {$until}."
+                            : 'Your membership is on hold. Please see the front desk.',
+                    ], 422);
+                }
+
+                if ($latest && $latest->end_date && $latest->end_date->toDateString() < now()->toDateString()) {
+                    return response()->json([
+                        'message' => "Your membership expired on {$latest->end_date->toDateString()}. Please see the front desk.",
+                    ], 422);
                 }
 
                 return response()->json([
-                    'message' => 'No active membership plan found for your account. Please renew your membership at the front desk.',
+                    'message' => 'We could not check you in. Please see the front desk.',
                 ], 422);
             }
 
-            if ($activeMembership->status === 'frozen') {
-                return response()->json([
-                    'message' => 'Your membership is currently frozen. Please unfreeze it before marking floor attendance.',
-                ], 422);
-            }
-
-            if ($activeMembership->end_date && $activeMembership->end_date->isPast()) {
-                return response()->json([
-                    'message' => "Your membership expired on {$activeMembership->end_date->toDateString()}. Please renew at the front desk.",
-                ], 422);
-            }
-
-            // Dues policy check
             $gymSettings = $qr->gym?->settings ?? [];
             $duesPolicy = $gymSettings['dues_policy'] ?? 'allow_with_warning';
             $outstanding = (float) ($member->outstanding_balance ?? 0);
 
             if ($duesPolicy === 'block_until_paid' && $outstanding > 0) {
                 return response()->json([
-                    'message' => "Check-in blocked: You have an outstanding fee balance of ₹{$outstanding}. Please clear dues at the front desk to enter.",
+                    'message' => "Please pay your pending dues of ₹{$outstanding} at the front desk.",
                     'dues_blocked' => true,
                     'outstanding_balance' => $outstanding,
                 ], 422);
             }
 
-            // Duplicate check-in today check
             $alreadyCheckedIn = AttendanceLog::where('member_id', $member->id)
                 ->whereDate('check_in_at', now()->toDateString())
                 ->whereNull('check_out_at')
@@ -353,8 +350,8 @@ class SelfCheckInController extends Controller
                     'message' => "You have already checked in today at {$alreadyCheckedIn->check_in_at->format('h:i A')}.",
                     'check_in_time' => $alreadyCheckedIn->check_in_at->format('h:i A'),
                     'member' => [
-                        'id' => $member->id,
-                        'name' => $member->full_name,
+                        'first_name' => $member->first_name,
+                        'name' => $member->first_name,
                         'member_code' => $member->member_code,
                         'plan_name' => $activeMembership->plan?->name ?? 'Active Plan',
                     ],
@@ -367,24 +364,28 @@ class SelfCheckInController extends Controller
             $signature = hash_hmac('sha256', $payload, config('app.key'));
             $confirmationToken = base64_encode("{$payload}|{$signature}");
 
-            $daysRemaining = $activeMembership->end_date
-                ? (int) max(0, now()->startOfDay()->diffInDays($activeMembership->end_date->startOfDay(), false))
-                : 999;
+            $daysLeft = $activeMembership->daysLeft();
+            $lastDay = $daysLeft === 0;
 
             return response()->json([
                 'success' => true,
+                'last_day' => $lastDay,
+                'message' => $lastDay
+                    ? 'Today is the last day of your membership.'
+                    : 'Verified. Tap confirm to check in.',
                 'member' => [
-                    'id' => $member->id,
-                    'name' => $member->full_name,
+                    'first_name' => $member->first_name,
+                    'name' => $member->first_name,
                     'member_code' => $member->member_code,
-                    'phone' => substr($member->phone, 0, 3) . '****' . substr($member->phone, -3),
-                    'raw_phone' => $member->phone,
+                    'phone' => $this->maskPhone($member->phone),
                     'plan_name' => $activeMembership->plan?->name ?? 'Standard Membership',
                     'end_date' => $activeMembership->end_date?->toDateString(),
-                    'days_remaining' => $daysRemaining,
+                    'days_left' => $daysLeft,
+                    'days_remaining' => $daysLeft,
+                    'last_day' => $lastDay,
                     'outstanding_balance' => $outstanding,
                     'dues_warning' => ($duesPolicy === 'allow_with_warning' && $outstanding > 0)
-                        ? "Notice: You have pending dues of ₹{$outstanding}. Please clear it at reception."
+                        ? "Notice: You have pending dues of ₹{$outstanding}. Please pay at the front desk."
                         : null,
                 ],
                 'confirmation_token' => $confirmationToken,
@@ -451,8 +452,8 @@ class SelfCheckInController extends Controller
 
             $member = Member::with('activeMembership.plan')->where('gym_id', $qr->gym_id)->findOrFail((int) $memberId);
             $activeMembership = $member->activeMembership;
-            if (!$activeMembership || ($activeMembership->end_date && $activeMembership->end_date->isPast()) || $activeMembership->status === 'frozen') {
-                return response()->json(['message' => 'Cannot record attendance: Membership is expired or frozen.'], 422);
+            if ($member->status === 'inactive' || !$activeMembership || !$activeMembership->isValidOn()) {
+                return response()->json(['message' => 'We could not check you in. Please see the front desk.'], 422);
             }
 
             // Verify Geolocation if QR requires location
@@ -525,7 +526,8 @@ class SelfCheckInController extends Controller
                     'check_in_time' => $log->check_in_at->format('h:i A'),
                     'check_in_date' => $log->check_in_at->toDateString(),
                     'branch_name' => $qr->branch?->name,
-                    'member_name' => $member->full_name,
+                    'first_name' => $member->first_name,
+                    'member_name' => $member->first_name,
                     'member_code' => $member->member_code,
                     'plan_name' => $activeMembership->plan?->name ?? 'Standard Membership',
                     'log_id' => $log->id,
@@ -674,6 +676,8 @@ class SelfCheckInController extends Controller
         $validated = $request->validate([
             'pass_payload' => ['required', 'string'],
             'branch_id' => ['nullable', 'integer'],
+            'override' => ['nullable', 'boolean'],
+            'reason_note' => ['nullable', 'string', 'max:255'],
         ]);
 
         $gymId = CurrentGym::require();
@@ -706,21 +710,23 @@ class SelfCheckInController extends Controller
             ], 404);
         }
 
-        $activeMembership = $member->activeMembership;
-        if (!$activeMembership || ($activeMembership->end_date && $activeMembership->end_date->isPast())) {
-            return response()->json([
-                'success' => false,
-                'message' => "Member {$member->full_name} has an expired membership.",
-                'member' => $member,
-            ], 422);
-        }
+        $eligibility = $member->attendanceEligibility();
+        $isOverride = false;
+        $reasonNote = trim((string) ($validated['reason_note'] ?? ''));
 
-        if ($activeMembership->status === 'frozen') {
-            return response()->json([
-                'success' => false,
-                'message' => "Membership is frozen.",
-                'member' => $member,
-            ], 422);
+        if (!$eligibility['valid']) {
+            if (!$request->boolean('override') || $reasonNote === '') {
+                return response()->json([
+                    'success' => false,
+                    'reason' => $eligibility['reason'],
+                    'first_name' => $member->first_name,
+                    'message' => ($request->boolean('override') && $reasonNote === '')
+                        ? 'Please provide reason_note to override check-in.'
+                        : $eligibility['message'],
+                    'member' => $member,
+                ], 422);
+            }
+            $isOverride = true;
         }
 
         $branchId = $validated['branch_id'] ?? $member->primary_branch_id;
@@ -749,8 +755,20 @@ class SelfCheckInController extends Controller
             'method' => 'turnstile_qr',
             'qr_reference' => $member->member_code,
             'verified_by_user_id' => $request->user()?->id,
-            'notes' => "Scanner check-in by staff",
+            'notes' => $isOverride
+                ? "Override ({$eligibility['reason']}): {$reasonNote}"
+                : 'Scanner check-in by staff',
         ]);
+
+        if ($isOverride) {
+            AuditLog::record('attendance.override', [
+                'member_id' => $member->id,
+                'branch_id' => $branchId,
+                'reason' => $eligibility['reason'],
+                'reason_note' => $reasonNote,
+                'log_id' => $log->id,
+            ], $branchId);
+        }
 
         return response()->json([
             'success' => true,
@@ -758,5 +776,43 @@ class SelfCheckInController extends Controller
             'log' => $log,
             'member' => $member,
         ], 201);
+    }
+
+    private function extractIndianPhone10(string $input): ?string
+    {
+        $collapsed = preg_replace('/[\s\-()]+/', '', $input);
+        if ($collapsed === null || $collapsed === '') {
+            return null;
+        }
+
+        if (preg_match('/^(?:\+?91|0)?(\d{10})$/', $collapsed, $m)) {
+            return $m[1];
+        }
+
+        return null;
+    }
+
+    private function looksLikeMemberCode(string $input): bool
+    {
+        if (!preg_match('/^[A-Za-z0-9][A-Za-z0-9_-]{2,39}$/', $input)) {
+            return false;
+        }
+
+        return str_contains($input, '-') || (preg_match('/[A-Za-z]/', $input) === 1 && preg_match('/\d/', $input) === 1);
+    }
+
+    private function maskPhone(?string $phone): string
+    {
+        $digits = preg_replace('/[^0-9]/', '', (string) $phone);
+        if (strlen($digits) >= 10) {
+            $d10 = substr($digits, -10);
+
+            return substr($d10, 0, 2) . '•••••' . substr($d10, -3);
+        }
+        if (strlen($digits) >= 4) {
+            return substr($digits, 0, 2) . '•••••' . substr($digits, -2);
+        }
+
+        return '•••••';
     }
 }
