@@ -39,7 +39,11 @@ export const Settings: React.FC = () => {
   const [phone, setPhone] = useState('');
   const [currency, setCurrency] = useState('INR');
   const [invoicePrefix, setInvoicePrefix] = useState('INV-');
-  const [taxRate, setTaxRate] = useState('18');
+  const [gstEnabled, setGstEnabled] = useState(false);
+  const [gstin, setGstin] = useState('');
+  const [taxRate, setTaxRate] = useState('');
+  const [gstInclusive, setGstInclusive] = useState(true);
+  const [sacCode, setSacCode] = useState('');
   const [tagline, setTagline] = useState('');
   const [primaryColor, setPrimaryColor] = useState('#0f172a');
   const [accentColor, setAccentColor] = useState('#10b981');
@@ -127,7 +131,12 @@ export const Settings: React.FC = () => {
       setPhone(gym.phone || '');
       setCurrency(gym.currency || 'INR');
       setInvoicePrefix((settings?.invoice_prefix as string) || 'INV-');
-      setTaxRate(settings?.tax_rate ? String(settings.tax_rate) : '18');
+      setGstEnabled(Boolean(settings?.gst_enabled));
+      setGstin((settings?.gstin as string) || '');
+      const savedRate = settings?.gst_rate ?? settings?.tax_rate;
+      setTaxRate(savedRate !== undefined && savedRate !== null && savedRate !== '' ? String(savedRate) : '');
+      setGstInclusive(settings?.gst_inclusive !== undefined ? Boolean(settings.gst_inclusive) : true);
+      setSacCode((settings?.sac_code as string) || '');
       setTagline((branding?.tagline as string) || '');
       setPrimaryColor((branding?.primary_color as string) || '#0f172a');
       setAccentColor((branding?.accent_color as string) || '#10b981');
@@ -242,7 +251,12 @@ export const Settings: React.FC = () => {
         currency,
         settings: {
           invoice_prefix: invoicePrefix,
-          tax_rate: parseFloat(taxRate || '0'),
+          gst_enabled: gstEnabled,
+          gstin: gstin.trim() ? gstin.trim().toUpperCase() : null,
+          gst_rate: taxRate !== '' ? parseFloat(taxRate) : null,
+          tax_rate: gstEnabled && taxRate !== '' ? parseFloat(taxRate) : null,
+          gst_inclusive: gstInclusive,
+          sac_code: sacCode.trim() || null,
         },
         branding: {
           tagline,
@@ -386,42 +400,114 @@ export const Settings: React.FC = () => {
 
         {/* GST & Invoicing */}
         <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
-          <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Building className="w-4 h-4 text-purple-600 dark:text-purple-400" />
-            <span>Taxation & Invoicing (GST)</span>
-          </h3>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Invoice Prefix</label>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <Building className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+                <span>{t('settings.gst_title', 'GST')}</span>
+              </h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                {t('settings.gst_help', 'Leave off if you are not GST registered.')}
+              </p>
+            </div>
+            <label className="min-h-[44px] inline-flex items-center gap-2.5 cursor-pointer select-none px-2">
+              <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                {gstEnabled ? t('common.on', 'On') : t('common.off', 'Off')}
+              </span>
+              <input
+                type="checkbox"
+                checked={gstEnabled}
+                onChange={(e) => setGstEnabled(e.target.checked)}
+                className="w-5 h-5 accent-emerald-600 cursor-pointer"
+              />
+            </label>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                {t('settings.invoice_prefix', 'Invoice Prefix')}
+              </label>
               <input
                 type="text"
                 value={invoicePrefix}
                 onChange={(e) => setInvoicePrefix(e.target.value)}
                 placeholder="INV-"
-                className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 font-mono"
+                className="min-h-[44px] w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 font-mono"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">GST Tax Rate (%)</label>
-              <input
-                type="number"
-                value={taxRate}
-                onChange={(e) => setTaxRate(e.target.value)}
-                placeholder="18"
-                className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Currency</label>
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                {t('settings.currency', 'Currency')}
+              </label>
               <input
                 type="text"
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value)}
-                className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                className="min-h-[44px] w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
               />
             </div>
           </div>
+
+          {gstEnabled && (
+            <div className="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                    {t('settings.gstin', 'GSTIN')}
+                  </label>
+                  <input
+                    type="text"
+                    maxLength={15}
+                    value={gstin}
+                    onChange={(e) => setGstin(e.target.value.toUpperCase())}
+                    placeholder="27ABCDE1234F1Z5"
+                    className="min-h-[44px] w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 font-mono uppercase"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                    {t('settings.gst_rate', 'GST Rate (%)')}
+                  </label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    min="0"
+                    max="100"
+                    value={taxRate}
+                    onChange={(e) => setTaxRate(e.target.value)}
+                    placeholder={t('settings.gst_rate_placeholder', 'Ask your CA')}
+                    className="min-h-[44px] w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
+                    {t('settings.sac_code', 'SAC Code (Optional)')}
+                  </label>
+                  <input
+                    type="text"
+                    maxLength={20}
+                    value={sacCode}
+                    onChange={(e) => setSacCode(e.target.value)}
+                    placeholder="999723"
+                    className="min-h-[44px] w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 font-mono"
+                  />
+                </div>
+              </div>
+
+              <label className="min-h-[44px] flex items-center justify-between gap-3 rounded-xl bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-800 px-3.5 py-2 cursor-pointer">
+                <span className="text-xs font-medium text-slate-700 dark:text-slate-300">
+                  {t('settings.gst_inclusive', 'Prices include GST')}
+                </span>
+                <input
+                  type="checkbox"
+                  checked={gstInclusive}
+                  onChange={(e) => setGstInclusive(e.target.checked)}
+                  className="w-5 h-5 accent-emerald-600 cursor-pointer"
+                />
+              </label>
+            </div>
+          )}
         </div>
 
         {/* Appearance & Global Brand Theme (Red & White / Red & Black) */}

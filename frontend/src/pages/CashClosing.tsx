@@ -21,6 +21,49 @@ import { useAuth } from '../context/AuthContext';
 import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '../lib/formatters';
 
+interface MethodTotals {
+  cash: number;
+  upi: number;
+  card: number;
+  bank_transfer: number;
+  online: number;
+  other: number;
+  total?: number;
+}
+
+interface CashCollector {
+  user_id: number | null;
+  name: string;
+  amount: number;
+}
+
+interface CashBreakdown {
+  in: {
+    total: number;
+    by_method: MethodTotals;
+    by_source: {
+      payments: MethodTotals;
+      pos_orders: MethodTotals;
+      visitor_passes: MethodTotals;
+    };
+  };
+  out: {
+    total: number;
+    by_method: MethodTotals;
+    by_source: {
+      payment_refunds: MethodTotals;
+      pos_refunds: MethodTotals;
+      expenses: MethodTotals;
+      supplier_payments: MethodTotals;
+    };
+  };
+  net: {
+    total: number;
+    by_method: MethodTotals;
+  };
+  by_collector: CashCollector[];
+}
+
 interface ClosingSummary {
   branch_id: number;
   closing_date: string;
@@ -32,6 +75,8 @@ interface ClosingSummary {
   total_card_collected: number;
   total_bank_transfer_collected: number;
   total_collections: number;
+  breakdown?: CashBreakdown;
+  by_collector?: CashCollector[];
 }
 
 interface ClosingRecord {
@@ -54,16 +99,21 @@ interface ClosingRecord {
 
 export default function CashClosing() {
   const { t } = useTranslation();
-  const { activeBranchId } = useAuth();
+  const { activeBranchId, user } = useAuth();
   const [summary, setSummary] = useState<ClosingSummary | null>(null);
   const [existingClosing, setExistingClosing] = useState<ClosingRecord | null>(null);
   const [history, setHistory] = useState<ClosingRecord[]>([]);
   const [loading, setLoading] = useState(true);
 
+  const isOwner = user?.role === 'gym_owner' || user?.role === 'super_admin';
+  const isClosedToday = existingClosing?.status === 'closed';
+  const canEditForm = !isClosedToday || isOwner;
+
   // Form
   const [actualCash, setActualCash] = useState<string>('');
   const [openingCashInput, setOpeningCashInput] = useState<string>('');
   const [notes, setNotes] = useState('');
+  const [reopenReason, setReopenReason] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
@@ -82,9 +132,12 @@ export default function CashClosing() {
       setExistingClosing(resCurrent.data.closing);
       setHistory(resHistory.data.data || resHistory.data || []);
 
-      if (resCurrent.data.summary) {
-        setOpeningCashInput(String(resCurrent.data.summary.opening_cash));
+      if (resCurrent.data.closing) {
+        setActualCash(String(resCurrent.data.closing.actual_cash_in_hand));
+      } else {
+        setActualCash('');
       }
+      setReopenReason('');
     } catch (err: any) {
       console.error('Failed to load cash status', err);
     } finally {
@@ -115,9 +168,15 @@ export default function CashClosing() {
         opening_cash: parseFloat(openingCashInput) || 0,
         actual_cash_in_hand: actualNum,
         notes,
+        ...(isClosedToday ? { reopen_reason: reopenReason.trim() } : {}),
       });
 
-      setSuccess('Cash register closed and locked successfully for today.');
+      setSuccess(
+        isClosedToday
+          ? t('cash_closing.reclosed_success', 'Cash register updated and re-closed successfully.')
+          : t('cash_closing.closed_success', 'Cash register closed and locked successfully for today.')
+      );
+      setReopenReason('');
       fetchStatus();
     } catch (err: any) {
       setError(err.response?.data?.message || 'Failed to submit cash closing.');
@@ -141,7 +200,7 @@ export default function CashClosing() {
         </div>
         <button
           onClick={fetchStatus}
-          className="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition-colors cursor-pointer"
+          className="min-h-[44px] bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition-colors cursor-pointer"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           Refresh Live Register
@@ -255,6 +314,93 @@ export default function CashClosing() {
                 </div>
               </div>
             </div>
+
+            {/* Money in / Money out by source & Cash by person */}
+            {summary?.breakdown && (
+              <div className="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                <div className="bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
+                  <div className="flex items-center justify-between font-bold text-slate-900 dark:text-white">
+                    <span className="flex items-center gap-1.5">
+                      <ArrowDownRight className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                      {t('cash_closing.money_in', 'Money in')}
+                    </span>
+                    <span className="font-mono text-emerald-600 dark:text-emerald-400">
+                      +₹{Number(summary.breakdown.in.total || 0).toLocaleString('en-IN')}
+                    </span>
+                  </div>
+                  <div className="space-y-1.5 text-slate-600 dark:text-slate-300">
+                    <div className="flex justify-between">
+                      <span>{t('cash_closing.source_payments', 'Memberships & fees')}</span>
+                      <span className="font-mono font-medium">₹{Number(summary.breakdown.in.by_source.payments.total || 0).toLocaleString('en-IN')}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>{t('cash_closing.source_pos_orders', 'Store sales')}</span>
+                      <span className="font-mono font-medium">₹{Number(summary.breakdown.in.by_source.pos_orders.total || 0).toLocaleString('en-IN')}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>{t('cash_closing.source_visitor_passes', 'Visitor passes')}</span>
+                      <span className="font-mono font-medium">₹{Number(summary.breakdown.in.by_source.visitor_passes.total || 0).toLocaleString('en-IN')}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
+                  <div className="flex items-center justify-between font-bold text-slate-900 dark:text-white">
+                    <span className="flex items-center gap-1.5">
+                      <ArrowUpRight className="w-4 h-4 text-rose-600 dark:text-rose-400" />
+                      {t('cash_closing.money_out', 'Money out')}
+                    </span>
+                    <span className="font-mono text-rose-600 dark:text-rose-400">
+                      -₹{Number(summary.breakdown.out.total || 0).toLocaleString('en-IN')}
+                    </span>
+                  </div>
+                  <div className="space-y-1.5 text-slate-600 dark:text-slate-300">
+                    <div className="flex justify-between">
+                      <span>{t('cash_closing.source_expenses', 'Expenses')}</span>
+                      <span className="font-mono font-medium">₹{Number(summary.breakdown.out.by_source.expenses.total || 0).toLocaleString('en-IN')}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>{t('cash_closing.source_payment_refunds', 'Membership refunds')}</span>
+                      <span className="font-mono font-medium">₹{Number(summary.breakdown.out.by_source.payment_refunds.total || 0).toLocaleString('en-IN')}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>{t('cash_closing.source_pos_refunds', 'Store refunds')}</span>
+                      <span className="font-mono font-medium">₹{Number(summary.breakdown.out.by_source.pos_refunds.total || 0).toLocaleString('en-IN')}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>{t('cash_closing.source_supplier_payments', 'Supplier payments')}</span>
+                      <span className="font-mono font-medium">₹{Number(summary.breakdown.out.by_source.supplier_payments.total || 0).toLocaleString('en-IN')}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="md:col-span-2 bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+                  <div className="font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-1.5">
+                    <Coins className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+                    {t('cash_closing.cash_by_person', 'Cash by person')}
+                  </div>
+                  {(summary.by_collector || summary.breakdown.by_collector || []).length === 0 ? (
+                    <p className="text-slate-500 dark:text-slate-400">
+                      {t('cash_closing.no_cash_collected', 'No cash collections recorded for this date.')}
+                    </p>
+                  ) : (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                      {(summary.by_collector || summary.breakdown.by_collector).map((c, idx) => (
+                        <div
+                          key={`${c.user_id ?? 'anon'}-${idx}`}
+                          className="flex items-center justify-between bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2"
+                        >
+                          <span className="text-slate-700 dark:text-slate-300 truncate mr-2">{c.name}</span>
+                          <span className="font-mono font-bold text-slate-900 dark:text-white shrink-0">
+                            ₹{Number(c.amount).toLocaleString('en-IN')}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
           </div>
         </div>
 
@@ -291,10 +437,10 @@ export default function CashClosing() {
                   type="number"
                   step="0.01"
                   required
-                  disabled={Boolean(existingClosing)}
+                  disabled={!canEditForm}
                   value={openingCashInput}
                   onChange={(e) => setOpeningCashInput(e.target.value)}
-                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500 disabled:opacity-50"
+                  className="min-h-[44px] w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500 disabled:opacity-50"
                 />
               </div>
 
@@ -307,10 +453,10 @@ export default function CashClosing() {
                   step="0.01"
                   required
                   placeholder="Enter drawer cash count"
-                  disabled={Boolean(existingClosing)}
+                  disabled={!canEditForm}
                   value={actualCash}
                   onChange={(e) => setActualCash(e.target.value)}
-                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono text-base font-bold focus:outline-none focus:border-emerald-500 disabled:opacity-50"
+                  className="min-h-[44px] w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono text-base font-bold focus:outline-none focus:border-emerald-500 disabled:opacity-50"
                 />
               </div>
 
@@ -351,7 +497,7 @@ export default function CashClosing() {
                 <label className="block text-slate-500 dark:text-slate-400 font-medium mb-1">Shift Notes / Remarks</label>
                 <textarea
                   rows={2}
-                  disabled={Boolean(existingClosing)}
+                  disabled={!canEditForm}
                   placeholder="e.g. All change accounted, minor shortage due to tea purchase..."
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
@@ -359,23 +505,50 @@ export default function CashClosing() {
                 />
               </div>
 
-              {!existingClosing ? (
-                <button
-                  type="submit"
-                  disabled={submitting || actualCash === ''}
-                  className="w-full bg-[#D92332] hover:bg-[#B91C2B] dark:bg-[#F02D3A] dark:hover:bg-[#FF4652] disabled:opacity-50 text-white font-bold py-2.5 rounded-xl shadow-lg shadow-red-600/30 cursor-pointer transition-colors flex items-center justify-center gap-2 mt-4"
-                >
-                  <Lock className="w-4 h-4" />
-                  {submitting ? 'Locking Register...' : 'Lock & Close Register'}
-                </button>
-              ) : (
-                <div className="p-3 bg-slate-100 dark:bg-slate-800/80 rounded-xl text-center text-slate-500 dark:text-slate-400 text-xs">
-                  Register was closed on {existingClosing.closed_at || existingClosing.closing_date} by{' '}
+              {isClosedToday && (
+                <div className="p-3 bg-slate-100 dark:bg-slate-800/80 rounded-xl text-slate-600 dark:text-slate-300 text-xs">
+                  Register was closed on {existingClosing?.closed_at || existingClosing?.closing_date} by{' '}
                   <span className="text-slate-900 dark:text-white font-semibold">
-                    {existingClosing.closed_by?.name || 'Staff'}
+                    {existingClosing?.closed_by?.name || 'Staff'}
                   </span>
                   .
+                  {!isOwner && (
+                    <span className="block mt-1 text-amber-600 dark:text-amber-400">
+                      {t('cash_closing.owner_only_reclose', 'Only the gym owner can reopen a closed day.')}
+                    </span>
+                  )}
                 </div>
+              )}
+
+              {isClosedToday && isOwner && (
+                <div>
+                  <label className="block text-slate-500 dark:text-slate-400 font-medium mb-1">
+                    {t('cash_closing.reopen_reason', 'Reason to reopen & re-close')} *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={reopenReason}
+                    onChange={(e) => setReopenReason(e.target.value)}
+                    placeholder={t('cash_closing.reopen_reason_placeholder', 'e.g. Recounted drawer cash')}
+                    className="min-h-[44px] w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                  />
+                </div>
+              )}
+
+              {canEditForm && (
+                <button
+                  type="submit"
+                  disabled={submitting || actualCash === '' || (isClosedToday && reopenReason.trim() === '')}
+                  className="min-h-[44px] w-full bg-[#D92332] hover:bg-[#B91C2B] dark:bg-[#F02D3A] dark:hover:bg-[#FF4652] disabled:opacity-50 text-white font-bold py-2.5 rounded-xl shadow-lg shadow-red-600/30 cursor-pointer transition-colors flex items-center justify-center gap-2 mt-4"
+                >
+                  <Lock className="w-4 h-4" />
+                  {submitting
+                    ? t('cash_closing.saving', 'Saving...')
+                    : isClosedToday
+                    ? t('cash_closing.reclose_button', 'Re-close Register')
+                    : t('cash_closing.close_button', 'Lock & Close Register')}
+                </button>
               )}
             </form>
           </div>
