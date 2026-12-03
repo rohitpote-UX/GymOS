@@ -82,7 +82,7 @@ One method per type, each `firstOrCreate`-style on (gym_id, type, reference_type
 | `absent_member` | valid today, last check-in 7+ days ago (or never, and joined 7+ days ago) | warning | today |
 | `dues_overdue` | invoice with balance > 0 and due_date < today, not cancelled | critical | due_date |
 | `birthday_today` | member with dob month-day = today, status active | info | today |
-| `lead_followup` | lead not converted/lost whose next follow-up date ≤ today, or `new` and older than 24 h (check the leads columns with grep first; skip if absent) | warning | today |
+| `lead_followup` | lead not converted/lost whose `leads.followup_date` ≤ today, or `new` and older than 24 h ([READ] the column exists in migration `0001_01_01_000007` ~187; confirm the status names with grep in LeadController) | warning | today |
 - `title` short and plain, in English for now, with the member name and amount/date (UI translates later). `metadata` holds member_id, phone, amount/end_date so the list needs no extra queries.
 - Auto-resolve: any pending item of these types whose reason is gone (renewed, paid, checked in, converted) → `status=resolved`, `resolved_at=now`, `resolution_notes='Auto-closed: <reason>'`. Never touch items created by a person (types not in this table).
 - Branch: use the member's primary_branch_id.
