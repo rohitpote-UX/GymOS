@@ -69,7 +69,8 @@ class AuthController extends Controller
                 'billing_cycle' => 'monthly',
                 'settings' => [
                     'invoice_prefix' => 'INV-',
-                    'tax_rate' => 18,
+                    'gst_enabled' => false,
+                    'gst_inclusive' => true,
                     'tax_name' => 'GST',
                     'whatsapp_notifications' => true,
                 ],

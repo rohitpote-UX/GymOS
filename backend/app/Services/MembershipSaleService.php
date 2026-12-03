@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\AuditLog;
 use App\Models\Branch;
 use App\Models\DiscountAudit;
+use App\Models\Gym;
 use App\Models\Invoice;
 use App\Models\Member;
 use App\Models\MemberLedger;
@@ -217,7 +218,30 @@ class MembershipSaleService
                 $r->discountReason
             );
             $discountAmount = round((float) $discountData['discount_amount'], 2);
-            $finalPrice = round(max(0.0, $subtotal - $discountAmount), 2);
+            $afterDiscount = round(max(0.0, $subtotal - $discountAmount), 2);
+
+            // Apply GST only when explicitly enabled on gym settings (off by default)
+            $gym = Gym::withoutGlobalScopes()->find($gymId);
+            $gymSettings = $gym?->settings ?? [];
+            $gstEnabled = (bool) ($gymSettings['gst_enabled'] ?? false);
+            $configuredRate = $gymSettings['gst_rate'] ?? $gymSettings['tax_rate'] ?? null;
+            $gstRate = ($gstEnabled && is_numeric($configuredRate) && (float) $configuredRate > 0)
+                ? round((float) $configuredRate, 2)
+                : 0.0;
+            $gstInclusive = (bool) ($gymSettings['gst_inclusive'] ?? true);
+
+            if ($gstEnabled && $gstRate > 0.0001) {
+                $gstSplit = GstCalculator::split($afterDiscount, $gstRate, $gstInclusive);
+                $taxRate = $gstRate;
+                $taxableAmount = $gstSplit['taxable'];
+                $taxAmount = $gstSplit['tax'];
+                $finalPrice = $gstSplit['total'];
+            } else {
+                $taxRate = 0.0;
+                $taxableAmount = $afterDiscount;
+                $taxAmount = 0.0;
+                $finalPrice = $afterDiscount;
+            }
 
             // 3. Enforce overpayment protection in integer paise / 0.005 tolerance
             $paidPaise = (int) round($r->paidAmount * 100);
@@ -328,8 +352,9 @@ class MembershipSaleService
                 'discount_amount' => $discountAmount,
                 'discount_reason' => $r->discountReason,
                 'discount_approved_by_user_id' => $discountData['approved_by_user_id'] ?? null,
-                'tax_rate' => 0,
-                'tax_amount' => 0,
+                'taxable_amount' => $taxableAmount,
+                'tax_rate' => $taxRate,
+                'tax_amount' => $taxAmount,
                 'total_amount' => $finalPrice,
                 'paid_amount' => $paid,
                 'balance_due' => $balanceDue,

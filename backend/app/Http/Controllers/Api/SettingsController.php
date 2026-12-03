@@ -28,6 +28,15 @@ class SettingsController extends Controller
     {
         $gym = CurrentGym::get();
 
+        if ($request->has('settings.gstin')) {
+            $rawGstin = $request->input('settings.gstin');
+            if ($rawGstin !== null && $rawGstin !== '') {
+                $settings = $request->input('settings', []);
+                $settings['gstin'] = strtoupper(trim((string) $rawGstin));
+                $request->merge(['settings' => $settings]);
+            }
+        }
+
         $validated = $request->validate([
             'name' => ['sometimes', 'string', 'max:150'],
             'legal_name' => ['nullable', 'string', 'max:150'],
@@ -35,7 +44,15 @@ class SettingsController extends Controller
             'phone' => ['nullable', 'string', 'max:30'],
             'currency' => ['nullable', 'string', 'max:10'],
             'settings' => ['nullable', 'array'],
+            'settings.gst_enabled' => ['nullable', 'boolean'],
+            'settings.gstin' => ['nullable', 'string', 'regex:/^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/'],
+            'settings.gst_rate' => ['nullable', 'numeric', 'min:0', 'max:100'],
+            'settings.tax_rate' => ['nullable', 'numeric', 'min:0', 'max:100'],
+            'settings.gst_inclusive' => ['nullable', 'boolean'],
+            'settings.sac_code' => ['nullable', 'string', 'max:20'],
             'branding' => ['nullable', 'array'],
+        ], [
+            'settings.gstin.regex' => 'Enter a valid 15-character GSTIN (e.g. 27ABCDE1234F1Z5).',
         ]);
 
         if (isset($validated['name'])) {
