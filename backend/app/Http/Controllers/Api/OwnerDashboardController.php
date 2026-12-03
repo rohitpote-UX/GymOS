@@ -13,6 +13,7 @@ use App\Models\Payment;
 use App\Models\PosOrder;
 use App\Models\PosOrderItem;
 use App\Models\ProductBranchStock;
+use App\Services\FinanceService;
 use App\Support\CurrentBranch;
 use App\Support\CurrentGym;
 use Carbon\Carbon;
@@ -101,10 +102,9 @@ class OwnerDashboardController extends Controller
         }
         $membershipCollections = (float) $paymentQuery->sum('amount');
 
-        // Total Outstanding dues across members
-        $outstandingDues = (float) Member::where('gym_id', $gymId)
-            ->when($branchId, fn($q) => $q->where('primary_branch_id', $branchId))
-            ->sum('outstanding_balance');
+        // Total Outstanding dues (unified SQL sum of open invoices + open POS store orders)
+        $duesBreakdown = app(FinanceService::class)->gymDues($branchId ? (int) $branchId : null);
+        $outstandingDues = $duesBreakdown['total'];
 
         // 4. Supplement Sales & COGS & Gross Margin
         $posOrdersQuery = PosOrder::where('gym_id', $gymId)
@@ -202,6 +202,8 @@ class OwnerDashboardController extends Controller
                 'membership_collections' => $membershipCollections,
                 'revenue_growth_percent' => $revenueGrowthPercent,
                 'outstanding_dues' => round($outstandingDues, 2),
+                'membership_dues' => $duesBreakdown['membership'],
+                'store_dues' => $duesBreakdown['store'],
                 'supplement_sales' => round($supplementRevenue, 2),
                 'supplement_collections' => round($supplementCollected, 2),
                 'supplement_cogs' => round($supplementCogs, 2),

@@ -13,6 +13,7 @@ use App\Models\MembershipPlan;
 use App\Models\Payment;
 use App\Models\PaymentAllocation;
 use App\Models\PaymentReminder;
+use App\Models\PosOrder;
 use App\Models\User;
 use App\Support\CurrentGym;
 use Carbon\Carbon;
@@ -21,6 +22,38 @@ use Illuminate\Validation\ValidationException;
 
 class FinanceService
 {
+    /**
+     * Single SQL source of truth for open gym/branch dues (memberships + POS store).
+     *
+     * @return array{membership: float, store: float, total: float}
+     */
+    public function gymDues(?int $branchId = null): array
+    {
+        $gymId = CurrentGym::require();
+
+        $membershipDue = (float) Invoice::where('gym_id', $gymId)
+            ->where('status', '!=', 'cancelled')
+            ->where('balance_due', '>', 0)
+            ->when($branchId, fn($q) => $q->where('branch_id', $branchId))
+            ->sum('balance_due');
+
+        $storeDue = (float) PosOrder::where('gym_id', $gymId)
+            ->whereNotIn('status', ['cancelled', 'refunded'])
+            ->where('balance_due', '>', 0)
+            ->when($branchId, fn($q) => $q->where('branch_id', $branchId))
+            ->sum('balance_due');
+
+        $membership = round(max(0.0, $membershipDue), 2);
+        $store = round(max(0.0, $storeDue), 2);
+        $total = round($membership + $store, 2);
+
+        return [
+            'membership' => $membership,
+            'store' => $store,
+            'total' => $total <= 0.005 ? 0.0 : $total,
+        ];
+    }
+
     /**
      * Validate discount permissions by role.
      */

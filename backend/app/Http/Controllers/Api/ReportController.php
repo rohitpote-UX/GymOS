@@ -300,19 +300,31 @@ class ReportController extends Controller
     public function dues(Request $request)
     {
         $branchId = $request->query('branch_id') ?: CurrentBranch::id();
+        $duesBreakdown = app(FinanceService::class)->gymDues($branchId ? (int) $branchId : null);
 
         $query = Member::with(['primaryBranch:id,name', 'activeMembership.plan'])
-            ->where('outstanding_balance', '>', 0);
+            ->where(function ($q) use ($branchId) {
+                $q->whereHas('invoices', fn($iq) => $iq->where('status', '!=', 'cancelled')
+                    ->where('balance_due', '>', 0)
+                    ->when($branchId, fn($bq) => $bq->where('branch_id', $branchId)))
+                    ->orWhereHas('posOrders', fn($pq) => $pq->whereNotIn('status', ['cancelled', 'refunded'])
+                        ->where('balance_due', '>', 0)
+                        ->when($branchId, fn($bq) => $bq->where('branch_id', $branchId)));
+            });
 
-        if ($branchId) {
-            $query->where('primary_branch_id', $branchId);
-        }
-
-        $totalDues = (float) (clone $query)->sum('outstanding_balance');
+        $totalDues = $duesBreakdown['total'];
         $membersWithDues = $query->orderByDesc('outstanding_balance')->paginate($request->input('per_page', 25));
+        $membersWithDues->getCollection()->transform(function (Member $m) {
+            $breakdown = $m->dueBreakdown();
+            $m->due_breakdown = $breakdown;
+            $m->outstanding_balance = $breakdown['total'];
+            return $m;
+        });
 
         return response()->json([
             'total_dues_amount' => $totalDues,
+            'membership_dues' => $duesBreakdown['membership'],
+            'store_dues' => $duesBreakdown['store'],
             'members' => $membersWithDues,
         ]);
     }
@@ -664,8 +676,12 @@ class ReportController extends Controller
             } elseif ($type === 'dues') {
                 $cols = $columnHeaders['dues'][$locale] ?? $columnHeaders['dues']['en'];
                 fputcsv($handle, $cols);
-                Member::where('outstanding_balance', '>', 0)->with('primaryBranch')->chunk(200, function ($members) use ($handle) {
+                Member::where(function ($q) {
+                    $q->whereHas('invoices', fn($iq) => $iq->where('status', '!=', 'cancelled')->where('balance_due', '>', 0))
+                        ->orWhereHas('posOrders', fn($pq) => $pq->whereNotIn('status', ['cancelled', 'refunded'])->where('balance_due', '>', 0));
+                })->with('primaryBranch')->chunk(200, function ($members) use ($handle) {
                     foreach ($members as $m) {
+                        $breakdown = $m->dueBreakdown();
                         fputcsv($handle, [
                             $m->member_code,
                             $m->full_name,
@@ -673,7 +689,7 @@ class ReportController extends Controller
                             $m->primaryBranch?->name,
                             $m->total_fees_billed,
                             $m->total_fees_paid,
-                            $m->outstanding_balance,
+                            $breakdown['total'],
                         ]);
                     }
                 });

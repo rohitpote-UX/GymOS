@@ -26,6 +26,7 @@ class DailyCashClosing extends Model
         'total_upi_collected',
         'total_card_collected',
         'total_bank_transfer_collected',
+        'breakdown',
         'status',
         'notes',
         'closed_at',
@@ -44,6 +45,7 @@ class DailyCashClosing extends Model
             'total_upi_collected' => 'decimal:2',
             'total_card_collected' => 'decimal:2',
             'total_bank_transfer_collected' => 'decimal:2',
+            'breakdown' => 'array',
             'closed_at' => 'datetime',
         ];
     }

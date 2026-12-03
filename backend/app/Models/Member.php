@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\DB;
 
 class Member extends Model
 {
@@ -337,38 +338,112 @@ class Member extends Model
     /**
      * Recalculate member total fees billed, paid, and outstanding balance on server.
      */
+    /**
+     * Authoritative breakdown of a member's open dues and unallocated credit.
+     *
+     * @return array{membership: float, store: float, total: float, credit: float}
+     */
+    public function dueBreakdown(): array
+    {
+        $membershipDue = (float) Invoice::withoutGlobalScope('gym')
+            ->where('gym_id', $this->gym_id)
+            ->where('member_id', $this->id)
+            ->where('status', '!=', 'cancelled')
+            ->where('balance_due', '>', 0)
+            ->sum('balance_due');
+
+        $storeDue = (float) PosOrder::withoutGlobalScope('gym')
+            ->where('gym_id', $this->gym_id)
+            ->where('member_id', $this->id)
+            ->whereNotIn('status', ['cancelled', 'refunded'])
+            ->where('balance_due', '>', 0)
+            ->sum('balance_due');
+
+        $completedPayments = (float) Payment::withoutGlobalScope('gym')
+            ->where('gym_id', $this->gym_id)
+            ->where('member_id', $this->id)
+            ->where('type', 'payment')
+            ->where('status', 'completed')
+            ->sum('amount');
+
+        $allocatedPayments = (float) DB::table('payment_allocations')
+            ->join('payments', 'payment_allocations.payment_id', '=', 'payments.id')
+            ->where('payments.gym_id', $this->gym_id)
+            ->where('payments.member_id', $this->id)
+            ->where('payments.type', 'payment')
+            ->where('payments.status', 'completed')
+            ->sum('payment_allocations.amount');
+
+        $membership = round(max(0.0, $membershipDue), 2);
+        $store = round(max(0.0, $storeDue), 2);
+        $total = round($membership + $store, 2);
+        if ($total <= 0.005) {
+            $total = 0.0;
+        }
+        $credit = round(max(0.0, $completedPayments - $allocatedPayments), 2);
+        if ($credit <= 0.005) {
+            $credit = 0.0;
+        }
+
+        return [
+            'membership' => $membership,
+            'store' => $store,
+            'total' => $total,
+            'credit' => $credit,
+        ];
+    }
+
+    /**
+     * Authoritatively recalculate and persist aggregate member billing metrics.
+     * Refunds never increase outstanding dues.
+     */
     public function recalculateBalances(): void
     {
-        $totalBilled = (float) $this->memberships()
-            ->whereNull('cancelled_at')
-            ->sum('final_price');
+        $breakdown = $this->dueBreakdown();
 
-        $totalPaid = (float) $this->payments()
-            ->where('status', 'completed')
-            ->where('type', 'payment')
-            ->sum('amount');
-
-        $totalRefunds = (float) $this->payments()
-            ->where('status', 'completed')
-            ->where('type', 'refund')
-            ->sum('amount');
-
-        $posBilled = (float) $this->posOrders()
+        $invoiceBilled = (float) Invoice::withoutGlobalScope('gym')
+            ->where('gym_id', $this->gym_id)
+            ->where('member_id', $this->id)
             ->where('status', '!=', 'cancelled')
             ->sum('total_amount');
 
-        $posPaid = (float) $this->posOrders()
-            ->where('status', '!=', 'cancelled')
+        $posBilled = (float) PosOrder::withoutGlobalScope('gym')
+            ->where('gym_id', $this->gym_id)
+            ->where('member_id', $this->id)
+            ->whereNotIn('status', ['cancelled', 'refunded'])
+            ->sum('total_amount');
+
+        $allocatedPaid = (float) DB::table('payment_allocations')
+            ->join('payments', 'payment_allocations.payment_id', '=', 'payments.id')
+            ->join('invoices', 'payment_allocations.invoice_id', '=', 'invoices.id')
+            ->where('payments.gym_id', $this->gym_id)
+            ->where('payments.member_id', $this->id)
+            ->where('payments.type', 'payment')
+            ->where('payments.status', 'completed')
+            ->where('invoices.status', '!=', 'cancelled')
+            ->whereNull('invoices.deleted_at')
+            ->sum('payment_allocations.amount');
+
+        $posPaid = (float) PosOrder::withoutGlobalScope('gym')
+            ->where('gym_id', $this->gym_id)
+            ->where('member_id', $this->id)
+            ->whereNotIn('status', ['cancelled', 'refunded'])
             ->sum('paid_amount');
 
-        $netPaid = ($totalPaid - $totalRefunds) + $posPaid;
-        $overallBilled = $totalBilled + $posBilled;
-        $outstanding = max(0, $overallBilled - $netPaid);
+        $totalRefunds = (float) Payment::withoutGlobalScope('gym')
+            ->where('gym_id', $this->gym_id)
+            ->where('member_id', $this->id)
+            ->where('type', 'refund')
+            ->where('status', 'completed')
+            ->sum('amount');
+
+        $overallBilled = round(max(0.0, $invoiceBilled + $posBilled), 2);
+        $netPaid = round(max(0.0, ($allocatedPaid + $posPaid) - $totalRefunds), 2);
 
         $this->update([
             'total_fees_billed' => $overallBilled,
             'total_fees_paid' => $netPaid,
-            'outstanding_balance' => $outstanding,
+            'outstanding_balance' => $breakdown['total'],
         ]);
     }
 }

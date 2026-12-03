@@ -33,12 +33,13 @@ class PendingPaymentController extends Controller
         $today = now()->toDateString();
 
         // 1. Calculate the 4 Top KPI Stat Cards
+        $dues = $this->financeService->gymDues($branchId ? (int) $branchId : null);
+        $totalOutstanding = $dues['membership'];
+
         $baseKpiQuery = Invoice::where('gym_id', $gymId)->where('status', '!=', 'cancelled');
         if ($branchId) {
             $baseKpiQuery->where('branch_id', $branchId);
         }
-
-        $totalOutstanding = (clone $baseKpiQuery)->sum('balance_due');
 
         $overdueAmount = (clone $baseKpiQuery)
             ->where('balance_due', '>', 0)
@@ -133,6 +134,8 @@ class PendingPaymentController extends Controller
         return response()->json([
             'kpis' => [
                 'total_outstanding' => (float) $totalOutstanding,
+                'store_dues' => (float) $dues['store'],
+                'total_with_store' => (float) $dues['total'],
                 'overdue_amount' => (float) $overdueAmount,
                 'partial_invoices_count' => $partialInvoicesCount,
                 'collected_today' => (float) $collectedToday,

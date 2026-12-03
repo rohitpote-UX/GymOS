@@ -57,10 +57,17 @@ class ActionCenterController extends Controller
             ->when($branchId, fn($q) => $q->where('branch_id', $branchId))
             ->count();
 
-        // Check B: Members with outstanding dues > 0
+        // Check B: Members with open invoice or POS store dues > 0
         $overdueMembersCount = Member::where('gym_id', $gymId)
-            ->where('outstanding_balance', '>', 0)
             ->when($branchId, fn($q) => $q->where('primary_branch_id', $branchId))
+            ->where(function ($q) use ($branchId) {
+                $q->whereHas('invoices', fn($iq) => $iq->where('status', '!=', 'cancelled')
+                    ->where('balance_due', '>', 0)
+                    ->when($branchId, fn($bq) => $bq->where('branch_id', $branchId)))
+                    ->orWhereHas('posOrders', fn($pq) => $pq->whereNotIn('status', ['cancelled', 'refunded'])
+                        ->where('balance_due', '>', 0)
+                        ->when($branchId, fn($bq) => $bq->where('branch_id', $branchId)));
+            })
             ->count();
 
         // Check C: Inactive members (Active membership but zero check-ins in last 10 days)

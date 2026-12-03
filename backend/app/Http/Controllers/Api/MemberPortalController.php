@@ -116,6 +116,8 @@ class MemberPortalController extends Controller
             $isExpiringSoon = $activeSub->isValidOn() && $daysRemaining <= 7;
         }
 
+        $dueBreakdown = $member->dueBreakdown();
+
         return response()->json([
             'member' => $member,
             'card' => [
@@ -129,7 +131,8 @@ class MemberPortalController extends Controller
                 'end_date' => $activeSub?->end_date,
                 'days_remaining' => (int) $daysRemaining,
                 'is_expiring_soon' => $isExpiringSoon,
-                'outstanding_balance' => (float) $member->outstanding_balance,
+                'outstanding_balance' => $dueBreakdown['total'],
+                'due_breakdown' => $dueBreakdown,
             ],
         ]);
     }
@@ -238,10 +241,13 @@ class MemberPortalController extends Controller
             ->take(20)
             ->get();
 
+        $dueBreakdown = $member->dueBreakdown();
+
         return response()->json([
             'total_billed' => (float) $member->total_fees_billed,
             'total_paid' => (float) $member->total_fees_paid,
-            'outstanding_balance' => (float) $member->outstanding_balance,
+            'outstanding_balance' => $dueBreakdown['total'],
+            'due_breakdown' => $dueBreakdown,
             'online_pay_available' => $gateway !== null,
             'fake' => $gateway?->isFake() ?? false,
             'invoices' => $invoices,
