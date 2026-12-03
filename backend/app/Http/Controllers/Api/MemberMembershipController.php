@@ -10,6 +10,7 @@ use App\Models\MemberMembership;
 use App\Models\MemberMembershipFreeze;
 use App\Models\MembershipPlan;
 use App\Models\Payment;
+use App\Services\FinanceService;
 use App\Services\MembershipSaleService;
 use App\Services\NumberSequence;
 use App\Support\CurrentBranch;
@@ -195,7 +196,7 @@ class MemberMembershipController extends Controller
     /**
      * Cancel membership with optional refund payment.
      */
-    public function cancel(Request $request, int $id)
+    public function cancel(Request $request, int $id, FinanceService $financeService)
     {
         $membership = MemberMembership::with('member')->findOrFail($id);
 
@@ -209,85 +210,19 @@ class MemberMembershipController extends Controller
             'refund_payment_method' => ['nullable', 'in:cash,upi,bank_transfer,card,cheque'],
         ]);
 
-        return DB::transaction(function () use ($membership, $validated, $request) {
-            $refundAmount = round((float) ($validated['refund_amount'] ?? 0), 2);
+        $result = $financeService->cancelMembership(
+            membership: $membership,
+            reason: $validated['reason'],
+            refundAmount: (float) ($validated['refund_amount'] ?? 0),
+            refundMethod: $validated['refund_payment_method'] ?? 'cash',
+            actor: $request->user()
+        );
 
-            if ($refundAmount > 0.005) {
-                $alreadyRefunded = (float) Payment::where('gym_id', $membership->gym_id)
-                    ->where('member_membership_id', $membership->id)
-                    ->where('type', 'refund')
-                    ->where('status', 'completed')
-                    ->sum('amount');
-
-                $paidOnMembership = (float) Payment::where('gym_id', $membership->gym_id)
-                    ->where('member_membership_id', $membership->id)
-                    ->where('type', 'payment')
-                    ->where('status', 'completed')
-                    ->sum('amount');
-
-                $refundableCap = round(max((float) $membership->price_paid, $paidOnMembership) - $alreadyRefunded, 2);
-                if ($refundAmount > $refundableCap + 0.005) {
-                    return response()->json([
-                        'message' => 'Refund amount exceeds refundable amount (₹' . number_format(max(0.0, $refundableCap), 2, '.', '') . ').',
-                    ], 422);
-                }
-            }
-
-            $membership->update([
-                'status' => 'cancelled',
-                'cancelled_at' => now(),
-                'cancellation_reason' => $validated['reason'],
-                'refund_amount' => $refundAmount,
-            ]);
-
-            // If a refund is given, record refund payment & member ledger credit
-            if ($refundAmount > 0.005) {
-                $receiptNumber = NumberSequence::next($membership->gym_id, 'refund');
-
-                $payment = Payment::create([
-                    'gym_id' => CurrentGym::require(),
-                    'branch_id' => $membership->branch_id,
-                    'member_id' => $membership->member_id,
-                    'member_membership_id' => $membership->id,
-                    'receipt_number' => $receiptNumber,
-                    'type' => 'refund',
-                    'amount' => $refundAmount,
-                    'payment_method' => $validated['refund_payment_method'] ?? 'cash',
-                    'payment_date' => now()->toDateString(),
-                    'status' => 'completed',
-                    'notes' => "Refund for cancellation: {$validated['reason']}",
-                    'collected_by_user_id' => $request->user()->id,
-                ]);
-
-                MemberLedger::create([
-                    'gym_id' => CurrentGym::require(),
-                    'branch_id' => $membership->branch_id,
-                    'member_id' => $membership->member_id,
-                    'type' => 'refund',
-                    'reference_type' => 'payment',
-                    'reference_id' => $payment->id,
-                    'description' => "Refund #{$receiptNumber}: {$validated['reason']}",
-                    'debit' => 0,
-                    'credit' => $refundAmount,
-                    'running_balance' => max(0, $membership->member->outstanding_balance - $refundAmount),
-                    'transaction_date' => now()->toDateString(),
-                    'created_by_user_id' => $request->user()->id,
-                ]);
-            }
-
-            $membership->member->recalculateBalances();
-
-            AuditLog::record('membership.cancelled', [
-                'membership_id' => $membership->id,
-                'refund_amount' => $refundAmount,
-                'reason' => $validated['reason'],
-            ], $membership->branch_id);
-
-            return response()->json([
-                'message' => 'Membership cancelled successfully.',
-                'membership' => $membership->fresh('plan'),
-                'member' => $membership->member->fresh(),
-            ]);
-        });
+        return response()->json([
+            'message' => 'Membership cancelled successfully.',
+            'membership' => $result['membership']->load('plan'),
+            'member' => $result['member'],
+            'invoice' => $result['invoice'],
+        ]);
     }
 }

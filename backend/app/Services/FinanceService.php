@@ -493,4 +493,155 @@ class FinanceService
 
         return $count;
     }
+
+    /**
+     * Cancel a membership, write off any open linked invoice (never delete),
+     * optionally issue a capped refund + ledger DEBIT, recalculate member
+     * balances and status, and write an audit log entry.
+     *
+     * @return array{membership: MemberMembership, invoice: ?Invoice, refund_payment: ?Payment, member: Member}
+     */
+    public function cancelMembership(
+        MemberMembership $membership,
+        string $reason,
+        float $refundAmount = 0.0,
+        string $refundMethod = 'cash',
+        ?User $actor = null
+    ): array {
+        return DB::transaction(function () use ($membership, $reason, $refundAmount, $refundMethod, $actor) {
+            $gymId = (int) $membership->gym_id;
+
+            /** @var MemberMembership $lockedMembership */
+            $lockedMembership = MemberMembership::where('gym_id', $gymId)
+                ->where('id', $membership->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if ($lockedMembership->status === 'cancelled') {
+                throw ValidationException::withMessages([
+                    'membership' => ['Membership is already cancelled.'],
+                ]);
+            }
+
+            /** @var Member $member */
+            $member = Member::where('gym_id', $gymId)
+                ->where('id', $lockedMembership->member_id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            $invoices = Invoice::where('gym_id', $gymId)
+                ->where('member_membership_id', $lockedMembership->id)
+                ->lockForUpdate()
+                ->get();
+
+            $refundAmount = round(max(0.0, $refundAmount), 2);
+            if ($refundAmount > 0.005) {
+                $paidPayments = (float) Payment::where('gym_id', $gymId)
+                    ->where('member_membership_id', $lockedMembership->id)
+                    ->where('type', 'payment')
+                    ->where('status', 'completed')
+                    ->sum('amount');
+
+                $allocatedOnInvoices = $invoices->isNotEmpty()
+                    ? (float) PaymentAllocation::where('gym_id', $gymId)
+                        ->whereIn('invoice_id', $invoices->pluck('id'))
+                        ->sum('amount')
+                    : 0.0;
+
+                $alreadyRefunded = (float) Payment::where('gym_id', $gymId)
+                    ->where('member_membership_id', $lockedMembership->id)
+                    ->where('type', 'refund')
+                    ->where('status', 'completed')
+                    ->sum('amount');
+
+                $grossPaid = max((float) $lockedMembership->price_paid, $paidPayments, $allocatedOnInvoices);
+                $netPaid = round(max(0.0, $grossPaid - $alreadyRefunded), 2);
+
+                if ($refundAmount > $netPaid + 0.005) {
+                    throw ValidationException::withMessages([
+                        'refund_amount' => ['Refund amount exceeds refundable amount (₹' . number_format($netPaid, 2, '.', '') . ').'],
+                    ]);
+                }
+            } else {
+                $refundAmount = 0.0;
+            }
+
+            // 1. Write off any open linked invoice(s) — never delete invoices
+            $primaryInvoice = $invoices->first();
+            foreach ($invoices as $inv) {
+                if ($inv->status !== 'cancelled') {
+                    $inv->balance_due = 0;
+                    $inv->status = 'cancelled';
+                    $inv->notes = ($inv->notes ? $inv->notes . ' | ' : '') . "Cancelled: {$reason}";
+                    $inv->save();
+                }
+            }
+
+            // 2. Cancel membership record
+            $lockedMembership->update([
+                'status' => 'cancelled',
+                'cancelled_at' => now(),
+                'cancellation_reason' => $reason,
+                'balance_due' => 0,
+                'refund_amount' => round((float) ($lockedMembership->refund_amount ?? 0) + $refundAmount, 2),
+            ]);
+
+            // 3. Optional refund payment + member ledger DEBIT
+            $refundPayment = null;
+            if ($refundAmount > 0.005) {
+                $receiptNumber = NumberSequence::next($gymId, 'refund');
+
+                $refundPayment = Payment::create([
+                    'gym_id' => $gymId,
+                    'branch_id' => $lockedMembership->branch_id,
+                    'member_id' => $member->id,
+                    'member_membership_id' => $lockedMembership->id,
+                    'invoice_id' => $primaryInvoice?->id,
+                    'receipt_number' => $receiptNumber,
+                    'type' => 'refund',
+                    'amount' => $refundAmount,
+                    'payment_method' => $refundMethod ?: 'cash',
+                    'payment_date' => now()->toDateString(),
+                    'status' => 'completed',
+                    'notes' => "Refund for cancellation: {$reason}",
+                    'collected_by_user_id' => $actor?->id,
+                ]);
+
+                MemberLedger::create([
+                    'gym_id' => $gymId,
+                    'branch_id' => $lockedMembership->branch_id,
+                    'member_id' => $member->id,
+                    'type' => 'refund',
+                    'reference_type' => 'payment',
+                    'reference_id' => $refundPayment->id,
+                    'description' => "Refund #{$receiptNumber}: {$reason}",
+                    'debit' => $refundAmount,
+                    'credit' => 0,
+                    'running_balance' => round((float) $member->outstanding_balance, 2),
+                    'transaction_date' => now()->toDateString(),
+                    'created_by_user_id' => $actor?->id,
+                ]);
+            }
+
+            // 4. Sync member balances and status
+            $member->recalculateBalances();
+            $member->syncStatusFromMemberships();
+
+            AuditLog::record('membership.cancelled', [
+                'membership_id' => $lockedMembership->id,
+                'member_id' => $member->id,
+                'invoice_ids' => $invoices->pluck('id')->all(),
+                'refund_amount' => $refundAmount,
+                'refund_payment_method' => $refundAmount > 0.005 ? $refundMethod : null,
+                'reason' => $reason,
+            ], $lockedMembership->branch_id);
+
+            return [
+                'membership' => $lockedMembership->fresh(),
+                'invoice' => $primaryInvoice?->fresh(),
+                'refund_payment' => $refundPayment,
+                'member' => $member->fresh(),
+            ];
+        });
+    }
 }

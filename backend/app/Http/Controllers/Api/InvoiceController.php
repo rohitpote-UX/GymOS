@@ -5,13 +5,19 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\Invoice;
+use App\Models\MemberMembership;
+use App\Services\FinanceService;
 use App\Support\CurrentBranch;
 use App\Support\CurrentGym;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class InvoiceController extends Controller
 {
+    public function __construct(
+        protected FinanceService $financeService
+    ) {}
     /**
      * List all invoices for the current gym.
      */
@@ -88,6 +94,8 @@ class InvoiceController extends Controller
 
         $validated = $request->validate([
             'reason' => ['required', 'string', 'max:255'],
+            'refund_amount' => ['nullable', 'numeric', 'min:0'],
+            'refund_payment_method' => ['nullable', 'in:cash,upi,bank_transfer,card,cheque'],
         ]);
 
         $gymId = CurrentGym::require();
@@ -97,30 +105,45 @@ class InvoiceController extends Controller
             return response()->json(['message' => 'Invoice is already cancelled.'], 422);
         }
 
-        $invoice->status = 'cancelled';
-        $invoice->notes = ($invoice->notes ? $invoice->notes . ' | ' : '') . "Cancelled by {$user->name}: {$validated['reason']}";
-        $invoice->save();
-
         if ($invoice->member_membership_id) {
-            $membership = $invoice->membership;
-            if ($membership) {
-                $membership->status = 'cancelled';
-                $membership->cancelled_at = now();
-                $membership->cancellation_reason = $validated['reason'];
-                $membership->save();
+            $membership = MemberMembership::where('gym_id', $gymId)
+                ->find($invoice->member_membership_id);
+
+            if ($membership && $membership->status !== 'cancelled') {
+                $result = $this->financeService->cancelMembership(
+                    membership: $membership,
+                    reason: $validated['reason'],
+                    refundAmount: (float) ($validated['refund_amount'] ?? 0),
+                    refundMethod: $validated['refund_payment_method'] ?? 'cash',
+                    actor: $user
+                );
+
+                return response()->json([
+                    'message' => 'Invoice cancelled successfully.',
+                    'invoice' => $invoice->fresh(),
+                    'membership' => $result['membership'],
+                    'refund_payment' => $result['refund_payment'],
+                ]);
             }
         }
 
-        $invoice->member?->recalculateBalances();
+        DB::transaction(function () use ($invoice, $validated) {
+            $invoice->balance_due = 0;
+            $invoice->status = 'cancelled';
+            $invoice->notes = ($invoice->notes ? $invoice->notes . ' | ' : '') . "Cancelled: {$validated['reason']}";
+            $invoice->save();
 
-        AuditLog::record('invoice.cancelled', [
-            'invoice_id' => $invoice->id,
-            'reason' => $validated['reason'],
-        ], $invoice->branch_id);
+            $invoice->member?->recalculateBalances();
+
+            AuditLog::record('invoice.cancelled', [
+                'invoice_id' => $invoice->id,
+                'reason' => $validated['reason'],
+            ], $invoice->branch_id);
+        });
 
         return response()->json([
             'message' => 'Invoice cancelled successfully.',
-            'invoice' => $invoice,
+            'invoice' => $invoice->fresh(),
         ]);
     }
 }
