@@ -217,8 +217,6 @@ class MemberPortalController extends Controller
         $gym = \App\Models\Gym::withoutGlobalScopes()->findOrFail($member->gym_id);
         $gateway = app(\App\Services\PaymentGatewayResolver::class)->forGym($gym);
 
-        app(FinanceService::class)->ensureInvoicesForMemberships($member->gym_id);
-
         $payments = Payment::with('branch:id,name')
             ->where('member_id', $member->id)
             ->where('status', 'completed')

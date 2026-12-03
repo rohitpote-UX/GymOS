@@ -441,7 +441,6 @@ class ReportController extends Controller
         $branchId = $request->query('branch_id') ?: CurrentBranch::id();
 
         $financeService = app(FinanceService::class);
-        $financeService->ensureInvoicesForMemberships($gymId);
         $report = $financeService->getAgingReport($gymId, $branchId);
 
         return response()->json($report);

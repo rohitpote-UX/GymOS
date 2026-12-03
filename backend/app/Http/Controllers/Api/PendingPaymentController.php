@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\DiscountAudit;
 use App\Models\Invoice;
+use App\Models\MemberMembership;
 use App\Models\Payment;
 use App\Services\FinanceService;
 use App\Support\CurrentBranch;
@@ -27,8 +28,11 @@ class PendingPaymentController extends Controller
         $gymId = CurrentGym::require();
         $branchId = $request->query('branch_id') ?: CurrentBranch::id();
 
-        // Ensure legacy memberships have invoices synthesized
-        $this->financeService->ensureInvoicesForMemberships($gymId);
+        $needsBackfill = MemberMembership::where('gym_id', $gymId)
+            ->where('status', '!=', 'cancelled')
+            ->when($branchId, fn($q) => $q->where('branch_id', $branchId))
+            ->whereDoesntHave('invoices')
+            ->exists();
 
         $today = now()->toDateString();
 
@@ -140,6 +144,7 @@ class PendingPaymentController extends Controller
                 'partial_invoices_count' => $partialInvoicesCount,
                 'collected_today' => (float) $collectedToday,
             ],
+            'needs_backfill' => $needsBackfill,
             'invoices' => $invoices,
         ]);
     }
