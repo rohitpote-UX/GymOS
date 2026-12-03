@@ -20,6 +20,7 @@ class MemberMembership extends Model
         'gym_id',
         'branch_id',
         'member_id',
+        'client_uuid',
         'membership_plan_id',
         'assigned_trainer_id',
         'start_date',

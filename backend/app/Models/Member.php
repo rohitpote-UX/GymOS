@@ -20,6 +20,7 @@ class Member extends Model
         'primary_branch_id',
         'assigned_trainer_id',
         'member_code',
+        'client_uuid',
         'first_name',
         'last_name',
         'email',
