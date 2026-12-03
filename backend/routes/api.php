@@ -64,13 +64,13 @@ Route::get('/gyms/{slug}/manifest.webmanifest', [BrandingController::class, 'gym
 Route::get('/gyms/{slug}/icons/{kind}.png', [BrandingController::class, 'icon']);
 
 // Member & Visitor Self Check-in via Branch QR Poster / Public URL (Public / Rate-limited)
-Route::prefix('self-check-in')->middleware('throttle:60,1')->group(function () {
-    Route::get('/resolve/{gymSlug}/{branchCode}', [SelfCheckInController::class, 'resolveBySlug']);
-    Route::get('/info/{token}', [SelfCheckInController::class, 'info']);
-    Route::post('/verify-member', [SelfCheckInController::class, 'verifyMember'])->middleware('throttle:10,1');
-    Route::post('/confirm', [SelfCheckInController::class, 'confirm'])->middleware('throttle:10,1');
-    Route::post('/visitor-order', [SelfCheckInController::class, 'visitorOrder'])->middleware('throttle:20,1');
-    Route::post('/visitor-verify-payment', [SelfCheckInController::class, 'visitorVerifyPayment'])->middleware('throttle:20,1');
+Route::prefix('self-check-in')->group(function () {
+    Route::get('/resolve/{gymSlug}/{branchCode}', [SelfCheckInController::class, 'resolveBySlug'])->middleware('throttle:60,1,checkin_resolve');
+    Route::get('/info/{token}', [SelfCheckInController::class, 'info'])->middleware('throttle:60,1,checkin_info');
+    Route::post('/verify-member', [SelfCheckInController::class, 'verifyMember'])->middleware('throttle:10,1,checkin_verify');
+    Route::post('/confirm', [SelfCheckInController::class, 'confirm'])->middleware('throttle:10,1,checkin_confirm');
+    Route::post('/visitor-order', [SelfCheckInController::class, 'visitorOrder'])->middleware('throttle:20,1,checkin_visitor_order');
+    Route::post('/visitor-verify-payment', [SelfCheckInController::class, 'visitorVerifyPayment'])->middleware('throttle:20,1,checkin_visitor_verify');
 });
 
 // Razorpay Webhooks (Public)

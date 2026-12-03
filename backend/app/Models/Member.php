@@ -70,32 +70,41 @@ class Member extends Model
     {
         $today = now()->toDateString();
 
-        return $this->hasOne(MemberMembership::class)
-            ->where('status', 'active')
-            ->whereDate('start_date', '<=', $today)
-            ->whereDate('end_date', '>=', $today)
-            ->latestOfMany('end_date');
+        return $this->hasOne(MemberMembership::class)->ofMany(
+            ['end_date' => 'max', 'id' => 'max'],
+            function ($query) use ($today) {
+                $query->where('status', 'active')
+                    ->whereDate('start_date', '<=', $today)
+                    ->whereDate('end_date', '>=', $today);
+            }
+        );
     }
 
     public function currentMembership(): HasOne
     {
         $today = now()->toDateString();
 
-        return $this->hasOne(MemberMembership::class)
-            ->whereIn('status', ['active', 'frozen'])
-            ->whereDate('start_date', '<=', $today)
-            ->whereDate('end_date', '>=', $today)
-            ->latestOfMany('end_date');
+        return $this->hasOne(MemberMembership::class)->ofMany(
+            ['end_date' => 'max', 'id' => 'max'],
+            function ($query) use ($today) {
+                $query->whereIn('status', ['active', 'frozen'])
+                    ->whereDate('start_date', '<=', $today)
+                    ->whereDate('end_date', '>=', $today);
+            }
+        );
     }
 
     public function nextMembership(): HasOne
     {
         $today = now()->toDateString();
 
-        return $this->hasOne(MemberMembership::class)
-            ->whereIn('status', ['active', 'frozen'])
-            ->whereDate('start_date', '>', $today)
-            ->oldestOfMany('start_date');
+        return $this->hasOne(MemberMembership::class)->ofMany(
+            ['start_date' => 'min', 'id' => 'min'],
+            function ($query) use ($today) {
+                $query->whereIn('status', ['active', 'frozen'])
+                    ->whereDate('start_date', '>', $today);
+            }
+        );
     }
 
     /**
