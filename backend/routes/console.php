@@ -1,12 +1,5 @@
 <?php
 
-use App\Models\ActionItem;
-use App\Models\AttendanceLog;
-use App\Models\Gym;
-use App\Models\Member;
-use App\Models\MemberMembership;
-use App\Services\WhatsAppService;
-use Carbon\Carbon;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
@@ -16,77 +9,38 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 // -------------------------------------------------------------
-// GYM BUSINESS OS — DAILY SCHEDULED AUTOMATION
+// GYM BUSINESS OS — DAILY SCHEDULED AUTOMATION (Asia/Kolkata)
 // -------------------------------------------------------------
 
 // 1. Prune expired Sanctum API tokens daily
-Schedule::command('sanctum:prune-expired --hours=48')->daily();
+Schedule::command('sanctum:prune-expired --hours=48')
+    ->daily()
+    ->timezone('Asia/Kolkata');
 
-// 2. Mark expired memberships & trigger Action Center items
-Schedule::call(function () {
-    $today = Carbon::today()->toDateString();
+// 2. Expire past-due memberships and sync member statuses
+Schedule::command('gym:expire-memberships')
+    ->dailyAt('00:05')
+    ->timezone('Asia/Kolkata')
+    ->withoutOverlapping()
+    ->onOneServer();
 
-    // Update expired memberships
-    MemberMembership::where('status', 'active')
-        ->where('end_date', '<', $today)
-        ->update(['status' => 'expired']);
+// 3. End completed membership freezes and shift expiry dates
+Schedule::command('gym:end-freezes')
+    ->dailyAt('00:10')
+    ->timezone('Asia/Kolkata')
+    ->withoutOverlapping()
+    ->onOneServer();
 
-    // Scan for expiring memberships in next 7 days and create action center items
-    $sevenDaysLater = Carbon::today()->addDays(7)->toDateString();
-    $expiringMemberships = MemberMembership::with(['member', 'plan'])
-        ->where('status', 'active')
-        ->whereBetween('end_date', [$today, $sevenDaysLater])
-        ->get();
+// 4. Close forgotten attendance logs from prior days
+Schedule::command('gym:close-open-attendance')
+    ->dailyAt('00:15')
+    ->timezone('Asia/Kolkata')
+    ->withoutOverlapping()
+    ->onOneServer();
 
-    foreach ($expiringMemberships as $mm) {
-        if (!$mm->member) continue;
-
-        ActionItem::firstOrCreate([
-            'gym_id' => $mm->gym_id,
-            'type' => 'expiring_membership',
-            'reference_type' => 'member_membership',
-            'reference_id' => $mm->id,
-            'status' => 'pending',
-        ], [
-            'branch_id' => $mm->branch_id,
-            'severity' => 'warning',
-            'title' => "Renewal Due: {$mm->member->first_name} ({$mm->member->member_code}) expires on {$mm->end_date->toDateString()}",
-            'description' => "Plan: {$mm->plan?->name}. Contact member for advance renewal.",
-            'due_date' => $mm->end_date->toDateString(),
-        ]);
-    }
-})->dailyAt('01:00');
-
-// 3. Scan for Inactive Members (10+ days without attendance)
-Schedule::call(function () {
-    $tenDaysAgo = Carbon::today()->subDays(10)->toDateString();
-
-    $gyms = Gym::where('status', Gym::STATUS_ACTIVE)->get();
-
-    foreach ($gyms as $gym) {
-        $recentAttendees = AttendanceLog::where('gym_id', $gym->id)
-            ->whereDate('check_in_at', '>=', $tenDaysAgo)
-            ->pluck('member_id')
-            ->unique();
-
-        $inactiveMembers = Member::where('gym_id', $gym->id)
-            ->where('status', 'active')
-            ->whereNotIn('id', $recentAttendees)
-            ->get();
-
-        foreach ($inactiveMembers as $m) {
-            ActionItem::firstOrCreate([
-                'gym_id' => $gym->id,
-                'type' => 'inactive_member',
-                'reference_type' => 'member',
-                'reference_id' => $m->id,
-                'status' => 'pending',
-            ], [
-                'branch_id' => $m->primary_branch_id,
-                'severity' => 'warning',
-                'title' => "Inactive 10+ Days: {$m->first_name} {$m->last_name} ({$m->member_code})",
-                'description' => "Zero attendance check-ins since {$tenDaysAgo}. Call member to encourage workout comeback.",
-            ]);
-        }
-    }
-})->dailyAt('07:00');
+// 5. Build daily staff follow-up worklist
+Schedule::command('gym:build-worklist')
+    ->dailyAt('06:00')
+    ->timezone('Asia/Kolkata')
+    ->withoutOverlapping()
+    ->onOneServer();
