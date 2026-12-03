@@ -8,9 +8,9 @@ use App\Models\Branch;
 use App\Models\Lead;
 use App\Models\LeadFollowup;
 use App\Models\Member;
-use App\Models\MemberMembership;
 use App\Models\MembershipPlan;
-use App\Models\Payment;
+use App\Services\MembershipSaleService;
+use App\Services\NumberSequence;
 use App\Support\CurrentBranch;
 use App\Support\CurrentGym;
 use Illuminate\Http\Request;
@@ -217,16 +217,28 @@ class LeadController extends Controller
             'membership_plan_id' => ['nullable', 'exists:membership_plans,id'],
             'paid_amount' => ['nullable', 'numeric', 'min:0'],
             'payment_method' => ['nullable', 'in:cash,upi,card,bank_transfer,cheque'],
+            'discount_type' => ['nullable', 'in:fixed,percentage,none'],
+            'discount_value' => ['nullable', 'numeric', 'min:0'],
             'discount_amount' => ['nullable', 'numeric', 'min:0'],
+            'discount_reason' => ['nullable', 'string', 'max:255'],
+            'due_date' => ['nullable', 'date'],
+            'reference_id' => ['nullable', 'string', 'max:100'],
+            'notes' => ['nullable', 'string'],
+            'client_uuid' => ['nullable', 'uuid'],
+            'allow_duplicate_phone' => ['nullable', 'boolean'],
         ]);
 
         return DB::transaction(function () use ($lead, $validated, $request) {
+            $gymId = CurrentGym::require();
             $branchId = $lead->branch_id;
 
-            // Generate Member Code
-            $lastMember = Member::latest('id')->first();
-            $nextSeq = $lastMember ? ($lastMember->id + 1) : 1;
-            $memberCode = 'MEM-' . str_pad((string) $nextSeq, 4, '0', STR_PAD_LEFT);
+            $normalizedPhone = MembershipSaleService::assertUniquePhone(
+                $gymId,
+                (string) $lead->phone,
+                $request->boolean('allow_duplicate_phone')
+            );
+
+            $memberCode = NumberSequence::next($gymId, 'member');
 
             // Split name into first & last
             $parts = explode(' ', trim($lead->name), 2);
@@ -234,61 +246,45 @@ class LeadController extends Controller
             $lastName = $parts[1] ?? null;
 
             $member = Member::create([
+                'gym_id' => $gymId,
                 'primary_branch_id' => $branchId,
                 'member_code' => $memberCode,
                 'first_name' => $firstName,
                 'last_name' => $lastName,
                 'email' => $lead->email,
-                'phone' => $lead->phone,
+                'phone' => $normalizedPhone,
                 'gender' => $lead->gender ?? 'other',
                 'status' => 'active',
                 'joined_date' => now()->toDateString(),
                 'notes' => 'Converted from Lead ID #' . $lead->id . ($lead->notes ? " — " . $lead->notes : ''),
             ]);
 
-            // Optional membership subscription & payment
+            $saleResult = null;
             if (!empty($validated['membership_plan_id'])) {
                 $plan = MembershipPlan::findOrFail($validated['membership_plan_id']);
-                $totalPrice = (float) $plan->price;
-                $discount = (float) ($validated['discount_amount'] ?? 0);
-                $finalPrice = max(0, $totalPrice - $discount);
-                $paidAmount = (float) ($validated['paid_amount'] ?? 0);
-                $balanceDue = max(0, $finalPrice - $paidAmount);
+                $discountType = $validated['discount_type'] ?? (!empty($validated['discount_amount']) ? 'fixed' : 'none');
+                $discountVal = isset($validated['discount_value'])
+                    ? (float) $validated['discount_value']
+                    : (float) ($validated['discount_amount'] ?? 0);
 
-                $membership = MemberMembership::create([
+                $saleResult = app(MembershipSaleService::class)->sell([
+                    'member' => $member,
+                    'plan' => $plan,
+                    'actor' => $request->user(),
                     'branch_id' => $branchId,
-                    'member_id' => $member->id,
-                    'membership_plan_id' => $plan->id,
                     'start_date' => now()->toDateString(),
-                    'end_date' => MemberMembership::endDateFor(now(), (int) $plan->duration_days)->toDateString(),
-                    'status' => 'active',
-                    'category' => $plan->category,
-                    'total_price' => $totalPrice,
-                    'discount_amount' => $discount,
-                    'final_price' => $finalPrice,
-                    'price_paid' => $paidAmount,
-                    'balance_due' => $balanceDue,
-                    'total_pt_sessions' => $plan->pt_sessions_count,
+                    'paid_amount' => (float) ($validated['paid_amount'] ?? 0),
+                    'payment_method' => $validated['payment_method'] ?? 'cash',
+                    'reference_id' => $validated['reference_id'] ?? null,
+                    'discount_type' => $discountType,
+                    'discount_value' => $discountVal,
+                    'discount_reason' => $validated['discount_reason'] ?? null,
+                    'due_date' => $validated['due_date'] ?? null,
+                    'notes' => $validated['notes'] ?? null,
+                    'client_uuid' => $validated['client_uuid'] ?? null,
+                    'source' => 'lead_convert',
+                    'force' => true,
                 ]);
-
-                if ($paidAmount > 0) {
-                    Payment::create([
-                        'branch_id' => $branchId,
-                        'member_id' => $member->id,
-                        'member_membership_id' => $membership->id,
-                        'receipt_number' => 'REC-' . date('Y') . '-' . str_pad((string) (Payment::max('id') + 1), 5, '0', STR_PAD_LEFT),
-                        'type' => 'payment',
-                        'amount' => $paidAmount,
-                        'discount_amount' => $discount,
-                        'balance_after_payment' => $balanceDue,
-                        'payment_method' => $validated['payment_method'] ?? 'cash',
-                        'payment_date' => now()->toDateString(),
-                        'status' => 'completed',
-                        'collected_by_user_id' => $request->user()->id,
-                    ]);
-                }
-
-                $member->recalculateBalances();
             }
 
             // Mark lead as converted
@@ -306,7 +302,10 @@ class LeadController extends Controller
 
             return response()->json([
                 'message' => "Lead converted successfully! Member {$member->full_name} ({$member->member_code}) created.",
-                'member' => $member->load(['primaryBranch', 'activeMembership.plan']),
+                'member' => $member->fresh(['primaryBranch', 'activeMembership.plan']),
+                'membership' => $saleResult?->membership,
+                'invoice' => $saleResult?->invoice,
+                'payment' => $saleResult?->payment,
                 'lead' => $lead->fresh(),
             ]);
         });

@@ -445,7 +445,7 @@ class MemberPortalController extends Controller
                     'branch_id' => $locked->branch_id,
                     'member_id' => $locked->member_id,
                     'invoice_id' => $locked->id,
-                    'receipt_number' => 'ONL-' . strtoupper(Str::random(8)),
+                    'receipt_number' => \App\Services\NumberSequence::next($locked->gym_id, 'receipt'),
                     'payment_date' => now()->toDateString(),
                     'amount' => $orderedAmount,
                     'payment_method' => 'online',
@@ -453,7 +453,7 @@ class MemberPortalController extends Controller
                     'client_uuid' => $paymentId,
                     'status' => 'completed',
                     'notes' => "{$baseNotes} | {$excessText}",
-                    'received_by' => $actor?->id,
+                    'collected_by_user_id' => $actor?->id,
                 ]);
 
                 ActionItem::create([

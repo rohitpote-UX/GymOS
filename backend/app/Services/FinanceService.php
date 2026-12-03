@@ -101,160 +101,6 @@ class FinanceService
     }
 
     /**
-     * Create an official Invoice for a membership purchase or renewal.
-     */
-    public function createMembershipInvoice(
-        Member $member,
-        MembershipPlan $plan,
-        MemberMembership $membership,
-        User $user,
-        float $paidAmount,
-        string $paymentMethod = 'cash',
-        string $discountType = 'none',
-        float $discountValue = 0.0,
-        ?string $discountReason = null,
-        ?string $dueDate = null,
-        ?string $referenceId = null,
-        ?string $notes = null,
-        ?string $clientUuid = null
-    ): Invoice {
-        return DB::transaction(function () use (
-            $member,
-            $plan,
-            $membership,
-            $user,
-            $paidAmount,
-            $paymentMethod,
-            $discountType,
-            $discountValue,
-            $discountReason,
-            $dueDate,
-            $referenceId,
-            $notes,
-            $clientUuid
-        ) {
-            $subtotal = (float) $plan->price;
-            $discountData = $this->validateDiscount($user, $subtotal, $discountType, $discountValue, $discountReason);
-            $discountAmount = $discountData['discount_amount'];
-
-            $taxRate = 0.0;
-            $taxAmount = 0.0;
-            $totalAmount = max(0.0, $subtotal - $discountAmount + $taxAmount);
-
-            $paid = min($totalAmount, max(0.0, $paidAmount));
-            $balanceDue = max(0.0, $totalAmount - $paid);
-
-            $resolvedDueDate = $dueDate ? Carbon::parse($dueDate)->toDateString() : now()->addDays(7)->toDateString();
-
-            // Next sequential invoice number for this gym
-            $lastInvoice = Invoice::withoutGlobalScopes()->where('gym_id', $member->gym_id)->latest('id')->first();
-            $nextSeq = $lastInvoice ? ($lastInvoice->id + 1) : 1;
-            $invoiceNumber = 'INV-' . date('Y') . '-' . str_pad((string) $nextSeq, 5, '0', STR_PAD_LEFT);
-
-            // Compute status
-            $status = 'unpaid';
-            if ($balanceDue <= 0.001) {
-                $status = 'paid';
-            } elseif ($paid > 0) {
-                $status = 'partially_paid';
-            }
-
-            if ($balanceDue > 0 && Carbon::parse($resolvedDueDate)->isPast() && !Carbon::parse($resolvedDueDate)->isToday()) {
-                $status = 'overdue';
-            }
-
-            $invoice = Invoice::create([
-                'gym_id' => $member->gym_id,
-                'branch_id' => $membership->branch_id,
-                'member_id' => $member->id,
-                'member_membership_id' => $membership->id,
-                'invoice_number' => $invoiceNumber,
-                'invoice_date' => now()->toDateString(),
-                'due_date' => $resolvedDueDate,
-                'subtotal' => $subtotal,
-                'discount_type' => $discountData['discount_type'],
-                'discount_value' => $discountData['discount_value'],
-                'discount_amount' => $discountAmount,
-                'discount_reason' => $discountReason,
-                'discount_approved_by_user_id' => $discountData['approved_by_user_id'] ?? null,
-                'tax_rate' => $taxRate,
-                'tax_amount' => $taxAmount,
-                'total_amount' => $totalAmount,
-                'paid_amount' => $paid,
-                'balance_due' => $balanceDue,
-                'status' => $status,
-                'notes' => $notes,
-                'created_by_user_id' => $user->id,
-            ]);
-
-            // Record discount audit if applicable
-            if ($discountAmount > 0) {
-                DiscountAudit::create([
-                    'gym_id' => $member->gym_id,
-                    'user_id' => $user->id,
-                    'invoice_id' => $invoice->id,
-                    'discount_type' => $discountData['discount_type'],
-                    'discount_value' => $discountData['discount_value'],
-                    'discount_amount' => $discountAmount,
-                    'reason' => $discountReason,
-                    'approved_by_user_id' => $discountData['approved_by_user_id'] ?? null,
-                    'status' => $discountData['status'],
-                ]);
-            }
-
-            // If initial payment was made
-            if ($paid > 0) {
-                $lastPayment = Payment::withoutGlobalScopes()->where('gym_id', $member->gym_id)->latest('id')->first();
-                $nextPaySeq = $lastPayment ? ($lastPayment->id + 1) : 1;
-                $receiptNumber = 'REC-' . date('Y') . '-' . str_pad((string) $nextPaySeq, 5, '0', STR_PAD_LEFT);
-
-                $payment = Payment::create([
-                    'gym_id' => $member->gym_id,
-                    'branch_id' => $membership->branch_id,
-                    'member_id' => $member->id,
-                    'member_membership_id' => $membership->id,
-                    'invoice_id' => $invoice->id,
-                    'receipt_number' => $receiptNumber,
-                    'type' => 'payment',
-                    'client_uuid' => $clientUuid,
-                    'amount' => $paid,
-                    'discount_amount' => $discountAmount,
-                    'balance_after_payment' => $balanceDue,
-                    'payment_method' => $paymentMethod,
-                    'payment_date' => now()->toDateString(),
-                    'reference_id' => $referenceId,
-                    'status' => 'completed',
-                    'notes' => $notes,
-                    'collected_by_user_id' => $user->id,
-                ]);
-
-                // Record allocation
-                PaymentAllocation::create([
-                    'gym_id' => $member->gym_id,
-                    'payment_id' => $payment->id,
-                    'invoice_id' => $invoice->id,
-                    'amount' => $paid,
-                    'allocated_at' => now(),
-                    'allocated_by_user_id' => $user->id,
-                ]);
-            }
-
-            // Sync membership amounts
-            $membership->update([
-                'total_price' => $subtotal,
-                'discount_amount' => $discountAmount,
-                'final_price' => $totalAmount,
-                'price_paid' => $paid,
-                'balance_due' => $balanceDue,
-            ]);
-
-            $member->recalculateBalances();
-
-            return $invoice;
-        });
-    }
-
-    /**
      * Collect payment installment against an invoice.
      * Uses row-level locking for concurrency protection.
      */
@@ -316,9 +162,7 @@ class FinanceService
             $branchId = $invoice->branch_id;
 
             // Sequential receipt number
-            $lastPayment = Payment::withoutGlobalScopes()->where('gym_id', $invoice->gym_id)->latest('id')->first();
-            $nextSeq = $lastPayment ? ($lastPayment->id + 1) : 1;
-            $receiptNumber = 'REC-' . date('Y') . '-' . str_pad((string) $nextSeq, 5, '0', STR_PAD_LEFT);
+            $receiptNumber = NumberSequence::next($invoice->gym_id, 'receipt');
 
             $payDate = $paymentDate ? Carbon::parse($paymentDate)->toDateString() : now()->toDateString();
 
@@ -577,9 +421,7 @@ class FinanceService
                 $status = 'overdue';
             }
 
-            $lastInvoice = Invoice::withoutGlobalScopes()->where('gym_id', $gymId)->latest('id')->first();
-            $nextSeq = $lastInvoice ? ($lastInvoice->id + 1) : 1;
-            $invoiceNumber = 'INV-' . date('Y') . '-' . str_pad((string) $nextSeq, 5, '0', STR_PAD_LEFT);
+            $invoiceNumber = NumberSequence::next($gymId, 'invoice');
 
             $invoice = Invoice::create([
                 'gym_id' => $gymId,

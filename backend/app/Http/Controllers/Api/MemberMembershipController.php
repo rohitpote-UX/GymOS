@@ -4,16 +4,14 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
-use App\Models\DiscountAudit;
-use App\Models\Invoice;
 use App\Models\Member;
 use App\Models\MemberLedger;
 use App\Models\MemberMembership;
 use App\Models\MemberMembershipFreeze;
 use App\Models\MembershipPlan;
 use App\Models\Payment;
-use App\Models\PaymentAllocation;
-use App\Services\FinanceService;
+use App\Services\MembershipSaleService;
+use App\Services\NumberSequence;
 use App\Support\CurrentBranch;
 use App\Support\CurrentGym;
 use Carbon\Carbon;
@@ -41,212 +39,44 @@ class MemberMembershipController extends Controller
             'start_date' => ['nullable', 'date'],
             'notes' => ['nullable', 'string'],
             'client_uuid' => ['nullable', 'uuid'],
+            'force' => ['nullable', 'boolean'],
         ]);
 
-        return DB::transaction(function () use ($validated, $request) {
-            $member = Member::findOrFail($validated['member_id']);
-            $plan = MembershipPlan::findOrFail($validated['membership_plan_id']);
-            $branchId = $member->primary_branch_id ?: CurrentBranch::id();
+        $member = Member::findOrFail($validated['member_id']);
+        $plan = MembershipPlan::findOrFail($validated['membership_plan_id']);
+        $branchId = $member->primary_branch_id ?: CurrentBranch::id();
 
-            // Calculate start and end date: extend from current active end date if future, else from today/custom
-            $activeMembership = $member->activeMembership;
-            $startDate = !empty($validated['start_date'])
-                ? Carbon::parse($validated['start_date'])
-                : (($activeMembership && $activeMembership->end_date->isFuture())
-                    ? $activeMembership->end_date->copy()->addDay()
-                    : now());
+        $discountType = $validated['discount_type'] ?? (!empty($validated['discount_amount']) ? 'fixed' : 'none');
+        $discountVal = isset($validated['discount_value'])
+            ? (float) $validated['discount_value']
+            : (float) ($validated['discount_amount'] ?? 0);
 
-            $endDate = MemberMembership::endDateFor($startDate, (int) $plan->duration_days);
+        $sale = app(MembershipSaleService::class)->sell([
+            'member' => $member,
+            'plan' => $plan,
+            'actor' => $request->user(),
+            'branch_id' => $branchId,
+            'start_date' => $validated['start_date'] ?? null,
+            'paid_amount' => (float) $validated['paid_amount'],
+            'payment_method' => $validated['payment_method'],
+            'reference_id' => $validated['reference_id'] ?? null,
+            'discount_type' => $discountType,
+            'discount_value' => $discountVal,
+            'discount_reason' => $validated['discount_reason'] ?? null,
+            'due_date' => $validated['due_date'] ?? null,
+            'notes' => $validated['notes'] ?? null,
+            'client_uuid' => $validated['client_uuid'] ?? null,
+            'source' => 'renewal',
+            'force' => $request->boolean('force'),
+        ]);
 
-            $totalPrice = (float) $plan->price;
-
-            // Discount validation using FinanceService
-            $financeService = app(FinanceService::class);
-            $discountType = $validated['discount_type'] ?? (!empty($validated['discount_amount']) ? 'fixed' : 'none');
-            $discountVal = isset($validated['discount_value']) ? (float) $validated['discount_value'] : (float) ($validated['discount_amount'] ?? 0);
-            $discountData = $financeService->validateDiscount(
-                $request->user(),
-                $totalPrice,
-                $discountType,
-                $discountVal,
-                $validated['discount_reason'] ?? null
-            );
-            $discount = $discountData['discount_amount'];
-            $finalPrice = max(0, $totalPrice - $discount);
-            $paidAmount = min($finalPrice, max(0, (float) $validated['paid_amount']));
-            $balanceDue = max(0, $finalPrice - $paidAmount);
-
-            // Prevent duplicate active membership of the identical plan on exact same dates
-            $duplicate = MemberMembership::where('member_id', $member->id)
-                ->where('membership_plan_id', $plan->id)
-                ->where('start_date', $startDate->toDateString())
-                ->where('status', 'active')
-                ->first();
-
-            if ($duplicate) {
-                return response()->json(['message' => 'An active membership for this plan on this date already exists.'], 422);
-            }
-
-            $membership = MemberMembership::create([
-                'gym_id' => CurrentGym::require(),
-                'branch_id' => $branchId,
-                'member_id' => $member->id,
-                'membership_plan_id' => $plan->id,
-                'assigned_trainer_id' => $member->assigned_trainer_id,
-                'start_date' => $startDate->toDateString(),
-                'end_date' => $endDate->toDateString(),
-                'status' => 'active',
-                'category' => $plan->category,
-                'total_price' => $totalPrice,
-                'discount_amount' => $discount,
-                'final_price' => $finalPrice,
-                'price_paid' => $paidAmount,
-                'balance_due' => $balanceDue,
-                'total_pt_sessions' => $plan->pt_sessions_count,
-                'completed_pt_sessions' => 0,
-                'notes' => $validated['notes'] ?? null,
-            ]);
-
-            // Create Invoice
-            $resolvedDueDate = !empty($validated['due_date'])
-                ? Carbon::parse($validated['due_date'])->toDateString()
-                : now()->addDays(7)->toDateString();
-
-            $lastInvoice = Invoice::withoutGlobalScopes()->where('gym_id', $member->gym_id)->latest('id')->first();
-            $nextInvSeq = $lastInvoice ? ($lastInvoice->id + 1) : 1;
-            $invoiceNumber = 'INV-' . date('Y') . '-' . str_pad((string) $nextInvSeq, 5, '0', STR_PAD_LEFT);
-
-            $invStatus = 'unpaid';
-            if ($balanceDue <= 0.001) {
-                $invStatus = 'paid';
-            } elseif ($paidAmount > 0) {
-                $invStatus = 'partially_paid';
-            }
-            if ($balanceDue > 0 && Carbon::parse($resolvedDueDate)->isPast() && !Carbon::parse($resolvedDueDate)->isToday()) {
-                $invStatus = 'overdue';
-            }
-
-            $invoice = Invoice::create([
-                'gym_id' => CurrentGym::require(),
-                'branch_id' => $branchId,
-                'member_id' => $member->id,
-                'member_membership_id' => $membership->id,
-                'invoice_number' => $invoiceNumber,
-                'invoice_date' => now()->toDateString(),
-                'due_date' => $resolvedDueDate,
-                'subtotal' => $totalPrice,
-                'discount_type' => $discountData['discount_type'],
-                'discount_value' => $discountData['discount_value'],
-                'discount_amount' => $discount,
-                'discount_reason' => $validated['discount_reason'] ?? null,
-                'discount_approved_by_user_id' => $discountData['approved_by_user_id'] ?? null,
-                'tax_rate' => 0,
-                'tax_amount' => 0,
-                'total_amount' => $finalPrice,
-                'paid_amount' => $paidAmount,
-                'balance_due' => $balanceDue,
-                'status' => $invStatus,
-                'notes' => $validated['notes'] ?? null,
-                'created_by_user_id' => $request->user()->id,
-            ]);
-
-            if ($discount > 0) {
-                DiscountAudit::create([
-                    'gym_id' => CurrentGym::require(),
-                    'user_id' => $request->user()->id,
-                    'invoice_id' => $invoice->id,
-                    'discount_type' => $discountData['discount_type'],
-                    'discount_value' => $discountData['discount_value'],
-                    'discount_amount' => $discount,
-                    'reason' => $validated['discount_reason'] ?? null,
-                    'approved_by_user_id' => $discountData['approved_by_user_id'] ?? null,
-                    'status' => $discountData['status'],
-                ]);
-            }
-
-            // Record Debit in Member Financial Ledger for the plan fee
-            MemberLedger::create([
-                'gym_id' => CurrentGym::require(),
-                'branch_id' => $branchId,
-                'member_id' => $member->id,
-                'type' => 'charge',
-                'reference_type' => 'membership',
-                'reference_id' => $membership->id,
-                'description' => "Enrolment: {$plan->name} ({$plan->duration_days} Days) [Inv #{$invoiceNumber}]",
-                'debit' => $finalPrice,
-                'credit' => 0,
-                'running_balance' => $member->outstanding_balance + $finalPrice,
-                'transaction_date' => now()->toDateString(),
-                'created_by_user_id' => $request->user()->id,
-            ]);
-
-            // Record payment if paidAmount > 0
-            if ($paidAmount > 0) {
-                $lastPayment = Payment::withoutGlobalScopes()->where('gym_id', $member->gym_id)->latest('id')->first();
-                $receiptNumber = 'REC-' . date('Y') . '-' . str_pad((string) (($lastPayment?->id ?? 0) + 1), 5, '0', STR_PAD_LEFT);
-
-                $payment = Payment::create([
-                    'gym_id' => CurrentGym::require(),
-                    'branch_id' => $branchId,
-                    'member_id' => $member->id,
-                    'member_membership_id' => $membership->id,
-                    'invoice_id' => $invoice->id,
-                    'receipt_number' => $receiptNumber,
-                    'type' => 'payment',
-                    'client_uuid' => $validated['client_uuid'] ?? null,
-                    'amount' => $paidAmount,
-                    'discount_amount' => $discount,
-                    'balance_after_payment' => $balanceDue,
-                    'payment_method' => $validated['payment_method'],
-                    'payment_date' => now()->toDateString(),
-                    'reference_id' => $validated['reference_id'] ?? null,
-                    'status' => 'completed',
-                    'collected_by_user_id' => $request->user()->id,
-                ]);
-
-                PaymentAllocation::create([
-                    'gym_id' => CurrentGym::require(),
-                    'payment_id' => $payment->id,
-                    'invoice_id' => $invoice->id,
-                    'amount' => $paidAmount,
-                    'allocated_at' => now(),
-                    'allocated_by_user_id' => $request->user()->id,
-                ]);
-
-                // Record Credit in Member Financial Ledger
-                MemberLedger::create([
-                    'gym_id' => CurrentGym::require(),
-                    'branch_id' => $branchId,
-                    'member_id' => $member->id,
-                    'type' => 'payment',
-                    'reference_type' => 'payment',
-                    'reference_id' => $payment->id,
-                    'description' => "Payment: Receipt #{$receiptNumber} via " . strtoupper($validated['payment_method']),
-                    'debit' => 0,
-                    'credit' => $paidAmount,
-                    'running_balance' => max(0, ($member->outstanding_balance + $finalPrice) - $paidAmount),
-                    'transaction_date' => now()->toDateString(),
-                    'created_by_user_id' => $request->user()->id,
-                ]);
-            }
-
-            // Recalculate member totals
-            $member->update(['status' => 'active']);
-            $member->recalculateBalances();
-
-            AuditLog::record('membership.renewed', [
-                'member_id' => $member->id,
-                'membership_id' => $membership->id,
-                'plan_name' => $plan->name,
-                'end_date' => $endDate->toDateString(),
-            ], $branchId);
-
-            return response()->json([
-                'message' => "Membership for {$member->full_name} activated successfully until {$endDate->toDateString()}.",
-                'membership' => $membership->load(['plan', 'trainer']),
-                'member' => $member->fresh(['activeMembership.plan']),
-            ], 201);
-        });
+        return response()->json([
+            'message' => "Membership for {$sale->member->full_name} activated successfully until {$sale->membership->end_date->toDateString()}.",
+            'membership' => $sale->membership->load(['plan', 'trainer']),
+            'invoice' => $sale->invoice,
+            'payment' => $sale->payment,
+            'member' => $sale->member->fresh(['activeMembership.plan']),
+        ], $sale->idempotent ? 200 : 201);
     }
 
     /**
@@ -380,7 +210,28 @@ class MemberMembershipController extends Controller
         ]);
 
         return DB::transaction(function () use ($membership, $validated, $request) {
-            $refundAmount = (float) ($validated['refund_amount'] ?? 0);
+            $refundAmount = round((float) ($validated['refund_amount'] ?? 0), 2);
+
+            if ($refundAmount > 0.005) {
+                $alreadyRefunded = (float) Payment::where('gym_id', $membership->gym_id)
+                    ->where('member_membership_id', $membership->id)
+                    ->where('type', 'refund')
+                    ->where('status', 'completed')
+                    ->sum('amount');
+
+                $paidOnMembership = (float) Payment::where('gym_id', $membership->gym_id)
+                    ->where('member_membership_id', $membership->id)
+                    ->where('type', 'payment')
+                    ->where('status', 'completed')
+                    ->sum('amount');
+
+                $refundableCap = round(max((float) $membership->price_paid, $paidOnMembership) - $alreadyRefunded, 2);
+                if ($refundAmount > $refundableCap + 0.005) {
+                    return response()->json([
+                        'message' => 'Refund amount exceeds refundable amount (₹' . number_format(max(0.0, $refundableCap), 2, '.', '') . ').',
+                    ], 422);
+                }
+            }
 
             $membership->update([
                 'status' => 'cancelled',
@@ -390,9 +241,8 @@ class MemberMembershipController extends Controller
             ]);
 
             // If a refund is given, record refund payment & member ledger credit
-            if ($refundAmount > 0) {
-                $lastPayment = Payment::latest('id')->first();
-                $receiptNumber = 'REF-' . date('Y') . '-' . str_pad((string) (($lastPayment?->id ?? 0) + 1), 5, '0', STR_PAD_LEFT);
+            if ($refundAmount > 0.005) {
+                $receiptNumber = NumberSequence::next($membership->gym_id, 'refund');
 
                 $payment = Payment::create([
                     'gym_id' => CurrentGym::require(),

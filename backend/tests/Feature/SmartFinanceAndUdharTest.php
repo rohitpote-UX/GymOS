@@ -814,11 +814,12 @@ class SmartFinanceAndUdharTest extends TestCase
             'payment_method' => 'cash',
         ]);
 
+        $fy = \App\Services\NumberSequence::indianFinancialYear();
         $invoice = Invoice::where('member_id', $this->memberRahul->id)->first();
-        $this->assertStringStartsWith('INV-' . date('Y') . '-', $invoice->invoice_number);
+        $this->assertStringStartsWith("INV/{$fy}/", $invoice->invoice_number);
 
         $payment = Payment::where('invoice_id', $invoice->id)->first();
-        $this->assertStringStartsWith('REC-' . date('Y') . '-', $payment->receipt_number);
+        $this->assertStringStartsWith("REC/{$fy}/", $payment->receipt_number);
     }
 
     public function test_27_backward_compatibility_synthesizes_invoices_for_legacy_memberships(): void
