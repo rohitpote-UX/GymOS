@@ -6,6 +6,7 @@ use App\Models\ActionItem;
 use App\Models\Branch;
 use App\Models\Expense;
 use App\Models\Gym;
+use App\Models\Invoice;
 use App\Models\Member;
 use App\Models\MemberMembership;
 use App\Models\MembershipPlan;
@@ -151,8 +152,21 @@ class BusinessIntelligenceAndAutomationTest extends TestCase
 
     public function test_action_center_returns_triage_radar_and_allows_staff_assignment_and_resolution(): void
     {
-        // 1. Create a member with outstanding dues to trigger overdue triage
-        $this->member->update(['outstanding_balance' => 2500.00]);
+        // 1. Create a member with open invoice dues to trigger overdue triage
+        Invoice::create([
+            'gym_id' => $this->gym->id,
+            'branch_id' => $this->branch->id,
+            'member_id' => $this->member->id,
+            'invoice_number' => 'INV-BI-1',
+            'invoice_date' => now()->subDays(5)->toDateString(),
+            'due_date' => now()->subDay()->toDateString(),
+            'subtotal' => 2500.00,
+            'total_amount' => 2500.00,
+            'paid_amount' => 0.00,
+            'balance_due' => 2500.00,
+            'status' => 'overdue',
+        ]);
+        $this->member->recalculateBalances();
 
         $radarRes = $this->getJson('/api/action-center', $this->authHeaders());
         $radarRes->assertStatus(200);

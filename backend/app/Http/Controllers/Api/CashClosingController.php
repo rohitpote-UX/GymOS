@@ -36,7 +36,7 @@ class CashClosingController extends Controller
 
         $closing = DailyCashClosing::where('gym_id', $gymId)
             ->where('branch_id', $branchId)
-            ->where('closing_date', $date)
+            ->whereDate('closing_date', $date)
             ->with(['openedBy:id,name', 'closedBy:id,name', 'branch:id,name'])
             ->first();
 
@@ -44,7 +44,7 @@ class CashClosingController extends Controller
         if (!$closing) {
             $prev = DailyCashClosing::where('gym_id', $gymId)
                 ->where('branch_id', $branchId)
-                ->where('closing_date', '<', $date)
+                ->whereDate('closing_date', '<', $date)
                 ->orderByDesc('closing_date')
                 ->first();
             $openingCash = $prev ? (float) $prev->actual_cash_in_hand : 0.0;
@@ -87,7 +87,7 @@ class CashClosingController extends Controller
         return DB::transaction(function () use ($validated, $gymId, $branchId, $date, $user, $userId) {
             $existing = DailyCashClosing::where('gym_id', $gymId)
                 ->where('branch_id', $branchId)
-                ->where('closing_date', $date)
+                ->whereDate('closing_date', $date)
                 ->lockForUpdate()
                 ->first();
 
@@ -145,7 +145,7 @@ class CashClosingController extends Controller
                 'breakdown' => $breakdown,
                 'status' => 'closed',
                 'notes' => $isReclose
-                    ? trim(($validated['notes'] ? $validated['notes'] . ' | ' : '') . "Reopened: {$reopenReason}")
+                    ? trim((!empty($validated['notes']) ? $validated['notes'] . ' | ' : '') . "Reopened: {$reopenReason}")
                     : ($validated['notes'] ?? null),
                 'closed_at' => now(),
             ];

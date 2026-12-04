@@ -840,13 +840,21 @@ class SmartFinanceAndUdharTest extends TestCase
             'balance_due' => 4500.00,
         ]);
 
-        // Pending payments query automatically synthesizes invoice
+        // Pending payments query never writes invoices during GET, and signals needs_backfill
         $res = $this->actingAs($this->ownerA)->getJson('/api/pending-payments');
-        $res->assertStatus(200);
+        $res->assertStatus(200)->assertJsonPath('needs_backfill', true);
+        $this->assertDatabaseMissing('invoices', [
+            'member_membership_id' => $legacy->id,
+        ]);
+
+        // Backfill command writes sequential Opening balance invoice
+        $this->artisan('gym:backfill-invoices', ['--gym' => $this->gymA->id, '--apply' => true])
+            ->assertExitCode(0);
 
         $this->assertDatabaseHas('invoices', [
             'member_membership_id' => $legacy->id,
             'balance_due' => 4500.00,
+            'notes' => 'Opening balance',
         ]);
     }
 
