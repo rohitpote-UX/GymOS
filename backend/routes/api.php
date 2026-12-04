@@ -28,6 +28,7 @@ use App\Http\Controllers\Api\MemberPortalController;
 use App\Http\Controllers\Api\MembershipPlanController;
 use App\Http\Controllers\Api\OnlinePaymentSettingsController;
 use App\Http\Controllers\Api\OwnerDashboardController;
+use App\Http\Controllers\Api\TodayController;
 use App\Http\Controllers\Api\PaymentController;
 use App\Http\Controllers\Api\PendingPaymentController;
 use App\Http\Controllers\Api\PosController;
@@ -181,6 +182,7 @@ Route::middleware(['auth:sanctum', 'gym', 'branch'])->group(function () {
     // Staff-only Gym Business OS Routes
     Route::middleware('staff')->group(function () {
         // Executive Dashboard & Overview (Core)
+        Route::get('/today', TodayController::class);
         Route::get('/dashboard', DashboardController::class);
         Route::get('/owner-dashboard', OwnerDashboardController::class)->middleware('permission:dashboard.owner');
         Route::get('/action-center', [ActionCenterController::class, 'index']);

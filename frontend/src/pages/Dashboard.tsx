@@ -221,7 +221,7 @@ export default function Dashboard() {
         <div className="space-y-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-xl sm:text-2xl md:text-gym-title font-display font-bold text-slate-900 dark:text-[#EDEDED] truncate">
-              {t('dashboard.title', 'Gym Dashboard')}
+              {t('shell.business', 'Business')}
             </h1>
             {activeBranch && (
               <span className="badge-gym-neutral truncate max-w-[140px] sm:max-w-none hidden sm:inline-flex">

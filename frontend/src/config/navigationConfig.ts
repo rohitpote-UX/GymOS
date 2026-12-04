@@ -1,17 +1,21 @@
-import React from 'react';
+import type { LucideIcon } from 'lucide-react';
 import {
   Activity,
   BarChart3,
   Bot,
   Building2,
   CalendarCheck,
+  CheckSquare,
   Coins,
   CreditCard,
   Dumbbell,
+  Home,
   LayoutDashboard,
   LifeBuoy,
   MessageCircle,
+  MoreHorizontal,
   Package,
+  Plus,
   Receipt,
   Settings,
   ShieldAlert,
@@ -31,12 +35,37 @@ import {
 } from 'lucide-react';
 import { UserInfo } from '../context/AuthContext';
 
+export type Role =
+  | 'gym_owner'
+  | 'branch_manager'
+  | 'front_desk'
+  | 'receptionist'
+  | 'trainer'
+  | 'accountant'
+  | 'inventory_manager'
+  | 'member';
+
+export type NavGroupKey = 'gym' | 'money' | 'shop' | 'grow' | 'me';
+
+export interface NavItem {
+  id: string;
+  labelKey: string;
+  defaultLabel: string;
+  to: string;
+  icon: LucideIcon;
+  module?: string;
+  roles?: Role[];
+  advanced?: boolean;
+  group: NavGroupKey;
+  isPlus?: boolean;
+}
+
 export interface NavSubItem {
   id: string;
   labelKey: string;
   defaultLabel: string;
   to: string;
-  icon: React.ComponentType<{ className?: string }>;
+  icon: LucideIcon;
   module?: string | null;
   roles?: string[];
 }
@@ -64,10 +93,17 @@ export const NAVIGATION_DESTINATIONS: NavDestination[] = [
     roles: ['super_admin', 'gym_owner', 'branch_manager'],
     subItems: [
       {
-        id: 'overview_dashboard',
-        labelKey: 'nav.dashboard',
-        defaultLabel: 'Dashboard',
+        id: 'overview_today',
+        labelKey: 'shell.today',
+        defaultLabel: 'Today',
         to: '/',
+        icon: Home,
+      },
+      {
+        id: 'overview_dashboard',
+        labelKey: 'shell.business',
+        defaultLabel: 'Business',
+        to: '/business',
         icon: LayoutDashboard,
       },
       {
@@ -445,4 +481,163 @@ export function getFilteredNavigation(user: UserInfo | null): NavDestination[] {
     }
     return true;
   });
+}
+
+export function isNavModuleActive(user: UserInfo | null, moduleKey?: string | null): boolean {
+  if (!user) return false;
+  if (!moduleKey || moduleKey === 'overview' || moduleKey === 'members') return true;
+  const mods = user.gym?.modules as unknown;
+  if (!mods) return true;
+  if (Array.isArray(mods)) return mods.includes(moduleKey);
+  if (typeof mods === 'object') return (mods as Record<string, unknown>)[moduleKey] !== false;
+  return true;
+}
+
+export function isNavRoleAllowed(user: UserInfo | null, allowedRoles?: Role[]): boolean {
+  if (!user) return false;
+  if (!allowedRoles || allowedRoles.length === 0) return true;
+  const effectiveRole: Role = user.role === 'super_admin' ? 'gym_owner' : user.role;
+  return allowedRoles.includes(effectiveRole);
+}
+
+const PLUS_ITEM: NavItem = {
+  id: 'nav_plus',
+  labelKey: 'shell.plus',
+  defaultLabel: 'Quick add',
+  to: '#plus',
+  icon: Plus,
+  group: 'gym',
+  isPlus: true,
+};
+
+const MORE_ITEM: NavItem = {
+  id: 'nav_more',
+  labelKey: 'shell.more',
+  defaultLabel: 'More',
+  to: '/more',
+  icon: MoreHorizontal,
+  group: 'me',
+};
+
+const ALL_NAV_ITEMS: NavItem[] = [
+  // Gym
+  { id: 'today', labelKey: 'shell.today', defaultLabel: 'Today', to: '/', icon: Home, roles: ['gym_owner', 'branch_manager'], group: 'gym' },
+  { id: 'business', labelKey: 'shell.business', defaultLabel: 'Business', to: '/business', icon: LayoutDashboard, roles: ['gym_owner', 'branch_manager'], advanced: true, group: 'gym' },
+  { id: 'members', labelKey: 'shell.members', defaultLabel: 'Members', to: '/members', icon: Users, module: 'members', roles: ['gym_owner', 'branch_manager', 'receptionist', 'front_desk', 'trainer'], group: 'gym' },
+  { id: 'attendance', labelKey: 'shell.checkin', defaultLabel: 'Check-in', to: '/attendance', icon: CalendarCheck, module: 'attendance', roles: ['gym_owner', 'branch_manager', 'receptionist', 'front_desk', 'trainer'], group: 'gym' },
+  { id: 'action_center', labelKey: 'shell.actions', defaultLabel: 'Do list', to: '/action-center', icon: CheckSquare, roles: ['gym_owner', 'branch_manager', 'receptionist', 'front_desk', 'trainer', 'accountant', 'inventory_manager'], group: 'gym' },
+  { id: 'plans', labelKey: 'shell.plans', defaultLabel: 'Plans', to: '/plans', icon: CreditCard, module: 'members', roles: ['gym_owner', 'branch_manager'], group: 'gym' },
+  { id: 'trainer_portal', labelKey: 'shell.trainer_portal', defaultLabel: 'Trainer view', to: '/trainer-portal', icon: Activity, module: 'pt_trainers', roles: ['gym_owner', 'trainer'], group: 'gym' },
+  { id: 'trainers', labelKey: 'shell.trainers', defaultLabel: 'Trainers', to: '/trainers', icon: Dumbbell, module: 'pt_trainers', roles: ['gym_owner', 'branch_manager'], group: 'gym' },
+  { id: 'workouts', labelKey: 'shell.workouts', defaultLabel: 'Workouts', to: '/workouts', icon: Dumbbell, roles: ['gym_owner', 'branch_manager', 'trainer'], group: 'gym' },
+  { id: 'diets', labelKey: 'shell.diets', defaultLabel: 'Diet plans', to: '/diets', icon: Utensils, roles: ['gym_owner', 'branch_manager', 'trainer'], group: 'gym' },
+  { id: 'exercises', labelKey: 'shell.exercises', defaultLabel: 'Exercises', to: '/exercise-library', icon: Video, roles: ['gym_owner', 'branch_manager', 'trainer'], group: 'gym' },
+  { id: 'visitor_passes', labelKey: 'shell.visitor_passes', defaultLabel: 'Day pass', to: '/visitor-passes', icon: Ticket, module: 'attendance', roles: ['gym_owner', 'branch_manager', 'receptionist', 'front_desk'], group: 'gym' },
+
+  // Money
+  { id: 'payments', labelKey: 'shell.money', defaultLabel: 'Money', to: '/payments', icon: Receipt, module: 'finance', roles: ['gym_owner', 'branch_manager', 'accountant', 'receptionist', 'front_desk'], group: 'money' },
+  { id: 'pending_payments', labelKey: 'shell.udhar', defaultLabel: 'Udhar', to: '/pending-payments', icon: CreditCard, module: 'finance', roles: ['gym_owner', 'branch_manager', 'accountant', 'receptionist', 'front_desk'], group: 'money' },
+  { id: 'cash_closing', labelKey: 'shell.cash_closing', defaultLabel: 'Cash register', to: '/cash-closing', icon: Coins, module: 'finance', roles: ['gym_owner', 'branch_manager', 'accountant', 'receptionist', 'front_desk'], group: 'money' },
+  { id: 'expenses', labelKey: 'shell.expenses', defaultLabel: 'Expenses', to: '/expenses', icon: TrendingDown, module: 'finance', roles: ['gym_owner', 'branch_manager', 'accountant'], group: 'money' },
+  { id: 'reports', labelKey: 'shell.reports', defaultLabel: 'Reports', to: '/reports', icon: BarChart3, module: 'finance', roles: ['gym_owner', 'branch_manager', 'accountant'], advanced: true, group: 'money' },
+  { id: 'profitability', labelKey: 'shell.profitability', defaultLabel: 'Profit', to: '/profitability', icon: TrendingUp, module: 'pos_inventory', roles: ['gym_owner', 'branch_manager', 'inventory_manager', 'accountant'], advanced: true, group: 'money' },
+
+  // Shop
+  { id: 'pos', labelKey: 'shell.sell', defaultLabel: 'Sell', to: '/pos', icon: ShoppingCart, module: 'pos_inventory', roles: ['gym_owner', 'branch_manager', 'inventory_manager', 'receptionist', 'front_desk', 'accountant'], group: 'shop' },
+  { id: 'inventory', labelKey: 'shell.stock', defaultLabel: 'Stock', to: '/inventory', icon: Package, module: 'pos_inventory', roles: ['gym_owner', 'branch_manager', 'inventory_manager'], group: 'shop' },
+  { id: 'purchases', labelKey: 'shell.purchases', defaultLabel: 'Purchases', to: '/purchases', icon: Truck, module: 'pos_inventory', roles: ['gym_owner', 'branch_manager', 'inventory_manager', 'accountant'], advanced: true, group: 'shop' },
+
+  // Grow
+  { id: 'leads', labelKey: 'shell.leads', defaultLabel: 'Enquiries', to: '/leads', icon: Target, module: 'leads_crm', roles: ['gym_owner', 'branch_manager', 'receptionist', 'front_desk'], group: 'grow' },
+  { id: 'whatsapp', labelKey: 'shell.whatsapp', defaultLabel: 'WhatsApp', to: '/whatsapp', icon: MessageCircle, module: 'whatsapp', roles: ['gym_owner', 'branch_manager', 'receptionist', 'front_desk'], advanced: true, group: 'grow' },
+  { id: 'ai_advisor', labelKey: 'shell.ai_advisor', defaultLabel: 'AI Advisor', to: '/ai-advisor', icon: Sparkles, module: 'ai_advisor', roles: ['gym_owner', 'branch_manager'], advanced: true, group: 'grow' },
+
+  // Me
+  { id: 'staff', labelKey: 'shell.staff', defaultLabel: 'Staff', to: '/staff', icon: ShieldCheck, roles: ['gym_owner', 'branch_manager'], group: 'me' },
+  { id: 'branches', labelKey: 'shell.branches', defaultLabel: 'Branches', to: '/branches', icon: Building2, roles: ['gym_owner', 'branch_manager'], advanced: true, group: 'me' },
+  { id: 'billing', labelKey: 'shell.billing', defaultLabel: 'Plan & bill', to: '/billing', icon: CreditCard, roles: ['gym_owner'], group: 'me' },
+  { id: 'settings', labelKey: 'shell.settings', defaultLabel: 'Settings', to: '/settings', icon: Settings, roles: ['gym_owner'], group: 'me' },
+  { id: 'member_portal', labelKey: 'shell.member_portal', defaultLabel: 'Member pass', to: '/portal', icon: User, roles: ['gym_owner', 'member'], advanced: true, group: 'me' },
+  { id: 'support', labelKey: 'shell.support', defaultLabel: 'Help', to: '/support', icon: LifeBuoy, group: 'me' },
+];
+
+export function bottomBarFor(user: UserInfo | null, _simpleMode: boolean): NavItem[] {
+  if (!user) return [];
+  const role: Role = user.role === 'super_admin' ? 'gym_owner' : user.role;
+
+  const pick = (specs: NavItem[]): NavItem[] =>
+    specs.filter((item) => item.isPlus || item.id === 'nav_more' || isNavModuleActive(user, item.module)).slice(0, 5);
+
+  if (role === 'gym_owner' || role === 'branch_manager') {
+    return pick([
+      { id: 'bb_today', labelKey: 'shell.today', defaultLabel: 'Today', to: '/', icon: Home, group: 'gym' },
+      { id: 'bb_members', labelKey: 'shell.members', defaultLabel: 'Members', to: '/members', icon: Users, module: 'members', group: 'gym' },
+      PLUS_ITEM,
+      { id: 'bb_money', labelKey: 'shell.money', defaultLabel: 'Money', to: '/payments', icon: Receipt, module: 'finance', group: 'money' },
+      MORE_ITEM,
+    ]);
+  }
+
+  if (role === 'front_desk' || role === 'receptionist') {
+    return pick([
+      { id: 'bb_checkin', labelKey: 'shell.checkin', defaultLabel: 'Check-in', to: '/attendance', icon: CalendarCheck, module: 'attendance', group: 'gym' },
+      { id: 'bb_members', labelKey: 'shell.members', defaultLabel: 'Members', to: '/members', icon: Users, module: 'members', group: 'gym' },
+      PLUS_ITEM,
+      { id: 'bb_money', labelKey: 'shell.money', defaultLabel: 'Money', to: '/payments', icon: Receipt, module: 'finance', group: 'money' },
+      MORE_ITEM,
+    ]);
+  }
+
+  if (role === 'trainer') {
+    return pick([
+      { id: 'bb_trainer', labelKey: 'shell.my_members', defaultLabel: 'My members', to: '/trainer-portal', icon: Activity, module: 'pt_trainers', group: 'gym' },
+      { id: 'bb_checkin', labelKey: 'shell.checkin', defaultLabel: 'Check-in', to: '/attendance', icon: CalendarCheck, module: 'attendance', group: 'gym' },
+      { id: 'bb_workouts', labelKey: 'shell.workouts', defaultLabel: 'Workouts', to: '/workouts', icon: Dumbbell, group: 'gym' },
+      MORE_ITEM,
+    ]);
+  }
+
+  if (role === 'accountant') {
+    return pick([
+      { id: 'bb_money', labelKey: 'shell.money', defaultLabel: 'Money', to: '/payments', icon: Receipt, module: 'finance', group: 'money' },
+      { id: 'bb_udhar', labelKey: 'shell.udhar', defaultLabel: 'Udhar', to: '/pending-payments', icon: CreditCard, module: 'finance', group: 'money' },
+      { id: 'bb_expenses', labelKey: 'shell.expenses', defaultLabel: 'Expenses', to: '/expenses', icon: TrendingDown, module: 'finance', group: 'money' },
+      MORE_ITEM,
+    ]);
+  }
+
+  if (role === 'inventory_manager') {
+    return pick([
+      { id: 'bb_sell', labelKey: 'shell.sell', defaultLabel: 'Sell', to: '/pos', icon: ShoppingCart, module: 'pos_inventory', group: 'shop' },
+      { id: 'bb_stock', labelKey: 'shell.stock', defaultLabel: 'Stock', to: '/inventory', icon: Package, module: 'pos_inventory', group: 'shop' },
+      { id: 'bb_purchases', labelKey: 'shell.purchases', defaultLabel: 'Purchases', to: '/purchases', icon: Truck, module: 'pos_inventory', group: 'shop' },
+      MORE_ITEM,
+    ]);
+  }
+
+  return [
+    { id: 'bb_portal', labelKey: 'shell.member_portal', defaultLabel: 'Member pass', to: '/portal', icon: User, group: 'me' },
+    { id: 'bb_support', labelKey: 'shell.support', defaultLabel: 'Help', to: '/support', icon: LifeBuoy, group: 'me' },
+  ];
+}
+
+export function moreItemsFor(user: UserInfo | null, simpleMode: boolean): Record<NavGroupKey, NavItem[]> {
+  const grouped: Record<NavGroupKey, NavItem[]> = { gym: [], money: [], shop: [], grow: [], me: [] };
+  if (!user) return grouped;
+
+  ALL_NAV_ITEMS.forEach((item) => {
+    if (!isNavRoleAllowed(user, item.roles)) return;
+    if (!isNavModuleActive(user, item.module)) return;
+    if (simpleMode && item.advanced) return;
+    grouped[item.group].push(item);
+  });
+
+  return grouped;
+}
+
+export function allSearchablePagesFor(user: UserInfo | null): NavItem[] {
+  if (!user) return [];
+  return ALL_NAV_ITEMS.filter(
+    (item) => isNavRoleAllowed(user, item.roles) && isNavModuleActive(user, item.module),
+  );
 }
