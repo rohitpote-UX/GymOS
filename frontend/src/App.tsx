@@ -1,5 +1,6 @@
 import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom';
+import ErrorBoundary from './components/ErrorBoundary';
 import PageSkeleton from './components/PageSkeleton';
 import UpdateBanner from './components/UpdateBanner';
 import OutboxPanel from './components/feedback/OutboxPanel';
@@ -88,9 +89,11 @@ const LazyLayoutShell: React.FC = () => (
 );
 
 const OutletSuspense: React.FC = () => (
-  <Suspense fallback={<PageSkeleton />}>
-    <Outlet />
-  </Suspense>
+  <ErrorBoundary>
+    <Suspense fallback={<PageSkeleton />}>
+      <Outlet />
+    </Suspense>
+  </ErrorBoundary>
 );
 
 const IDLE_PREFETCH_BY_ROLE: Record<string, Array<() => Promise<unknown>>> = {
@@ -143,7 +146,7 @@ const AppRoutes: React.FC = () => {
       </Route>
 
       {!user ? (
-        <Route path="*" element={<Login />} />
+        <Route path="*" element={<ErrorBoundary><Login /></ErrorBoundary>} />
       ) : user.role === 'super_admin' ? (
         <Route element={<OutletSuspense />}>
           <Route path="/super-admin" element={<AdminDashboard />} />

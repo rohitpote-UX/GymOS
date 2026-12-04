@@ -134,10 +134,19 @@ export default function Leads() {
         api.get('/staff'),
       ]);
 
-      setLeads(resLeads.data.data || resLeads.data || []);
-      setStats(resLeads.data.counts || {});
-      setPlans(resPlans.data || []);
-      setStaffList(resStaff.data || []);
+      const rawLeads =
+        resLeads.data?.leads?.data ??
+        resLeads.data?.data ??
+        resLeads.data?.leads ??
+        resLeads.data;
+      setLeads(Array.isArray(rawLeads) ? rawLeads : []);
+      setStats(resLeads.data?.pipeline || resLeads.data?.counts || {});
+
+      const rawPlans = resPlans.data?.data ?? resPlans.data;
+      setPlans(Array.isArray(rawPlans) ? rawPlans : []);
+
+      const rawStaff = resStaff.data?.data ?? resStaff.data;
+      setStaffList(Array.isArray(rawStaff) ? rawStaff : []);
     } catch (err: any) {
       console.error('Failed to load leads', err);
     } finally {

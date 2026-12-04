@@ -1090,5 +1090,10 @@
     "remove_confirm_title": "Remove queued action?",
     "remove_confirm_msg": "This action was saved offline and will not be sent to the server.",
     "empty": "All saved actions have been sent."
+  },
+  "error_boundary": {
+    "title": "Something went wrong on this screen",
+    "try_again": "Try again",
+    "go_home": "Go to home"
   }
 }

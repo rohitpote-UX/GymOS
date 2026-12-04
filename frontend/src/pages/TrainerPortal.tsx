@@ -135,10 +135,21 @@ export default function TrainerPortal() {
         api.get('/trainer-portal/fitness-overview').catch(() => ({ data: { metrics: null } })),
       ]);
 
-      setMetrics(dashRes.data.metrics || null);
-      setMembers(memRes.data.members || memRes.data.data || []);
-      setSessions(sessRes.data.sessions || sessRes.data.data || []);
-      setFitnessMetrics(fitRes.data.metrics || null);
+      const rawMembers =
+        memRes.data?.members?.data ??
+        memRes.data?.members ??
+        memRes.data?.data ??
+        memRes.data;
+      const rawSessions =
+        sessRes.data?.sessions?.data ??
+        sessRes.data?.sessions ??
+        sessRes.data?.data ??
+        sessRes.data;
+
+      setMetrics(dashRes.data?.metrics || null);
+      setMembers(Array.isArray(rawMembers) ? rawMembers : []);
+      setSessions(Array.isArray(rawSessions) ? rawSessions : []);
+      setFitnessMetrics(fitRes.data?.metrics || null);
     } catch (err) {
       setError(errorMessage(err));
     } finally {
