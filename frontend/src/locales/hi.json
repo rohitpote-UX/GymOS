@@ -121,7 +121,8 @@
     "no_internet": "इंटरनेट नहीं है। कृपया फिर से कोशिश करें।",
     "tomorrow": "कल",
     "in_days": "{{count}} दिन में",
-    "days_ago": "{{count}} दिन पहले"
+    "days_ago": "{{count}} दिन पहले",
+    "language": "भाषा"
   },
   "nav": {
     "group_overview": "अवलोकन",

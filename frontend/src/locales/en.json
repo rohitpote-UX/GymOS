@@ -121,7 +121,8 @@
     "no_internet": "No internet. Please try again.",
     "tomorrow": "Tomorrow",
     "in_days": "In {{count}} days",
-    "days_ago": "{{count}} days ago"
+    "days_ago": "{{count}} days ago",
+    "language": "Language"
   },
   "nav": {
     "group_overview": "Overview",
