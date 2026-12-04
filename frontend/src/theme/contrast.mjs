@@ -69,7 +69,7 @@ export const AKHADA_PAIRS = [
   { mode: 'dark', name: 'info-light on dark info-tint', fg: '#96C9F0', bg: '#152736', min: 4.5 },
 ];
 
-const isMain = process.argv[1] && process.argv[1].endsWith('contrast.mjs');
+const isMain = typeof process !== 'undefined' && process.argv?.[1]?.endsWith('contrast.mjs');
 if (isMain) {
   let failures = 0;
   console.log('Mode   | Pair                                   | FG      | BG      | Ratio | Min  | Pass');

@@ -50,6 +50,7 @@ const WhatsAppAutomation = lazy(() => import('./pages/WhatsAppAutomation'));
 const WorkoutPlans = lazy(loadWorkoutPlans);
 const SelfCheckIn = lazy(() => import('./pages/SelfCheckIn'));
 const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
+const DevKit = import.meta.env.DEV ? lazy(() => import('./pages/dev/Kit')) : null;
 
 const hasGymModule = (user: ReturnType<typeof useAuth>['user'], key: string): boolean => {
   const mods = (user?.gym as { modules?: string[] | Record<string, boolean> | null } | undefined)?.modules;
@@ -143,6 +144,7 @@ const AppRoutes: React.FC = () => {
         <Route path="/checkin/:token" element={<SelfCheckIn />} />
         <Route path="/check-in/:token" element={<SelfCheckIn />} />
         <Route path="/self-check-in/:token" element={<SelfCheckIn />} />
+        {import.meta.env.DEV && DevKit && <Route path="/dev/kit" element={<DevKit />} />}
       </Route>
 
       {!user ? (
