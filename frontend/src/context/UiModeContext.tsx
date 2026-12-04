@@ -7,10 +7,22 @@ interface UiModeContextValue {
   toggleSimpleMode: () => void;
 }
 
-const UiModeContext = createContext<UiModeContextValue | null>(null);
+const CONTEXT_KEY = '__akhada_ui_mode_context__';
+const globalStore = globalThis as unknown as Record<string, React.Context<UiModeContextValue | null> | undefined>;
+const UiModeContext = (globalStore[CONTEXT_KEY] ??= createContext<UiModeContextValue | null>(null));
 
 function storageKeyFor(userId?: number | null): string {
   return `gym_ui_mode:${userId ?? 'guest'}`;
+}
+
+function readCachedUserId(): number | null {
+  try {
+    const raw = localStorage.getItem('gym_cached_user') || sessionStorage.getItem('gym_cached_user');
+    const parsed = raw ? (JSON.parse(raw) as { id?: number }) : null;
+    return typeof parsed?.id === 'number' ? parsed.id : null;
+  } catch {
+    return null;
+  }
 }
 
 function readSimpleMode(userId?: number | null): boolean {
@@ -22,6 +34,16 @@ function readSimpleMode(userId?: number | null): boolean {
     return true;
   }
 }
+
+function writeSimpleMode(userId: number | null, next: boolean): void {
+  try {
+    localStorage.setItem(storageKeyFor(userId), next ? '1' : '0');
+  } catch {
+    // Ignore storage quota errors cleanly
+  }
+}
+
+const fallbackListeners = new Set<() => void>();
 
 export const UiModeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user } = useAuth();
@@ -35,11 +57,8 @@ export const UiModeProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const setSimpleMode = useCallback(
     (next: boolean) => {
       setSimpleModeState(next);
-      try {
-        localStorage.setItem(storageKeyFor(userId), next ? '1' : '0');
-      } catch {
-        // Ignore storage quota errors cleanly
-      }
+      writeSimpleMode(userId, next);
+      fallbackListeners.forEach((fn) => fn());
     },
     [userId],
   );
@@ -57,8 +76,25 @@ export const UiModeProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
 export function useUiMode(): UiModeContextValue {
   const ctx = useContext(UiModeContext);
-  if (!ctx) {
-    throw new Error('useUiMode must be used within a UiModeProvider');
-  }
-  return ctx;
+  const [fallbackMode, setFallbackMode] = useState<boolean>(() => readSimpleMode(readCachedUserId()));
+
+  useEffect(() => {
+    const sync = () => setFallbackMode(readSimpleMode(readCachedUserId()));
+    fallbackListeners.add(sync);
+    return () => { fallbackListeners.delete(sync); };
+  }, []);
+
+  if (ctx) return ctx;
+
+  const setSimpleMode = (next: boolean) => {
+    writeSimpleMode(readCachedUserId(), next);
+    setFallbackMode(next);
+    fallbackListeners.forEach((fn) => fn());
+  };
+
+  return {
+    simpleMode: fallbackMode,
+    setSimpleMode,
+    toggleSimpleMode: () => setSimpleMode(!fallbackMode),
+  };
 }
