@@ -118,7 +118,10 @@
     "saving": "Saving...",
     "theme": "Appearance",
     "udhar": "Udhar",
-    "no_internet": "No internet. Please try again."
+    "no_internet": "No internet. Please try again.",
+    "tomorrow": "Tomorrow",
+    "in_days": "In {{count}} days",
+    "days_ago": "{{count}} days ago"
   },
   "nav": {
     "group_overview": "Overview",
