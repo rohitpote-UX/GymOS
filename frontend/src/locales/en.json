@@ -1072,5 +1072,9 @@
     "pay_dues_amount": "Pay Dues (₹{{amount}})",
     "pay_invoice_amount": "Pay ₹{{amount}}",
     "payment_received": "Payment of ₹{{amount}} received successfully!"
+  },
+  "pwa": {
+    "update_ready": "New version ready",
+    "update_now": "Update now"
   }
 }

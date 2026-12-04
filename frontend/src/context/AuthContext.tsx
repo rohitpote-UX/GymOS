@@ -105,6 +105,19 @@ function persistUser(user: UserInfo | null, remember: boolean): void {
   }
 }
 
+function clearUserSwCache(): void {
+  try {
+    if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
+      navigator.serviceWorker.controller?.postMessage({ type: 'CLEAR_USER_CACHE' });
+    }
+    if (typeof caches !== 'undefined') {
+      void caches.delete('api-get');
+    }
+  } catch {
+    // ignore cache clear errors
+  }
+}
+
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<UserInfo | null>(() => (tokenStore.get() ? loadCachedUser() : null));
   const [activeBranchId, setActiveBranchIdState] = useState<number | null>(() => branchStore.get());
@@ -142,6 +155,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     branchStore.set(null);
     persistUser(null, false);
     sessionStorage.removeItem(ADMIN_BACKUP_KEY);
+    clearUserSwCache();
     setUser(null);
     setActiveBranchIdState(null);
   }, []);
@@ -233,6 +247,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const logout = async () => {
     const backupAdmin = sessionStorage.getItem(ADMIN_BACKUP_KEY);
+    clearUserSwCache();
     try {
       await api.post('/logout');
     } catch {
@@ -266,6 +281,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
 
     const { data } = await api.post<{ token: string; user: UserInfo }>(`/admin/gyms/${gymId}/impersonate`);
+    clearUserSwCache();
     tokenStore.set(data.token, false);
     persistUser(data.user, false);
     setUser(data.user);

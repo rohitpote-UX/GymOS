@@ -1072,5 +1072,9 @@
     "pay_dues_amount": "थकबाकी ₹{{amount}} भरा",
     "pay_invoice_amount": "₹{{amount}} भरा",
     "payment_received": "₹{{amount}} चे पेमेंट यशस्वीरित्या मिळाले!"
+  },
+  "pwa": {
+    "update_ready": "नवीन अपडेट तयार आहे",
+    "update_now": "आता अपडेट करा"
   }
 }
