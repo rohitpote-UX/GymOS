@@ -1,4 +1,5 @@
 import axios, { type AxiosError } from 'axios';
+import i18n from '../i18n';
 
 const TOKEN_KEY = 'gym_token';
 const ACTIVE_BRANCH_KEY = 'gym_active_branch_id';
@@ -136,7 +137,7 @@ export function isNetworkError(err: unknown): boolean {
 
 export function errorMessage(err: unknown): string {
   if (isNetworkError(err)) {
-    return 'Network connection unavailable. Changes will be saved offline.';
+    return i18n.t('common.no_internet', 'No internet. Please try again.');
   }
 
   if (axios.isAxiosError(err) && err.response?.data) {

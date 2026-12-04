@@ -38,6 +38,7 @@ import { QRCodeCanvas, QRCodeSVG } from 'qrcode.react';
 import api, { errorMessage } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { submitWithOutbox } from '../lib/outbox';
+import { toast } from '../components/feedback/feedbackStore';
 import { formatDate, formatDateTime, formatNumber } from '../lib/formatters';
 
 interface MemberSummary {
@@ -276,7 +277,9 @@ export default function Attendance() {
       }, `Check-in: ${member.first_name} (${member.member_code})`);
 
       if (res.queued) {
-        setToastMessage(`Check-in for ${member.first_name} queued offline in Outbox.`);
+        const msg = t('outbox.saved_offline', 'Saved on this phone. It will be sent when internet returns.');
+        setToastMessage(msg);
+        toast.info(msg);
       } else {
         const data = (res.data as any) || {};
         setVerificationModal({

@@ -26,6 +26,7 @@ import {
 import api, { errorMessage } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { submitWithOutbox } from '../lib/outbox';
+import { toast } from '../components/feedback/feedbackStore';
 import { formatCurrency, formatDate } from '../lib/formatters';
 
 interface PaymentAllocationItem {
@@ -203,7 +204,9 @@ export default function PendingPayments() {
       const res = await submitWithOutbox(`/pending-payments/${collectModalInvoice.id}/collect`, payload, desc);
 
       if (res.queued) {
-        showToast(`Collection of ₹${amt} queued offline in Outbox. (Syncing upon reconnection)`);
+        const msg = t('outbox.saved_offline', 'Saved on this phone. It will be sent when internet returns.');
+        showToast(msg);
+        toast.info(msg);
       } else {
         showToast(`Success: ₹${amt} collected! Receipt generated.`);
       }

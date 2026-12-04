@@ -2,6 +2,7 @@ import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import PageSkeleton from './components/PageSkeleton';
 import UpdateBanner from './components/UpdateBanner';
+import OutboxPanel from './components/feedback/OutboxPanel';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import Login from './pages/Login';
@@ -245,6 +246,7 @@ export default function App() {
         <AuthProvider>
           <AppRoutes />
           <UpdateBanner />
+          <OutboxPanel />
         </AuthProvider>
       </ThemeProvider>
     </BrowserRouter>

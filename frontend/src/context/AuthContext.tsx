@@ -6,7 +6,14 @@ import api, {
   setUnauthorizedHandler,
   tokenStore,
 } from '../api/client';
-import { getOutboxItems, subscribeOutbox, syncOutbox } from '../lib/outbox';
+import {
+  getOutboxItems,
+  migrateLegacyOutboxOnStartup,
+  openOutboxPanel,
+  setOutboxSession,
+  subscribeOutbox,
+  syncOutbox,
+} from '../lib/outbox';
 
 export interface BranchInfo {
   id: number;
@@ -119,11 +126,33 @@ function clearUserSwCache(): void {
 }
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [user, setUser] = useState<UserInfo | null>(() => (tokenStore.get() ? loadCachedUser() : null));
+  const [user, setUser] = useState<UserInfo | null>(() => {
+    const initialUser = tokenStore.get() ? loadCachedUser() : null;
+    const initialSession = initialUser
+      ? {
+          gymId: initialUser.gym?.id ?? null,
+          userId: initialUser.id ?? null,
+          branchId: branchStore.get(),
+        }
+      : null;
+    migrateLegacyOutboxOnStartup(initialSession);
+    if (initialSession) {
+      setOutboxSession(initialSession);
+    }
+    return initialUser;
+  });
   const [activeBranchId, setActiveBranchIdState] = useState<number | null>(() => branchStore.get());
   const [isOnline, setIsOnline] = useState<boolean>(typeof navigator !== 'undefined' ? navigator.onLine : true);
   const [outboxCount, setOutboxCount] = useState<number>(0);
   const [isSyncing, setIsSyncing] = useState<boolean>(false);
+
+  useEffect(() => {
+    setOutboxSession({
+      gymId: user?.gym?.id ?? null,
+      userId: user?.id ?? null,
+      branchId: activeBranchId,
+    });
+  }, [user?.gym?.id, user?.id, activeBranchId]);
 
   // Monitor network online/offline events
   useEffect(() => {
@@ -156,6 +185,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     persistUser(null, false);
     sessionStorage.removeItem(ADMIN_BACKUP_KEY);
     clearUserSwCache();
+    setOutboxSession({ gymId: null, userId: null, branchId: null });
     setUser(null);
     setActiveBranchIdState(null);
   }, []);
@@ -294,6 +324,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const stopImpersonating = () => logout();
 
   const triggerSync = async () => {
+    openOutboxPanel();
     return await syncOutbox();
   };
 

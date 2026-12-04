@@ -19,6 +19,7 @@ import {
 import api, { errorMessage } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { submitWithOutbox } from '../lib/outbox';
+import { toast } from '../components/feedback/feedbackStore';
 import { openWhatsApp, WhatsAppTemplates } from '../lib/whatsapp';
 import { formatCurrency, formatDate, formatNumber } from '../lib/formatters';
 
@@ -155,7 +156,9 @@ export default function Payments() {
       const res = await submitWithOutbox('/payments', payload, desc);
 
       if (res.queued) {
-        setToastMessage(`Payment of ₹${amount} queued offline in Outbox. (Pending server confirmation upon reconnection).`);
+        const msg = t('outbox.saved_offline', 'Saved on this phone. It will be sent when internet returns.');
+        setToastMessage(msg);
+        toast.info(msg);
       } else {
         setToastMessage(`Success: Payment of ₹${amount} collected! Receipt generated.`);
       }

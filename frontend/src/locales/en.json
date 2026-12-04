@@ -117,7 +117,8 @@
     "retry": "Retry",
     "saving": "Saving...",
     "theme": "Appearance",
-    "udhar": "Udhar"
+    "udhar": "Udhar",
+    "no_internet": "No internet. Please try again."
   },
   "nav": {
     "group_overview": "Overview",
@@ -1076,5 +1077,18 @@
   "pwa": {
     "update_ready": "New version ready",
     "update_now": "Update now"
+  },
+  "feedback": {
+    "undo": "Undo"
+  },
+  "outbox": {
+    "waiting_title": "Waiting to send ({{count}})",
+    "saved_offline": "Saved on this phone. It will be sent when internet returns.",
+    "status_pending": "Waiting for internet",
+    "status_failed": "Failed",
+    "remove": "Remove",
+    "remove_confirm_title": "Remove queued action?",
+    "remove_confirm_msg": "This action was saved offline and will not be sent to the server.",
+    "empty": "All saved actions have been sent."
   }
 }
