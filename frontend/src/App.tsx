@@ -1,41 +1,52 @@
-import React from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
-import Layout from './components/Layout';
+import React, { Suspense, lazy, useEffect } from 'react';
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom';
+import PageSkeleton from './components/PageSkeleton';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
-import ActionCenter from './pages/ActionCenter';
-import AiAdvisor from './pages/AiAdvisor';
-import Attendance from './pages/Attendance';
-import Billing from './pages/Billing';
-import Branches from './pages/Branches';
-import CashClosing from './pages/CashClosing';
-import Dashboard from './pages/Dashboard';
-import Expenses from './pages/Expenses';
-import Inventory from './pages/Inventory';
-import Leads from './pages/Leads';
 import Login from './pages/Login';
-import MemberPortal from './pages/MemberPortal';
-import Members from './pages/Members';
-import MembershipPlans from './pages/MembershipPlans';
-import Payments from './pages/Payments';
-import PendingPayments from './pages/PendingPayments';
-import PlanExpired from './pages/PlanExpired';
-import Pos from './pages/Pos';
-import Profitability from './pages/Profitability';
-import Purchases from './pages/Purchases';
-import Reports from './pages/Reports';
-import Settings from './pages/Settings';
-import Staff from './pages/Staff';
-import SupportTickets from './pages/SupportTickets';
-import TrainerPortal from './pages/TrainerPortal';
-import Trainers from './pages/Trainers';
-import WhatsAppAutomation from './pages/WhatsAppAutomation';
-import SelfCheckIn from './pages/SelfCheckIn';
-import AdminDashboard from './pages/admin/AdminDashboard';
-import WorkoutPlans from './pages/WorkoutPlans';
-import DietPlans from './pages/DietPlans';
-import ExerciseLibrary from './pages/ExerciseLibrary';
-import VisitorPasses from './pages/VisitorPasses';
+
+const loadLayout = () => import('./components/Layout');
+const loadDashboard = () => import('./pages/Dashboard');
+const loadMembers = () => import('./pages/Members');
+const loadPayments = () => import('./pages/Payments');
+const loadAttendance = () => import('./pages/Attendance');
+const loadTrainerPortal = () => import('./pages/TrainerPortal');
+const loadWorkoutPlans = () => import('./pages/WorkoutPlans');
+const loadMemberPortal = () => import('./pages/MemberPortal');
+
+const Layout = lazy(loadLayout);
+const ActionCenter = lazy(() => import('./pages/ActionCenter'));
+const AiAdvisor = lazy(() => import('./pages/AiAdvisor'));
+const Attendance = lazy(loadAttendance);
+const Billing = lazy(() => import('./pages/Billing'));
+const Branches = lazy(() => import('./pages/Branches'));
+const CashClosing = lazy(() => import('./pages/CashClosing'));
+const Dashboard = lazy(loadDashboard);
+const DietPlans = lazy(() => import('./pages/DietPlans'));
+const ExerciseLibrary = lazy(() => import('./pages/ExerciseLibrary'));
+const Expenses = lazy(() => import('./pages/Expenses'));
+const Inventory = lazy(() => import('./pages/Inventory'));
+const Leads = lazy(() => import('./pages/Leads'));
+const MemberPortal = lazy(loadMemberPortal);
+const Members = lazy(loadMembers);
+const MembershipPlans = lazy(() => import('./pages/MembershipPlans'));
+const Payments = lazy(loadPayments);
+const PendingPayments = lazy(() => import('./pages/PendingPayments'));
+const PlanExpired = lazy(() => import('./pages/PlanExpired'));
+const Pos = lazy(() => import('./pages/Pos'));
+const Profitability = lazy(() => import('./pages/Profitability'));
+const Purchases = lazy(() => import('./pages/Purchases'));
+const Reports = lazy(() => import('./pages/Reports'));
+const Settings = lazy(() => import('./pages/Settings'));
+const Staff = lazy(() => import('./pages/Staff'));
+const SupportTickets = lazy(() => import('./pages/SupportTickets'));
+const TrainerPortal = lazy(loadTrainerPortal);
+const Trainers = lazy(() => import('./pages/Trainers'));
+const VisitorPasses = lazy(() => import('./pages/VisitorPasses'));
+const WhatsAppAutomation = lazy(() => import('./pages/WhatsAppAutomation'));
+const WorkoutPlans = lazy(loadWorkoutPlans);
+const SelfCheckIn = lazy(() => import('./pages/SelfCheckIn'));
+const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
 
 const hasGymModule = (user: ReturnType<typeof useAuth>['user'], key: string): boolean => {
   const mods = (user?.gym as { modules?: string[] | Record<string, boolean> | null } | undefined)?.modules;
@@ -68,101 +79,158 @@ const StaffIndexRoute: React.FC = () => {
   return <Dashboard />;
 };
 
+const LazyLayoutShell: React.FC = () => (
+  <Suspense fallback={<PageSkeleton />}>
+    <Layout />
+  </Suspense>
+);
+
+const OutletSuspense: React.FC = () => (
+  <Suspense fallback={<PageSkeleton />}>
+    <Outlet />
+  </Suspense>
+);
+
+const IDLE_PREFETCH_BY_ROLE: Record<string, Array<() => Promise<unknown>>> = {
+  gym_owner: [loadDashboard, loadMembers, loadPayments],
+  branch_manager: [loadDashboard, loadMembers, loadPayments],
+  front_desk: [loadAttendance, loadMembers, loadPayments],
+  receptionist: [loadAttendance, loadMembers, loadPayments],
+  trainer: [loadTrainerPortal, loadMembers, loadWorkoutPlans],
+  member: [loadMemberPortal],
+};
+
 const AppRoutes: React.FC = () => {
   const { user } = useAuth();
+
+  useEffect(() => {
+    const role = user?.role;
+    if (!role) return;
+    const loaders = IDLE_PREFETCH_BY_ROLE[role];
+    if (!loaders || loaders.length === 0) return;
+
+    const runPrefetch = () => {
+      loaders.forEach((load) => {
+        load().catch(() => {});
+      });
+    };
+
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    if (typeof win.requestIdleCallback === 'function') {
+      const id = win.requestIdleCallback(runPrefetch, { timeout: 2500 });
+      return () => win.cancelIdleCallback?.(id);
+    }
+
+    const timer = window.setTimeout(runPrefetch, 1200);
+    return () => window.clearTimeout(timer);
+  }, [user?.role]);
 
   return (
     <Routes>
       {/* Public QR Self-Attendance Endpoints (Camera Scan / PWA) */}
-      <Route path="/checkin/:gymSlug/:branchCode" element={<SelfCheckIn />} />
-      <Route path="/check-in/:gymSlug/:branchCode" element={<SelfCheckIn />} />
-      <Route path="/checkin/:token" element={<SelfCheckIn />} />
-      <Route path="/check-in/:token" element={<SelfCheckIn />} />
-      <Route path="/self-check-in/:token" element={<SelfCheckIn />} />
+      <Route element={<OutletSuspense />}>
+        <Route path="/checkin/:gymSlug/:branchCode" element={<SelfCheckIn />} />
+        <Route path="/check-in/:gymSlug/:branchCode" element={<SelfCheckIn />} />
+        <Route path="/checkin/:token" element={<SelfCheckIn />} />
+        <Route path="/check-in/:token" element={<SelfCheckIn />} />
+        <Route path="/self-check-in/:token" element={<SelfCheckIn />} />
+      </Route>
 
       {!user ? (
         <Route path="*" element={<Login />} />
       ) : user.role === 'super_admin' ? (
-        <>
+        <Route element={<OutletSuspense />}>
           <Route path="/super-admin" element={<AdminDashboard />} />
           <Route path="/super-admin/exercise-library" element={<AdminDashboard initialTab="exercise-library" />} />
           <Route path="/admin" element={<Navigate to="/super-admin" replace />} />
           <Route path="*" element={<Navigate to="/super-admin" replace />} />
-        </>
+        </Route>
       ) : user.gym?.expired ? (
-        <Route element={<Layout />}>
-          <Route path="/billing" element={<Billing />} />
-          <Route path="*" element={<PlanExpired />} />
+        <Route element={<LazyLayoutShell />}>
+          <Route element={<OutletSuspense />}>
+            <Route path="/billing" element={<Billing />} />
+            <Route path="*" element={<PlanExpired />} />
+          </Route>
         </Route>
       ) : user.role === 'member' ? (
-        <Route element={<Layout />}>
-          <Route path="/portal" element={<MemberPortal />} />
-          <Route path="/support" element={<SupportTickets />} />
-          <Route path="*" element={<Navigate to="/portal" replace />} />
+        <Route element={<LazyLayoutShell />}>
+          <Route element={<OutletSuspense />}>
+            <Route path="/portal" element={<MemberPortal />} />
+            <Route path="/support" element={<SupportTickets />} />
+            <Route path="*" element={<Navigate to="/portal" replace />} />
+          </Route>
         </Route>
       ) : user.role === 'trainer' ? (
-        <Route element={<Layout />}>
-          <Route path="/trainer-portal" element={<TrainerPortal />} />
-          <Route path="/workouts" element={<WorkoutPlans />} />
-          <Route path="/diets" element={<DietPlans />} />
-          <Route path="/exercise-library" element={<ExerciseLibrary />} />
-          <Route path="/attendance" element={<Attendance />} />
-          <Route path="/members" element={<Members />} />
-          <Route path="/support" element={<SupportTickets />} />
-          <Route path="*" element={<Navigate to="/trainer-portal" replace />} />
+        <Route element={<LazyLayoutShell />}>
+          <Route element={<OutletSuspense />}>
+            <Route path="/trainer-portal" element={<TrainerPortal />} />
+            <Route path="/workouts" element={<WorkoutPlans />} />
+            <Route path="/diets" element={<DietPlans />} />
+            <Route path="/exercise-library" element={<ExerciseLibrary />} />
+            <Route path="/attendance" element={<Attendance />} />
+            <Route path="/members" element={<Members />} />
+            <Route path="/support" element={<SupportTickets />} />
+            <Route path="*" element={<Navigate to="/trainer-portal" replace />} />
+          </Route>
         </Route>
       ) : (
         /* Regular Staff & Owner Dashboard Routes */
-        <Route element={<Layout />}>
-          {/* Core BI & Action Center */}
-          <Route index element={<StaffIndexRoute />} />
-          <Route path="/action-center" element={<ActionCenter />} />
-          <Route path="/ai-advisor" element={<AiAdvisor />} />
-          <Route path="/whatsapp" element={<WhatsAppAutomation />} />
-          <Route path="/support" element={<SupportTickets />} />
+        <Route element={<LazyLayoutShell />}>
+          <Route element={<OutletSuspense />}>
+            {/* Core BI & Action Center */}
+            <Route index element={<StaffIndexRoute />} />
+            <Route path="/action-center" element={<ActionCenter />} />
+            <Route path="/ai-advisor" element={<AiAdvisor />} />
+            <Route path="/whatsapp" element={<WhatsAppAutomation />} />
+            <Route path="/support" element={<SupportTickets />} />
 
-          {/* Portals (cross-accessible to owners & managers for testing/preview) */}
-          <Route path="/portal" element={<MemberPortal />} />
-          <Route path="/trainer-portal" element={<TrainerPortal />} />
+            {/* Portals (cross-accessible to owners & managers for testing/preview) */}
+            <Route path="/portal" element={<MemberPortal />} />
+            <Route path="/trainer-portal" element={<TrainerPortal />} />
 
-          {/* Operational Modules */}
-          <Route path="/attendance" element={<Attendance />} />
-          <Route path="/visitor-passes" element={<VisitorPasses />} />
-          <Route path="/members" element={<Members />} />
-          <Route path="/workouts" element={<WorkoutPlans />} />
-          <Route path="/diets" element={<DietPlans />} />
-          <Route path="/exercise-library" element={<ExerciseLibrary />} />
-          <Route path="/pos" element={<Pos />} />
-          <Route path="/inventory" element={<Inventory />} />
-          <Route path="/purchases" element={<Purchases />} />
-          <Route path="/profitability" element={<Profitability />} />
-          <Route path="/leads" element={<Leads />} />
-          <Route path="/payments" element={<Payments />} />
-          <Route path="/pending-payments" element={<PendingPayments />} />
-          <Route path="/invoices" element={<PendingPayments />} />
-          <Route path="/cash-closing" element={<CashClosing />} />
-          <Route path="/expenses" element={<Expenses />} />
-          <Route path="/plans" element={<MembershipPlans />} />
-          <Route path="/trainers" element={<Trainers />} />
-          <Route path="/reports" element={<Reports />} />
+            {/* Operational Modules */}
+            <Route path="/attendance" element={<Attendance />} />
+            <Route path="/visitor-passes" element={<VisitorPasses />} />
+            <Route path="/members" element={<Members />} />
+            <Route path="/workouts" element={<WorkoutPlans />} />
+            <Route path="/diets" element={<DietPlans />} />
+            <Route path="/exercise-library" element={<ExerciseLibrary />} />
+            <Route path="/pos" element={<Pos />} />
+            <Route path="/inventory" element={<Inventory />} />
+            <Route path="/purchases" element={<Purchases />} />
+            <Route path="/profitability" element={<Profitability />} />
+            <Route path="/leads" element={<Leads />} />
+            <Route path="/payments" element={<Payments />} />
+            <Route path="/pending-payments" element={<PendingPayments />} />
+            <Route path="/invoices" element={<PendingPayments />} />
+            <Route path="/cash-closing" element={<CashClosing />} />
+            <Route path="/expenses" element={<Expenses />} />
+            <Route path="/plans" element={<MembershipPlans />} />
+            <Route path="/trainers" element={<Trainers />} />
+            <Route path="/reports" element={<Reports />} />
 
-          {/* Branch & Staff Admin */}
-          {(user.role === 'gym_owner' || user.role === 'branch_manager') && (
-            <>
-              <Route path="/branches" element={<Branches />} />
-              <Route path="/staff" element={<Staff />} />
-            </>
-          )}
+            {/* Branch & Staff Admin */}
+            {(user.role === 'gym_owner' || user.role === 'branch_manager') && (
+              <>
+                <Route path="/branches" element={<Branches />} />
+                <Route path="/staff" element={<Staff />} />
+              </>
+            )}
 
-          {/* Tenant Settings & Plan */}
-          {user.role === 'gym_owner' && (
-            <>
-              <Route path="/billing" element={<Billing />} />
-              <Route path="/settings" element={<Settings />} />
-            </>
-          )}
+            {/* Tenant Settings & Plan */}
+            {user.role === 'gym_owner' && (
+              <>
+                <Route path="/billing" element={<Billing />} />
+                <Route path="/settings" element={<Settings />} />
+              </>
+            )}
 
-          <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Route>
         </Route>
       )}
     </Routes>
