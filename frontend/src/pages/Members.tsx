@@ -684,7 +684,7 @@ export default function Members() {
             resetForm();
             setModalOpen(true);
           }}
-          className="px-4 py-2 rounded-xl bg-[#D92332] hover:bg-[#B91C2B] dark:bg-[#F02D3A] dark:hover:bg-[#FF4652] text-white text-xs font-bold flex items-center gap-1.5 transition-colors shadow-lg shadow-red-600/30 cursor-pointer self-start sm:self-auto shrink-0"
+          className="px-4 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover dark:bg-ak-red-solid dark:hover:bg-ak-red-hover text-white text-xs font-bold flex items-center gap-1.5 transition-colors shadow-lg shadow-red-600/30 cursor-pointer self-start sm:self-auto shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>{t('members.add_member', 'Register Member')}</span>
@@ -699,7 +699,7 @@ export default function Members() {
       )}
 
       {/* Filter / Search Bar */}
-      <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 p-3.5 rounded-2xl flex flex-col md:flex-row gap-3 items-center justify-between">
+      <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 p-3.5 rounded-2xl flex flex-col md:flex-row gap-3 items-center justify-between">
         <form onSubmit={handleSearchSubmit} className="relative w-full md:w-96">
           <Search className="w-4 h-4 text-slate-500 dark:text-slate-400 absolute left-3 top-3" />
           <input
@@ -707,7 +707,7 @@ export default function Members() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={t('members.search_placeholder', 'Search by name, phone, or MEM-xxxx...')}
-            className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 text-xs rounded-xl pl-9 pr-3 py-2 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+            className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 text-xs rounded-xl pl-9 pr-3 py-2 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-500"
           />
         </form>
 
@@ -715,7 +715,7 @@ export default function Members() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 text-xs rounded-xl px-3 py-2 text-slate-700 dark:text-slate-300 focus:outline-none focus:border-emerald-500"
+            className="bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 text-xs rounded-xl px-3 py-2 text-slate-700 dark:text-slate-300 focus:outline-none focus:border-emerald-500"
           >
             <option value="">{t('common.all', 'All Statuses')}</option>
             <option value="active">{t('common.active', 'Active Members')}</option>
@@ -729,7 +729,7 @@ export default function Members() {
             className={`px-3 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer flex items-center gap-1.5 ${
               hasDueFilter
                 ? 'bg-rose-500/20 text-rose-600 dark:text-rose-400 border-rose-500/50'
-                : 'bg-slate-50 dark:bg-[#131b2e] text-slate-500 dark:text-slate-400 border-slate-300 dark:border-slate-700 hover:text-slate-900 dark:hover:text-white'
+                : 'bg-slate-50 dark:bg-ak-surface text-slate-500 dark:text-slate-400 border-slate-300 dark:border-slate-700 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             <Coins className="w-3.5 h-3.5" />
@@ -739,7 +739,7 @@ export default function Members() {
       </div>
 
       {/* Members Table (Desktop) / Cards (Mobile) */}
-      <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
+      <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
         {members.length > 0 ? (
           <>
             {/* Mobile Cards View (< md) */}
@@ -977,7 +977,7 @@ export default function Members() {
                 resetForm();
                 setModalOpen(true);
               }}
-              className="px-4 py-2 rounded-xl bg-[#D92332] hover:bg-[#B91C2B] dark:bg-[#F02D3A] dark:hover:bg-[#FF4652] text-white text-xs font-bold flex items-center gap-1.5 shadow-lg shadow-red-600/30 cursor-pointer mt-2"
+              className="px-4 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover dark:bg-ak-red-solid dark:hover:bg-ak-red-hover text-white text-xs font-bold flex items-center gap-1.5 shadow-lg shadow-red-600/30 cursor-pointer mt-2"
             >
               <Plus className="w-4 h-4" />
               <span>{t('members.add_member', 'Add First Member')}</span>
@@ -989,7 +989,7 @@ export default function Members() {
       {/* Member Detail Drawer / Modal */}
       {selectedMember && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex justify-end">
-          <div className="bg-white dark:bg-[#0f172a] border-l border-slate-200 dark:border-slate-800 w-full max-w-2xl h-full flex flex-col shadow-2xl animate-in slide-in-from-right duration-200">
+          <div className="bg-white dark:bg-ak-surface border-l border-slate-200 dark:border-slate-800 w-full max-w-2xl h-full flex flex-col shadow-2xl animate-in slide-in-from-right duration-200">
             {/* Drawer Header */}
             <div className="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none">
               <div className="flex items-center gap-3">
@@ -1014,7 +1014,7 @@ export default function Members() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={openRenewModal}
-                  className="px-3 py-1.5 bg-[#D92332] hover:bg-[#B91C2B] dark:bg-[#F02D3A] dark:hover:bg-[#FF4652] text-white font-bold rounded-xl text-xs flex items-center gap-1.5 transition-colors shadow-md shadow-red-600/30 cursor-pointer"
+                  className="px-3 py-1.5 bg-ak-red-solid hover:bg-ak-red-hover dark:bg-ak-red-solid dark:hover:bg-ak-red-hover text-white font-bold rounded-xl text-xs flex items-center gap-1.5 transition-colors shadow-md shadow-red-600/30 cursor-pointer"
                   title={t('members.renew_membership', 'Renew Membership')}
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
@@ -1030,7 +1030,7 @@ export default function Members() {
             </div>
 
             {/* Financial Overview Banner */}
-            <div className="grid grid-cols-3 gap-3 p-4 bg-slate-50 dark:bg-[#131b2e] border-b border-slate-200 dark:border-slate-800 text-xs">
+            <div className="grid grid-cols-3 gap-3 p-4 bg-slate-50 dark:bg-ak-surface border-b border-slate-200 dark:border-slate-800 text-xs">
               <div>
                 <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold block">Total Billed</span>
                 <span className="font-mono font-bold text-slate-900 dark:text-white text-sm">
@@ -1121,7 +1121,7 @@ export default function Members() {
             <div className="flex-1 overflow-y-auto p-5 space-y-4">
               {drawerTab === 'profile' && (
                 <div className="space-y-4 text-xs">
-                  <div className="bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
+                  <div className="bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3">
                     <h4 className="font-bold text-slate-900 dark:text-white uppercase text-[10px] tracking-wider">Contact & Personal Details</h4>
                     <div className="grid grid-cols-2 gap-3">
                       <div>
@@ -1143,7 +1143,7 @@ export default function Members() {
                     </div>
                   </div>
 
-                  <div className="bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
+                  <div className="bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
                     <h4 className="font-bold text-slate-900 dark:text-white uppercase text-[10px] tracking-wider">Assigned Personal Trainer</h4>
                     {selectedMember.trainer ? (
                       <div className="flex items-center gap-3">
@@ -1168,7 +1168,7 @@ export default function Members() {
                     const isActive = sub.status === 'active';
                     const isFrozen = sub.status === 'frozen';
                     return (
-                      <div key={sub.id} className="bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3 text-xs">
+                      <div key={sub.id} className="bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-3 text-xs">
                         <div className="flex justify-between items-start">
                           <div>
                             <h4 className="font-bold text-slate-900 dark:text-white text-sm">{sub.plan?.name || 'Membership'}</h4>
@@ -1243,7 +1243,7 @@ export default function Members() {
                   <h4 className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wider">
                     Member Financial Ledger & Transaction Audit
                   </h4>
-                  <div className="bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-800 rounded-xl overflow-x-auto">
+                  <div className="bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-xl overflow-x-auto">
                     <table className="w-full min-w-[420px] text-left text-xs">
                       <thead className="bg-slate-100/80 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 uppercase text-[10px] border-b border-slate-200 dark:border-slate-800">
                         <tr>
@@ -1281,7 +1281,7 @@ export default function Members() {
                   <h4 className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wider">
                     Recent Check-in Records
                   </h4>
-                  <div className="bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-800 rounded-xl overflow-x-auto">
+                  <div className="bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-xl overflow-x-auto">
                     <table className="w-full min-w-[420px] text-left text-xs">
                       <thead className="bg-slate-100/80 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 uppercase text-[10px] border-b border-slate-200 dark:border-slate-800">
                         <tr>
@@ -1317,12 +1317,12 @@ export default function Members() {
 
                   <div className="space-y-2">
                     {(!selectedMember.pos_orders || selectedMember.pos_orders.length === 0) ? (
-                      <div className="text-center py-8 text-slate-500 dark:text-slate-400 text-xs bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-800 rounded-xl">
+                      <div className="text-center py-8 text-slate-500 dark:text-slate-400 text-xs bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-xl">
                         No supplement or gear purchases recorded for this member.
                       </div>
                     ) : (
                       selectedMember.pos_orders.map((ord) => (
-                        <div key={ord.id} className="p-3 bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-800 rounded-xl space-y-2 text-xs">
+                        <div key={ord.id} className="p-3 bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-xl space-y-2 text-xs">
                           <div className="flex items-center justify-between">
                             <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">{ord.order_number}</span>
                             <span className="text-slate-500 dark:text-slate-400 text-[10px]">{ord.order_date}</span>
@@ -1351,7 +1351,7 @@ export default function Members() {
               )}
 
               {drawerTab === 'qr' && (
-                <div className="flex flex-col items-center justify-center p-8 bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-800 rounded-2xl space-y-4 text-center">
+                <div className="flex flex-col items-center justify-center p-8 bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl space-y-4 text-center">
                   <div className="w-48 h-48 bg-white p-4 rounded-2xl shadow-xl flex items-center justify-center">
                     <div className="border-4 border-slate-200 dark:border-slate-950 p-3 rounded-lg text-slate-950 font-mono text-center">
                       <QrCode className="w-28 h-28 mx-auto" />
@@ -1377,7 +1377,7 @@ export default function Members() {
       {/* Freeze Membership Modal */}
       {freezeModalOpen && selectedMember?.active_membership && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
             <h3 className="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
               <PauseCircle className="w-5 h-5 text-blue-600 dark:text-blue-400" />
               Freeze Membership: {selectedMember.first_name}
@@ -1391,7 +1391,7 @@ export default function Members() {
                   max="180"
                   value={freezeDays}
                   onChange={(e) => setFreezeDays(parseInt(e.target.value, 10))}
-                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
                 />
               </div>
               <div>
@@ -1402,7 +1402,7 @@ export default function Members() {
                   placeholder="e.g. Vacation, injury recovery..."
                   value={freezeReason}
                   onChange={(e) => setFreezeReason(e.target.value)}
-                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                 />
               </div>
               <div className="flex justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
@@ -1423,7 +1423,7 @@ export default function Members() {
       {/* Extend Membership Modal */}
       {extendModalOpen && selectedMember?.active_membership && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
             <h3 className="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
               <Clock className="w-5 h-5 text-amber-600 dark:text-amber-400" />
               Extend Membership Expiry: {selectedMember.first_name}
@@ -1437,7 +1437,7 @@ export default function Members() {
                   max="365"
                   value={extendDays}
                   onChange={(e) => setExtendDays(parseInt(e.target.value, 10))}
-                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
                 />
               </div>
               <div>
@@ -1448,7 +1448,7 @@ export default function Members() {
                   placeholder="e.g. Festival complimentary extension"
                   value={extendReason}
                   onChange={(e) => setExtendReason(e.target.value)}
-                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                 />
               </div>
               <div className="flex justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
@@ -1469,7 +1469,7 @@ export default function Members() {
       {/* Cancel Membership Modal */}
       {cancelModalOpen && selectedMember?.active_membership && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
             <h3 className="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
               <XCircle className="w-5 h-5 text-rose-500" />
               Cancel Membership: {selectedMember.first_name}
@@ -1483,7 +1483,7 @@ export default function Members() {
                   placeholder="e.g. Relocating, medical issue..."
                   value={cancelReason}
                   onChange={(e) => setCancelReason(e.target.value)}
-                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
@@ -1495,7 +1495,7 @@ export default function Members() {
                     step="0.01"
                     value={refundAmount}
                     onChange={(e) => setRefundAmount(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
                   />
                 </div>
                 <div>
@@ -1503,7 +1503,7 @@ export default function Members() {
                   <select
                     value={refundMode}
                     onChange={(e) => setRefundMode(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                   >
                     <option value="cash">Cash</option>
                     <option value="upi">UPI</option>
@@ -1529,7 +1529,7 @@ export default function Members() {
       {/* Renew Membership Modal (Phase 3D: Fast Renew Workflow) */}
       {renewModalOpen && selectedMember && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
             <div className="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-slate-800">
               <h3 className="font-bold text-slate-900 dark:text-white text-base flex items-center gap-2">
                 <RotateCcw className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
@@ -1564,7 +1564,7 @@ export default function Members() {
                     const p = plans.find((x) => x.id === parseInt(id, 10));
                     if (p) setRenewPaidAmount(p.price.toString());
                   }}
-                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                 >
                   <option value="">Select Plan...</option>
                   {plans.map((p) => (
@@ -1587,7 +1587,7 @@ export default function Members() {
                     step="0.01"
                     value={renewPaidAmount}
                     onChange={(e) => setRenewPaidAmount(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
                   />
                 </div>
                 <div>
@@ -1600,7 +1600,7 @@ export default function Members() {
                     step="0.01"
                     value={renewDiscountAmount}
                     onChange={(e) => setRenewDiscountAmount(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               </div>
@@ -1652,7 +1652,7 @@ export default function Members() {
                     placeholder="e.g. Concession / Festival offer"
                     value={renewDiscountReason}
                     onChange={(e) => setRenewDiscountReason(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               )}
@@ -1675,7 +1675,7 @@ export default function Members() {
                       required
                       value={renewPaymentDueDate}
                       onChange={(e) => setRenewPaymentDueDate(e.target.value)}
-                      className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-red-500"
+                      className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-red-500"
                     />
                   </div>
                 );
@@ -1688,7 +1688,7 @@ export default function Members() {
                 <select
                   value={renewPaymentMethod}
                   onChange={(e) => setRenewPaymentMethod(e.target.value)}
-                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                 >
                   <option value="upi">UPI (GPay / PhonePe / Paytm)</option>
                   <option value="cash">Cash (रोख)</option>
@@ -1708,7 +1708,7 @@ export default function Members() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="bg-[#D92332] hover:bg-[#B91C2B] dark:bg-[#F02D3A] dark:hover:bg-[#FF4652] font-bold px-4 py-2 rounded-xl text-white cursor-pointer shadow-lg shadow-red-600/30"
+                  className="bg-ak-red-solid hover:bg-ak-red-hover dark:bg-ak-red-solid dark:hover:bg-ak-red-hover font-bold px-4 py-2 rounded-xl text-white cursor-pointer shadow-lg shadow-red-600/30"
                 >
                   {saving ? t('common.saving', 'Saving...') : t('members.renew_membership', 'Confirm Renewal & Collect')}
                 </button>
@@ -1721,7 +1721,7 @@ export default function Members() {
       {/* Add Member Modal (Phase 3A: Fast Registration Experience) */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg p-6 space-y-4 shadow-2xl">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg p-6 space-y-4 shadow-2xl">
             <div className="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-slate-800">
               <h3 className="font-bold text-slate-900 dark:text-white text-base flex items-center gap-2">
                 <Users className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
@@ -1832,7 +1832,7 @@ export default function Members() {
                     }}
                     onBlur={handlePhoneBlur}
                     placeholder="98200XXXXX (10 digits)"
-                    className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
                   />
                 </div>
 
@@ -1865,7 +1865,7 @@ export default function Members() {
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
                     placeholder="e.g. Aarav"
-                    className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                   />
                 </div>
                 <div>
@@ -1877,7 +1877,7 @@ export default function Members() {
                     value={lastName}
                     onChange={(e) => setLastName(e.target.value)}
                     placeholder="e.g. Sharma"
-                    className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               </div>
@@ -1897,7 +1897,7 @@ export default function Members() {
                       setPaidAmount(p.price.toString());
                     }
                   }}
-                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                 >
                   <option value="">No Plan (Add Plan Later)</option>
                   {plans.map((p) => (
@@ -1922,7 +1922,7 @@ export default function Members() {
                         step="0.01"
                         value={paidAmount}
                         onChange={(e) => setPaidAmount(e.target.value)}
-                        className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
+                        className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
                       />
                     </div>
                     <div>
@@ -1935,7 +1935,7 @@ export default function Members() {
                         step="0.01"
                         value={discountAmount}
                         onChange={(e) => setDiscountAmount(e.target.value)}
-                        className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
+                        className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
                       />
                     </div>
                   </div>
@@ -1987,7 +1987,7 @@ export default function Members() {
                         placeholder="e.g. Student concession / Festival offer"
                         value={discountReason}
                         onChange={(e) => setDiscountReason(e.target.value)}
-                        className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                        className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                       />
                     </div>
                   )}
@@ -2010,7 +2010,7 @@ export default function Members() {
                           required
                           value={paymentDueDate}
                           onChange={(e) => setPaymentDueDate(e.target.value)}
-                          className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-red-500"
+                          className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-red-500"
                         />
                       </div>
                     );
@@ -2023,7 +2023,7 @@ export default function Members() {
                     <select
                       value={paymentMethod}
                       onChange={(e) => setPaymentMethod(e.target.value)}
-                      className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                      className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                     >
                       <option value="cash">Cash (रोख)</option>
                       <option value="upi">UPI (GPay / PhonePe / Paytm)</option>
@@ -2053,7 +2053,7 @@ export default function Members() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="aarav@gmail.com"
-                        className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                        className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                       />
                     </div>
 
@@ -2063,7 +2063,7 @@ export default function Members() {
                         <select
                           value={gender}
                           onChange={(e) => setGender(e.target.value)}
-                          className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                          className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                         >
                           <option value="male">Male</option>
                           <option value="female">Female</option>
@@ -2075,7 +2075,7 @@ export default function Members() {
                         <select
                           value={assignedTrainerId}
                           onChange={(e) => setAssignedTrainerId(e.target.value)}
-                          className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                          className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                         >
                           <option value="">None (General)</option>
                           {trainers.map((t) => (
@@ -2099,7 +2099,7 @@ export default function Members() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2 rounded-xl bg-[#D92332] hover:bg-[#B91C2B] dark:bg-[#F02D3A] dark:hover:bg-[#FF4652] text-white font-bold cursor-pointer shadow-lg shadow-red-600/30"
+                  className="px-5 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover dark:bg-ak-red-solid dark:hover:bg-ak-red-hover text-white font-bold cursor-pointer shadow-lg shadow-red-600/30"
                 >
                   {saving ? t('common.saving', 'Saving...') : t('members.add_member', 'Save Member')}
                 </button>
@@ -2111,7 +2111,7 @@ export default function Members() {
       {/* Multiple Phone Numbers Selection Modal */}
       {multiPhoneModal && (
         <div className="fixed inset-0 z-60 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#0f172a] border border-slate-300 dark:border-slate-700 rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl">
+          <div className="bg-white dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl">
             <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
@@ -2182,7 +2182,7 @@ export default function Members() {
       {/* Drawer Collect Payment Modal */}
       {collectModalOpen && selectedMember && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
             <div className="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-slate-800">
               <h3 className="font-bold text-slate-900 dark:text-white text-base flex items-center gap-2">
                 <Receipt className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
@@ -2221,7 +2221,7 @@ export default function Members() {
                   max={Number(selectedMember.outstanding_balance || 0)}
                   value={collectAmount}
                   onChange={(e) => setCollectAmount(e.target.value)}
-                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono text-sm font-bold focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono text-sm font-bold focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
@@ -2281,7 +2281,7 @@ export default function Members() {
                 <select
                   value={collectMethod}
                   onChange={(e) => setCollectMethod(e.target.value)}
-                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                 >
                   <option value="upi">UPI (GPay / PhonePe / Paytm)</option>
                   <option value="cash">Cash (रोख)</option>
@@ -2299,7 +2299,7 @@ export default function Members() {
                   placeholder="e.g. Installment collected at front desk"
                   value={collectNotes}
                   onChange={(e) => setCollectNotes(e.target.value)}
-                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                 />
               </div>
 

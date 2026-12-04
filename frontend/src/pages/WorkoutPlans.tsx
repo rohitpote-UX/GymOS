@@ -410,17 +410,17 @@ export default function WorkoutPlans() {
       )}
 
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-[#303030]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-ak-line">
         <div>
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-2xl bg-red-500/10 dark:bg-red-500/20 text-[#D92332] dark:text-[#F02D3A]">
+            <div className="p-2.5 rounded-2xl bg-red-500/10 dark:bg-red-500/20 text-ak-red dark:text-ak-red">
               <Dumbbell className="w-6 h-6" />
             </div>
             <div>
               <h1 className="text-2xl md:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
                 Workout Routines & Exercises
               </h1>
-              <p className="text-xs md:text-sm text-slate-500 dark:text-[#A3A3A3] mt-0.5">
+              <p className="text-xs md:text-sm text-slate-500 dark:text-ak-muted mt-0.5">
                 Personalized training programs, reusable exercise database and ready-made workout templates
               </p>
             </div>
@@ -430,7 +430,7 @@ export default function WorkoutPlans() {
         <div className="flex items-center gap-2 flex-wrap">
           <button
             onClick={() => setLibraryOpen(true)}
-            className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-[#1C1C1C] dark:hover:bg-[#252525] text-slate-800 dark:text-slate-200 text-xs font-bold flex items-center gap-2 border border-slate-300 dark:border-[#303030] cursor-pointer transition-all"
+            className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-ak-surface dark:hover:bg-ak-sunken text-slate-800 dark:text-slate-200 text-xs font-bold flex items-center gap-2 border border-slate-300 dark:border-ak-line cursor-pointer transition-all"
           >
             <BookOpen className="w-4 h-4 text-emerald-500" />
             <span>Exercise Library ({exercises.length})</span>
@@ -438,7 +438,7 @@ export default function WorkoutPlans() {
 
           <button
             onClick={() => setTemplatesOpen(true)}
-            className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-[#1C1C1C] dark:hover:bg-[#252525] text-slate-800 dark:text-slate-200 text-xs font-bold flex items-center gap-2 border border-slate-300 dark:border-[#303030] cursor-pointer transition-all"
+            className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-ak-surface dark:hover:bg-ak-sunken text-slate-800 dark:text-slate-200 text-xs font-bold flex items-center gap-2 border border-slate-300 dark:border-ak-line cursor-pointer transition-all"
           >
             <Layers className="w-4 h-4 text-amber-500" />
             <span>Templates ({(Array.isArray(templates) ? templates : []).length})</span>
@@ -446,7 +446,7 @@ export default function WorkoutPlans() {
 
           <button
             onClick={() => openNewPlanBuilder()}
-            className="px-5 py-2.5 rounded-xl bg-[#D92332] hover:bg-[#B91C2B] dark:bg-[#F02D3A] dark:hover:bg-[#FF4652] text-white text-xs font-black flex items-center gap-2 shadow-lg shadow-red-500/20 cursor-pointer transition-all"
+            className="px-5 py-2.5 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover dark:bg-ak-red-solid dark:hover:bg-ak-red-hover text-white text-xs font-black flex items-center gap-2 shadow-lg shadow-red-500/20 cursor-pointer transition-all"
           >
             <Plus className="w-4 h-4" />
             <span>+ Create Workout Plan</span>
@@ -456,20 +456,20 @@ export default function WorkoutPlans() {
 
       {/* Metrics Row */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030]">
-          <span className="text-[11px] font-bold text-slate-500 dark:text-[#A3A3A3] uppercase tracking-wider block">
+        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
+          <span className="text-[11px] font-bold text-slate-500 dark:text-ak-muted uppercase tracking-wider block">
             Active Routines
           </span>
           <div className="flex items-center justify-between mt-2">
             <span className="text-2xl font-black text-slate-900 dark:text-white">
               {plans.filter((p) => p.status === 'active').length}
             </span>
-            <Flame className="w-5 h-5 text-[#D92332] dark:text-[#F02D3A]" />
+            <Flame className="w-5 h-5 text-ak-red dark:text-ak-red" />
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030]">
-          <span className="text-[11px] font-bold text-slate-500 dark:text-[#A3A3A3] uppercase tracking-wider block">
+        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
+          <span className="text-[11px] font-bold text-slate-500 dark:text-ak-muted uppercase tracking-wider block">
             Drafts & Revisions
           </span>
           <div className="flex items-center justify-between mt-2">
@@ -480,8 +480,8 @@ export default function WorkoutPlans() {
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030]">
-          <span className="text-[11px] font-bold text-slate-500 dark:text-[#A3A3A3] uppercase tracking-wider block">
+        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
+          <span className="text-[11px] font-bold text-slate-500 dark:text-ak-muted uppercase tracking-wider block">
             Exercise Database
           </span>
           <div className="flex items-center justify-between mt-2">
@@ -490,8 +490,8 @@ export default function WorkoutPlans() {
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030]">
-          <span className="text-[11px] font-bold text-slate-500 dark:text-[#A3A3A3] uppercase tracking-wider block">
+        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
+          <span className="text-[11px] font-bold text-slate-500 dark:text-ak-muted uppercase tracking-wider block">
             Ready Templates
           </span>
           <div className="flex items-center justify-between mt-2">
@@ -502,7 +502,7 @@ export default function WorkoutPlans() {
       </div>
 
       {/* Filters Bar */}
-      <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030] flex flex-col md:flex-row items-center justify-between gap-3">
+      <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line flex flex-col md:flex-row items-center justify-between gap-3">
         <div className="relative w-full md:w-96">
           <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
@@ -510,7 +510,7 @@ export default function WorkoutPlans() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search member, routine title, member code..."
-            className="w-full pl-10 pr-4 py-2 rounded-xl bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030] text-xs focus:outline-hidden focus:border-[#D92332] dark:focus:border-[#F02D3A]"
+            className="w-full pl-10 pr-4 py-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs focus:outline-hidden focus:border-ak-red dark:focus:border-ak-red"
           />
         </div>
 
@@ -518,7 +518,7 @@ export default function WorkoutPlans() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 rounded-xl bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030] text-xs font-medium cursor-pointer"
+            className="px-3 py-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs font-medium cursor-pointer"
           >
             <option value="all">All Statuses</option>
             <option value="active">Active Plans</option>
@@ -530,7 +530,7 @@ export default function WorkoutPlans() {
           <select
             value={difficultyFilter}
             onChange={(e) => setDifficultyFilter(e.target.value)}
-            className="px-3 py-2 rounded-xl bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030] text-xs font-medium cursor-pointer"
+            className="px-3 py-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs font-medium cursor-pointer"
           >
             <option value="all">All Difficulties</option>
             <option value="beginner">Beginner</option>
@@ -540,7 +540,7 @@ export default function WorkoutPlans() {
 
           <button
             onClick={fetchData}
-            className="p-2 rounded-xl bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030] text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+            className="p-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer"
           >
             <RefreshCw className="w-4 h-4" />
           </button>
@@ -550,11 +550,11 @@ export default function WorkoutPlans() {
       {/* Plans List */}
       {loading ? (
         <div className="p-12 text-center text-slate-400 flex flex-col items-center gap-3">
-          <div className="w-8 h-8 border-2 border-[#D92332] border-t-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 border-2 border-ak-red border-t-transparent rounded-full animate-spin" />
           <p className="text-xs font-medium">Loading workout routines...</p>
         </div>
       ) : filteredPlans.length === 0 ? (
-        <div className="p-12 text-center rounded-3xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030] space-y-3">
+        <div className="p-12 text-center rounded-3xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line space-y-3">
           <Dumbbell className="w-10 h-10 text-slate-400 mx-auto opacity-40" />
           <h3 className="text-base font-bold text-slate-800 dark:text-slate-200">No Workout Plans Found</h3>
           <p className="text-xs text-slate-400 max-w-md mx-auto">
@@ -562,7 +562,7 @@ export default function WorkoutPlans() {
           </p>
           <button
             onClick={() => openNewPlanBuilder()}
-            className="px-4 py-2 rounded-xl bg-[#D92332] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-ak-red-solid text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Create First Plan</span>
@@ -580,7 +580,7 @@ export default function WorkoutPlans() {
             return (
               <div
                 key={plan.id}
-                className="rounded-3xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030] p-5 shadow-sm hover:border-[#D92332]/40 transition-all flex flex-col justify-between"
+                className="rounded-3xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line p-5 shadow-sm hover:border-ak-red/40 transition-all flex flex-col justify-between"
               >
                 <div className="space-y-4">
                   <div className="flex items-start justify-between gap-2">
@@ -610,7 +610,7 @@ export default function WorkoutPlans() {
                       <h3 className="text-base font-black text-slate-900 dark:text-white mt-2 leading-snug">
                         {plan.title}
                       </h3>
-                      <p className="text-[11px] font-medium text-slate-500 dark:text-[#A3A3A3] capitalize">
+                      <p className="text-[11px] font-medium text-slate-500 dark:text-ak-muted capitalize">
                         Goal: {plan.goal.replace('_', ' ')}
                       </p>
                     </div>
@@ -619,14 +619,14 @@ export default function WorkoutPlans() {
                       <button
                         onClick={() => handleDuplicatePlan(plan.id)}
                         title="Duplicate as draft"
-                        className="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-[#252525] text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer"
+                        className="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-ak-sunken text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer"
                       >
                         <Copy className="w-3.5 h-3.5" />
                       </button>
                       <button
                         onClick={() => openEditPlan(plan)}
                         title="Edit Plan"
-                        className="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-[#252525] text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer"
+                        className="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-ak-sunken text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer"
                       >
                         <Edit2 className="w-3.5 h-3.5" />
                       </button>
@@ -634,7 +634,7 @@ export default function WorkoutPlans() {
                   </div>
 
                   {/* Member Badge */}
-                  <div className="p-3 rounded-2xl bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030] flex items-center justify-between">
+                  <div className="p-3 rounded-2xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                       <div className="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center font-bold text-xs text-slate-700 dark:text-slate-300">
                         {plan.member?.first_name?.charAt(0) || 'M'}
@@ -652,13 +652,13 @@ export default function WorkoutPlans() {
 
                   {/* Schedule Snapshot */}
                   <div className="grid grid-cols-2 gap-2 text-xs">
-                    <div className="p-2.5 rounded-xl bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030]">
+                    <div className="p-2.5 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line">
                       <span className="text-[10px] uppercase text-slate-400 block font-semibold">Weekly Frequency</span>
                       <span className="font-bold text-slate-900 dark:text-white mt-0.5 block">
                         {plan.days_per_week} Days / Week
                       </span>
                     </div>
-                    <div className="p-2.5 rounded-xl bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030]">
+                    <div className="p-2.5 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line">
                       <span className="text-[10px] uppercase text-slate-400 block font-semibold">Total Exercises</span>
                       <span className="font-bold text-slate-900 dark:text-white mt-0.5 block">
                         {exercisesCount} Prescribed
@@ -677,8 +677,8 @@ export default function WorkoutPlans() {
                           key={d}
                           className={`text-[9px] font-bold uppercase px-1.5 py-0.5 rounded-md ${
                             !isRest && hasItems
-                              ? 'bg-red-500/15 text-[#D92332] dark:text-[#F02D3A]'
-                              : 'bg-slate-200 dark:bg-[#252525] text-slate-400'
+                              ? 'bg-red-500/15 text-ak-red dark:text-ak-red'
+                              : 'bg-slate-200 dark:bg-ak-sunken text-slate-400'
                           }`}
                         >
                           {d.slice(0, 3)}
@@ -689,10 +689,10 @@ export default function WorkoutPlans() {
                 </div>
 
                 {/* Actions bottom */}
-                <div className="mt-5 pt-4 border-t border-slate-200 dark:border-[#303030] flex items-center justify-between gap-2">
+                <div className="mt-5 pt-4 border-t border-slate-200 dark:border-ak-line flex items-center justify-between gap-2">
                   <button
                     onClick={() => setViewPlan(plan)}
-                    className="text-xs font-bold text-slate-700 dark:text-slate-300 hover:text-[#D92332] dark:hover:text-[#F02D3A] flex items-center gap-1 cursor-pointer"
+                    className="text-xs font-bold text-slate-700 dark:text-slate-300 hover:text-ak-red dark:hover:text-ak-red flex items-center gap-1 cursor-pointer"
                   >
                     <Eye className="w-3.5 h-3.5" />
                     <span>View Schedule</span>
@@ -727,10 +727,10 @@ export default function WorkoutPlans() {
       {/* PLAN BUILDER MODAL */}
       {builderOpen && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030] rounded-3xl w-full max-w-4xl max-h-[92vh] overflow-y-auto shadow-2xl p-6 md:p-8 space-y-6">
-            <div className="flex items-center justify-between border-b border-slate-200 dark:border-[#303030] pb-4">
+          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-3xl w-full max-w-4xl max-h-[92vh] overflow-y-auto shadow-2xl p-6 md:p-8 space-y-6">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-ak-line pb-4">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-xl bg-red-500/10 text-[#D92332] dark:text-[#F02D3A]">
+                <div className="p-2 rounded-xl bg-red-500/10 text-ak-red dark:text-ak-red">
                   <Dumbbell className="w-5 h-5" />
                 </div>
                 <div>
@@ -746,7 +746,7 @@ export default function WorkoutPlans() {
               </div>
               <button
                 onClick={() => setBuilderOpen(false)}
-                className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-[#202020] text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-ak-surface text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -776,7 +776,7 @@ export default function WorkoutPlans() {
                   value={selectedMemberId}
                   onChange={(e) => setSelectedMemberId(e.target.value ? Number(e.target.value) : '')}
                   disabled={!!editingPlanId}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-300 dark:border-[#303030] text-xs font-medium focus:border-[#D92332]"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line text-xs font-medium focus:border-ak-red"
                 >
                   <option value="">Select Member...</option>
                   {members.map((m) => (
@@ -796,7 +796,7 @@ export default function WorkoutPlans() {
                   value={planTitle}
                   onChange={(e) => setPlanTitle(e.target.value)}
                   placeholder="e.g. 4-Day Hypertrophy Routine"
-                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-300 dark:border-[#303030] text-xs font-medium focus:border-[#D92332]"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line text-xs font-medium focus:border-ak-red"
                 />
               </div>
 
@@ -807,7 +807,7 @@ export default function WorkoutPlans() {
                 <select
                   value={planGoal}
                   onChange={(e) => setPlanGoal(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-300 dark:border-[#303030] text-xs font-medium focus:border-[#D92332]"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line text-xs font-medium focus:border-ak-red"
                 >
                   <option value="muscle_hypertrophy">Muscle Hypertrophy (Muscle Gain)</option>
                   <option value="fat_loss">Fat Loss & Conditioning</option>
@@ -824,7 +824,7 @@ export default function WorkoutPlans() {
                 <select
                   value={planDifficulty}
                   onChange={(e) => setPlanDifficulty(e.target.value as any)}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-300 dark:border-[#303030] text-xs font-medium focus:border-[#D92332]"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line text-xs font-medium focus:border-ak-red"
                 >
                   <option value="beginner">Beginner</option>
                   <option value="intermediate">Intermediate</option>
@@ -842,7 +842,7 @@ export default function WorkoutPlans() {
                   max={7}
                   value={planDaysPerWeek}
                   onChange={(e) => setPlanDaysPerWeek(Number(e.target.value))}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-300 dark:border-[#303030] text-xs font-medium focus:border-[#D92332]"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line text-xs font-medium focus:border-ak-red"
                 />
               </div>
 
@@ -855,24 +855,24 @@ export default function WorkoutPlans() {
                     type="date"
                     value={planStartDate}
                     onChange={(e) => setPlanStartDate(e.target.value)}
-                    className="w-full px-2 py-2 rounded-xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-300 dark:border-[#303030] text-xs font-medium"
+                    className="w-full px-2 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line text-xs font-medium"
                   />
                   <input
                     type="date"
                     value={planEndDate}
                     onChange={(e) => setPlanEndDate(e.target.value)}
-                    className="w-full px-2 py-2 rounded-xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-300 dark:border-[#303030] text-xs font-medium"
+                    className="w-full px-2 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line text-xs font-medium"
                   />
                 </div>
               </div>
             </div>
 
             {/* 7-DAY WEEKLY SCHEDULE BUILDER */}
-            <div className="space-y-4 pt-4 border-t border-slate-200 dark:border-[#303030]">
+            <div className="space-y-4 pt-4 border-t border-slate-200 dark:border-ak-line">
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <Calendar className="w-4 h-4 text-[#D92332]" />
+                    <Calendar className="w-4 h-4 text-ak-red" />
                     <span>Weekly Schedule (Monday to Sunday)</span>
                   </h3>
                   <p className="text-[11px] text-slate-400">Configure exercises, sets, reps and target weights for each day.</p>
@@ -886,7 +886,7 @@ export default function WorkoutPlans() {
                   return (
                     <div
                       key={dayKey}
-                      className="p-4 rounded-2xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030] space-y-3"
+                      className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line space-y-3"
                     >
                       <div className="flex items-center justify-between gap-3 flex-wrap">
                         <div className="flex items-center gap-2 flex-1">
@@ -903,7 +903,7 @@ export default function WorkoutPlans() {
                               })
                             }
                             placeholder="e.g. Chest & Triceps"
-                            className="px-3 py-1.5 rounded-lg bg-white dark:bg-[#101010] border border-slate-300 dark:border-[#303030] text-xs font-semibold flex-1 max-w-sm"
+                            className="px-3 py-1.5 rounded-lg bg-white dark:bg-ak-chalk border border-slate-300 dark:border-ak-line text-xs font-semibold flex-1 max-w-sm"
                           />
                         </div>
 
@@ -918,7 +918,7 @@ export default function WorkoutPlans() {
                                   [dayKey]: { ...day, is_rest_day: e.target.checked },
                                 })
                               }
-                              className="rounded text-[#D92332]"
+                              className="rounded text-ak-red"
                             />
                             <span>Rest Day</span>
                           </label>
@@ -945,7 +945,7 @@ export default function WorkoutPlans() {
                             day.exercises.map((item, idx) => (
                               <div
                                 key={idx}
-                                className="p-3 rounded-xl bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030] grid grid-cols-1 sm:grid-cols-12 gap-2 items-center"
+                                className="p-3 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line grid grid-cols-1 sm:grid-cols-12 gap-2 items-center"
                               >
                                 <div className="sm:col-span-4">
                                   <input
@@ -953,7 +953,7 @@ export default function WorkoutPlans() {
                                     value={item.name}
                                     onChange={(e) => updateExerciseItem(dayKey, idx, 'name', e.target.value)}
                                     placeholder="Exercise name"
-                                    className="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030] text-xs font-bold"
+                                    className="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-xs font-bold"
                                   />
                                 </div>
 
@@ -966,7 +966,7 @@ export default function WorkoutPlans() {
                                       max={20}
                                       value={item.sets}
                                       onChange={(e) => updateExerciseItem(dayKey, idx, 'sets', Number(e.target.value))}
-                                      className="w-full px-2 py-1 rounded-lg bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030] text-xs font-bold text-center"
+                                      className="w-full px-2 py-1 rounded-lg bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-xs font-bold text-center"
                                     />
                                   </div>
                                 </div>
@@ -979,7 +979,7 @@ export default function WorkoutPlans() {
                                       value={item.reps}
                                       onChange={(e) => updateExerciseItem(dayKey, idx, 'reps', e.target.value)}
                                       placeholder="8-12"
-                                      className="w-full px-2 py-1 rounded-lg bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030] text-xs font-bold text-center"
+                                      className="w-full px-2 py-1 rounded-lg bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-xs font-bold text-center"
                                     />
                                   </div>
                                 </div>
@@ -992,7 +992,7 @@ export default function WorkoutPlans() {
                                       value={item.target_weight_kg || 0}
                                       onChange={(e) => updateExerciseItem(dayKey, idx, 'target_weight_kg', Number(e.target.value))}
                                       placeholder="kg"
-                                      className="w-full px-2 py-1 rounded-lg bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030] text-xs font-bold text-center"
+                                      className="w-full px-2 py-1 rounded-lg bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-xs font-bold text-center"
                                     />
                                   </div>
                                 </div>
@@ -1003,7 +1003,7 @@ export default function WorkoutPlans() {
                                     value={item.rest_seconds || 60}
                                     onChange={(e) => updateExerciseItem(dayKey, idx, 'rest_seconds', Number(e.target.value))}
                                     title="Rest seconds"
-                                    className="w-full px-2 py-1 rounded-lg bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030] text-[11px] font-bold text-center"
+                                    className="w-full px-2 py-1 rounded-lg bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-[11px] font-bold text-center"
                                   />
                                 </div>
 
@@ -1037,16 +1037,16 @@ export default function WorkoutPlans() {
                 onChange={(e) => setPlanNotes(e.target.value)}
                 rows={2}
                 placeholder="e.g. Warm up 5 mins before lifting. Focus on slow eccentric on bench press. Drink at least 3L water."
-                className="w-full p-3 rounded-xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-300 dark:border-[#303030] text-xs font-medium focus:border-[#D92332]"
+                className="w-full p-3 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line text-xs font-medium focus:border-ak-red"
               />
             </div>
 
             {/* Footer Buttons */}
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200 dark:border-[#303030]">
+            <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200 dark:border-ak-line">
               <button
                 type="button"
                 onClick={() => setBuilderOpen(false)}
-                className="px-4 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#202020] text-xs font-bold text-slate-600 dark:text-slate-400 cursor-pointer"
+                className="px-4 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-ak-surface text-xs font-bold text-slate-600 dark:text-slate-400 cursor-pointer"
               >
                 Cancel
               </button>
@@ -1055,7 +1055,7 @@ export default function WorkoutPlans() {
                 type="button"
                 onClick={() => handleSavePlan(true)}
                 disabled={savingPlan}
-                className="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-[#252525] hover:bg-slate-300 text-xs font-bold text-slate-800 dark:text-slate-200 cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-ak-sunken hover:bg-slate-300 text-xs font-bold text-slate-800 dark:text-slate-200 cursor-pointer"
               >
                 Save as Draft
               </button>
@@ -1064,7 +1064,7 @@ export default function WorkoutPlans() {
                 type="button"
                 onClick={() => handleSavePlan(false)}
                 disabled={savingPlan}
-                className="px-6 py-2.5 rounded-xl bg-[#D92332] hover:bg-[#B91C2B] text-white text-xs font-black shadow-lg shadow-red-500/20 cursor-pointer flex items-center gap-2"
+                className="px-6 py-2.5 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-black shadow-lg shadow-red-500/20 cursor-pointer flex items-center gap-2"
               >
                 {savingPlan ? 'Saving...' : 'Publish Active Plan'}
               </button>
@@ -1076,8 +1076,8 @@ export default function WorkoutPlans() {
       {/* EXERCISE LIBRARY MODAL */}
       {libraryOpen && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030] rounded-3xl w-full max-w-4xl max-h-[92vh] overflow-y-auto shadow-2xl p-6 md:p-8 space-y-6">
-            <div className="flex items-center justify-between border-b border-slate-200 dark:border-[#303030] pb-4">
+          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-3xl w-full max-w-4xl max-h-[92vh] overflow-y-auto shadow-2xl p-6 md:p-8 space-y-6">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-ak-line pb-4">
               <div className="flex items-center gap-2.5">
                 <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-500">
                   <BookOpen className="w-5 h-5" />
@@ -1091,7 +1091,7 @@ export default function WorkoutPlans() {
               </div>
               <button
                 onClick={() => setLibraryOpen(false)}
-                className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-[#202020] text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-ak-surface text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1100,10 +1100,10 @@ export default function WorkoutPlans() {
             {/* Add Custom Exercise Toggle / Form */}
             <form
               onSubmit={handleCreateCustomExercise}
-              className="p-4 rounded-2xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030] space-y-3"
+              className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line space-y-3"
             >
               <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider flex items-center gap-1.5">
-                <Plus className="w-3.5 h-3.5 text-[#D92332]" />
+                <Plus className="w-3.5 h-3.5 text-ak-red" />
                 <span>Add Custom Exercise to Gym Library</span>
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
@@ -1113,12 +1113,12 @@ export default function WorkoutPlans() {
                   onChange={(e) => setNewExName(e.target.value)}
                   placeholder="Exercise name (e.g. Landmine Press)"
                   required
-                  className="px-3 py-2 rounded-xl bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030] text-xs font-semibold"
+                  className="px-3 py-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs font-semibold"
                 />
                 <select
                   value={newExMuscle}
                   onChange={(e) => setNewExMuscle(e.target.value)}
-                  className="px-3 py-2 rounded-xl bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030] text-xs font-medium"
+                  className="px-3 py-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs font-medium"
                 >
                   <option value="Chest">Chest</option>
                   <option value="Back">Back</option>
@@ -1133,7 +1133,7 @@ export default function WorkoutPlans() {
                 <select
                   value={newExEquipment}
                   onChange={(e) => setNewExEquipment(e.target.value)}
-                  className="px-3 py-2 rounded-xl bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030] text-xs font-medium"
+                  className="px-3 py-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs font-medium"
                 >
                   <option value="Barbell">Barbell</option>
                   <option value="Dumbbell">Dumbbell</option>
@@ -1145,7 +1145,7 @@ export default function WorkoutPlans() {
                 <button
                   type="submit"
                   disabled={creatingExercise}
-                  className="px-4 py-2 rounded-xl bg-[#D92332] text-white text-xs font-bold hover:bg-[#B91C2B] cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-ak-red-solid text-white text-xs font-bold hover:bg-ak-red-hover cursor-pointer"
                 >
                   {creatingExercise ? 'Adding...' : '+ Add Exercise'}
                 </button>
@@ -1161,14 +1161,14 @@ export default function WorkoutPlans() {
                   value={libSearchQuery}
                   onChange={(e) => setLibSearchQuery(e.target.value)}
                   placeholder="Filter exercises by name..."
-                  className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030] text-xs"
+                  className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-xs"
                 />
               </div>
 
               <select
                 value={libMuscleFilter}
                 onChange={(e) => setLibMuscleFilter(e.target.value)}
-                className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030] text-xs font-medium"
+                className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-xs font-medium"
               >
                 <option value="all">All Muscles</option>
                 <option value="Chest">Chest</option>
@@ -1196,7 +1196,7 @@ export default function WorkoutPlans() {
                 .map((ex) => (
                   <div
                     key={ex.id}
-                    className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030] space-y-2 hover:border-[#D92332]/40 transition-all"
+                    className="p-3.5 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line space-y-2 hover:border-ak-red/40 transition-all"
                   >
                     <div className="flex items-start justify-between gap-1">
                       <div>
@@ -1214,7 +1214,7 @@ export default function WorkoutPlans() {
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-1.5 text-[10px] text-slate-500 dark:text-[#A3A3A3]">
+                    <div className="flex items-center gap-1.5 text-[10px] text-slate-500 dark:text-ak-muted">
                       <span>{ex.equipment}</span>
                       <span>•</span>
                       <span className="capitalize">{ex.difficulty}</span>
@@ -1235,8 +1235,8 @@ export default function WorkoutPlans() {
       {/* TEMPLATES MODAL */}
       {templatesOpen && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030] rounded-3xl w-full max-w-3xl max-h-[92vh] overflow-y-auto shadow-2xl p-6 md:p-8 space-y-6">
-            <div className="flex items-center justify-between border-b border-slate-200 dark:border-[#303030] pb-4">
+          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-3xl w-full max-w-3xl max-h-[92vh] overflow-y-auto shadow-2xl p-6 md:p-8 space-y-6">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-ak-line pb-4">
               <div className="flex items-center gap-2.5">
                 <div className="p-2 rounded-xl bg-amber-500/10 text-amber-500">
                   <Sparkles className="w-5 h-5" />
@@ -1250,7 +1250,7 @@ export default function WorkoutPlans() {
               </div>
               <button
                 onClick={() => setTemplatesOpen(false)}
-                className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-[#202020] text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-ak-surface text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1260,7 +1260,7 @@ export default function WorkoutPlans() {
               {(Array.isArray(templates) ? templates : []).map((tmpl) => (
                 <div
                   key={tmpl.id}
-                  className="p-5 rounded-2xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030] flex flex-col md:flex-row md:items-center justify-between gap-4"
+                  className="p-5 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line flex flex-col md:flex-row md:items-center justify-between gap-4"
                 >
                   <div className="space-y-1 flex-1">
                     <div className="flex items-center gap-2">
@@ -1280,7 +1280,7 @@ export default function WorkoutPlans() {
                       setTemplatesOpen(false);
                       openNewPlanBuilder(tmpl);
                     }}
-                    className="px-4 py-2 rounded-xl bg-[#D92332] hover:bg-[#B91C2B] text-white text-xs font-bold shrink-0 cursor-pointer flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold shrink-0 cursor-pointer flex items-center gap-1.5"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Use Template</span>
@@ -1295,8 +1295,8 @@ export default function WorkoutPlans() {
       {/* VIEW SCHEDULE MODAL */}
       {viewPlan && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030] rounded-3xl w-full max-w-3xl max-h-[92vh] overflow-y-auto shadow-2xl p-6 md:p-8 space-y-6">
-            <div className="flex items-center justify-between border-b border-slate-200 dark:border-[#303030] pb-4">
+          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-3xl w-full max-w-3xl max-h-[92vh] overflow-y-auto shadow-2xl p-6 md:p-8 space-y-6">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-ak-line pb-4">
               <div>
                 <div className="flex items-center gap-2">
                   <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500">
@@ -1310,7 +1310,7 @@ export default function WorkoutPlans() {
               </div>
               <button
                 onClick={() => setViewPlan(null)}
-                className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-[#202020] text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-ak-surface text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1325,14 +1325,14 @@ export default function WorkoutPlans() {
                 return (
                   <div
                     key={d}
-                    className="p-4 rounded-2xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030] space-y-2"
+                    className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line space-y-2"
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-black uppercase text-slate-800 dark:text-slate-200">
                         {d} — {day.day_name}
                       </span>
                       {day.is_rest_day && (
-                        <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-slate-200 dark:bg-[#252525] text-slate-500">
+                        <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-slate-200 dark:bg-ak-sunken text-slate-500">
                           Rest Day
                         </span>
                       )}
@@ -1343,14 +1343,14 @@ export default function WorkoutPlans() {
                         {day.exercises.map((item, i) => (
                           <div
                             key={i}
-                            className="p-2.5 rounded-xl bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030] flex items-center justify-between text-xs"
+                            className="p-2.5 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line flex items-center justify-between text-xs"
                           >
                             <div>
                               <span className="font-bold text-slate-900 dark:text-white block">{item.name}</span>
                               {item.notes && <span className="text-[10px] text-slate-400 italic">"{item.notes}"</span>}
                             </div>
                             <div className="text-right">
-                              <span className="font-bold text-[#D92332] dark:text-[#F02D3A]">
+                              <span className="font-bold text-ak-red dark:text-ak-red">
                                 {item.sets} Sets × {item.reps} Reps
                               </span>
                               {item.target_weight_kg && item.target_weight_kg > 0 && (

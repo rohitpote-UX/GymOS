@@ -338,13 +338,13 @@ export default function Trainers() {
               {t.bio && <p className="text-xs text-slate-500 dark:text-slate-400 italic line-clamp-2">"{t.bio}"</p>}
 
               <div className="grid grid-cols-2 gap-2 pt-3 border-t border-slate-200 dark:border-slate-800/80 text-xs">
-                <div className="bg-slate-50 dark:bg-[#131b2e] p-2.5 rounded-xl border border-slate-200 dark:border-slate-800">
+                <div className="bg-slate-50 dark:bg-ak-surface p-2.5 rounded-xl border border-slate-200 dark:border-slate-800">
                   <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold block">Base Salary</span>
                   <span className="font-bold text-slate-900 dark:text-white mt-0.5 block font-mono">
                     ₹{Number(t.base_salary || 0).toLocaleString('en-IN')}/mo
                   </span>
                 </div>
-                <div className="bg-slate-50 dark:bg-[#131b2e] p-2.5 rounded-xl border border-slate-200 dark:border-slate-800">
+                <div className="bg-slate-50 dark:bg-ak-surface p-2.5 rounded-xl border border-slate-200 dark:border-slate-800">
                   <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold block">Per Session Rate</span>
                   <span className="font-bold text-emerald-600 dark:text-emerald-400 mt-0.5 block font-mono">
                     ₹{Number(t.pt_session_rate || 0).toLocaleString('en-IN')}/sess
@@ -558,7 +558,7 @@ export default function Trainers() {
       {/* Schedule PT Session Modal */}
       {scheduleModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
             <div className="flex justify-between items-center border-b border-slate-200 dark:border-slate-800 pb-3">
               <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Dumbbell className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
@@ -574,7 +574,7 @@ export default function Trainers() {
                   required
                   value={scheduleForm.member_id}
                   onChange={(e) => setScheduleForm({ ...scheduleForm, member_id: e.target.value })}
-                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                 >
                   <option value="">Choose member...</option>
                   {members.map((m) => (
@@ -591,7 +591,7 @@ export default function Trainers() {
                   required
                   value={scheduleForm.trainer_id}
                   onChange={(e) => setScheduleForm({ ...scheduleForm, trainer_id: e.target.value })}
-                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                 >
                   <option value="">Choose trainer...</option>
                   {trainers.map((t) => (
@@ -610,7 +610,7 @@ export default function Trainers() {
                     required
                     value={scheduleForm.session_date}
                     onChange={(e) => setScheduleForm({ ...scheduleForm, session_date: e.target.value })}
-                    className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
                   />
                 </div>
                 <div>
@@ -619,7 +619,7 @@ export default function Trainers() {
                     type="time"
                     value={scheduleForm.start_time}
                     onChange={(e) => setScheduleForm({ ...scheduleForm, start_time: e.target.value })}
-                    className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               </div>
@@ -631,7 +631,7 @@ export default function Trainers() {
                   placeholder="e.g. Chest hypertrophy and rotator cuff warm-up..."
                   value={scheduleForm.notes}
                   onChange={(e) => setScheduleForm({ ...scheduleForm, notes: e.target.value })}
-                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
@@ -649,7 +649,7 @@ export default function Trainers() {
       {/* Complete Session Modal */}
       {completeModalSession && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
             <div className="flex justify-between items-center border-b border-slate-200 dark:border-slate-800 pb-3">
               <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
@@ -666,7 +666,7 @@ export default function Trainers() {
                   placeholder="e.g. Completed 4 sets of squat @ 100kg, great form."
                   value={completeForm.trainer_notes}
                   onChange={(e) => setCompleteForm({ ...completeForm, trainer_notes: e.target.value })}
-                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
@@ -677,7 +677,7 @@ export default function Trainers() {
                   placeholder="e.g. High intensity, requested quad recovery stretch."
                   value={completeForm.client_feedback}
                   onChange={(e) => setCompleteForm({ ...completeForm, client_feedback: e.target.value })}
-                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
@@ -695,7 +695,7 @@ export default function Trainers() {
       {/* Request Leave Modal */}
       {leaveModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
             <div className="flex justify-between items-center border-b border-slate-200 dark:border-slate-800 pb-3">
               <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Calendar className="w-5 h-5 text-amber-600 dark:text-amber-400" />
@@ -710,7 +710,7 @@ export default function Trainers() {
                 <select
                   value={leaveForm.leave_type}
                   onChange={(e) => setLeaveForm({ ...leaveForm, leave_type: e.target.value })}
-                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                 >
                   <option value="casual">Casual Leave</option>
                   <option value="sick">Sick Leave</option>
@@ -727,7 +727,7 @@ export default function Trainers() {
                     required
                     value={leaveForm.start_date}
                     onChange={(e) => setLeaveForm({ ...leaveForm, start_date: e.target.value })}
-                    className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
                   />
                 </div>
                 <div>
@@ -737,7 +737,7 @@ export default function Trainers() {
                     required
                     value={leaveForm.end_date}
                     onChange={(e) => setLeaveForm({ ...leaveForm, end_date: e.target.value })}
-                    className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               </div>
@@ -750,7 +750,7 @@ export default function Trainers() {
                   placeholder="e.g. Family function, exam preparation, unwell..."
                   value={leaveForm.reason}
                   onChange={(e) => setLeaveForm({ ...leaveForm, reason: e.target.value })}
-                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                  className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                 />
               </div>
 

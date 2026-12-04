@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { AlertCircle, AlertTriangle, CheckCircle2, Package, Target } from 'lucide-react';
+import { Activity, AlertCircle, AlertTriangle, CalendarClock, CheckCircle2, Coins, Package, Receipt, RefreshCw, Target, TrendingUp, UserPlus, Users, UserX, Wallet } from 'lucide-react';
 import { formatNumber, money } from '../../lib/formatters';
 import { Button, Card, DataTable, HisaabStrip, SkeletonCard, StatusPill, type Column } from '../../components/ui';
 import { KpiTile } from './KpiTile';
@@ -102,19 +102,21 @@ export function BusinessOverview({
               <Button variant="secondary" size="sm">{t('shell.money')}</Button>
             </Link>
           }
+          footer={
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="tabular-nums flex flex-wrap gap-x-3 gap-y-0.5">
+                {splitText && <span className="text-ak-ink-2">{splitText}</span>}
+                <span>
+                  {t('today.money_out')} {money(today.out, lang)} · {t('today.drawer_cash')} {money(today.expected_cash, lang)}
+                </span>
+              </div>
+              <TrendBadge
+                pct={today.vs_same_day_last_week_pct}
+                context={t('today.vs_last_weekday', { day: weekdayName })}
+              />
+            </div>
+          }
         />
-        <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-          <div className="ak-tiny text-ak-muted tabular-nums flex flex-wrap gap-x-3 gap-y-0.5">
-            {splitText && <span>{splitText}</span>}
-            <span>
-              {t('today.money_out')} {money(today.out, lang)} · {t('today.drawer_cash')} {money(today.expected_cash, lang)}
-            </span>
-          </div>
-          <TrendBadge
-            pct={today.vs_same_day_last_week_pct}
-            context={t('today.vs_last_weekday', { day: weekdayName })}
-          />
-        </div>
       </section>
 
       {/* B. This month */}
@@ -123,8 +125,9 @@ export function BusinessOverview({
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <KpiTile
             label={t('today.collections')}
-            value={money(month.collections, lang)}
+            value={money(Math.round(month.collections), lang)}
             to="/payments"
+            icon={<Wallet className="w-4 h-4" />}
             progressPct={lastMonthProgress}
             subline={
               <div className="space-y-1">
@@ -137,21 +140,24 @@ export function BusinessOverview({
           />
           <KpiTile
             label={t('today.expenses')}
-            value={money(month.expenses, lang)}
+            value={money(Math.round(month.expenses), lang)}
             to="/expenses"
+            icon={<Receipt className="w-4 h-4" />}
           />
           <KpiTile
             label={t('today.approx_profit')}
-            value={money(month.profit, lang)}
+            value={money(Math.round(month.profit), lang)}
             tone={month.profit >= 0 ? 'green' : 'danger'}
             to="/business"
+            icon={<TrendingUp className="w-4 h-4" />}
             subline={store.enabled && month.store_profit !== 0 ? `${t('today.shop_title')}: +${money(month.store_profit, lang)}` : undefined}
           />
           <KpiTile
             label={t('today.udhar')}
-            value={money(month.udhar.total, lang)}
+            value={money(Math.round(month.udhar.total), lang)}
             tone={month.udhar.total > 0 ? 'amber' : 'neutral'}
             to="/pending-payments"
+            icon={<Coins className="w-4 h-4" />}
             subline={
               month.udhar.overdue > 0
                 ? t('today.overdue_hint', { amount: money(month.udhar.overdue, lang) })
@@ -165,31 +171,35 @@ export function BusinessOverview({
       <section className="space-y-3">
         <SectionHeader title={t('today.sec_members')} subtitle={t('today.sec_members_sub')} />
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          <KpiTile label={t('today.active_members')} value={formatNumber(members.active)} to="/members?status=active" />
-          <KpiTile label={t('today.new_this_month')} value={formatNumber(members.new_this_month)} to="/members" />
+          <KpiTile label={t('today.active_members')} value={formatNumber(members.active)} to="/members?status=active" icon={<Users className="w-4 h-4" />} />
+          <KpiTile label={t('today.new_this_month')} value={formatNumber(members.new_this_month)} to="/members" icon={<UserPlus className="w-4 h-4" />} tone="green" />
           <KpiTile
             label={t('today.renewal_rate')}
             value={members.renewal_rate_30d === null ? '–' : `${formatNumber(members.renewal_rate_30d)}%`}
             tone={members.renewal_rate_30d !== null && members.renewal_rate_30d < 60 ? 'danger' : 'neutral'}
             to="/members"
+            icon={<RefreshCw className="w-4 h-4" />}
           />
           <KpiTile
             label={t('today.ending_7d')}
             value={formatNumber(members.ending_7_days)}
             tone={members.ending_7_days > 0 ? 'amber' : 'neutral'}
             to="/members"
+            icon={<CalendarClock className="w-4 h-4" />}
           />
           <KpiTile
             label={t('today.expired_30d')}
             value={formatNumber(members.expired_30_days_not_renewed)}
             tone={members.expired_30_days_not_renewed > 0 ? 'danger' : 'neutral'}
             to="/members?status=expired"
+            icon={<UserX className="w-4 h-4" />}
           />
           <KpiTile
             label={t('today.visits_today')}
             value={formatNumber(members.visits_today)}
             tone="green"
             to="/attendance"
+            icon={<Activity className="w-4 h-4" />}
             subline={t('today.visits_avg', { count: formatNumber(members.avg_daily_visits_30d) })}
           />
         </div>

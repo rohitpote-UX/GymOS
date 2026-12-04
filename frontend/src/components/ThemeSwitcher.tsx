@@ -23,8 +23,8 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({ variant = 'icon', 
         onClick={toggleTheme}
         className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border transition-all cursor-pointer select-none ${
           isDark
-            ? 'bg-[#1C1C1C] border-[#303030] text-[#A3A3A3] hover:text-white hover:border-[#F02D3A]/40'
-            : 'bg-slate-100 border-slate-200 text-slate-700 hover:text-slate-900 hover:border-[#D92332]/40'
+            ? 'bg-ak-surface border-ak-line text-ak-muted hover:text-white hover:border-ak-red/40'
+            : 'bg-slate-100 border-slate-200 text-slate-700 hover:text-slate-900 hover:border-ak-red/40'
         } ${className}`}
         title={labelText}
         aria-label={labelText}
@@ -51,7 +51,7 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({ variant = 'icon', 
         onClick={toggleTheme}
         className={`w-full flex items-center justify-between px-3 py-2 rounded-xl border transition-all cursor-pointer ${
           isDark
-            ? 'bg-[#1C1C1C] border-[#303030] text-[#A3A3A3] hover:text-white'
+            ? 'bg-ak-surface border-ak-line text-ak-muted hover:text-white'
             : 'bg-slate-100 border-slate-200 text-slate-700 hover:text-slate-900'
         } ${className}`}
         title={labelText}
@@ -73,8 +73,8 @@ export const ThemeSwitcher: React.FC<ThemeSwitcherProps> = ({ variant = 'icon', 
       onClick={toggleTheme}
       className={`p-2 rounded-xl border transition-all cursor-pointer flex items-center justify-center ${
         isDark
-          ? 'bg-[#1C1C1C] border-[#303030] text-[#A3A3A3] hover:text-white hover:border-[#F02D3A]/50'
-          : 'bg-slate-100 border-slate-200 text-slate-700 hover:text-slate-900 hover:border-[#D92332]/50'
+          ? 'bg-ak-surface border-ak-line text-ak-muted hover:text-white hover:border-ak-red/50'
+          : 'bg-slate-100 border-slate-200 text-slate-700 hover:text-slate-900 hover:border-ak-red/50'
       } ${className}`}
       title={labelText}
       aria-label={labelText}

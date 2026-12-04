@@ -86,7 +86,7 @@ export const Login: React.FC = () => {
 
         {/* Brand Header */}
         <div className="text-center mb-6">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#D92332] to-[#B91C2B] dark:from-[#F02D3A] dark:to-[#FF4652] text-white mb-3 shadow-lg shadow-red-600/30">
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-tr from-ak-red-solid to-ak-red-hover dark:from-ak-red-solid dark:to-ak-red-hover text-white mb-3 shadow-lg shadow-red-600/30">
             <Dumbbell className="w-7 h-7" />
           </div>
           <h1 className="text-2xl font-black text-gym-primary tracking-tight">
@@ -177,7 +177,7 @@ export const Login: React.FC = () => {
                   type="checkbox"
                   checked={remember}
                   onChange={(e) => setRemember(e.target.checked)}
-                  className="rounded border-gym bg-gym-input accent-[#D92332] dark:accent-[#F02D3A]"
+                  className="rounded border-gym bg-gym-input accent-ak-red dark:accent-ak-red"
                 />
                 {t('auth.remember_me', 'Remember this device')}
               </label>
@@ -186,7 +186,7 @@ export const Login: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 rounded-xl bg-gym-red hover:bg-[#B91C2B] dark:hover:bg-[#FF4652] text-white font-bold text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 shadow-lg shadow-red-600/25"
+              className="w-full py-2.5 rounded-xl bg-gym-red hover:bg-ak-red-hover dark:hover:bg-ak-red-hover text-white font-bold text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 shadow-lg shadow-red-600/25"
             >
               {loading ? t('common.loading', 'Signing in...') : t('auth.sign_in', 'Sign In')}
             </button>
@@ -356,7 +356,7 @@ export const Login: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 rounded-xl bg-gym-red hover:bg-[#B91C2B] dark:hover:bg-[#FF4652] text-white font-bold text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-4 shadow-lg shadow-red-600/25"
+              className="w-full py-2.5 rounded-xl bg-gym-red hover:bg-ak-red-hover dark:hover:bg-ak-red-hover text-white font-bold text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-4 shadow-lg shadow-red-600/25"
             >
               {loading ? t('common.loading', 'Creating Gym OS...') : t('auth.create_account', 'Start 14-Day Free Trial')}
             </button>

@@ -504,7 +504,7 @@ export const Inventory: React.FC = () => {
       {/* Modal: Add New Product */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-4">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
               <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Plus className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
@@ -742,7 +742,7 @@ export const Inventory: React.FC = () => {
       {/* Modal: Adjust Stock */}
       {showAdjustModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
               <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <SlidersHorizontal className="w-5 h-5 text-amber-600 dark:text-amber-400" />
@@ -836,7 +836,7 @@ export const Inventory: React.FC = () => {
       {/* Modal: Inter-Branch Stock Transfer */}
       {showTransferModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
               <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <ArrowRightLeft className="w-5 h-5 text-blue-600 dark:text-blue-400" />
@@ -946,7 +946,7 @@ export const Inventory: React.FC = () => {
       {/* Details & Movement History Drawer */}
       {showDetailsDrawer && selectedProduct && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex justify-end">
-          <div className="bg-white dark:bg-[#0f172a] border-l border-slate-200 dark:border-slate-800 w-full max-w-lg h-full overflow-y-auto p-6 shadow-2xl space-y-6">
+          <div className="bg-white dark:bg-ak-surface border-l border-slate-200 dark:border-slate-800 w-full max-w-lg h-full overflow-y-auto p-6 shadow-2xl space-y-6">
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
               <div>
                 <h3 className="text-base font-bold text-slate-900 dark:text-white">{selectedProduct.name}</h3>

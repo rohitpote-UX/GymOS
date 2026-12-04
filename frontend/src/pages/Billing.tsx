@@ -141,7 +141,7 @@ export const Billing: React.FC = () => {
         </div>
 
         {/* Current Status Badge */}
-        <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 px-4 py-2 rounded-xl flex items-center gap-3">
+        <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 px-4 py-2 rounded-xl flex items-center gap-3">
           <Clock className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
           <div>
             <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider block">Valid Until</span>
@@ -211,7 +211,7 @@ export const Billing: React.FC = () => {
           return (
             <div
               key={p.id}
-              className={`bg-white dark:bg-[#0f172a] border rounded-2xl p-6 flex flex-col justify-between relative transition-all ${
+              className={`bg-white dark:bg-ak-surface border rounded-2xl p-6 flex flex-col justify-between relative transition-all ${
                 isCurrent
                   ? 'border-emerald-500 shadow-xl shadow-emerald-950/20'
                   : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
@@ -274,7 +274,7 @@ export const Billing: React.FC = () => {
       </div>
 
       {/* Past Payments History */}
-      <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden mt-8">
+      <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden mt-8">
         <div className="p-4 border-b border-slate-200 dark:border-slate-800">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white">License Invoices & Razorpay Receipts</h3>
         </div>

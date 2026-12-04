@@ -195,7 +195,7 @@ export default function AiAdvisor() {
       {insights && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* Revenue Variance Card */}
-          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl p-4.5 flex flex-col justify-between">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-4.5 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-semibold">
                 <span>Month-over-Month Collections</span>
@@ -225,7 +225,7 @@ export default function AiAdvisor() {
           </div>
 
           {/* Churn Risk Radar */}
-          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl p-4.5 flex flex-col justify-between">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-4.5 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-semibold">
                 <span className="flex items-center gap-1.5 text-amber-600 dark:text-amber-400">
@@ -253,7 +253,7 @@ export default function AiAdvisor() {
           </div>
 
           {/* Top Margin Supplements */}
-          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl p-4.5 flex flex-col justify-between">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-4.5 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-semibold">
                 <span className="flex items-center gap-1.5 text-sky-600 dark:text-sky-400">
@@ -280,7 +280,7 @@ export default function AiAdvisor() {
       )}
 
       {/* Interactive AI Chat & Advisor Console */}
-      <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col h-[560px] overflow-hidden shadow-xl">
+      <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col h-[560px] overflow-hidden shadow-xl">
         {/* Chat Header */}
         <div className="p-3.5 bg-white dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-2.5">

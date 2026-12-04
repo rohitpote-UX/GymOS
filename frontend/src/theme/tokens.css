@@ -1,37 +1,53 @@
+/*
+ * "Iron & Signal" theme.
+ * Graphite neutrals (iron) + one signal red accent, the pattern award-winning gym sites use
+ * (black/white base, one strong colour). Red is the brand and the one main action per screen;
+ * green = money received / good, amber = due / watch, danger red = bad (always with icon + word).
+ * Every text/background pair is AA (see theme/contrast.mjs).
+ * The token names keep their old "ak-*" names so every component and page keeps working.
+ */
 :root,
 html.light,
 [data-theme="light"] {
-  --ak-chalk: #F7F4EE;
-  --ak-surface: #FFFFFF;
-  --ak-sunken: #EFEAE1;
-  --ak-line: #E5DFD3;
-  --ak-ink: #1A1613;
-  --ak-ink-2: #4A433C;
-  --ak-muted: #685F56;
+  --ak-chalk: #F3F4F6;        /* page background */
+  --ak-surface: #FFFFFF;      /* cards */
+  --ak-sunken: #EEF0F3;       /* hover, inputs, wells */
+  --ak-line: #E4E7EC;         /* hairlines */
+  --ak-line-strong: #D0D5DD;  /* hover borders */
+  --ak-ink: #0F1216;
+  --ak-ink-2: #3A404A;
+  --ak-muted: #5F6670;
 
-  --ak-red: #C8281E;
-  --ak-red-hover: #A8201A;
-  --ak-red-tint: #F9E3DF;
-  --ak-red-solid: #C8281E;
-  --ak-red-pill-ink: #A8201A;
+  --ak-red: #D92332;          /* signal red: brand, links, active */
+  --ak-red-hover: #B81B25;
+  --ak-red-tint: #FDECEC;
+  --ak-red-solid: #D92332;    /* fills with white text */
+  --ak-red-pill-ink: #B01C25;
 
-  --ak-green: #0B7A4B;
-  --ak-green-tint: #E1F2EA;
-  --ak-green-pill-ink: #0B7A4B;
+  --ak-green: #0E7A4E;
+  --ak-green-tint: #E3F5EC;
+  --ak-green-pill-ink: #0B6B44;
 
   --ak-amber: #B45309;
-  --ak-amber-tint: #FCEBD7;
+  --ak-amber-tint: #FEF1DF;
   --ak-amber-pill-ink: #92400E;
 
   --ak-danger: #B42318;
-  --ak-danger-tint: #F9E3DF;
+  --ak-danger-tint: #FDECEC;
   --ak-danger-pill-ink: #9E1E14;
 
-  --ak-info: #1D5C8F;
-  --ak-info-tint: #E6F0F8;
-  --ak-info-pill-ink: #174B75;
+  --ak-info: #2558C9;
+  --ak-info-tint: #E8EFFD;
+  --ak-info-pill-ink: #1E47A3;
 
-  --ak-shadow-float: 0 10px 28px rgba(26, 22, 19, 0.14);
+  --ak-shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.05);
+  --ak-shadow-card-hover: 0 4px 12px rgba(16, 24, 40, 0.08), 0 2px 4px rgba(16, 24, 40, 0.04);
+  --ak-shadow-float: 0 16px 40px rgba(16, 24, 40, 0.16);
+
+  /* Hero ("iron") cards and the desktop sidebar stay dark in both themes */
+  --ak-hero-from: #0F1216;
+  --ak-hero-to: #1C2129;
+  --ak-hero-glow: rgba(217, 35, 50, 0.22);
 
   /* Legacy variable bridges (keep existing pages & components consistent) */
   --bg-main: var(--ak-chalk);
@@ -48,7 +64,7 @@ html.light,
   --brand-red: var(--ak-red);
   --brand-red-hover: var(--ak-red-hover);
   --brand-red-subtle: var(--ak-red-tint);
-  --brand-red-border: rgba(200, 40, 30, 0.28);
+  --brand-red-border: rgba(217, 35, 50, 0.28);
   --brand-red-glow: transparent;
 
   --semantic-success: var(--ak-green);
@@ -60,46 +76,54 @@ html.light,
 }
 
 html.dark,
-[data-theme="dark"] {
-  --ak-chalk: #14110F;
-  --ak-surface: #1E1A17;
-  --ak-sunken: #181512;
-  --ak-line: #332D28;
-  --ak-ink: #F3EEE6;
-  --ak-ink-2: #CFC6BA;
-  --ak-muted: #9C9184;
+[data-theme="dark"],
+.ak-iron {
+  --ak-chalk: #0B0D10;
+  --ak-surface: #14171C;
+  --ak-sunken: #1B1F25;
+  --ak-line: #262B33;
+  --ak-line-strong: #343A44;
+  --ak-ink: #F2F4F7;
+  --ak-ink-2: #C5CBD3;
+  --ak-muted: #949CA8;
 
-  --ak-red: #F0483C;
-  --ak-red-hover: #D9362B;
-  --ak-red-tint: #3B1A17;
-  --ak-red-solid: #C8281E;
-  --ak-red-pill-ink: #FF9B93;
+  --ak-red: #FF4B55;
+  --ak-red-hover: #B81B25;
+  --ak-red-tint: #3A1418;
+  --ak-red-solid: #D92332;
+  --ak-red-pill-ink: #FF8A90;
 
-  --ak-green: #3CC48A;
-  --ak-green-tint: #132D22;
-  --ak-green-pill-ink: #6FE0AF;
+  --ak-green: #34D399;
+  --ak-green-tint: #0F2A20;
+  --ak-green-pill-ink: #6EE7B7;
 
-  --ak-amber: #F2A33A;
-  --ak-amber-tint: #36230D;
-  --ak-amber-pill-ink: #F7BD6B;
+  --ak-amber: #FBBF24;
+  --ak-amber-tint: #33240A;
+  --ak-amber-pill-ink: #FCD34D;
 
-  --ak-danger: #F26B5E;
-  --ak-danger-tint: #3B1A17;
-  --ak-danger-pill-ink: #FF9B93;
+  --ak-danger: #F87171;
+  --ak-danger-tint: #3A1418;
+  --ak-danger-pill-ink: #FCA5A5;
 
-  --ak-info: #6FB1E6;
-  --ak-info-tint: #152736;
-  --ak-info-pill-ink: #96C9F0;
+  --ak-info: #7AA7FF;
+  --ak-info-tint: #14213D;
+  --ak-info-pill-ink: #A5C4FF;
 
-  --ak-shadow-float: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --ak-shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.02);
+  --ak-shadow-card-hover: 0 6px 18px rgba(0, 0, 0, 0.45);
+  --ak-shadow-float: 0 18px 44px rgba(0, 0, 0, 0.55);
+
+  --ak-hero-from: #12151A;
+  --ak-hero-to: #1C2129;
+  --ak-hero-glow: rgba(255, 75, 85, 0.20);
 
   --bg-main: var(--ak-chalk);
   --bg-card: var(--ak-surface);
-  --bg-card-hover: #27221E;
+  --bg-card-hover: var(--ak-sunken);
   --bg-input: var(--ak-sunken);
-  --bg-sidebar: var(--ak-sunken);
+  --bg-sidebar: var(--ak-surface);
   --border-main: var(--ak-line);
-  --border-subtle: #28231E;
+  --border-subtle: var(--ak-sunken);
   --text-primary: var(--ak-ink);
   --text-secondary: var(--ak-ink-2);
   --text-muted: var(--ak-muted);
@@ -107,15 +131,81 @@ html.dark,
   --brand-red: var(--ak-red);
   --brand-red-hover: var(--ak-red-hover);
   --brand-red-subtle: var(--ak-red-tint);
-  --brand-red-border: rgba(240, 72, 60, 0.35);
+  --brand-red-border: rgba(255, 75, 85, 0.35);
   --brand-red-glow: transparent;
 
   --semantic-success: var(--ak-green);
   --semantic-warning: var(--ak-amber);
   --semantic-info: var(--ak-info);
   --semantic-danger: var(--ak-danger);
+}
 
+html.dark,
+[data-theme="dark"] {
   color-scheme: dark;
+}
+
+/* Iron zone: a dark island inside the light theme (desktop sidebar, hero cards). */
+.ak-iron {
+  color: var(--ak-ink);
+  color-scheme: dark;
+}
+
+/* Hero card surface: deep graphite gradient with a soft signal-red glow and a faint grid. */
+.ak-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(120% 90% at 100% 0%, var(--ak-hero-glow) 0%, transparent 55%),
+    linear-gradient(135deg, var(--ak-hero-from) 0%, var(--ak-hero-to) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.ak-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 85%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 85%);
+  pointer-events: none;
+}
+
+/* Standard card elevation, used by the kit and the legacy .card-gym classes */
+.ak-card {
+  background: var(--ak-surface);
+  border: 1px solid var(--ak-line);
+  border-radius: 1.25rem;
+  box-shadow: var(--ak-shadow-card);
+}
+.ak-card-hover {
+  transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+@media (hover: hover) {
+  .ak-card-hover:hover {
+    box-shadow: var(--ak-shadow-card-hover);
+    border-color: var(--ak-line-strong);
+    transform: translateY(-1px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ak-card-hover:hover { transform: none; }
+}
+
+/* Icon chip: rounded square with a tinted background, used on tiles and list rows */
+.ak-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.75rem;
+  flex-shrink: 0;
 }
 
 @theme inline {
@@ -123,6 +213,7 @@ html.dark,
   --color-ak-surface: var(--ak-surface);
   --color-ak-sunken: var(--ak-sunken);
   --color-ak-line: var(--ak-line);
+  --color-ak-line-strong: var(--ak-line-strong);
   --color-ak-ink: var(--ak-ink);
   --color-ak-ink-2: var(--ak-ink-2);
   --color-ak-muted: var(--ak-muted);

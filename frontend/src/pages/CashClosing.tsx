@@ -225,7 +225,7 @@ export default function CashClosing() {
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
-              <div className="bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+              <div className="bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-xl p-4">
                 <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs">
                   <span>Opening Cash</span>
                   <History className="w-4 h-4 text-slate-500 dark:text-slate-400" />
@@ -236,7 +236,7 @@ export default function CashClosing() {
                 <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-1">Start of day float</p>
               </div>
 
-              <div className="bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+              <div className="bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-xl p-4">
                 <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs">
                   <span>Cash Inflow</span>
                   <ArrowDownRight className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
@@ -247,7 +247,7 @@ export default function CashClosing() {
                 <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-1">Cash payments received</p>
               </div>
 
-              <div className="bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+              <div className="bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-xl p-4">
                 <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs">
                   <span>Cash Outflow</span>
                   <ArrowUpRight className="w-4 h-4 text-rose-600 dark:text-rose-400" />
@@ -318,7 +318,7 @@ export default function CashClosing() {
             {/* Money in / Money out by source & Cash by person */}
             {summary?.breakdown && (
               <div className="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                <div className="bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
+                <div className="bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
                   <div className="flex items-center justify-between font-bold text-slate-900 dark:text-white">
                     <span className="flex items-center gap-1.5">
                       <ArrowDownRight className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
@@ -344,7 +344,7 @@ export default function CashClosing() {
                   </div>
                 </div>
 
-                <div className="bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
+                <div className="bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-xl p-4 space-y-2">
                   <div className="flex items-center justify-between font-bold text-slate-900 dark:text-white">
                     <span className="flex items-center gap-1.5">
                       <ArrowUpRight className="w-4 h-4 text-rose-600 dark:text-rose-400" />
@@ -374,7 +374,7 @@ export default function CashClosing() {
                   </div>
                 </div>
 
-                <div className="md:col-span-2 bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-800 rounded-xl p-4">
+                <div className="md:col-span-2 bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-xl p-4">
                   <div className="font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-1.5">
                     <Coins className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                     {t('cash_closing.cash_by_person', 'Cash by person')}
@@ -440,7 +440,7 @@ export default function CashClosing() {
                   disabled={!canEditForm}
                   value={openingCashInput}
                   onChange={(e) => setOpeningCashInput(e.target.value)}
-                  className="min-h-[44px] w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500 disabled:opacity-50"
+                  className="min-h-[44px] w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500 disabled:opacity-50"
                 />
               </div>
 
@@ -456,7 +456,7 @@ export default function CashClosing() {
                   disabled={!canEditForm}
                   value={actualCash}
                   onChange={(e) => setActualCash(e.target.value)}
-                  className="min-h-[44px] w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono text-base font-bold focus:outline-none focus:border-emerald-500 disabled:opacity-50"
+                  className="min-h-[44px] w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono text-base font-bold focus:outline-none focus:border-emerald-500 disabled:opacity-50"
                 />
               </div>
 
@@ -501,7 +501,7 @@ export default function CashClosing() {
                   placeholder="e.g. All change accounted, minor shortage due to tea purchase..."
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 disabled:opacity-50"
+                  className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 disabled:opacity-50"
                 />
               </div>
 
@@ -531,7 +531,7 @@ export default function CashClosing() {
                     value={reopenReason}
                     onChange={(e) => setReopenReason(e.target.value)}
                     placeholder={t('cash_closing.reopen_reason_placeholder', 'e.g. Recounted drawer cash')}
-                    className="min-h-[44px] w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                    className="min-h-[44px] w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               )}
@@ -540,7 +540,7 @@ export default function CashClosing() {
                 <button
                   type="submit"
                   disabled={submitting || actualCash === '' || (isClosedToday && reopenReason.trim() === '')}
-                  className="min-h-[44px] w-full bg-[#D92332] hover:bg-[#B91C2B] dark:bg-[#F02D3A] dark:hover:bg-[#FF4652] disabled:opacity-50 text-white font-bold py-2.5 rounded-xl shadow-lg shadow-red-600/30 cursor-pointer transition-colors flex items-center justify-center gap-2 mt-4"
+                  className="min-h-[44px] w-full bg-ak-red-solid hover:bg-ak-red-hover dark:bg-ak-red-solid dark:hover:bg-ak-red-hover disabled:opacity-50 text-white font-bold py-2.5 rounded-xl shadow-lg shadow-red-600/30 cursor-pointer transition-colors flex items-center justify-center gap-2 mt-4"
                 >
                   <Lock className="w-4 h-4" />
                   {submitting

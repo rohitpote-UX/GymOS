@@ -20,6 +20,14 @@ const VALUE_TONE: Record<StatTone, string> = {
   info: 'text-ak-info',
 };
 
+const CHIP_TONE: Record<StatTone, string> = {
+  neutral: 'bg-ak-sunken text-ak-ink-2',
+  green: 'bg-ak-green-tint text-ak-green',
+  amber: 'bg-ak-amber-tint text-ak-amber',
+  danger: 'bg-ak-danger-tint text-ak-danger',
+  info: 'bg-ak-info-tint text-ak-info',
+};
+
 export function StatTile({
   label,
   value,
@@ -30,8 +38,8 @@ export function StatTile({
   className = '',
 }: StatTileProps) {
   const cls = [
-    'rounded-2xl bg-ak-surface border border-ak-line p-4 text-left flex flex-col gap-1 transition-colors',
-    onClick ? 'hover:bg-ak-sunken cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ak-red' : '',
+    'ak-card p-4 text-left flex flex-col gap-1.5',
+    onClick ? 'ak-card-hover cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ak-red' : '',
     className,
   ].join(' ');
 
@@ -39,7 +47,7 @@ export function StatTile({
     <>
       <div className="flex items-center justify-between gap-2">
         <span className="ak-tiny font-semibold text-ak-muted truncate">{label}</span>
-        {icon && <span className="text-ak-muted shrink-0" aria-hidden="true">{icon}</span>}
+        {icon && <span className={['ak-chip', CHIP_TONE[tone]].join(' ')} aria-hidden="true">{icon}</span>}
       </div>
       <div className={['ak-title font-bold tabular-nums leading-tight', VALUE_TONE[tone]].join(' ')}>
         {value}

@@ -284,7 +284,7 @@ export default function SupportTickets() {
       </div>
 
       {/* Control Bar: Filters & Search */}
-      <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 p-4 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 p-4 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="relative w-full sm:w-80">
           <Search className="w-4 h-4 text-slate-500 dark:text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
@@ -326,7 +326,7 @@ export default function SupportTickets() {
       {/* Tickets Table & Drawer Layout */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Tickets List */}
-        <div className={`${selectedTicket ? 'lg:col-span-2' : 'lg:col-span-3'} bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden`}>
+        <div className={`${selectedTicket ? 'lg:col-span-2' : 'lg:col-span-3'} bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden`}>
           {loading ? (
             <div className="p-12 text-center text-slate-500 dark:text-slate-400 text-xs flex flex-col items-center gap-2">
               <RefreshCw className="w-5 h-5 animate-spin text-emerald-600 dark:text-emerald-400" />
@@ -412,7 +412,7 @@ export default function SupportTickets() {
 
         {/* Selected Ticket Thread Drawer */}
         {selectedTicket && (
-          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col h-[600px] overflow-hidden shadow-xl">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col h-[600px] overflow-hidden shadow-xl">
             {/* Thread Header */}
             <div className="p-4 bg-white dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
               <div>
@@ -507,7 +507,7 @@ export default function SupportTickets() {
       {/* New Ticket Modal */}
       {createModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-lg shadow-2xl space-y-4">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-lg shadow-2xl space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">Create Support Ticket</h3>
               <button

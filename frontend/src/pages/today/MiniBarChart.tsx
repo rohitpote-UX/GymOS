@@ -98,7 +98,7 @@ export function MiniBarChart({ data }: MiniBarChartProps) {
                 height={h}
                 rx={3}
                 fill={fill}
-                fillOpacity={isToday || isSelected ? 1 : 0.45}
+                fillOpacity={isToday || isSelected ? 1 : 0.8}
               />
             </g>
           );

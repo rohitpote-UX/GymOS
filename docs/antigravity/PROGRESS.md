@@ -82,3 +82,9 @@
 - Verification: `php artisan test` -> `187 passed (1680 assertions)` (`TodayTest` 5 + `BusinessSnapshotTest` 3); `npm run build` (`i18n:check` 530/1171 keys, `tsc -b`, `vite build`, 58 precache entries) pass; `todayHex=0 todayTiny=0`.
 - Needs follow-up: `Members.tsx` filters for `new_this_month`/`renewal_rate`/`ending_7_days` & `?action=renew` (`08`), take-fee flow (`09`), Money hub (`13`), per-branch product cost for branch profit, AI summaries.
 - Not verified: live Chrome rendering at `375px` & `1280px` light/dark Marathi/English and network waterfall (`DevToolsActivePort` absent).
+
+## Theme "Iron & Signal" (done 4 Dec 2026, branch improve/theme, on top of 07B)
+- Palette: graphite neutrals + one signal red (#D92332) + money green, due amber, info blue; light page #F3F4F6, dark page #0B0D10. Token names unchanged (`ak-*`), so every component follows. 38/38 contrast pairs AA (`node src/theme/contrast.mjs`).
+- New CSS helpers in `theme/tokens.css`: `.ak-iron` (dark island in light mode: desktop sidebar, hero cards), `.ak-hero` (graphite gradient + red glow + faint grid), `.ak-card` / `.ak-card-hover` (radius 20, soft shadow, lift on hover), `.ak-chip` (tinted icon square). `Card variant="hero"`, `HisaabStrip footer` prop, `StatTile`/`KpiTile` icon chips.
+- All 1,169 hard-coded `[#hex]` colour classes in 33 page files replaced with theme tokens (0 left); Tailwind slate/emerald/rose/blue scales remapped in `theme/palette.css`.
+- Still to do in page phases: some pages use emerald (green) for action buttons (e.g. Members "View Details"); primary actions should be the red `Button`.

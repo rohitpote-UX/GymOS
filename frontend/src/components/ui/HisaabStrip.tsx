@@ -9,6 +9,7 @@ export interface HisaabStripProps {
   pending?: number;
   progress?: number;
   action?: ReactNode;
+  footer?: ReactNode;
   tone?: 'green' | 'amber' | 'red';
   className?: string;
 }
@@ -26,6 +27,7 @@ export function HisaabStrip({
   pending,
   progress,
   action,
+  footer,
   tone = 'green',
   className = '',
 }: HisaabStripProps) {
@@ -39,11 +41,11 @@ export function HisaabStrip({
         : null;
 
   return (
-    <div className={['rounded-2xl bg-ak-surface border border-ak-line p-4 flex flex-col gap-3', className].join(' ')}>
+    <div className={['ak-iron ak-hero p-5 sm:p-6 flex flex-col gap-4', className].join(' ')}>
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <div className="ak-tiny font-semibold text-ak-muted">{label}</div>
-          <div className="ak-display text-ak-ink tabular-nums mt-0.5 leading-tight">
+          <div className="ak-small font-semibold text-ak-muted">{label}</div>
+          <div className="ak-display text-ak-ink tabular-nums mt-1 leading-none tracking-tight">
             {money(amount, i18n.language)}
           </div>
         </div>
@@ -51,7 +53,7 @@ export function HisaabStrip({
       </div>
 
       {computedPct !== null && (
-        <div className="h-2 w-full rounded-full bg-ak-sunken overflow-hidden" role="progressbar" aria-valuenow={Math.round(computedPct)} aria-valuemin={0} aria-valuemax={100}>
+        <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden" role="progressbar" aria-valuenow={Math.round(computedPct)} aria-valuemin={0} aria-valuemax={100}>
           <div
             className={['h-full rounded-full transition-[width] duration-300', BAR_TONE[tone]].join(' ')}
             style={{ width: `${Math.round(computedPct)}%` }}
@@ -73,6 +75,7 @@ export function HisaabStrip({
           )}
         </div>
       )}
+      {footer && <div className="pt-3 border-t border-white/10 ak-tiny text-ak-muted">{footer}</div>}
     </div>
   );
 }

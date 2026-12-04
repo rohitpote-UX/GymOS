@@ -439,7 +439,7 @@ export default function DietPlans() {
       )}
 
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-[#303030]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-ak-line">
         <div>
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-2xl bg-emerald-500/10 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400">
@@ -449,7 +449,7 @@ export default function DietPlans() {
               <h1 className="text-2xl md:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
                 Diet & Nutrition Plans
               </h1>
-              <p className="text-xs md:text-sm text-slate-500 dark:text-[#A3A3A3] mt-0.5">
+              <p className="text-xs md:text-sm text-slate-500 dark:text-ak-muted mt-0.5">
                 Personalized dietary programming, Indian food macro library, and meal slot trackers
               </p>
             </div>
@@ -459,7 +459,7 @@ export default function DietPlans() {
         <div className="flex items-center gap-2 flex-wrap">
           <button
             onClick={() => setFoodDbOpen(true)}
-            className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-[#1C1C1C] dark:hover:bg-[#252525] text-slate-800 dark:text-slate-200 text-xs font-bold flex items-center gap-2 border border-slate-300 dark:border-[#303030] cursor-pointer transition-all"
+            className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-ak-surface dark:hover:bg-ak-sunken text-slate-800 dark:text-slate-200 text-xs font-bold flex items-center gap-2 border border-slate-300 dark:border-ak-line cursor-pointer transition-all"
           >
             <Salad className="w-4 h-4 text-emerald-500" />
             <span>Food Database ({foods.length})</span>
@@ -467,7 +467,7 @@ export default function DietPlans() {
 
           <button
             onClick={() => setTemplatesOpen(true)}
-            className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-[#1C1C1C] dark:hover:bg-[#252525] text-slate-800 dark:text-slate-200 text-xs font-bold flex items-center gap-2 border border-slate-300 dark:border-[#303030] cursor-pointer transition-all"
+            className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-ak-surface dark:hover:bg-ak-sunken text-slate-800 dark:text-slate-200 text-xs font-bold flex items-center gap-2 border border-slate-300 dark:border-ak-line cursor-pointer transition-all"
           >
             <Layers className="w-4 h-4 text-amber-500" />
             <span>Templates ({(Array.isArray(templates) ? templates : []).length})</span>
@@ -475,7 +475,7 @@ export default function DietPlans() {
 
           <button
             onClick={() => openNewPlanBuilder()}
-            className="px-5 py-2.5 rounded-xl bg-[#D92332] hover:bg-[#B91C2B] dark:bg-[#F02D3A] dark:hover:bg-[#FF4652] text-white text-xs font-black flex items-center gap-2 shadow-lg shadow-red-500/20 cursor-pointer transition-all"
+            className="px-5 py-2.5 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover dark:bg-ak-red-solid dark:hover:bg-ak-red-hover text-white text-xs font-black flex items-center gap-2 shadow-lg shadow-red-500/20 cursor-pointer transition-all"
           >
             <Plus className="w-4 h-4" />
             <span>+ Create Diet Plan</span>
@@ -485,8 +485,8 @@ export default function DietPlans() {
 
       {/* Metrics Row */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030]">
-          <span className="text-[11px] font-bold text-slate-500 dark:text-[#A3A3A3] uppercase tracking-wider block">
+        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
+          <span className="text-[11px] font-bold text-slate-500 dark:text-ak-muted uppercase tracking-wider block">
             Active Diet Plans
           </span>
           <div className="flex items-center justify-between mt-2">
@@ -497,8 +497,8 @@ export default function DietPlans() {
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030]">
-          <span className="text-[11px] font-bold text-slate-500 dark:text-[#A3A3A3] uppercase tracking-wider block">
+        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
+          <span className="text-[11px] font-bold text-slate-500 dark:text-ak-muted uppercase tracking-wider block">
             Avg Daily Calories
           </span>
           <div className="flex items-center justify-between mt-2">
@@ -512,8 +512,8 @@ export default function DietPlans() {
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030]">
-          <span className="text-[11px] font-bold text-slate-500 dark:text-[#A3A3A3] uppercase tracking-wider block">
+        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
+          <span className="text-[11px] font-bold text-slate-500 dark:text-ak-muted uppercase tracking-wider block">
             Indian Foods Library
           </span>
           <div className="flex items-center justify-between mt-2">
@@ -522,8 +522,8 @@ export default function DietPlans() {
           </div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030]">
-          <span className="text-[11px] font-bold text-slate-500 dark:text-[#A3A3A3] uppercase tracking-wider block">
+        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
+          <span className="text-[11px] font-bold text-slate-500 dark:text-ak-muted uppercase tracking-wider block">
             Dietary Split
           </span>
           <div className="flex items-center justify-between mt-2">
@@ -537,7 +537,7 @@ export default function DietPlans() {
       </div>
 
       {/* Filters Bar */}
-      <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030] flex flex-col md:flex-row items-center justify-between gap-3">
+      <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line flex flex-col md:flex-row items-center justify-between gap-3">
         <div className="relative w-full md:w-96">
           <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
           <input
@@ -545,7 +545,7 @@ export default function DietPlans() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search member, diet plan title..."
-            className="w-full pl-10 pr-4 py-2 rounded-xl bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030] text-xs focus:outline-hidden focus:border-[#D92332]"
+            className="w-full pl-10 pr-4 py-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs focus:outline-hidden focus:border-ak-red"
           />
         </div>
 
@@ -553,7 +553,7 @@ export default function DietPlans() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 rounded-xl bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030] text-xs font-medium cursor-pointer"
+            className="px-3 py-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs font-medium cursor-pointer"
           >
             <option value="all">All Statuses</option>
             <option value="active">Active Plans</option>
@@ -565,7 +565,7 @@ export default function DietPlans() {
           <select
             value={preferenceFilter}
             onChange={(e) => setPreferenceFilter(e.target.value)}
-            className="px-3 py-2 rounded-xl bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030] text-xs font-medium cursor-pointer"
+            className="px-3 py-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs font-medium cursor-pointer"
           >
             <option value="all">All Food Types</option>
             <option value="vegetarian">Vegetarian</option>
@@ -576,7 +576,7 @@ export default function DietPlans() {
 
           <button
             onClick={fetchData}
-            className="p-2 rounded-xl bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030] text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+            className="p-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer"
           >
             <RefreshCw className="w-4 h-4" />
           </button>
@@ -590,7 +590,7 @@ export default function DietPlans() {
           <p className="text-xs font-medium">Loading diet & nutrition plans...</p>
         </div>
       ) : filteredPlans.length === 0 ? (
-        <div className="p-12 text-center rounded-3xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030] space-y-3">
+        <div className="p-12 text-center rounded-3xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line space-y-3">
           <Utensils className="w-10 h-10 text-slate-400 mx-auto opacity-40" />
           <h3 className="text-base font-bold text-slate-800 dark:text-slate-200">No Diet Plans Found</h3>
           <p className="text-xs text-slate-400 max-w-md mx-auto">
@@ -598,7 +598,7 @@ export default function DietPlans() {
           </p>
           <button
             onClick={() => openNewPlanBuilder()}
-            className="px-4 py-2 rounded-xl bg-[#D92332] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-ak-red-solid text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Create First Diet Plan</span>
@@ -613,7 +613,7 @@ export default function DietPlans() {
             return (
               <div
                 key={plan.id}
-                className="rounded-3xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030] p-5 shadow-sm hover:border-emerald-500/40 transition-all flex flex-col justify-between"
+                className="rounded-3xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line p-5 shadow-sm hover:border-emerald-500/40 transition-all flex flex-col justify-between"
               >
                 <div className="space-y-4">
                   <div className="flex items-start justify-between gap-2">
@@ -649,7 +649,7 @@ export default function DietPlans() {
                       <h3 className="text-base font-black text-slate-900 dark:text-white mt-2 leading-snug">
                         {plan.title}
                       </h3>
-                      <p className="text-[11px] font-medium text-slate-500 dark:text-[#A3A3A3] capitalize">
+                      <p className="text-[11px] font-medium text-slate-500 dark:text-ak-muted capitalize">
                         Goal: {plan.goal.replace('_', ' ')}
                       </p>
                     </div>
@@ -658,14 +658,14 @@ export default function DietPlans() {
                       <button
                         onClick={() => handleDuplicatePlan(plan.id)}
                         title="Duplicate plan"
-                        className="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-[#252525] text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer"
+                        className="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-ak-sunken text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer"
                       >
                         <Copy className="w-3.5 h-3.5" />
                       </button>
                       <button
                         onClick={() => openEditPlan(plan)}
                         title="Edit Plan"
-                        className="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-[#252525] text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer"
+                        className="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-ak-sunken text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer"
                       >
                         <Edit2 className="w-3.5 h-3.5" />
                       </button>
@@ -673,7 +673,7 @@ export default function DietPlans() {
                   </div>
 
                   {/* Member Badge */}
-                  <div className="p-3 rounded-2xl bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030] flex items-center justify-between">
+                  <div className="p-3 rounded-2xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                       <div className="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-xs">
                         {plan.member?.first_name?.charAt(0) || 'M'}
@@ -693,28 +693,28 @@ export default function DietPlans() {
 
                   {/* Macros Target Cards */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-center">
-                    <div className="p-2 rounded-xl bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030]">
+                    <div className="p-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line">
                       <span className="text-[9px] uppercase text-slate-400 block font-semibold">Calories</span>
                       <span className="text-xs font-black text-amber-500 mt-0.5 block font-mono">
                         {plan.target_calories}
                       </span>
                     </div>
 
-                    <div className="p-2 rounded-xl bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030]">
+                    <div className="p-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line">
                       <span className="text-[9px] uppercase text-slate-400 block font-semibold">Protein</span>
                       <span className="text-xs font-black text-emerald-500 mt-0.5 block font-mono">
                         {plan.target_protein_g}g
                       </span>
                     </div>
 
-                    <div className="p-2 rounded-xl bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030]">
+                    <div className="p-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line">
                       <span className="text-[9px] uppercase text-slate-400 block font-semibold">Carbs</span>
                       <span className="text-xs font-black text-blue-500 mt-0.5 block font-mono">
                         {plan.target_carbs_g}g
                       </span>
                     </div>
 
-                    <div className="p-2 rounded-xl bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030]">
+                    <div className="p-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line">
                       <span className="text-[9px] uppercase text-slate-400 block font-semibold">Fats</span>
                       <span className="text-xs font-black text-rose-500 mt-0.5 block font-mono">
                         {plan.target_fat_g}g
@@ -731,7 +731,7 @@ export default function DietPlans() {
                 </div>
 
                 {/* Actions bottom */}
-                <div className="mt-5 pt-4 border-t border-slate-200 dark:border-[#303030] flex items-center justify-between gap-2">
+                <div className="mt-5 pt-4 border-t border-slate-200 dark:border-ak-line flex items-center justify-between gap-2">
                   <button
                     onClick={() => setViewPlan(plan)}
                     className="text-xs font-bold text-slate-700 dark:text-slate-300 hover:text-emerald-500 flex items-center gap-1 cursor-pointer"
@@ -769,8 +769,8 @@ export default function DietPlans() {
       {/* FAST DIET PLAN BUILDER MODAL */}
       {builderOpen && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030] rounded-3xl w-full max-w-4xl max-h-[92vh] overflow-y-auto shadow-2xl p-6 md:p-8 space-y-6">
-            <div className="flex items-center justify-between border-b border-slate-200 dark:border-[#303030] pb-4">
+          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-3xl w-full max-w-4xl max-h-[92vh] overflow-y-auto shadow-2xl p-6 md:p-8 space-y-6">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-ak-line pb-4">
               <div className="flex items-center gap-2.5">
                 <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-500">
                   <Utensils className="w-5 h-5" />
@@ -786,7 +786,7 @@ export default function DietPlans() {
               </div>
               <button
                 onClick={() => setBuilderOpen(false)}
-                className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-[#202020] text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-ak-surface text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -816,7 +816,7 @@ export default function DietPlans() {
                   value={selectedMemberId}
                   onChange={(e) => setSelectedMemberId(e.target.value ? Number(e.target.value) : '')}
                   disabled={!!editingPlanId}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-300 dark:border-[#303030] text-xs font-medium focus:border-emerald-500"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line text-xs font-medium focus:border-emerald-500"
                 >
                   <option value="">Select Member...</option>
                   {members.map((m) => (
@@ -836,7 +836,7 @@ export default function DietPlans() {
                   value={planTitle}
                   onChange={(e) => setPlanTitle(e.target.value)}
                   placeholder="e.g. 2,200 Calorie Lean Muscle Diet"
-                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-300 dark:border-[#303030] text-xs font-medium focus:border-emerald-500"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line text-xs font-medium focus:border-emerald-500"
                 />
               </div>
 
@@ -847,7 +847,7 @@ export default function DietPlans() {
                 <select
                   value={planDietaryPref}
                   onChange={(e) => setPlanDietaryPref(e.target.value as any)}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-300 dark:border-[#303030] text-xs font-medium focus:border-emerald-500"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line text-xs font-medium focus:border-emerald-500"
                 >
                   <option value="vegetarian">Vegetarian</option>
                   <option value="non_vegetarian">Non-Vegetarian</option>
@@ -865,7 +865,7 @@ export default function DietPlans() {
                   value={planAllergies}
                   onChange={(e) => setPlanAllergies(e.target.value)}
                   placeholder="e.g. Lactose intolerant, peanut allergy"
-                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-300 dark:border-[#303030] text-xs font-medium"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line text-xs font-medium"
                 />
               </div>
 
@@ -878,7 +878,7 @@ export default function DietPlans() {
                   value={planPreferences}
                   onChange={(e) => setPlanPreferences(e.target.value)}
                   placeholder="e.g. Prefers roti over rice, no mushrooms"
-                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-300 dark:border-[#303030] text-xs font-medium"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line text-xs font-medium"
                 />
               </div>
 
@@ -889,7 +889,7 @@ export default function DietPlans() {
                 <select
                   value={planGoal}
                   onChange={(e) => setPlanGoal(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-300 dark:border-[#303030] text-xs font-medium"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line text-xs font-medium"
                 >
                   <option value="muscle_gain">Muscle Gain (Hypertrophy)</option>
                   <option value="fat_loss">Fat Loss / Calorie Deficit</option>
@@ -909,19 +909,19 @@ export default function DietPlans() {
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-                <div className="p-2.5 rounded-xl bg-white dark:bg-[#101010]">
+                <div className="p-2.5 rounded-xl bg-white dark:bg-ak-chalk">
                   <span className="text-[10px] uppercase text-slate-400 block font-bold">Calories</span>
                   <span className="text-sm font-black text-amber-500 font-mono">{macroTotals.calories} kcal</span>
                 </div>
-                <div className="p-2.5 rounded-xl bg-white dark:bg-[#101010]">
+                <div className="p-2.5 rounded-xl bg-white dark:bg-ak-chalk">
                   <span className="text-[10px] uppercase text-slate-400 block font-bold">Protein</span>
                   <span className="text-sm font-black text-emerald-500 font-mono">{macroTotals.protein} g</span>
                 </div>
-                <div className="p-2.5 rounded-xl bg-white dark:bg-[#101010]">
+                <div className="p-2.5 rounded-xl bg-white dark:bg-ak-chalk">
                   <span className="text-[10px] uppercase text-slate-400 block font-bold">Carbs</span>
                   <span className="text-sm font-black text-blue-500 font-mono">{macroTotals.carbs} g</span>
                 </div>
-                <div className="p-2.5 rounded-xl bg-white dark:bg-[#101010]">
+                <div className="p-2.5 rounded-xl bg-white dark:bg-ak-chalk">
                   <span className="text-[10px] uppercase text-slate-400 block font-bold">Fats</span>
                   <span className="text-sm font-black text-rose-500 font-mono">{macroTotals.fat} g</span>
                 </div>
@@ -929,7 +929,7 @@ export default function DietPlans() {
             </div>
 
             {/* MEAL SLOTS BUILDER */}
-            <div className="space-y-4 pt-4 border-t border-slate-200 dark:border-[#303030]">
+            <div className="space-y-4 pt-4 border-t border-slate-200 dark:border-ak-line">
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -942,7 +942,7 @@ export default function DietPlans() {
                 <button
                   type="button"
                   onClick={addMealSlot}
-                  className="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-[#252525] hover:bg-slate-300 text-xs font-bold flex items-center gap-1 cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-ak-sunken hover:bg-slate-300 text-xs font-bold flex items-center gap-1 cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>+ Add Meal Slot</span>
@@ -953,9 +953,9 @@ export default function DietPlans() {
                 {mealSlots.map((slot, sIdx) => (
                   <div
                     key={sIdx}
-                    className="p-4 rounded-2xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030] space-y-3"
+                    className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line space-y-3"
                   >
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2 border-b border-slate-200/80 dark:border-[#282828]">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2 border-b border-slate-200/80 dark:border-ak-line">
                       {/* Left: Meal Slot Name + Timing Pill */}
                       <div className="flex items-center gap-2 flex-1 min-w-0">
                         <input
@@ -967,10 +967,10 @@ export default function DietPlans() {
                             setMealSlots(updated);
                           }}
                           placeholder="Meal name (e.g. Lunch)"
-                          className="flex-1 min-w-0 px-3 py-1.5 rounded-xl bg-white dark:bg-[#101010] border border-slate-300 dark:border-[#303030] text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                          className="flex-1 min-w-0 px-3 py-1.5 rounded-xl bg-white dark:bg-ak-chalk border border-slate-300 dark:border-ak-line text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
                         />
 
-                        <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white dark:bg-[#101010] border border-slate-300 dark:border-[#303030] shrink-0">
+                        <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white dark:bg-ak-chalk border border-slate-300 dark:border-ak-line shrink-0">
                           <Clock className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                           <input
                             type="text"
@@ -1018,7 +1018,7 @@ export default function DietPlans() {
                         slot.items.map((it, iIdx) => (
                           <div
                             key={iIdx}
-                            className="p-3.5 rounded-2xl bg-white dark:bg-[#141414] border border-slate-200/90 dark:border-[#282828] shadow-xs hover:border-slate-300 dark:hover:border-[#383838] transition-all space-y-2.5"
+                            className="p-3.5 rounded-2xl bg-white dark:bg-ak-surface border border-slate-200/90 dark:border-ak-line shadow-xs hover:border-slate-300 dark:hover:border-ak-line transition-all space-y-2.5"
                           >
                             {/* Row 1: Food Name + Quantity / Portion + Delete Button */}
                             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
@@ -1028,12 +1028,12 @@ export default function DietPlans() {
                                   value={it.food_name}
                                   onChange={(e) => updateMealItem(sIdx, iIdx, 'food_name', e.target.value)}
                                   placeholder="Food item (e.g. 2 Boiled Eggs, Oats & Almonds)"
-                                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030] text-xs font-bold text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-xs font-bold text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-emerald-500"
                                 />
                               </div>
 
                               <div className="flex items-center gap-2 w-full sm:w-auto">
-                                <div className="flex items-center gap-1.5 flex-1 sm:w-44 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030]">
+                                <div className="flex items-center gap-1.5 flex-1 sm:w-44 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
                                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider shrink-0">Qty:</span>
                                   <input
                                     type="text"
@@ -1057,7 +1057,7 @@ export default function DietPlans() {
                             {/* Row 2: Macros & Calories Grid with Vertical Stacking for Zero Clipping */}
                             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-0.5">
                               {/* Calories Card */}
-                              <div className="flex flex-col gap-1 p-2 rounded-xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200/80 dark:border-[#2D2D2D]">
+                              <div className="flex flex-col gap-1 p-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-200/80 dark:border-ak-line">
                                 <div className="flex items-center justify-between">
                                   <span className="text-[10px] font-bold text-amber-500 uppercase tracking-wider flex items-center gap-1">
                                     <span>🔥</span>
@@ -1070,12 +1070,12 @@ export default function DietPlans() {
                                   value={it.calories || ''}
                                   onChange={(e) => updateMealItem(sIdx, iIdx, 'calories', Number(e.target.value))}
                                   placeholder="0"
-                                  className="w-full px-2 py-1 rounded-lg bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#363636] text-xs font-black text-slate-900 dark:text-white [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none focus:outline-none focus:border-amber-500"
+                                  className="w-full px-2 py-1 rounded-lg bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs font-black text-slate-900 dark:text-white [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none focus:outline-none focus:border-amber-500"
                                 />
                               </div>
 
                               {/* Protein Card */}
-                              <div className="flex flex-col gap-1 p-2 rounded-xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200/80 dark:border-[#2D2D2D]">
+                              <div className="flex flex-col gap-1 p-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-200/80 dark:border-ak-line">
                                 <div className="flex items-center justify-between">
                                   <span className="text-[10px] font-bold text-emerald-500 uppercase tracking-wider flex items-center gap-1">
                                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
@@ -1088,12 +1088,12 @@ export default function DietPlans() {
                                   value={it.protein || ''}
                                   onChange={(e) => updateMealItem(sIdx, iIdx, 'protein', Number(e.target.value))}
                                   placeholder="0"
-                                  className="w-full px-2 py-1 rounded-lg bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#363636] text-xs font-black text-emerald-600 dark:text-emerald-400 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none focus:outline-none focus:border-emerald-500"
+                                  className="w-full px-2 py-1 rounded-lg bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs font-black text-emerald-600 dark:text-emerald-400 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none focus:outline-none focus:border-emerald-500"
                                 />
                               </div>
 
                               {/* Carbs Card */}
-                              <div className="flex flex-col gap-1 p-2 rounded-xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200/80 dark:border-[#2D2D2D]">
+                              <div className="flex flex-col gap-1 p-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-200/80 dark:border-ak-line">
                                 <div className="flex items-center justify-between">
                                   <span className="text-[10px] font-bold text-sky-500 uppercase tracking-wider flex items-center gap-1">
                                     <span className="w-1.5 h-1.5 rounded-full bg-sky-500 inline-block"></span>
@@ -1106,12 +1106,12 @@ export default function DietPlans() {
                                   value={it.carbs || ''}
                                   onChange={(e) => updateMealItem(sIdx, iIdx, 'carbs', Number(e.target.value))}
                                   placeholder="0"
-                                  className="w-full px-2 py-1 rounded-lg bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#363636] text-xs font-black text-sky-600 dark:text-sky-400 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none focus:outline-none focus:border-sky-500"
+                                  className="w-full px-2 py-1 rounded-lg bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs font-black text-sky-600 dark:text-sky-400 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none focus:outline-none focus:border-sky-500"
                                 />
                               </div>
 
                               {/* Fats Card */}
-                              <div className="flex flex-col gap-1 p-2 rounded-xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200/80 dark:border-[#2D2D2D]">
+                              <div className="flex flex-col gap-1 p-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-200/80 dark:border-ak-line">
                                 <div className="flex items-center justify-between">
                                   <span className="text-[10px] font-bold text-rose-500 uppercase tracking-wider flex items-center gap-1">
                                     <span className="w-1.5 h-1.5 rounded-full bg-rose-500 inline-block"></span>
@@ -1124,7 +1124,7 @@ export default function DietPlans() {
                                   value={it.fat || ''}
                                   onChange={(e) => updateMealItem(sIdx, iIdx, 'fat', Number(e.target.value))}
                                   placeholder="0"
-                                  className="w-full px-2 py-1 rounded-lg bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#363636] text-xs font-black text-rose-600 dark:text-rose-400 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none focus:outline-none focus:border-rose-500"
+                                  className="w-full px-2 py-1 rounded-lg bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs font-black text-rose-600 dark:text-rose-400 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none focus:outline-none focus:border-rose-500"
                                 />
                               </div>
                             </div>
@@ -1147,16 +1147,16 @@ export default function DietPlans() {
                 onChange={(e) => setPlanNotes(e.target.value)}
                 rows={2}
                 placeholder="e.g. Drink 3.5 liters of water daily. Avoid deep-fried items. Have post-workout meal within 45 mins of training."
-                className="w-full p-3 rounded-xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-300 dark:border-[#303030] text-xs font-medium focus:border-emerald-500"
+                className="w-full p-3 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line text-xs font-medium focus:border-emerald-500"
               />
             </div>
 
             {/* Footer Buttons */}
-            <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200 dark:border-[#303030]">
+            <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200 dark:border-ak-line">
               <button
                 type="button"
                 onClick={() => setBuilderOpen(false)}
-                className="px-4 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#202020] text-xs font-bold text-slate-600 dark:text-slate-400 cursor-pointer"
+                className="px-4 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-ak-surface text-xs font-bold text-slate-600 dark:text-slate-400 cursor-pointer"
               >
                 Cancel
               </button>
@@ -1165,7 +1165,7 @@ export default function DietPlans() {
                 type="button"
                 onClick={() => handleSavePlan(true)}
                 disabled={savingPlan}
-                className="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-[#252525] hover:bg-slate-300 text-xs font-bold text-slate-800 dark:text-slate-200 cursor-pointer"
+                className="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-ak-sunken hover:bg-slate-300 text-xs font-bold text-slate-800 dark:text-slate-200 cursor-pointer"
               >
                 Save as Draft
               </button>
@@ -1186,8 +1186,8 @@ export default function DietPlans() {
       {/* INDIAN FOOD DATABASE MODAL */}
       {foodDbOpen && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030] rounded-3xl w-full max-w-4xl max-h-[92vh] overflow-y-auto shadow-2xl p-6 md:p-8 space-y-6">
-            <div className="flex items-center justify-between border-b border-slate-200 dark:border-[#303030] pb-4">
+          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-3xl w-full max-w-4xl max-h-[92vh] overflow-y-auto shadow-2xl p-6 md:p-8 space-y-6">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-ak-line pb-4">
               <div className="flex items-center gap-2.5">
                 <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-500">
                   <Salad className="w-5 h-5" />
@@ -1201,7 +1201,7 @@ export default function DietPlans() {
               </div>
               <button
                 onClick={() => setFoodDbOpen(false)}
-                className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-[#202020] text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-ak-surface text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1210,7 +1210,7 @@ export default function DietPlans() {
             {/* Quick Add Custom Food */}
             <form
               onSubmit={handleCreateCustomFood}
-              className="p-4 rounded-2xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030] space-y-3"
+              className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line space-y-3"
             >
               <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider flex items-center gap-1.5">
                 <Plus className="w-3.5 h-3.5 text-emerald-500" />
@@ -1223,33 +1223,33 @@ export default function DietPlans() {
                   onChange={(e) => setNewFoodName(e.target.value)}
                   placeholder="Food name"
                   required
-                  className="sm:col-span-2 px-3 py-2 rounded-xl bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030] text-xs font-semibold"
+                  className="sm:col-span-2 px-3 py-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs font-semibold"
                 />
                 <input
                   type="text"
                   value={newFoodServing}
                   onChange={(e) => setNewFoodServing(e.target.value)}
                   placeholder="Serving size"
-                  className="px-2 py-2 rounded-xl bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030] text-xs text-center"
+                  className="px-2 py-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs text-center"
                 />
                 <input
                   type="number"
                   value={newFoodCalories}
                   onChange={(e) => setNewFoodCalories(Number(e.target.value))}
                   placeholder="Cals"
-                  className="px-2 py-2 rounded-xl bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030] text-xs text-center"
+                  className="px-2 py-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs text-center"
                 />
                 <input
                   type="number"
                   value={newFoodProtein}
                   onChange={(e) => setNewFoodProtein(Number(e.target.value))}
                   placeholder="Protein"
-                  className="px-2 py-2 rounded-xl bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030] text-xs text-center"
+                  className="px-2 py-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs text-center"
                 />
                 <select
                   value={newFoodPref}
                   onChange={(e) => setNewFoodPref(e.target.value)}
-                  className="px-2 py-2 rounded-xl bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030] text-xs"
+                  className="px-2 py-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs"
                 >
                   <option value="vegetarian">Veg</option>
                   <option value="non_vegetarian">Non-Veg</option>
@@ -1275,14 +1275,14 @@ export default function DietPlans() {
                   value={foodSearchQuery}
                   onChange={(e) => setFoodSearchQuery(e.target.value)}
                   placeholder="Search Indian foods (Paneer, Roti, Chicken, Dal, Oats)..."
-                  className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030] text-xs"
+                  className="w-full pl-10 pr-4 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-xs"
                 />
               </div>
 
               <select
                 value={foodDietaryFilter}
                 onChange={(e) => setFoodDietaryFilter(e.target.value)}
-                className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030] text-xs font-medium"
+                className="px-3 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-xs font-medium"
               >
                 <option value="all">All Diets</option>
                 <option value="vegetarian">Vegetarian</option>
@@ -1306,7 +1306,7 @@ export default function DietPlans() {
                 .map((f) => (
                   <div
                     key={f.id}
-                    className="p-3 rounded-2xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030] space-y-1.5 hover:border-emerald-500/40 transition-all"
+                    className="p-3 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line space-y-1.5 hover:border-emerald-500/40 transition-all"
                   >
                     <div className="flex items-start justify-between gap-1">
                       <div>
@@ -1320,7 +1320,7 @@ export default function DietPlans() {
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between text-[11px] pt-1 border-t border-slate-200 dark:border-[#303030]">
+                    <div className="flex items-center justify-between text-[11px] pt-1 border-t border-slate-200 dark:border-ak-line">
                       <span className="font-bold text-amber-500">{f.calories} cals</span>
                       <span className="text-slate-500 text-[10px]">
                         P: <strong className="text-emerald-500">{f.protein_g}g</strong> • C:{' '}
@@ -1338,8 +1338,8 @@ export default function DietPlans() {
       {/* DIET TEMPLATES MODAL */}
       {templatesOpen && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030] rounded-3xl w-full max-w-3xl max-h-[92vh] overflow-y-auto shadow-2xl p-6 md:p-8 space-y-6">
-            <div className="flex items-center justify-between border-b border-slate-200 dark:border-[#303030] pb-4">
+          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-3xl w-full max-w-3xl max-h-[92vh] overflow-y-auto shadow-2xl p-6 md:p-8 space-y-6">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-ak-line pb-4">
               <div className="flex items-center gap-2.5">
                 <div className="p-2 rounded-xl bg-amber-500/10 text-amber-500">
                   <Sparkles className="w-5 h-5" />
@@ -1353,7 +1353,7 @@ export default function DietPlans() {
               </div>
               <button
                 onClick={() => setTemplatesOpen(false)}
-                className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-[#202020] text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-ak-surface text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1363,7 +1363,7 @@ export default function DietPlans() {
               {(Array.isArray(templates) ? templates : []).map((tmpl) => (
                 <div
                   key={tmpl.id}
-                  className="p-5 rounded-2xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030] flex flex-col md:flex-row md:items-center justify-between gap-4"
+                  className="p-5 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line flex flex-col md:flex-row md:items-center justify-between gap-4"
                 >
                   <div className="space-y-1.5 flex-1">
                     <div className="flex items-center gap-2">
@@ -1404,8 +1404,8 @@ export default function DietPlans() {
       {/* VIEW PLAN MEALS BREAKDOWN MODAL */}
       {viewPlan && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030] rounded-3xl w-full max-w-3xl max-h-[92vh] overflow-y-auto shadow-2xl p-6 md:p-8 space-y-6">
-            <div className="flex items-center justify-between border-b border-slate-200 dark:border-[#303030] pb-4">
+          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-3xl w-full max-w-3xl max-h-[92vh] overflow-y-auto shadow-2xl p-6 md:p-8 space-y-6">
+            <div className="flex items-center justify-between border-b border-slate-200 dark:border-ak-line pb-4">
               <div>
                 <div className="flex items-center gap-2">
                   <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500">
@@ -1419,7 +1419,7 @@ export default function DietPlans() {
               </div>
               <button
                 onClick={() => setViewPlan(null)}
-                className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-[#202020] text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-ak-surface text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1450,7 +1450,7 @@ export default function DietPlans() {
               {(viewPlan.meals || []).map((slot, i) => (
                 <div
                   key={i}
-                  className="p-4 rounded-2xl bg-slate-50 dark:bg-[#1C1C1C] border border-slate-200 dark:border-[#303030] space-y-2"
+                  className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line space-y-2"
                 >
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-black uppercase text-slate-800 dark:text-slate-200">
@@ -1463,7 +1463,7 @@ export default function DietPlans() {
                     {(slot.items || []).map((it, idx) => (
                       <div
                         key={idx}
-                        className="p-2.5 rounded-xl bg-white dark:bg-[#101010] border border-slate-200 dark:border-[#303030] flex items-center justify-between text-xs"
+                        className="p-2.5 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line flex items-center justify-between text-xs"
                       >
                         <div>
                           <span className="font-bold text-slate-900 dark:text-white block">{it.food_name}</span>

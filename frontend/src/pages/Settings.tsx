@@ -311,7 +311,7 @@ export const Settings: React.FC = () => {
       )}
 
       {/* Language Preference Card */}
-      <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+      <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
         <div className="flex items-center justify-between">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <Globe className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
@@ -336,7 +336,7 @@ export const Settings: React.FC = () => {
                 className={`px-4 py-2.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer flex items-center gap-2 ${
                   isSelected
                     ? 'bg-emerald-500 text-slate-950 border-emerald-400 shadow-md shadow-emerald-950/30'
-                    : 'bg-slate-50 dark:bg-[#131b2e] text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:border-slate-600 hover:text-slate-900 dark:hover:text-white'
+                    : 'bg-slate-50 dark:bg-ak-surface text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:border-slate-600 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 <span>{lang.nativeName}</span>
@@ -351,7 +351,7 @@ export const Settings: React.FC = () => {
 
       <form onSubmit={handleSave} className="space-y-6">
         {/* Business Identity */}
-        <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+        <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <Building className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
             <span>Business Entity & Contacts</span>
@@ -365,7 +365,7 @@ export const Settings: React.FC = () => {
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
               />
             </div>
             <div>
@@ -374,7 +374,7 @@ export const Settings: React.FC = () => {
                 type="text"
                 value={legalName}
                 onChange={(e) => setLegalName(e.target.value)}
-                className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
               />
             </div>
             <div>
@@ -383,7 +383,7 @@ export const Settings: React.FC = () => {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
               />
             </div>
             <div>
@@ -392,14 +392,14 @@ export const Settings: React.FC = () => {
                 type="text"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
               />
             </div>
           </div>
         </div>
 
         {/* GST & Invoicing */}
-        <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+        <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -433,7 +433,7 @@ export const Settings: React.FC = () => {
                 value={invoicePrefix}
                 onChange={(e) => setInvoicePrefix(e.target.value)}
                 placeholder="INV-"
-                className="min-h-[44px] w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 font-mono"
+                className="min-h-[44px] w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 font-mono"
               />
             </div>
             <div>
@@ -444,7 +444,7 @@ export const Settings: React.FC = () => {
                 type="text"
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value)}
-                className="min-h-[44px] w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                className="min-h-[44px] w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
               />
             </div>
           </div>
@@ -462,7 +462,7 @@ export const Settings: React.FC = () => {
                     value={gstin}
                     onChange={(e) => setGstin(e.target.value.toUpperCase())}
                     placeholder="27ABCDE1234F1Z5"
-                    className="min-h-[44px] w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 font-mono uppercase"
+                    className="min-h-[44px] w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 font-mono uppercase"
                   />
                 </div>
                 <div>
@@ -477,7 +477,7 @@ export const Settings: React.FC = () => {
                     value={taxRate}
                     onChange={(e) => setTaxRate(e.target.value)}
                     placeholder={t('settings.gst_rate_placeholder', 'Ask your CA')}
-                    className="min-h-[44px] w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                    className="min-h-[44px] w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
                   />
                 </div>
                 <div>
@@ -490,12 +490,12 @@ export const Settings: React.FC = () => {
                     value={sacCode}
                     onChange={(e) => setSacCode(e.target.value)}
                     placeholder="999723"
-                    className="min-h-[44px] w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 font-mono"
+                    className="min-h-[44px] w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 font-mono"
                   />
                 </div>
               </div>
 
-              <label className="min-h-[44px] flex items-center justify-between gap-3 rounded-xl bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-800 px-3.5 py-2 cursor-pointer">
+              <label className="min-h-[44px] flex items-center justify-between gap-3 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-slate-800 px-3.5 py-2 cursor-pointer">
                 <span className="text-xs font-medium text-slate-700 dark:text-slate-300">
                   {t('settings.gst_inclusive', 'Prices include GST')}
                 </span>
@@ -511,21 +511,21 @@ export const Settings: React.FC = () => {
         </div>
 
         {/* Appearance & Global Brand Theme (Red & White / Red & Black) */}
-        <div className="bg-[#F7F7F7] dark:bg-[#1C1C1C] border border-[#E8E8E8] dark:border-[#303030] rounded-2xl p-5 space-y-4 shadow-sm">
+        <div className="bg-ak-sunken dark:bg-ak-surface border border-ak-line dark:border-ak-line rounded-2xl p-5 space-y-4 shadow-sm">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-bold text-[#171717] dark:text-white flex items-center gap-2">
-              <Palette className="w-4 h-4 text-[#D92332] dark:text-[#F02D3A]" />
+            <h3 className="text-sm font-bold text-ak-ink dark:text-white flex items-center gap-2">
+              <Palette className="w-4 h-4 text-ak-red dark:text-ak-red" />
               <span>Appearance & Global Brand Theme</span>
             </h3>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#D92332]/10 text-[#D92332] dark:text-[#F02D3A] border border-[#D92332]/20">
+            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-ak-red-solid/10 text-ak-red dark:text-ak-red border border-ak-red/20">
               Red & White / Red & Black
             </span>
           </div>
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-white dark:bg-[#141414] border border-[#E8E8E8] dark:border-[#303030]">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-white dark:bg-ak-surface border border-ak-line dark:border-ak-line">
             <div>
-              <p className="text-xs font-bold text-[#171717] dark:text-white">Active Theme Mode</p>
-              <p className="text-[11px] text-[#707070] dark:text-[#A3A3A3] mt-0.5">
+              <p className="text-xs font-bold text-ak-ink dark:text-white">Active Theme Mode</p>
+              <p className="text-[11px] text-ak-muted dark:text-ak-muted mt-0.5">
                 Switch between Red & White (Light Mode) and Red & Black (Dark Mode). Applied instantly across all modules.
               </p>
             </div>
@@ -534,7 +534,7 @@ export const Settings: React.FC = () => {
         </div>
 
         {/* Dynamic Branding & Theme */}
-        <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+        <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
           <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
             <Palette className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
             <span>Independent Branding & PWA App Skin</span>
@@ -548,7 +548,7 @@ export const Settings: React.FC = () => {
                 value={tagline}
                 onChange={(e) => setTagline(e.target.value)}
                 placeholder="Transform Your Strength"
-                className="w-full bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
               />
             </div>
 
@@ -597,7 +597,7 @@ export const Settings: React.FC = () => {
 
         {/* Module Configuration (Only for Gym Owner) */}
         {user?.role === 'gym_owner' && (
-          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-800">
               <div className="flex items-center gap-2.5">
                 <div className="p-2 bg-emerald-500/10 border border-emerald-500/20 rounded-xl">
@@ -617,7 +617,7 @@ export const Settings: React.FC = () => {
                 type="button"
                 onClick={handleSaveModules}
                 disabled={modulesSaving}
-                className="px-4 py-2 rounded-xl bg-[#D92332] hover:bg-[#B91C2B] dark:bg-[#F02D3A] dark:hover:bg-[#FF4652] text-white font-bold text-xs flex items-center gap-1.5 transition-all shadow-md shadow-red-600/30 cursor-pointer disabled:opacity-50 self-start sm:self-auto"
+                className="px-4 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover dark:bg-ak-red-solid dark:hover:bg-ak-red-hover text-white font-bold text-xs flex items-center gap-1.5 transition-all shadow-md shadow-red-600/30 cursor-pointer disabled:opacity-50 self-start sm:self-auto"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>{modulesSaving ? 'Saving...' : 'Apply Module Changes'}</span>
@@ -716,7 +716,7 @@ export const Settings: React.FC = () => {
           <button
             type="submit"
             disabled={saving}
-            className="min-h-[44px] px-6 py-2.5 rounded-xl bg-[#D92332] hover:bg-[#B91C2B] dark:bg-[#F02D3A] dark:hover:bg-[#FF4652] text-white font-bold text-xs flex items-center gap-2 cursor-pointer disabled:opacity-50 shadow-lg shadow-red-600/30"
+            className="min-h-[44px] px-6 py-2.5 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover dark:bg-ak-red-solid dark:hover:bg-ak-red-hover text-white font-bold text-xs flex items-center gap-2 cursor-pointer disabled:opacity-50 shadow-lg shadow-red-600/30"
           >
             <Save className="w-4 h-4" />
             <span>{saving ? t('common.saving', 'Saving...') : t('settings.save_config', 'Save Configuration')}</span>
@@ -725,7 +725,7 @@ export const Settings: React.FC = () => {
       </form>
 
       {user?.role === 'gym_owner' && (
-        <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+        <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div>
               <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -754,7 +754,7 @@ export const Settings: React.FC = () => {
           </div>
 
           {!opLoading && (opKeyIdMasked || opHasSecret || opHasWebhookSecret) && (
-            <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2">
+            <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2">
               {opKeyIdMasked && (
                 <span className="font-mono text-slate-800 dark:text-slate-200">
                   Key: {opKeyIdMasked}
@@ -784,7 +784,7 @@ export const Settings: React.FC = () => {
                 onChange={(e) => setOpKeyIdInput(e.target.value)}
                 placeholder={opKeyIdMasked || 'rzp_live_...'}
                 autoComplete="off"
-                className="w-full min-h-[44px] bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+                className="w-full min-h-[44px] bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-500"
               />
             </div>
 
@@ -802,7 +802,7 @@ export const Settings: React.FC = () => {
                     : t('settings.enter_key_secret', 'Enter Key Secret')
                 }
                 autoComplete="new-password"
-                className="w-full min-h-[44px] bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+                className="w-full min-h-[44px] bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-500"
               />
             </div>
 
@@ -820,7 +820,7 @@ export const Settings: React.FC = () => {
                     : t('settings.enter_webhook_secret', 'Enter Webhook Secret')
                 }
                 autoComplete="new-password"
-                className="w-full min-h-[44px] bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-500"
+                className="w-full min-h-[44px] bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-emerald-500"
               />
             </div>
 
@@ -830,7 +830,7 @@ export const Settings: React.FC = () => {
                 role="switch"
                 aria-checked={opEnabled}
                 onClick={() => setOpEnabled((prev) => !prev)}
-                className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-[#131b2e] flex items-center justify-between gap-3 cursor-pointer"
+                className="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-ak-surface flex items-center justify-between gap-3 cursor-pointer"
               >
                 <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 text-left">
                   {t('settings.enable_online_payments', 'Accept online payments')}
@@ -856,7 +856,7 @@ export const Settings: React.FC = () => {
                   type="text"
                   readOnly
                   value={opWebhookUrl}
-                  className="flex-1 min-w-0 min-h-[44px] bg-slate-50 dark:bg-[#131b2e] border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-slate-700 dark:text-slate-300"
+                  className="flex-1 min-w-0 min-h-[44px] bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs font-mono text-slate-700 dark:text-slate-300"
                 />
                 <button
                   type="button"

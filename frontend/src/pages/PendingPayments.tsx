@@ -313,7 +313,7 @@ export default function PendingPayments() {
             <select
               value={selectedBranchId}
               onChange={(e) => setSelectedBranchId(e.target.value)}
-              className="px-3 py-2 rounded-xl text-xs font-bold bg-white dark:bg-[#1a1a1a] border border-slate-200 dark:border-[#303030] text-slate-700 dark:text-slate-200"
+              className="px-3 py-2 rounded-xl text-xs font-bold bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-slate-700 dark:text-slate-200"
             >
               <option value="">All Branches (सर्व शाखा)</option>
               {branches.map((b: any) => (
@@ -326,7 +326,7 @@ export default function PendingPayments() {
 
           <button
             onClick={fetchPendingPayments}
-            className="p-2.5 rounded-xl bg-white dark:bg-[#1a1a1a] border border-slate-200 dark:border-[#303030] hover:bg-slate-100 dark:hover:bg-[#252525] text-slate-500 dark:text-slate-300 cursor-pointer transition-colors"
+            className="p-2.5 rounded-xl bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line hover:bg-slate-100 dark:hover:bg-ak-sunken text-slate-500 dark:text-slate-300 cursor-pointer transition-colors"
             title="Refresh"
           >
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-rose-500' : ''}`} />
@@ -337,7 +337,7 @@ export default function PendingPayments() {
       {/* TOP 4 KPI CARDS */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {/* KPI 1: Total Outstanding */}
-        <div className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#151515] border border-slate-200 dark:border-[#282828] shadow-sm relative overflow-hidden">
+        <div className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               Total Outstanding
@@ -355,7 +355,7 @@ export default function PendingPayments() {
         </div>
 
         {/* KPI 2: Overdue Amount */}
-        <div className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#151515] border border-slate-200 dark:border-[#282828] shadow-sm relative overflow-hidden">
+        <div className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               Overdue Amount
@@ -373,7 +373,7 @@ export default function PendingPayments() {
         </div>
 
         {/* KPI 3: Partial Invoices Count */}
-        <div className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#151515] border border-slate-200 dark:border-[#282828] shadow-sm relative overflow-hidden">
+        <div className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               Partial Invoices
@@ -391,7 +391,7 @@ export default function PendingPayments() {
         </div>
 
         {/* KPI 4: Collected Today */}
-        <div className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#151515] border border-slate-200 dark:border-[#282828] shadow-sm relative overflow-hidden">
+        <div className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
               Collected Today
@@ -410,9 +410,9 @@ export default function PendingPayments() {
       </div>
 
       {/* FILTER TABS & SEARCH BAR */}
-      <div className="bg-white dark:bg-[#151515] border border-slate-200 dark:border-[#282828] rounded-3xl p-4 sm:p-5 space-y-4">
+      <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line rounded-3xl p-4 sm:p-5 space-y-4">
         {/* Status Tabs */}
-        <div className="flex items-center justify-between border-b border-slate-100 dark:border-[#252525] pb-3 overflow-x-auto no-scrollbar gap-2">
+        <div className="flex items-center justify-between border-b border-slate-100 dark:border-ak-line pb-3 overflow-x-auto no-scrollbar gap-2">
           <div className="flex items-center gap-1.5 shrink-0">
             {[
               { id: 'pending', label: 'All Pending (सर्व बाकी)' },
@@ -427,7 +427,7 @@ export default function PendingPayments() {
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-all ${
                   statusTab === tab.id
                     ? 'bg-rose-500 text-white shadow-md shadow-rose-500/20'
-                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#202020]'
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-ak-surface'
                 }`}
               >
                 {tab.label}
@@ -449,7 +449,7 @@ export default function PendingPayments() {
               placeholder="Search member name, phone, member ID, or invoice number..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 rounded-xl text-xs bg-slate-50 dark:bg-[#1d1d1d] border border-slate-200 dark:border-[#303030] text-slate-900 dark:text-white focus:outline-none focus:border-rose-500"
+              className="w-full pl-10 pr-4 py-2 rounded-xl text-xs bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-slate-900 dark:text-white focus:outline-none focus:border-rose-500"
             />
           </div>
 
@@ -459,7 +459,7 @@ export default function PendingPayments() {
               value={fromDue}
               onChange={(e) => setFromDue(e.target.value)}
               placeholder="From Due Date"
-              className="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-[#1d1d1d] border border-slate-200 dark:border-[#303030] text-slate-900 dark:text-white"
+              className="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-slate-900 dark:text-white"
             />
           </div>
 
@@ -469,7 +469,7 @@ export default function PendingPayments() {
               value={toDue}
               onChange={(e) => setToDue(e.target.value)}
               placeholder="To Due Date"
-              className="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-[#1d1d1d] border border-slate-200 dark:border-[#303030] text-slate-900 dark:text-white"
+              className="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-slate-900 dark:text-white"
             />
           </div>
 
@@ -489,7 +489,7 @@ export default function PendingPayments() {
                   setToDue('');
                   fetchPendingPayments();
                 }}
-                className="p-2 rounded-xl bg-slate-100 dark:bg-[#202020] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                className="p-2 rounded-xl bg-slate-100 dark:bg-ak-surface text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
                 title="Clear filters"
               >
                 <X className="w-4 h-4" />
@@ -514,7 +514,7 @@ export default function PendingPayments() {
           ) : (
             <>
               {/* Mobile Card View */}
-              <div className="md:hidden divide-y divide-slate-200 dark:divide-[#252525]">
+              <div className="md:hidden divide-y divide-slate-200 dark:divide-ak-line">
                 {invoices.map((inv) => {
                   const balance = Number(inv.balance_due || 0);
                   const isOverdue = inv.effective_status === 'overdue' || (inv.days_overdue && inv.days_overdue > 0);
@@ -541,7 +541,7 @@ export default function PendingPayments() {
                         <div className="shrink-0">{getStatusBadge(inv.effective_status || inv.status)}</div>
                       </div>
 
-                      <div className="grid grid-cols-3 gap-2 rounded-xl bg-slate-50 dark:bg-[#1a1a1a] border border-slate-200/80 dark:border-[#282828] p-2.5 text-center">
+                      <div className="grid grid-cols-3 gap-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-200/80 dark:border-ak-line p-2.5 text-center">
                         <div className="min-w-0">
                           <span className="block text-[9px] uppercase font-bold text-slate-400">Total</span>
                           <span className="font-mono font-bold text-xs text-slate-900 dark:text-white">
@@ -595,7 +595,7 @@ export default function PendingPayments() {
                           )}
                           <button
                             onClick={() => setDetailsModalInvoice(inv)}
-                            className="p-2 rounded-lg bg-slate-100 dark:bg-[#252525] hover:bg-slate-200 dark:hover:bg-[#303030] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer transition-colors"
+                            className="p-2 rounded-lg bg-slate-100 dark:bg-ak-sunken hover:bg-slate-200 dark:hover:bg-ak-sunken text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer transition-colors"
                             title="View Invoice & Receipts"
                           >
                             <Eye className="w-4 h-4" />
@@ -610,7 +610,7 @@ export default function PendingPayments() {
               {/* Desktop Table */}
               <div className="hidden md:block overflow-x-auto">
                 <table className="w-full min-w-[760px] text-left text-xs">
-                  <thead className="bg-slate-100/70 dark:bg-[#1b1b1b] text-slate-500 uppercase text-[10px] tracking-wider border-b border-slate-200 dark:border-[#282828]">
+                  <thead className="bg-slate-100/70 dark:bg-ak-surface text-slate-500 uppercase text-[10px] tracking-wider border-b border-slate-200 dark:border-ak-line">
                     <tr>
                       <th className="py-3 px-3">Member</th>
                       <th className="py-3 px-3">Package / Plan</th>
@@ -623,7 +623,7 @@ export default function PendingPayments() {
                       <th className="py-3 px-3 text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-[#252525] text-slate-700 dark:text-slate-300">
+                  <tbody className="divide-y divide-slate-100 dark:divide-ak-line text-slate-700 dark:text-slate-300">
                     {invoices.map((inv) => {
                       const balance = Number(inv.balance_due || 0);
                       const isOverdue = inv.effective_status === 'overdue' || (inv.days_overdue && inv.days_overdue > 0);
@@ -631,7 +631,7 @@ export default function PendingPayments() {
                       return (
                         <tr
                           key={inv.id}
-                          className={`hover:bg-slate-50 dark:hover:bg-[#1e1e1e] transition-colors ${
+                          className={`hover:bg-slate-50 dark:hover:bg-ak-surface transition-colors ${
                             isOverdue ? 'bg-rose-500/5' : ''
                           }`}
                         >
@@ -728,7 +728,7 @@ export default function PendingPayments() {
 
                               <button
                                 onClick={() => setDetailsModalInvoice(inv)}
-                                className="p-1.5 rounded-lg bg-slate-100 dark:bg-[#252525] hover:bg-slate-200 dark:hover:bg-[#303030] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer transition-colors"
+                                className="p-1.5 rounded-lg bg-slate-100 dark:bg-ak-sunken hover:bg-slate-200 dark:hover:bg-ak-sunken text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer transition-colors"
                                 title="View Invoice & Receipts"
                               >
                                 <Eye className="w-3.5 h-3.5" />
@@ -751,9 +751,9 @@ export default function PendingPayments() {
       {/* ------------------------------------------------------------- */}
       {collectModalInvoice && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-white dark:bg-[#121212] border border-slate-200 dark:border-[#303030] rounded-3xl w-full max-w-lg shadow-2xl p-6 space-y-5 animate-in fade-in zoom-in-95 duration-150">
+          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-3xl w-full max-w-lg shadow-2xl p-6 space-y-5 animate-in fade-in zoom-in-95 duration-150">
             {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-[#252525] pb-3">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-ak-line pb-3">
               <div>
                 <span className="text-[10px] font-black uppercase text-rose-500 tracking-wider">
                   Payment Collection
@@ -764,14 +764,14 @@ export default function PendingPayments() {
               </div>
               <button
                 onClick={() => setCollectModalInvoice(null)}
-                className="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#202020] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                className="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-ak-surface text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {/* Member & Invoice Summary Banner */}
-            <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#1a1a1a] border border-slate-200 dark:border-[#282828] flex items-center justify-between">
+            <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line flex items-center justify-between">
               <div>
                 <span className="text-xs font-bold text-slate-900 dark:text-white block">
                   {collectModalInvoice.member?.first_name} {collectModalInvoice.member?.last_name}
@@ -802,7 +802,7 @@ export default function PendingPayments() {
                   value={collectAmount}
                   onChange={(e) => setCollectAmount(e.target.value)}
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#1c1c1c] border border-slate-200 dark:border-[#303030] text-slate-900 dark:text-white font-mono text-base font-bold focus:outline-none focus:border-rose-500"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-slate-900 dark:text-white font-mono text-base font-bold focus:outline-none focus:border-rose-500"
                 />
 
                 {/* Preset Fast Click Buttons */}
@@ -822,7 +822,7 @@ export default function PendingPayments() {
                         key={val}
                         type="button"
                         onClick={() => setCollectAmount(String(val))}
-                        className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 dark:bg-[#252525] text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#303030] cursor-pointer"
+                        className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 dark:bg-ak-sunken text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-ak-sunken cursor-pointer"
                       >
                         ₹{val}
                       </button>
@@ -849,7 +849,7 @@ export default function PendingPayments() {
                   <select
                     value={collectMethod}
                     onChange={(e) => setCollectMethod(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#1c1c1c] border border-slate-200 dark:border-[#303030] text-xs font-semibold text-slate-900 dark:text-white"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-xs font-semibold text-slate-900 dark:text-white"
                   >
                     <option value="upi">UPI (GPay, PhonePe, Paytm)</option>
                     <option value="cash">Cash (रोख)</option>
@@ -867,7 +867,7 @@ export default function PendingPayments() {
                     type="date"
                     value={collectDate}
                     onChange={(e) => setCollectDate(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#1c1c1c] border border-slate-200 dark:border-[#303030] text-xs font-semibold text-slate-900 dark:text-white"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-xs font-semibold text-slate-900 dark:text-white"
                   />
                 </div>
               </div>
@@ -882,7 +882,7 @@ export default function PendingPayments() {
                   placeholder="UPI Txn ID, UTR #, or Cheque number"
                   value={collectRef}
                   onChange={(e) => setCollectRef(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#1c1c1c] border border-slate-200 dark:border-[#303030] text-xs text-slate-900 dark:text-white font-mono"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-xs text-slate-900 dark:text-white font-mono"
                 />
               </div>
 
@@ -896,12 +896,12 @@ export default function PendingPayments() {
                   placeholder="E.g., Promised next installment on 15th"
                   value={collectNotes}
                   onChange={(e) => setCollectNotes(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#1c1c1c] border border-slate-200 dark:border-[#303030] text-xs text-slate-900 dark:text-white"
+                  className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-xs text-slate-900 dark:text-white"
                 />
               </div>
 
               {/* Action Buttons */}
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-[#252525]">
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-ak-line">
                 <button
                   type="button"
                   onClick={() => setCollectModalInvoice(null)}
@@ -937,8 +937,8 @@ export default function PendingPayments() {
       {/* ------------------------------------------------------------- */}
       {reminderModalInvoice && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-white dark:bg-[#121212] border border-slate-200 dark:border-[#303030] rounded-3xl w-full max-w-md shadow-2xl p-6 space-y-4 animate-in fade-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-[#252525] pb-3">
+          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-3xl w-full max-w-md shadow-2xl p-6 space-y-4 animate-in fade-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-ak-line pb-3">
               <div className="flex items-center gap-2">
                 <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-500">
                   <MessageCircle className="w-5 h-5" />
@@ -950,14 +950,14 @@ export default function PendingPayments() {
               </div>
               <button
                 onClick={() => setReminderModalInvoice(null)}
-                className="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#202020] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                className="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-ak-surface text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Recipient Info */}
-            <div className="p-3 rounded-2xl bg-slate-50 dark:bg-[#1a1a1a] border border-slate-200 dark:border-[#282828] text-xs space-y-1">
+            <div className="p-3 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-xs space-y-1">
               <div className="flex justify-between">
                 <span className="text-slate-400">Recipient:</span>
                 <span className="font-bold text-slate-900 dark:text-white">
@@ -998,7 +998,7 @@ export default function PendingPayments() {
                     className={`py-2 px-2 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
                       reminderLang === l.code
                         ? 'bg-rose-500/10 text-rose-500 border-rose-500/40'
-                        : 'bg-slate-50 dark:bg-[#1a1a1a] text-slate-500 dark:text-slate-400 border-slate-200 dark:border-[#2e2e2e]'
+                        : 'bg-slate-50 dark:bg-ak-surface text-slate-500 dark:text-slate-400 border-slate-200 dark:border-ak-line'
                     }`}
                   >
                     {l.name}
@@ -1037,7 +1037,7 @@ export default function PendingPayments() {
             </div>
 
             {/* Modal Actions */}
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-[#252525]">
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-ak-line">
               <button
                 type="button"
                 onClick={() => setReminderModalInvoice(null)}
@@ -1073,9 +1073,9 @@ export default function PendingPayments() {
       {/* ------------------------------------------------------------- */}
       {detailsModalInvoice && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-white dark:bg-[#121212] border border-slate-200 dark:border-[#303030] rounded-3xl w-full max-w-2xl shadow-2xl p-6 sm:p-8 space-y-6 animate-in fade-in zoom-in-95 duration-150">
+          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-3xl w-full max-w-2xl shadow-2xl p-6 sm:p-8 space-y-6 animate-in fade-in zoom-in-95 duration-150">
             {/* Header with Print */}
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-[#252525] pb-4">
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-ak-line pb-4">
               <div>
                 <span className="text-[10px] font-black uppercase text-rose-500 tracking-wider">Official Invoice</span>
                 <h3 className="text-xl font-black text-slate-900 dark:text-white">
@@ -1085,14 +1085,14 @@ export default function PendingPayments() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => window.print()}
-                  className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#202020] hover:bg-slate-200 dark:hover:bg-[#282828] text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                  className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-ak-surface hover:bg-slate-200 dark:hover:bg-ak-sunken text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
                 >
                   <Printer className="w-4 h-4 text-rose-500" />
                   <span>Print</span>
                 </button>
                 <button
                   onClick={() => setDetailsModalInvoice(null)}
-                  className="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-[#202020] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                  className="p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-ak-surface text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1102,7 +1102,7 @@ export default function PendingPayments() {
             {/* Printable Receipt Body */}
             <div className="space-y-5 print:p-0">
               {/* Gym & Member metadata */}
-              <div className="grid grid-cols-2 gap-4 text-xs pb-4 border-b border-slate-100 dark:border-[#252525]">
+              <div className="grid grid-cols-2 gap-4 text-xs pb-4 border-b border-slate-100 dark:border-ak-line">
                 <div>
                   <span className="text-[10px] text-slate-400 uppercase font-bold block">Billed To (सदस्य)</span>
                   <span className="font-black text-slate-900 dark:text-white text-sm block">
@@ -1128,7 +1128,7 @@ export default function PendingPayments() {
               {/* Line Items */}
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 dark:bg-[#1a1a1a] text-slate-400 uppercase text-[10px]">
+                  <thead className="bg-slate-50 dark:bg-ak-surface text-slate-400 uppercase text-[10px]">
                     <tr>
                       <th className="py-2 px-3">Description</th>
                       <th className="py-2 px-3 text-right">Subtotal</th>
@@ -1136,7 +1136,7 @@ export default function PendingPayments() {
                       <th className="py-2 px-3 text-right">Final Amount</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-[#252525]">
+                  <tbody className="divide-y divide-slate-100 dark:divide-ak-line">
                     <tr>
                       <td className="py-2.5 px-3 font-semibold text-slate-800 dark:text-slate-200">
                         {detailsModalInvoice.membership?.plan?.name || 'Gym Membership'}
@@ -1163,9 +1163,9 @@ export default function PendingPayments() {
                 {(!detailsModalInvoice.allocations || detailsModalInvoice.allocations.length === 0) ? (
                   <p className="text-xs text-slate-400 italic">No payments collected against this invoice yet.</p>
                 ) : (
-                  <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-[#252525]">
+                  <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-ak-line">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-slate-50 dark:bg-[#1a1a1a] text-slate-400 text-[10px] uppercase">
+                      <thead className="bg-slate-50 dark:bg-ak-surface text-slate-400 text-[10px] uppercase">
                         <tr>
                           <th className="py-2 px-3">Receipt No</th>
                           <th className="py-2 px-3">Date</th>
@@ -1173,7 +1173,7 @@ export default function PendingPayments() {
                           <th className="py-2 px-3 text-right">Amount Paid</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100 dark:divide-[#252525]">
+                      <tbody className="divide-y divide-slate-100 dark:divide-ak-line">
                         {detailsModalInvoice.allocations.map((alloc) => (
                           <tr key={alloc.id}>
                             <td className="py-2 px-3 font-mono font-semibold text-rose-500">
@@ -1195,7 +1195,7 @@ export default function PendingPayments() {
               </div>
 
               {/* Total & Outstanding Summary Box */}
-              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#1a1a1a] border border-slate-200 dark:border-[#282828] flex items-center justify-between">
+              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line flex items-center justify-between">
                 <div>
                   <span className="text-xs font-semibold text-slate-400">Total Confirmed Payments:</span>
                   <div className="text-sm font-bold font-mono text-emerald-500">
@@ -1213,11 +1213,11 @@ export default function PendingPayments() {
             </div>
 
             {/* Footer */}
-            <div className="flex justify-end pt-2 border-t border-slate-100 dark:border-[#252525]">
+            <div className="flex justify-end pt-2 border-t border-slate-100 dark:border-ak-line">
               <button
                 type="button"
                 onClick={() => setDetailsModalInvoice(null)}
-                className="px-5 py-2 rounded-xl bg-slate-100 dark:bg-[#202020] hover:bg-slate-200 dark:hover:bg-[#2a2a2a] text-xs font-bold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                className="px-5 py-2 rounded-xl bg-slate-100 dark:bg-ak-surface hover:bg-slate-200 dark:hover:bg-ak-sunken text-xs font-bold text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer"
               >
                 Close
               </button>

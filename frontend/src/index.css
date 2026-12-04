@@ -271,15 +271,16 @@
   .card-gym {
     background-color: var(--bg-card);
     border: 1px solid var(--border-main);
-    border-radius: 1rem;
+    border-radius: 1.25rem;
     padding: 1rem;
     min-width: 0;
-    transition: border-color 180ms ease, background-color 180ms ease;
+    box-shadow: var(--ak-shadow-card);
+    transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
   }
   @media (min-width: 640px) {
     .card-gym {
       padding: 1.5rem;
-      border-radius: 1rem;
+      border-radius: 1.25rem;
     }
   }
 
@@ -287,21 +288,22 @@
   .card-gym-interactive {
     background-color: var(--bg-card);
     border: 1px solid var(--border-main);
-    border-radius: 1rem;
+    border-radius: 1.25rem;
     padding: 1rem;
     min-width: 0;
-    transition: border-color 180ms ease, transform 180ms ease, background-color 180ms ease;
+    box-shadow: var(--ak-shadow-card);
+    transition: border-color 180ms ease, transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
     cursor: pointer;
   }
   @media (min-width: 640px) {
     .card-gym-interactive {
       padding: 1.5rem;
-      border-radius: 1rem;
+      border-radius: 1.25rem;
     }
   }
   .card-gym-interactive:hover {
-    background-color: var(--bg-card-hover);
-    border-color: var(--brand-red-border);
+    border-color: var(--ak-line-strong);
+    box-shadow: var(--ak-shadow-card-hover);
     transform: translateY(-1px);
   }
 

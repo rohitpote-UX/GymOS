@@ -7,8 +7,8 @@ export const PlanExpired: React.FC = () => {
   const { user, logout } = useAuth();
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#090d16] text-slate-900 dark:text-white flex items-center justify-center p-4">
-      <div className="w-full max-w-lg bg-white dark:bg-[#0f172a] border border-amber-500/30 rounded-2xl p-8 text-center space-y-6 shadow-2xl relative overflow-hidden">
+    <div className="min-h-screen bg-slate-50 dark:bg-ak-surface text-slate-900 dark:text-white flex items-center justify-center p-4">
+      <div className="w-full max-w-lg bg-white dark:bg-ak-surface border border-amber-500/30 rounded-2xl p-8 text-center space-y-6 shadow-2xl relative overflow-hidden">
         <div className="w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center mx-auto">
           <ShieldAlert className="w-8 h-8" />
         </div>

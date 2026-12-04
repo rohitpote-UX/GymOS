@@ -314,10 +314,10 @@ export default function TrainerPortal() {
     <div className="p-4 md:p-8 max-w-7xl mx-auto space-y-6">
       {/* Header */}
       {/* Top Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#E9ECEF] dark:border-[#2E2E33]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-ak-line dark:border-ak-line">
         <div className="space-y-1">
           <div className="flex items-center gap-3">
-            <h1 className="text-gym-title font-display font-bold text-[#171717] dark:text-[#EDEDED] flex items-center gap-2">
+            <h1 className="text-gym-title font-display font-bold text-ak-ink dark:text-ak-ink flex items-center gap-2">
               <Dumbbell className="w-6 h-6 text-gym-red" />
               <span>{t('trainer.title', 'Trainer & Coach Portal')}</span>
             </h1>
@@ -375,40 +375,40 @@ export default function TrainerPortal() {
       {/* Trainer Metrics Bar */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
         <div className="card-gym flex flex-col justify-between hover:border-gym-red/40 transition-all">
-          <div className="flex items-center justify-between text-[#707070] dark:text-[#A1A1AA]">
+          <div className="flex items-center justify-between text-ak-muted dark:text-ak-muted">
             <span className="text-gym-micro">Assigned Members</span>
             <Users className="w-4 h-4 text-gym-red" />
           </div>
-          <div className="text-gym-hero text-[#171717] dark:text-[#EDEDED] mt-2">
+          <div className="text-gym-hero text-ak-ink dark:text-ak-ink mt-2">
             {metrics?.assigned_members_count || members.length}
           </div>
           <span className="text-gym-sub text-[11px] mt-1">Active athletes</span>
         </div>
 
         <div className="card-gym flex flex-col justify-between hover:border-gym-red/40 transition-all">
-          <div className="flex items-center justify-between text-[#707070] dark:text-[#A1A1AA]">
+          <div className="flex items-center justify-between text-ak-muted dark:text-ak-muted">
             <span className="text-gym-micro">PT Conducted (Mo)</span>
             <Activity className="w-4 h-4 text-sky-500" />
           </div>
-          <div className="text-gym-hero text-[#171717] dark:text-[#EDEDED] mt-2">
+          <div className="text-gym-hero text-ak-ink dark:text-ak-ink mt-2">
             {metrics?.completed_sessions_this_month || 0}
           </div>
           <span className="text-gym-sub text-[11px] mt-1">Sessions signed off</span>
         </div>
 
         <div className="card-gym flex flex-col justify-between hover:border-gym-red/40 transition-all">
-          <div className="flex items-center justify-between text-[#707070] dark:text-[#A1A1AA]">
+          <div className="flex items-center justify-between text-ak-muted dark:text-ak-muted">
             <span className="text-gym-micro">Today's Sessions</span>
             <Calendar className="w-4 h-4 text-amber-500" />
           </div>
-          <div className="text-gym-hero text-[#171717] dark:text-[#EDEDED] mt-2">
+          <div className="text-gym-hero text-ak-ink dark:text-ak-ink mt-2">
             {metrics?.scheduled_sessions_today || sessions.filter((s) => s.status === 'scheduled').length}
           </div>
           <span className="text-gym-sub text-[11px] mt-1">On schedule</span>
         </div>
 
         <div className="card-gym flex flex-col justify-between hover:border-gym-red/40 transition-all">
-          <div className="flex items-center justify-between text-[#707070] dark:text-[#A1A1AA]">
+          <div className="flex items-center justify-between text-ak-muted dark:text-ak-muted">
             <span className="text-gym-micro">Estimated PT Earnings</span>
             <TrendingUp className="w-4 h-4 text-gym-red" />
           </div>
@@ -420,7 +420,7 @@ export default function TrainerPortal() {
       </div>
 
       {/* PT Sessions Today / Scheduled */}
-      <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+      <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
         <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
           <div>
             <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -506,7 +506,7 @@ export default function TrainerPortal() {
       </div>
 
       {/* Assigned Members List */}
-      <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
+      <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-5 space-y-4">
         <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
           <div>
             <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -588,7 +588,7 @@ export default function TrainerPortal() {
       {/* Complete Session Modal */}
       {completeModalSession && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-4">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">Complete PT Session</h3>
               <button
@@ -644,7 +644,7 @@ export default function TrainerPortal() {
       {/* Assign Workout Plan Modal */}
       {workoutModalMember && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-lg shadow-2xl space-y-4">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-lg shadow-2xl space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                 Assign Routine: {workoutModalMember.first_name} {workoutModalMember.last_name}
@@ -745,7 +745,7 @@ export default function TrainerPortal() {
       {/* Log Progress Modal */}
       {progressModalMember && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-4">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                 Log Biometrics: {progressModalMember.first_name} {progressModalMember.last_name}
@@ -851,7 +851,7 @@ export default function TrainerPortal() {
       {/* Assign Diet Plan Modal */}
       {dietModalMember && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-lg shadow-2xl space-y-4">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-lg shadow-2xl space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Utensils className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />

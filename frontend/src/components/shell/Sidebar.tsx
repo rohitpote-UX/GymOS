@@ -35,7 +35,7 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
 
   return (
     <aside
-      className={`w-64 bg-ak-surface border-r border-ak-line flex-col justify-between hidden md:flex shrink-0 ${
+      className={`ak-iron w-64 bg-ak-surface border-r border-ak-line flex-col justify-between hidden md:flex shrink-0 ${
         user?.impersonating ? 'pt-10' : ''
       }`}
     >
@@ -101,7 +101,7 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
                       className={({ isActive }) =>
                         [
                           'min-h-[44px] flex items-center gap-2.5 px-3 py-2 rounded-xl ak-small font-semibold transition-colors',
-                          isActive ? 'bg-ak-red-tint text-[var(--ak-red-pill-ink)]' : 'text-ak-ink-2 hover:bg-ak-sunken hover:text-ak-ink',
+                          isActive ? 'bg-white/[0.08] text-ak-ink shadow-[inset_3px_0_0_var(--ak-red)]' : 'text-ak-muted hover:bg-white/[0.05] hover:text-ak-ink',
                         ].join(' ')
                       }
                     >

@@ -868,7 +868,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
           <div className="flex items-center justify-between h-16 gap-4">
             {/* Brand Logo & Platform Title */}
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#D92332] to-[#B91C2B] dark:from-[#F02D3A] dark:to-[#B91C2B] flex items-center justify-center font-bold text-white shadow-md shadow-red-950/20">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-ak-red-solid to-ak-red-hover dark:from-ak-red-solid dark:to-ak-red-hover flex items-center justify-center font-bold text-white shadow-md shadow-red-950/20">
                 <Crown className="w-5 h-5 text-white" />
               </div>
               <div>

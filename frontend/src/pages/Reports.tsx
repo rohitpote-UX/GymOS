@@ -300,7 +300,7 @@ export default function Reports() {
               {['cash', 'upi', 'card', 'bank_transfer', 'cheque'].map((method) => {
                 const amt = dailyData.collections_by_method?.[method] || 0;
                 return (
-                  <div key={method} className="bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-800 rounded-xl p-3.5">
+                  <div key={method} className="bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-xl p-3.5">
                     <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold block">{method.replace('_', ' ')}</span>
                     <span className="text-base font-bold text-slate-900 dark:text-white mt-1 block font-mono">
                       ₹{Number(amt).toLocaleString('en-IN')}
@@ -466,7 +466,7 @@ export default function Reports() {
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
               {Object.entries(attendanceData.peak_hours || {}).map(([slot, count]: any) => (
-                <div key={slot} className="bg-slate-50 dark:bg-[#131b2e] border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-center">
+                <div key={slot} className="bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-center">
                   <span className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold block">{slot}</span>
                   <span className="text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-1 block">{count}</span>
                   <span className="text-[9px] text-slate-500 dark:text-slate-400">check-ins</span>
@@ -940,7 +940,7 @@ export default function Reports() {
             </div>
             <button
               onClick={() => handleDownloadCsv('members')}
-              className="w-full bg-slate-50 dark:bg-[#131b2e] hover:bg-emerald-500/15 border border-slate-300 dark:border-slate-700 hover:border-emerald-500/40 text-slate-800 dark:text-slate-200 hover:text-emerald-400 text-xs font-semibold py-2 rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full bg-slate-50 dark:bg-ak-surface hover:bg-emerald-500/15 border border-slate-300 dark:border-slate-700 hover:border-emerald-500/40 text-slate-800 dark:text-slate-200 hover:text-emerald-400 text-xs font-semibold py-2 rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
               <ArrowDownToLine className="w-4 h-4" />
               Export Members CSV
@@ -959,7 +959,7 @@ export default function Reports() {
             </div>
             <button
               onClick={() => handleDownloadCsv('payments')}
-              className="w-full bg-slate-50 dark:bg-[#131b2e] hover:bg-blue-500/15 border border-slate-300 dark:border-slate-700 hover:border-blue-500/40 text-slate-800 dark:text-slate-200 hover:text-blue-400 text-xs font-semibold py-2 rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full bg-slate-50 dark:bg-ak-surface hover:bg-blue-500/15 border border-slate-300 dark:border-slate-700 hover:border-blue-500/40 text-slate-800 dark:text-slate-200 hover:text-blue-400 text-xs font-semibold py-2 rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
               <ArrowDownToLine className="w-4 h-4" />
               Export Payments CSV
@@ -978,7 +978,7 @@ export default function Reports() {
             </div>
             <button
               onClick={() => handleDownloadCsv('expenses')}
-              className="w-full bg-slate-50 dark:bg-[#131b2e] hover:bg-rose-500/15 border border-slate-300 dark:border-slate-700 hover:border-rose-500/40 text-slate-800 dark:text-slate-200 hover:text-rose-400 text-xs font-semibold py-2 rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full bg-slate-50 dark:bg-ak-surface hover:bg-rose-500/15 border border-slate-300 dark:border-slate-700 hover:border-rose-500/40 text-slate-800 dark:text-slate-200 hover:text-rose-400 text-xs font-semibold py-2 rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
               <ArrowDownToLine className="w-4 h-4" />
               Export Expenses CSV
@@ -997,7 +997,7 @@ export default function Reports() {
             </div>
             <button
               onClick={() => handleDownloadCsv('leads')}
-              className="w-full bg-slate-50 dark:bg-[#131b2e] hover:bg-purple-500/15 border border-slate-300 dark:border-slate-700 hover:border-purple-500/40 text-slate-800 dark:text-slate-200 hover:text-purple-400 text-xs font-semibold py-2 rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full bg-slate-50 dark:bg-ak-surface hover:bg-purple-500/15 border border-slate-300 dark:border-slate-700 hover:border-purple-500/40 text-slate-800 dark:text-slate-200 hover:text-purple-400 text-xs font-semibold py-2 rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
               <ArrowDownToLine className="w-4 h-4" />
               Export Leads CSV
@@ -1016,7 +1016,7 @@ export default function Reports() {
             </div>
             <button
               onClick={() => handleDownloadCsv('dues')}
-              className="w-full bg-slate-50 dark:bg-[#131b2e] hover:bg-amber-500/15 border border-slate-300 dark:border-slate-700 hover:border-amber-500/40 text-slate-800 dark:text-slate-200 hover:text-amber-400 text-xs font-semibold py-2 rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full bg-slate-50 dark:bg-ak-surface hover:bg-amber-500/15 border border-slate-300 dark:border-slate-700 hover:border-amber-500/40 text-slate-800 dark:text-slate-200 hover:text-amber-400 text-xs font-semibold py-2 rounded-xl transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
               <ArrowDownToLine className="w-4 h-4" />
               Export Dues CSV

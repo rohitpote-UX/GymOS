@@ -1,13 +1,14 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 
 export interface CardProps extends HTMLAttributes<HTMLDivElement> {
-  variant?: 'surface' | 'sunken' | 'outline';
+  variant?: 'surface' | 'sunken' | 'outline' | 'hero';
   padding?: 'none' | 'sm' | 'md' | 'lg';
   interactive?: boolean;
 }
 
 const VARIANT_CLS = {
-  surface: 'bg-ak-surface border border-ak-line',
+  surface: 'ak-card',
+  hero: 'ak-iron ak-hero text-ak-ink',
   sunken: 'bg-ak-sunken border border-ak-line',
   outline: 'bg-transparent border border-ak-line',
 };
@@ -15,8 +16,8 @@ const VARIANT_CLS = {
 const PAD_CLS = {
   none: '',
   sm: 'p-3',
-  md: 'p-4',
-  lg: 'p-5',
+  md: 'p-4 sm:p-5',
+  lg: 'p-5 sm:p-6',
 };
 
 export function Card({
@@ -30,10 +31,10 @@ export function Card({
   return (
     <div
       className={[
-        'rounded-2xl transition-colors',
+        'rounded-[1.25rem] transition-colors',
         VARIANT_CLS[variant],
         PAD_CLS[padding],
-        interactive ? 'hover:bg-ak-sunken cursor-pointer' : '',
+        interactive ? 'ak-card-hover cursor-pointer' : '',
         className,
       ].join(' ')}
       {...rest}

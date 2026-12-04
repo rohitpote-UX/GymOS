@@ -206,10 +206,10 @@ export default function ActionCenter() {
   return (
     <div className="p-4 sm:p-6 md:p-8 max-w-7xl mx-auto space-y-8">
       {/* Top Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#E9ECEF] dark:border-[#2E2E33]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-ak-line dark:border-ak-line">
         <div className="space-y-1">
           <div className="flex items-center gap-3">
-            <h1 className="text-gym-title font-display font-bold text-[#171717] dark:text-[#EDEDED] flex items-center gap-2">
+            <h1 className="text-gym-title font-display font-bold text-ak-ink dark:text-ak-ink flex items-center gap-2">
               <span>{t('actionCenter.title', 'Action Center')}</span>
               <span className="badge-gym-red shrink-0">
                 {t('actionCenter.live_radar', 'Live Radar')}
@@ -251,7 +251,7 @@ export default function ActionCenter() {
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
           <button
             onClick={() => setSearchQuery(searchQuery === 'expiring' ? '' : 'expiring')}
-            className={`text-left bg-white dark:bg-[#0f172a] border p-3 rounded-2xl flex flex-col justify-between transition-all cursor-pointer ${
+            className={`text-left bg-white dark:bg-ak-surface border p-3 rounded-2xl flex flex-col justify-between transition-all cursor-pointer ${
               searchQuery === 'expiring'
                 ? 'border-amber-400 bg-amber-500/10 ring-2 ring-amber-500/30'
                 : radar.expiring_memberships > 0
@@ -271,7 +271,7 @@ export default function ActionCenter() {
 
           <button
             onClick={() => setSearchQuery(searchQuery === 'due' ? '' : 'due')}
-            className={`text-left bg-white dark:bg-[#0f172a] border p-3 rounded-2xl flex flex-col justify-between transition-all cursor-pointer ${
+            className={`text-left bg-white dark:bg-ak-surface border p-3 rounded-2xl flex flex-col justify-between transition-all cursor-pointer ${
               searchQuery === 'due'
                 ? 'border-rose-400 bg-rose-500/10 ring-2 ring-rose-500/30'
                 : radar.overdue_payments > 0
@@ -291,7 +291,7 @@ export default function ActionCenter() {
 
           <button
             onClick={() => setSearchQuery(searchQuery === 'inactive' ? '' : 'inactive')}
-            className={`text-left bg-white dark:bg-[#0f172a] border p-3 rounded-2xl flex flex-col justify-between transition-all cursor-pointer ${
+            className={`text-left bg-white dark:bg-ak-surface border p-3 rounded-2xl flex flex-col justify-between transition-all cursor-pointer ${
               searchQuery === 'inactive'
                 ? 'border-indigo-400 bg-indigo-500/10 ring-2 ring-indigo-500/30'
                 : radar.inactive_members_10d > 0
@@ -311,7 +311,7 @@ export default function ActionCenter() {
 
           <button
             onClick={() => setSearchQuery(searchQuery === 'stock' ? '' : 'stock')}
-            className={`text-left bg-white dark:bg-[#0f172a] border p-3 rounded-2xl flex flex-col justify-between transition-all cursor-pointer ${
+            className={`text-left bg-white dark:bg-ak-surface border p-3 rounded-2xl flex flex-col justify-between transition-all cursor-pointer ${
               searchQuery === 'stock'
                 ? 'border-orange-400 bg-orange-500/10 ring-2 ring-orange-500/30'
                 : radar.low_stock_items > 0
@@ -331,7 +331,7 @@ export default function ActionCenter() {
 
           <button
             onClick={() => setSearchQuery(searchQuery === 'batch' ? '' : 'batch')}
-            className={`text-left bg-white dark:bg-[#0f172a] border p-3 rounded-2xl flex flex-col justify-between transition-all cursor-pointer ${
+            className={`text-left bg-white dark:bg-ak-surface border p-3 rounded-2xl flex flex-col justify-between transition-all cursor-pointer ${
               searchQuery === 'batch'
                 ? 'border-amber-400 bg-amber-500/10 ring-2 ring-amber-500/30'
                 : radar.expiring_products_30d > 0
@@ -351,7 +351,7 @@ export default function ActionCenter() {
 
           <button
             onClick={() => setSearchQuery(searchQuery === 'lead' ? '' : 'lead')}
-            className={`text-left bg-white dark:bg-[#0f172a] border p-3 rounded-2xl flex flex-col justify-between transition-all cursor-pointer ${
+            className={`text-left bg-white dark:bg-ak-surface border p-3 rounded-2xl flex flex-col justify-between transition-all cursor-pointer ${
               searchQuery === 'lead'
                 ? 'border-sky-400 bg-sky-500/10 ring-2 ring-sky-500/30'
                 : radar.uncontacted_leads_24h > 0
@@ -371,7 +371,7 @@ export default function ActionCenter() {
 
           <button
             onClick={() => setSearchQuery(searchQuery === 'ticket' ? '' : 'ticket')}
-            className={`text-left bg-white dark:bg-[#0f172a] border p-3 rounded-2xl flex flex-col justify-between transition-all cursor-pointer ${
+            className={`text-left bg-white dark:bg-ak-surface border p-3 rounded-2xl flex flex-col justify-between transition-all cursor-pointer ${
               searchQuery === 'ticket'
                 ? 'border-rose-400 bg-rose-500/10 ring-2 ring-rose-500/30'
                 : radar.unresolved_tickets > 0
@@ -391,7 +391,7 @@ export default function ActionCenter() {
 
           <button
             onClick={() => setSearchQuery(searchQuery === 'pt' ? '' : 'pt')}
-            className={`text-left bg-white dark:bg-[#0f172a] border p-3 rounded-2xl flex flex-col justify-between transition-all cursor-pointer ${
+            className={`text-left bg-white dark:bg-ak-surface border p-3 rounded-2xl flex flex-col justify-between transition-all cursor-pointer ${
               searchQuery === 'pt'
                 ? 'border-emerald-400 bg-emerald-500/10 ring-2 ring-emerald-500/30'
                 : radar.pending_pt_sessions > 0
@@ -412,21 +412,21 @@ export default function ActionCenter() {
       )}
 
       {/* Control Bar: Search & Filters */}
-      <div className="bg-[#F7F7F7] dark:bg-[#1C1C1C] border border-[#E8E8E8] dark:border-[#303030] p-4 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="bg-ak-sunken dark:bg-ak-surface border border-ak-line dark:border-ak-line p-4 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="relative w-full sm:w-80">
-          <Search className="w-4 h-4 text-[#707070] dark:text-[#A3A3A3] absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-ak-muted dark:text-ak-muted absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t('actionCenter.search_placeholder', 'Search action items or assignees...')}
-            className="w-full pl-9 pr-3 py-2 bg-white dark:bg-[#141414] border border-[#E8E8E8] dark:border-[#303030] rounded-xl text-xs text-[#171717] dark:text-white placeholder-[#707070] dark:placeholder-[#A3A3A3] focus:outline-none focus:border-[#D92332] dark:focus:border-[#F02D3A]"
+            className="w-full pl-9 pr-3 py-2 bg-white dark:bg-ak-surface border border-ak-line dark:border-ak-line rounded-xl text-xs text-ak-ink dark:text-white placeholder-ak-muted dark:placeholder-ak-muted focus:outline-none focus:border-ak-red dark:focus:border-ak-red"
           />
         </div>
 
         <div className="flex items-center gap-3 w-full sm:w-auto overflow-x-auto pb-1 sm:pb-0 no-scrollbar">
           {/* Status Filter */}
-          <div className="flex items-center gap-1 bg-white dark:bg-neutral-900 p-1 rounded-xl border border-[#E8E8E8] dark:border-[#303030] text-xs shrink-0 whitespace-nowrap">
+          <div className="flex items-center gap-1 bg-white dark:bg-neutral-900 p-1 rounded-xl border border-ak-line dark:border-ak-line text-xs shrink-0 whitespace-nowrap">
             {[
               { id: 'all', label: t('actionCenter.status_all', 'All') },
               { id: 'pending', label: t('actionCenter.status_pending', 'Pending') },
@@ -438,8 +438,8 @@ export default function ActionCenter() {
                 onClick={() => setStatusFilter(st.id)}
                 className={`px-3 py-1 rounded-lg capitalize font-medium transition-colors cursor-pointer ${
                   statusFilter === st.id
-                    ? 'bg-[#D92332] dark:bg-[#F02D3A] text-white font-bold shadow-sm'
-                    : 'text-[#707070] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-white'
+                    ? 'bg-ak-red-solid dark:bg-ak-red-solid text-white font-bold shadow-sm'
+                    : 'text-ak-muted dark:text-ak-muted hover:text-ak-ink dark:hover:text-white'
                 }`}
               >
                 {st.label}
@@ -448,7 +448,7 @@ export default function ActionCenter() {
           </div>
 
           {/* Severity Filter */}
-          <div className="flex items-center gap-1 bg-white dark:bg-neutral-900 p-1 rounded-xl border border-[#E8E8E8] dark:border-[#303030] text-xs shrink-0 whitespace-nowrap">
+          <div className="flex items-center gap-1 bg-white dark:bg-neutral-900 p-1 rounded-xl border border-ak-line dark:border-ak-line text-xs shrink-0 whitespace-nowrap">
             {[
               { id: 'all', label: t('actionCenter.severity_all', 'All') },
               { id: 'critical', label: t('actionCenter.severity_critical', 'Critical') },
@@ -461,7 +461,7 @@ export default function ActionCenter() {
                 className={`px-2.5 py-1 rounded-lg capitalize font-medium transition-colors cursor-pointer ${
                   severityFilter === sev.id
                     ? 'bg-neutral-100 dark:bg-neutral-800 text-slate-900 dark:text-white font-bold'
-                    : 'text-[#707070] dark:text-[#A3A3A3] hover:text-[#171717] dark:hover:text-white'
+                    : 'text-ak-muted dark:text-ak-muted hover:text-ak-ink dark:hover:text-white'
                 }`}
               >
                 {sev.label}
@@ -472,7 +472,7 @@ export default function ActionCenter() {
       </div>
 
       {/* Action Items List */}
-      <div className="bg-[#F7F7F7] dark:bg-[#1C1C1C] border border-[#E8E8E8] dark:border-[#303030] rounded-2xl overflow-hidden shadow-sm">
+      <div className="bg-ak-sunken dark:bg-ak-surface border border-ak-line dark:border-ak-line rounded-2xl overflow-hidden shadow-sm">
         {loading ? (
           <div className="p-12 text-center text-slate-500 dark:text-slate-400 text-xs flex flex-col items-center gap-2">
             <RefreshCw className="w-5 h-5 animate-spin text-emerald-600 dark:text-emerald-400" />
@@ -718,7 +718,7 @@ export default function ActionCenter() {
       {/* Assign Modal */}
       {assignModalItem && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-4">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">{t('actionCenter.assign_modal_title', 'Assign Staff Member')}</h3>
               <button
@@ -776,7 +776,7 @@ export default function ActionCenter() {
       {/* Resolve Modal */}
       {resolveModalItem && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-4">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">{t('actionCenter.resolve_modal_title', 'Mark Action as Resolved')}</h3>
               <button
@@ -830,7 +830,7 @@ export default function ActionCenter() {
       {/* Create Manual Action Modal */}
       {createModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-lg shadow-2xl space-y-4">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-lg shadow-2xl space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">{t('actionCenter.create_modal_title', 'Create New Operational Task')}</h3>
               <button

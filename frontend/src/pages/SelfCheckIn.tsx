@@ -453,7 +453,7 @@ export default function SelfCheckIn() {
   const visitorOnlinePayAvailable = Boolean(pricing.online_pay_available);
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white flex flex-col justify-between selection:bg-[#D92332] selection:text-white font-sans overflow-x-clip">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white flex flex-col justify-between selection:bg-ak-red-solid selection:text-white font-sans overflow-x-clip">
       {/* Top Header / Facility Brand Bar */}
       <header className="border-b border-slate-200 dark:border-slate-800/80 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md sticky top-0 z-30">
         <div className="max-w-md mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
@@ -465,7 +465,7 @@ export default function SelfCheckIn() {
                 className="w-9 h-9 rounded-xl object-cover border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 shrink-0"
               />
             ) : (
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#D92332] to-[#B91C2B] flex items-center justify-center font-black text-white text-base shadow-md shadow-red-600/30 shrink-0">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-ak-red-solid to-ak-red-hover flex items-center justify-center font-black text-white text-base shadow-md shadow-red-600/30 shrink-0">
                 <Dumbbell className="w-5 h-5" />
               </div>
             )}
@@ -473,7 +473,7 @@ export default function SelfCheckIn() {
               <h1 className="font-extrabold text-slate-900 dark:text-white text-sm leading-tight truncate">
                 {qrInfo?.gym?.name || 'Gym Facility'}
               </h1>
-              <p className="text-[11px] text-[#D92332] font-semibold flex items-center gap-1 truncate">
+              <p className="text-[11px] text-ak-red font-semibold flex items-center gap-1 truncate">
                 <MapPin className="w-3 h-3 shrink-0" />
                 <span className="truncate">{qrInfo?.branch?.name || 'Main Branch'}</span>
               </p>
@@ -488,7 +488,7 @@ export default function SelfCheckIn() {
                 onClick={() => changeLanguage('en')}
                 className={`px-2 py-1 rounded-lg font-bold transition text-[11px] cursor-pointer ${
                   i18n.language === 'en'
-                    ? 'bg-[#D92332] text-white shadow-sm'
+                    ? 'bg-ak-red-solid text-white shadow-sm'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -498,7 +498,7 @@ export default function SelfCheckIn() {
                 onClick={() => changeLanguage('mr')}
                 className={`px-2 py-1 rounded-lg font-bold transition text-[11px] cursor-pointer ${
                   i18n.language === 'mr'
-                    ? 'bg-[#D92332] text-white shadow-sm'
+                    ? 'bg-ak-red-solid text-white shadow-sm'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -508,7 +508,7 @@ export default function SelfCheckIn() {
                 onClick={() => changeLanguage('hi')}
                 className={`px-2 py-1 rounded-lg font-bold transition text-[11px] cursor-pointer ${
                   i18n.language === 'hi'
-                    ? 'bg-[#D92332] text-white shadow-sm'
+                    ? 'bg-ak-red-solid text-white shadow-sm'
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -726,7 +726,7 @@ export default function SelfCheckIn() {
                 }}
                 className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                   activeMode === 'member'
-                    ? 'bg-linear-to-br from-red-600 to-[#D92332] text-white border-red-500 shadow-xl shadow-red-600/25 ring-2 ring-red-400'
+                    ? 'bg-linear-to-br from-red-600 to-ak-red-solid text-white border-red-500 shadow-xl shadow-red-600/25 ring-2 ring-red-400'
                     : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-200/60 dark:hover:bg-slate-800/60'
                 }`}
               >
@@ -752,7 +752,7 @@ export default function SelfCheckIn() {
                 }}
                 className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                   activeMode === 'visitor'
-                    ? 'bg-linear-to-br from-red-600 to-[#D92332] text-white border-red-500 shadow-xl shadow-red-600/25 ring-2 ring-red-400'
+                    ? 'bg-linear-to-br from-red-600 to-ak-red-solid text-white border-red-500 shadow-xl shadow-red-600/25 ring-2 ring-red-400'
                     : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-200/60 dark:hover:bg-slate-800/60'
                 }`}
               >
@@ -839,7 +839,7 @@ export default function SelfCheckIn() {
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
                           placeholder="e.g. 98220 12345 / ICF-0001"
-                          className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700/80 rounded-xl pl-10 pr-4 py-3 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-[#D92332] focus:ring-1 focus:ring-[#D92332]"
+                          className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700/80 rounded-xl pl-10 pr-4 py-3 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-ak-red focus:ring-1 focus:ring-ak-red"
                           autoFocus
                         />
                       </div>
@@ -850,7 +850,7 @@ export default function SelfCheckIn() {
                         type="checkbox"
                         checked={rememberDevice}
                         onChange={(e) => setRememberDevice(e.target.checked)}
-                        className="w-4 h-4 accent-[#D92332] rounded cursor-pointer"
+                        className="w-4 h-4 accent-ak-red rounded cursor-pointer"
                       />
                       <span>
                         {i18n.language === 'mr' ? 'हे डिव्हाइस लक्षात ठेवा' : i18n.language === 'hi' ? 'यह डिवाइस याद रखें' : 'Remember this device for faster check-in'}
@@ -867,7 +867,7 @@ export default function SelfCheckIn() {
                     <button
                       type="submit"
                       disabled={verifying || !phone.trim()}
-                      className="w-full py-3.5 px-4 rounded-xl bg-[#D92332] hover:bg-[#B91C2B] active:scale-[0.98] disabled:opacity-50 text-white font-black text-sm shadow-lg shadow-red-600/25 transition flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full py-3.5 px-4 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover active:scale-[0.98] disabled:opacity-50 text-white font-black text-sm shadow-lg shadow-red-600/25 transition flex items-center justify-center gap-2 cursor-pointer"
                     >
                       {verifying ? (
                         <>
@@ -898,7 +898,7 @@ export default function SelfCheckIn() {
                       <h3 className="text-xl font-black text-slate-900 dark:text-white">
                         {verifiedMember.name}
                       </h3>
-                      <p className="text-xs text-[#D92332] font-semibold mt-0.5">
+                      <p className="text-xs text-ak-red font-semibold mt-0.5">
                         {verifiedMember.plan_name}
                       </p>
 
@@ -954,7 +954,7 @@ export default function SelfCheckIn() {
                         type="button"
                         disabled={confirming}
                         onClick={handleConfirmCheckIn}
-                        className="flex-1 py-3.5 px-4 rounded-xl bg-[#D92332] hover:bg-[#B91C2B] active:scale-[0.98] disabled:opacity-50 text-white font-black text-sm shadow-lg shadow-red-600/30 transition flex items-center justify-center gap-2 cursor-pointer"
+                        className="flex-1 py-3.5 px-4 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover active:scale-[0.98] disabled:opacity-50 text-white font-black text-sm shadow-lg shadow-red-600/30 transition flex items-center justify-center gap-2 cursor-pointer"
                       >
                         {confirming ? (
                           <>
@@ -1017,7 +1017,7 @@ export default function SelfCheckIn() {
                       value={visitorForm.full_name}
                       onChange={(e) => setVisitorForm({ ...visitorForm, full_name: e.target.value })}
                       placeholder="e.g. Rahul Sharma"
-                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-[#D92332]"
+                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-ak-red"
                     />
                   </div>
 
@@ -1031,7 +1031,7 @@ export default function SelfCheckIn() {
                       value={visitorForm.phone}
                       onChange={(e) => setVisitorForm({ ...visitorForm, phone: e.target.value })}
                       placeholder="e.g. 98765 43210"
-                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-[#D92332]"
+                      className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-ak-red"
                     />
                   </div>
 
@@ -1075,7 +1075,7 @@ export default function SelfCheckIn() {
                     <button
                       type="submit"
                       disabled={visitorSubmitting}
-                      className="w-full min-h-[44px] py-3.5 px-4 rounded-xl bg-[#D92332] hover:bg-[#B91C2B] active:scale-[0.98] disabled:opacity-50 text-white font-black text-sm shadow-lg shadow-red-600/30 transition flex items-center justify-center gap-2 cursor-pointer mt-2"
+                      className="w-full min-h-[44px] py-3.5 px-4 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover active:scale-[0.98] disabled:opacity-50 text-white font-black text-sm shadow-lg shadow-red-600/30 transition flex items-center justify-center gap-2 cursor-pointer mt-2"
                     >
                       {visitorSubmitting ? (
                         <>

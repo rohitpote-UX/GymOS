@@ -149,7 +149,7 @@ export default function Dashboard() {
   }, [isNewGym]);
 
   const setupGuide = showSetupGuide && (
-        <div className="card-gym p-3.5 sm:p-5 bg-gradient-to-r from-red-500/5 via-transparent to-transparent border-[#D92332]/25 dark:border-[#F02D3A]/25 relative">
+        <div className="card-gym p-3.5 sm:p-5 bg-gradient-to-r from-red-500/5 via-transparent to-transparent border-ak-red/25 dark:border-ak-red/25 relative">
           <div className="flex items-center justify-between gap-2">
             <button
               type="button"
@@ -160,7 +160,7 @@ export default function Dashboard() {
                 <Sparkles className="w-4 h-4" />
               </div>
               <div className="min-w-0">
-                <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-[#EDEDED] truncate">
+                <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-ak-ink truncate">
                   {t('dashboard.setup_checklist_title', 'Quick Start: Set Up Your Gym')}
                 </h3>
                 <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate hidden sm:block">
@@ -184,7 +184,7 @@ export default function Dashboard() {
           </div>
 
           {setupExpanded && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 mt-3 pt-3 border-t border-slate-100 dark:border-[#2E2E33]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 mt-3 pt-3 border-t border-slate-100 dark:border-ak-line">
               {[
                 { num: '1', titleKey: 'dashboard.step_plans', defaultTitle: 'Add Membership Plans', descKey: 'dashboard.step_plans_desc', defaultDesc: 'Monthly, 3-Month, or Annual fees', to: '/plans' },
                 { num: '2', titleKey: 'dashboard.step_staff', defaultTitle: 'Add Staff & Trainers', descKey: 'dashboard.step_staff_desc', defaultDesc: 'Login access for staff & coaches', to: '/staff' },
@@ -194,13 +194,13 @@ export default function Dashboard() {
                 <Link
                   key={step.num}
                   to={step.to}
-                  className="bg-slate-50 dark:bg-[#141416] hover:bg-slate-100 dark:hover:bg-neutral-800/60 border border-slate-200 dark:border-[#2E2E33] hover:border-gym-red/40 rounded-xl p-2.5 sm:p-3.5 transition-all group flex items-center sm:items-start gap-2.5"
+                  className="bg-slate-50 dark:bg-ak-surface hover:bg-slate-100 dark:hover:bg-neutral-800/60 border border-slate-200 dark:border-ak-line hover:border-gym-red/40 rounded-xl p-2.5 sm:p-3.5 transition-all group flex items-center sm:items-start gap-2.5"
                 >
                   <div className="w-6 h-6 rounded-lg bg-gym-red-subtle text-gym-red flex items-center justify-center shrink-0 font-display font-bold text-xs">
                     {step.num}
                   </div>
                   <div className="min-w-0">
-                    <div className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-[#EDEDED] group-hover:text-gym-red transition-colors truncate">
+                    <div className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-ak-ink group-hover:text-gym-red transition-colors truncate">
                       {t(step.titleKey, step.defaultTitle)}
                     </div>
                     <div className="text-slate-500 dark:text-slate-400 text-[11px] mt-0.5 line-clamp-1 hidden sm:block">
@@ -217,10 +217,10 @@ export default function Dashboard() {
   return (
     <div className="w-full min-w-0 p-3 sm:p-6 md:p-8 max-w-7xl mx-auto space-y-5 sm:space-y-6">
       {/* 1. CLEAN MOBILE-FIRST HEADER & PRIMARY ACTIONS */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 pb-3 sm:pb-4 border-b border-slate-200 dark:border-[#2E2E33]">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 pb-3 sm:pb-4 border-b border-slate-200 dark:border-ak-line">
         <div className="space-y-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-xl sm:text-2xl md:text-gym-title font-display font-bold text-slate-900 dark:text-[#EDEDED] truncate">
+            <h1 className="text-xl sm:text-2xl md:text-gym-title font-display font-bold text-slate-900 dark:text-ak-ink truncate">
               {t('shell.business', 'Business')}
             </h1>
             {activeBranch && (
@@ -229,7 +229,7 @@ export default function Dashboard() {
               </span>
             )}
             <span className="badge-gym-red shrink-0">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#D92332] dark:bg-[#F02D3A] animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-ak-red-solid dark:bg-ak-red-solid animate-pulse" />
               <span>{t('common.live_badge', 'Live')}</span>
             </span>
           </div>
@@ -252,14 +252,14 @@ export default function Dashboard() {
               to="/attendance"
               className="btn-gym-secondary w-full sm:w-auto min-w-0 justify-center px-2.5 sm:px-4"
             >
-              <CalendarCheck className="w-4 h-4 text-[#D92332] dark:text-[#F02D3A] shrink-0" />
+              <CalendarCheck className="w-4 h-4 text-ak-red dark:text-ak-red shrink-0" />
               <span className="truncate">{t('common.attendance', 'Attendance')}</span>
             </Link>
             <Link
               to="/payments?action=new"
               className="btn-gym-secondary w-full sm:w-auto min-w-0 justify-center px-2.5 sm:px-4"
             >
-              <Receipt className="w-4 h-4 text-[#D92332] dark:text-[#F02D3A] shrink-0" />
+              <Receipt className="w-4 h-4 text-ak-red dark:text-ak-red shrink-0" />
               <span className="truncate">{t('nav.bottom_fees', 'Collect Fee')}</span>
             </Link>
           </div>
@@ -302,7 +302,7 @@ export default function Dashboard() {
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer shrink-0 min-h-[44px] flex items-center justify-center ${
                 period === btn.id
                   ? 'bg-gym-red text-white shadow-gym-red'
-                  : 'bg-slate-50 dark:bg-[#141416] text-slate-600 dark:text-[#A1A1AA] hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-[#2E2E33]'
+                  : 'bg-slate-50 dark:bg-ak-surface text-slate-600 dark:text-ak-muted hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-ak-line'
               }`}
             >
               {btn.label}
@@ -316,14 +316,14 @@ export default function Dashboard() {
               type="date"
               value={customFrom}
               onChange={(e) => setCustomFrom(e.target.value)}
-              className="flex-1 min-w-[120px] px-2.5 py-1.5 bg-white dark:bg-[#141414] border border-slate-200 dark:border-[#2E2E33] rounded-lg text-slate-900 dark:text-white text-xs"
+              className="flex-1 min-w-[120px] px-2.5 py-1.5 bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line rounded-lg text-slate-900 dark:text-white text-xs"
             />
             <span className="text-slate-500 dark:text-slate-400">{t('common.to', 'to')}</span>
             <input
               type="date"
               value={customTo}
               onChange={(e) => setCustomTo(e.target.value)}
-              className="flex-1 min-w-[120px] px-2.5 py-1.5 bg-white dark:bg-[#141414] border border-slate-200 dark:border-[#2E2E33] rounded-lg text-slate-900 dark:text-white text-xs"
+              className="flex-1 min-w-[120px] px-2.5 py-1.5 bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line rounded-lg text-slate-900 dark:text-white text-xs"
             />
             <button
               onClick={fetchDashboard}
@@ -347,7 +347,7 @@ export default function Dashboard() {
       {/* 3. HERO KPI CARDS FIRST (Above the Fold on Mobile!) */}
       <div className="space-y-3 sm:space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-base sm:text-gym-section text-slate-900 dark:text-[#EDEDED] font-bold flex items-center gap-2">
+          <h2 className="text-base sm:text-gym-section text-slate-900 dark:text-ak-ink font-bold flex items-center gap-2">
             <Activity className="w-4 h-4 sm:w-5 sm:h-5 text-gym-red shrink-0" />
             <span>{t('dashboard.how_is_gym_doing', 'How is your gym performing?')}</span>
           </h2>
@@ -363,7 +363,7 @@ export default function Dashboard() {
                 </span>
                 <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gym-red shrink-0" />
               </div>
-              <div className="text-2xl sm:text-gym-hero font-display font-bold text-slate-900 dark:text-[#EDEDED] mt-1.5 truncate flex items-baseline">
+              <div className="text-2xl sm:text-gym-hero font-display font-bold text-slate-900 dark:text-ak-ink mt-1.5 truncate flex items-baseline">
                 <span>{formatNumber(kpis?.active_members ?? 0, i18n.language)}</span>
                 <span className="text-xs sm:text-sm font-sans font-normal text-slate-500 dark:text-slate-400 ml-1">
                   /{formatNumber(kpis?.total_members ?? 0, i18n.language)}
@@ -373,7 +373,7 @@ export default function Dashboard() {
                 +{formatNumber(kpis?.new_members ?? 0, i18n.language)} {t('common.new_badge', 'new')}
               </p>
             </div>
-            <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-[#2E2E33]">
+            <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-ak-line">
               <Link
                 to="/members"
                 className="text-[11px] sm:text-xs text-gym-red hover:opacity-80 font-semibold flex items-center gap-1"
@@ -393,7 +393,7 @@ export default function Dashboard() {
                 </span>
                 <CalendarCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-sky-500 shrink-0" />
               </div>
-              <div className="text-2xl sm:text-gym-hero font-display font-bold text-slate-900 dark:text-[#EDEDED] mt-1.5 truncate">
+              <div className="text-2xl sm:text-gym-hero font-display font-bold text-slate-900 dark:text-ak-ink mt-1.5 truncate">
                 {formatNumber(kpis?.today_attendance ?? 0, i18n.language)}
               </div>
               <p className="text-gym-red font-semibold text-[11px] sm:text-xs flex items-center gap-1 mt-0.5 truncate">
@@ -401,7 +401,7 @@ export default function Dashboard() {
                 <span className="truncate">{formatNumber(kpis?.currently_inside ?? 0, i18n.language)} {t('attendance.inside_now', 'inside')}</span>
               </p>
             </div>
-            <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-[#2E2E33]">
+            <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-ak-line">
               <Link
                 to="/attendance"
                 className="text-[11px] sm:text-xs text-gym-red hover:opacity-80 font-semibold flex items-center gap-1"
@@ -428,7 +428,7 @@ export default function Dashboard() {
                 {revenueGrowth >= 0 ? '+' : ''}{revenueGrowth}%
               </p>
             </div>
-            <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-[#2E2E33]">
+            <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-ak-line">
               <Link
                 to="/payments?action=new"
                 className="text-[11px] sm:text-xs text-gym-red hover:opacity-80 font-semibold flex items-center gap-1"
@@ -458,7 +458,7 @@ export default function Dashboard() {
                 {t('common.udhar', 'Udhar')}
               </p>
             </div>
-            <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-[#2E2E33]">
+            <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-ak-line">
               <Link
                 to="/pending-payments"
                 className="text-[11px] sm:text-xs text-amber-600 dark:text-amber-400 font-semibold flex items-center gap-1"
@@ -474,7 +474,7 @@ export default function Dashboard() {
       {/* 4. WHAT NEEDS MY ATTENTION (Actionable Triage Cards) */}
       <div className="space-y-3 sm:space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-base sm:text-gym-section text-slate-900 dark:text-[#EDEDED] font-bold flex items-center gap-2">
+          <h2 className="text-base sm:text-gym-section text-slate-900 dark:text-ak-ink font-bold flex items-center gap-2">
             <ShieldAlert className="w-4 h-4 sm:w-5 sm:h-5 text-amber-500 shrink-0" />
             <span>{t('dashboard.what_needs_attention', 'Needs Your Attention')}</span>
           </h2>
@@ -500,7 +500,7 @@ export default function Dashboard() {
               <div className="space-y-0.5 min-w-0">
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0" />
-                  <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-[#EDEDED] truncate">
+                  <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-ak-ink truncate">
                     {formatNumber(expiringCount, i18n.language)} {t('dashboard.expiring_memberships', 'Expiring')}
                   </span>
                 </div>
@@ -520,7 +520,7 @@ export default function Dashboard() {
               <div className="space-y-0.5 min-w-0">
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-rose-500 shrink-0" />
-                  <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-[#EDEDED] truncate">
+                  <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-ak-ink truncate">
                     {formatCurrency(kpis?.outstanding_dues ?? 0, i18n.language)} {t('dashboard.pending_fees_label', 'Due')}
                   </span>
                 </div>
@@ -540,7 +540,7 @@ export default function Dashboard() {
               <div className="space-y-0.5 min-w-0">
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-blue-500 shrink-0" />
-                  <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-[#EDEDED] truncate">
+                  <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-ak-ink truncate">
                     {formatNumber(leadsCount, i18n.language)} {t('nav.leads', 'Enquiries')}
                   </span>
                 </div>
@@ -564,7 +564,7 @@ export default function Dashboard() {
 
       {/* 5. QUICK NEXT ACTIONS GRID */}
       <div className="space-y-3 sm:space-y-4">
-        <h2 className="text-base sm:text-gym-section text-slate-900 dark:text-[#EDEDED] font-bold flex items-center gap-2">
+        <h2 className="text-base sm:text-gym-section text-slate-900 dark:text-ak-ink font-bold flex items-center gap-2">
           <Zap className="w-4 h-4 sm:w-5 sm:h-5 text-gym-red shrink-0" />
           <span>{t('dashboard.quick_next_actions', 'Quick Actions')}</span>
         </h2>
@@ -574,10 +574,10 @@ export default function Dashboard() {
             to="/members?action=new"
             className="card-gym-interactive p-2.5 sm:p-4 flex flex-col items-center justify-center text-center space-y-1.5 group min-h-[78px] sm:min-h-[106px]"
           >
-            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gym-red-subtle group-hover:bg-[#D92332]/20 text-gym-red flex items-center justify-center transition-colors shrink-0">
+            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gym-red-subtle group-hover:bg-ak-red-solid/20 text-gym-red flex items-center justify-center transition-colors shrink-0">
               <UserPlus className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <span className="text-[11px] sm:text-xs font-bold text-slate-900 dark:text-[#EDEDED] group-hover:text-gym-red transition-colors line-clamp-1">
+            <span className="text-[11px] sm:text-xs font-bold text-slate-900 dark:text-ak-ink group-hover:text-gym-red transition-colors line-clamp-1">
               {t('quickActions.add_member', 'Add Member')}
             </span>
           </Link>
@@ -589,7 +589,7 @@ export default function Dashboard() {
             <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-sky-500/10 group-hover:bg-sky-500/20 text-sky-600 dark:text-sky-400 flex items-center justify-center transition-colors shrink-0">
               <CalendarCheck className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <span className="text-[11px] sm:text-xs font-bold text-slate-900 dark:text-[#EDEDED] group-hover:text-sky-500 transition-colors line-clamp-1">
+            <span className="text-[11px] sm:text-xs font-bold text-slate-900 dark:text-ak-ink group-hover:text-sky-500 transition-colors line-clamp-1">
               {t('attendance.check_in', 'Attendance')}
             </span>
           </Link>
@@ -601,7 +601,7 @@ export default function Dashboard() {
             <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-amber-500/10 group-hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center transition-colors shrink-0">
               <Receipt className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <span className="text-[11px] sm:text-xs font-bold text-slate-900 dark:text-[#EDEDED] group-hover:text-amber-500 transition-colors line-clamp-1">
+            <span className="text-[11px] sm:text-xs font-bold text-slate-900 dark:text-ak-ink group-hover:text-amber-500 transition-colors line-clamp-1">
               {t('nav.bottom_fees', 'Collect Fee')}
             </span>
           </Link>
@@ -613,7 +613,7 @@ export default function Dashboard() {
             <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-purple-500/10 group-hover:bg-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center transition-colors shrink-0">
               <ShoppingCart className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <span className="text-[11px] sm:text-xs font-bold text-slate-900 dark:text-[#EDEDED] group-hover:text-purple-500 transition-colors line-clamp-1">
+            <span className="text-[11px] sm:text-xs font-bold text-slate-900 dark:text-ak-ink group-hover:text-purple-500 transition-colors line-clamp-1">
               {t('nav.pos', 'Store POS')}
             </span>
           </Link>
@@ -625,7 +625,7 @@ export default function Dashboard() {
             <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-rose-500/10 group-hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 flex items-center justify-center transition-colors shrink-0">
               <TrendingDown className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <span className="text-[11px] sm:text-xs font-bold text-slate-900 dark:text-[#EDEDED] group-hover:text-rose-500 transition-colors line-clamp-1">
+            <span className="text-[11px] sm:text-xs font-bold text-slate-900 dark:text-ak-ink group-hover:text-rose-500 transition-colors line-clamp-1">
               {t('quickActions.add_expense', 'Expenses')}
             </span>
           </Link>
@@ -634,10 +634,10 @@ export default function Dashboard() {
             to="/whatsapp"
             className="card-gym-interactive p-2.5 sm:p-4 flex flex-col items-center justify-center text-center space-y-1.5 group min-h-[78px] sm:min-h-[106px]"
           >
-            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gym-red-subtle group-hover:bg-[#D92332]/20 text-gym-red flex items-center justify-center transition-colors shrink-0">
+            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gym-red-subtle group-hover:bg-ak-red-solid/20 text-gym-red flex items-center justify-center transition-colors shrink-0">
               <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <span className="text-[11px] sm:text-xs font-bold text-slate-900 dark:text-[#EDEDED] group-hover:text-gym-red transition-colors line-clamp-1">
+            <span className="text-[11px] sm:text-xs font-bold text-slate-900 dark:text-ak-ink group-hover:text-gym-red transition-colors line-clamp-1">
               {t('nav.whatsapp', 'WhatsApp')}
             </span>
           </Link>
@@ -650,9 +650,9 @@ export default function Dashboard() {
       {/* 7. FINANCIAL FORMULA BREAKDOWN */}
       {data && (
       <div className="card-gym p-3.5 sm:p-5 space-y-3 sm:space-y-4">
-        <div className="flex items-center justify-between pb-2.5 border-b border-slate-200 dark:border-[#2E2E33]">
+        <div className="flex items-center justify-between pb-2.5 border-b border-slate-200 dark:border-ak-line">
           <div>
-            <h3 className="text-sm sm:text-gym-card-title font-bold text-slate-900 dark:text-[#EDEDED] flex items-center gap-2">
+            <h3 className="text-sm sm:text-gym-card-title font-bold text-slate-900 dark:text-ak-ink flex items-center gap-2">
               <Coins className="w-4 h-4 text-gym-red shrink-0" />
               <span>{t('dashboard.operating_profit', 'Operating Profit')}</span>
             </h3>
@@ -663,17 +663,17 @@ export default function Dashboard() {
         </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 text-xs">
-          <div className="bg-slate-50 dark:bg-[#141416] p-3 sm:p-4 rounded-xl border border-slate-200 dark:border-[#2E2E33] space-y-1 min-w-0">
+          <div className="bg-slate-50 dark:bg-ak-surface p-3 sm:p-4 rounded-xl border border-slate-200 dark:border-ak-line space-y-1 min-w-0">
             <span className="text-gym-micro block truncate">
               1. {t('dashboard.monthly_collections', 'Collections')}
             </span>
-            <div className="text-lg sm:text-xl font-bold font-display text-slate-900 dark:text-[#EDEDED] font-mono truncate">
+            <div className="text-lg sm:text-xl font-bold font-display text-slate-900 dark:text-ak-ink font-mono truncate">
               {formatCurrency(kpis?.membership_collections ?? 0, i18n.language)}
             </div>
             <span className="text-slate-500 dark:text-slate-400 text-[10px] hidden sm:block">Memberships & renewals</span>
           </div>
 
-          <div className="bg-slate-50 dark:bg-[#141416] p-3 sm:p-4 rounded-xl border border-slate-200 dark:border-[#2E2E33] space-y-1 min-w-0">
+          <div className="bg-slate-50 dark:bg-ak-surface p-3 sm:p-4 rounded-xl border border-slate-200 dark:border-ak-line space-y-1 min-w-0">
             <div className="flex items-center justify-between gap-1">
               <span className="text-gym-micro text-sky-600 dark:text-sky-400 truncate">
                 2. {t('dashboard.supplement_sales', 'Store Profit')}
@@ -682,7 +682,7 @@ export default function Dashboard() {
                 {kpis?.supplement_gross_margin_percent ?? 0}%
               </span>
             </div>
-            <div className="text-lg sm:text-xl font-bold font-display text-slate-900 dark:text-[#EDEDED] font-mono truncate">
+            <div className="text-lg sm:text-xl font-bold font-display text-slate-900 dark:text-ak-ink font-mono truncate">
               {formatCurrency(kpis?.supplement_gross_profit ?? 0, i18n.language)}
             </div>
             <span className="text-slate-500 dark:text-slate-400 text-[10px] hidden sm:block">
@@ -690,7 +690,7 @@ export default function Dashboard() {
             </span>
           </div>
 
-          <div className="bg-slate-50 dark:bg-[#141416] p-3 sm:p-4 rounded-xl border border-slate-200 dark:border-[#2E2E33] space-y-1 min-w-0">
+          <div className="bg-slate-50 dark:bg-ak-surface p-3 sm:p-4 rounded-xl border border-slate-200 dark:border-ak-line space-y-1 min-w-0">
             <span className="text-gym-micro text-rose-600 dark:text-rose-400 block truncate">
               3. {t('dashboard.monthly_expenses', 'Expenses')}
             </span>
@@ -716,9 +716,9 @@ export default function Dashboard() {
       {/* 8. MULTI-BRANCH PERFORMANCE MATRIX (Cards on Mobile, Table on Desktop) */}
       {data?.branch_performance && data.branch_performance.length > 0 && (
         <div className="card-gym p-3.5 sm:p-5 space-y-3 sm:space-y-4">
-          <div className="flex items-center justify-between pb-2.5 border-b border-slate-200 dark:border-[#2E2E33]">
+          <div className="flex items-center justify-between pb-2.5 border-b border-slate-200 dark:border-ak-line">
             <div>
-              <h3 className="text-sm sm:text-gym-card-title font-bold text-slate-900 dark:text-[#EDEDED] flex items-center gap-2">
+              <h3 className="text-sm sm:text-gym-card-title font-bold text-slate-900 dark:text-ak-ink flex items-center gap-2">
                 <Building2 className="w-4 h-4 text-gym-red shrink-0" />
                 <span>{t('dashboard.branch_performance', 'Branch Performance')}</span>
               </h3>
@@ -730,7 +730,7 @@ export default function Dashboard() {
             {data.branch_performance.map((b) => (
               <div
                 key={b.id}
-                className="p-3 rounded-xl bg-slate-50 dark:bg-[#141416] border border-slate-200 dark:border-[#2E2E33] space-y-2 text-xs"
+                className="p-3 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line space-y-2 text-xs"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 font-bold text-slate-900 dark:text-white">
@@ -741,7 +741,7 @@ export default function Dashboard() {
                     {formatCurrency(b.operating_profit, i18n.language)}
                   </span>
                 </div>
-                <div className="grid grid-cols-3 gap-2 text-[11px] pt-1 border-t border-slate-200 dark:border-[#2E2E33]">
+                <div className="grid grid-cols-3 gap-2 text-[11px] pt-1 border-t border-slate-200 dark:border-ak-line">
                   <div>
                     <span className="text-slate-500 dark:text-slate-400 block">Members</span>
                     <span className="font-mono font-semibold text-slate-900 dark:text-white">
@@ -768,7 +768,7 @@ export default function Dashboard() {
           {/* Desktop Table (sm+) */}
           <div className="hidden sm:block overflow-x-auto no-scrollbar">
             <table className="w-full text-left text-xs min-w-[550px] md:min-w-0">
-              <thead className="bg-slate-100 dark:bg-neutral-900/60 text-slate-600 dark:text-[#A1A1AA] uppercase tracking-wider text-[10px]">
+              <thead className="bg-slate-100 dark:bg-neutral-900/60 text-slate-600 dark:text-ak-muted uppercase tracking-wider text-[10px]">
                 <tr>
                   <th className="p-3.5">{t('dashboard.col_branch', 'Branch')}</th>
                   <th className="p-3.5">{t('dashboard.col_active_members', 'Active Members')}</th>
@@ -778,7 +778,7 @@ export default function Dashboard() {
                   <th className="p-3.5 text-right">{t('dashboard.col_profit', 'Operating Profit')}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-[#2E2E33] text-slate-900 dark:text-[#EDEDED]">
+              <tbody className="divide-y divide-slate-200 dark:divide-ak-line text-slate-900 dark:text-ak-ink">
                 {data.branch_performance.map((b) => (
                   <tr key={b.id} className="hover:bg-slate-50 dark:hover:bg-neutral-800/40 transition-colors">
                     <td className="p-3.5 font-semibold text-slate-900 dark:text-white flex items-center gap-2">
