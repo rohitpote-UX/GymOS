@@ -21,9 +21,10 @@ class TodayController extends Controller
         $branchId = CurrentBranch::require();
         $today = now()->toDateString();
 
-        $cacheKey = "today:{$gymId}:{$branchId}:{$user->id}:{$today}";
+        $limit = min(20, max(1, (int) $request->query('limit', 5)));
+        $cacheKey = "today:{$gymId}:{$branchId}:{$user->id}:{$today}:{$limit}";
 
-        $payload = Cache::remember($cacheKey, 30, function () use ($user, $gymId, $branchId, $today, $cashSummaryService) {
+        $payload = Cache::remember($cacheKey, 30, function () use ($user, $gymId, $branchId, $today, $limit, $cashSummaryService) {
             $hasPerm = static function (string $perm) use ($user): bool {
                 if ($user->isSuperAdmin() || $user->isOwner()) {
                     return true;
@@ -38,8 +39,16 @@ class TodayController extends Controller
             $money = [
                 'visible' => $canViewMoney,
                 'in_total' => 0.0,
-                'by_method' => ['cash' => 0.0, 'upi' => 0.0, 'card' => 0.0, 'online' => 0.0],
+                'by_method' => [
+                    'cash' => 0.0,
+                    'upi' => 0.0,
+                    'card' => 0.0,
+                    'bank_transfer' => 0.0,
+                    'online' => 0.0,
+                    'other' => 0.0,
+                ],
                 'out_total' => 0.0,
+                'expected_cash' => 0.0,
             ];
 
             if ($canViewMoney) {
@@ -47,11 +56,14 @@ class TodayController extends Controller
                 $inMethods = $summary['in']['by_method'] ?? [];
                 $money['in_total'] = (float) ($summary['in']['total'] ?? 0);
                 $money['out_total'] = (float) ($summary['out']['total'] ?? 0);
+                $money['expected_cash'] = (float) ($summary['net']['by_method']['cash'] ?? 0);
                 $money['by_method'] = [
                     'cash' => (float) ($inMethods['cash'] ?? 0),
                     'upi' => (float) ($inMethods['upi'] ?? 0),
                     'card' => (float) ($inMethods['card'] ?? 0),
+                    'bank_transfer' => (float) ($inMethods['bank_transfer'] ?? 0),
                     'online' => (float) ($inMethods['online'] ?? 0),
+                    'other' => (float) ($inMethods['other'] ?? 0),
                 ];
             }
 
@@ -78,8 +90,10 @@ class TodayController extends Controller
                 $roleSql .= ' AND m.assigned_trainer_id = ?';
                 $bindings[] = $user->id;
             } elseif (!$canViewLeads) {
-                $roleSql .= " AND action_items.type != 'lead_followup'";
+                $roleSql .= " AND action_items.type NOT IN ('lead_followup', 'uncontacted_lead')";
             }
+
+            $bindings[] = $limit;
 
             $sql = "
                 SELECT
@@ -87,6 +101,7 @@ class TodayController extends Controller
                     action_items.type,
                     action_items.severity,
                     action_items.title,
+                    action_items.reference_type,
                     action_items.due_date,
                     action_items.metadata,
                     m.id AS joined_member_id,
@@ -96,6 +111,7 @@ class TodayController extends Controller
                     m.phone AS joined_member_phone,
                     l.name AS joined_lead_name,
                     l.phone AS joined_lead_phone,
+                    prod.name AS joined_product_name,
                     COUNT(*) OVER() AS work_total,
                     (SELECT COUNT(*) FROM members WHERE gym_id = ? AND deleted_at IS NULL) AS members_count,
                     (SELECT COUNT(*) FROM membership_plans WHERE gym_id = ? AND deleted_at IS NULL) AS plans_count,
@@ -105,10 +121,13 @@ class TodayController extends Controller
                 FROM action_items
                 LEFT JOIN member_memberships mm ON action_items.reference_type = 'member_membership' AND mm.id = action_items.reference_id
                 LEFT JOIN invoices inv ON action_items.reference_type = 'invoice' AND inv.id = action_items.reference_id
+                LEFT JOIN pos_orders po ON action_items.reference_type = 'pos_order' AND po.id = action_items.reference_id
                 LEFT JOIN leads l ON action_items.reference_type = 'lead' AND l.id = action_items.reference_id
+                LEFT JOIN products prod ON action_items.reference_type = 'product' AND prod.id = action_items.reference_id
                 LEFT JOIN members m ON m.gym_id = action_items.gym_id AND m.id = COALESCE(
                     mm.member_id,
                     inv.member_id,
+                    po.member_id,
                     CASE WHEN action_items.reference_type = 'member' THEN action_items.reference_id ELSE NULL END
                 )
                 WHERE action_items.gym_id = ?
@@ -119,7 +138,7 @@ class TodayController extends Controller
                     CASE action_items.severity WHEN 'critical' THEN 1 WHEN 'warning' THEN 2 ELSE 3 END ASC,
                     action_items.due_date ASC,
                     action_items.id ASC
-                LIMIT 5
+                LIMIT ?
             ";
 
             $rows = DB::select($sql, $bindings);
@@ -149,26 +168,36 @@ class TodayController extends Controller
             if (!$newGym) {
                 foreach ($rows as $row) {
                     $meta = is_string($row->metadata) ? (json_decode($row->metadata, true) ?: []) : (is_array($row->metadata) ? $row->metadata : []);
+                    $type = (string) $row->type;
+                    $isStock = in_array($type, ['low_stock', 'expiring_product'], true) || $row->reference_type === 'product';
+                    $isLead = in_array($type, ['lead_followup', 'uncontacted_lead'], true) || $row->reference_type === 'lead';
+
                     $memberName = trim((string) (($row->joined_first_name ?? '') . ' ' . ($row->joined_last_name ?? '')));
                     if ($memberName === '') {
-                        $memberName = (string) ($row->joined_lead_name ?? explode('—', (string) $row->title)[0]);
-                        $memberName = trim($memberName);
+                        if ($isLead) {
+                            $memberName = trim((string) ($row->joined_lead_name ?: explode(':', explode('—', (string) $row->title)[0])[0]));
+                        } elseif ($isStock) {
+                            $memberName = trim((string) ($row->joined_product_name ?: $row->title));
+                        } else {
+                            $memberName = trim((string) explode('—', (string) $row->title)[0]);
+                        }
                     }
 
                     $dateVal = $meta['due_date'] ?? $meta['end_date'] ?? $meta['followup_date'] ?? ($row->due_date ? substr((string) $row->due_date, 0, 10) : null);
 
                     $work[] = [
                         'id' => (int) $row->id,
-                        'type' => (string) $row->type,
+                        'type' => $type,
                         'severity' => (string) $row->severity,
                         'title' => (string) $row->title,
+                        'subject_kind' => $isStock ? 'stock' : ($isLead ? 'lead' : ($row->joined_member_id ? 'member' : 'other')),
                         'member_id' => $row->joined_member_id ? (int) $row->joined_member_id : (isset($meta['member_id']) ? (int) $meta['member_id'] : null),
                         'member_code' => $row->joined_member_code ?: null,
                         'member_name' => $memberName,
                         'phone' => $row->joined_member_phone ?? $row->joined_lead_phone ?? ($meta['phone'] ?? null),
                         'amount' => isset($meta['amount']) ? (float) $meta['amount'] : null,
                         'date' => $dateVal,
-                        'action' => self::actionForType((string) $row->type),
+                        'action' => self::actionForType($type),
                     ];
                 }
             }
@@ -195,11 +224,11 @@ class TodayController extends Controller
     private static function actionForType(string $type): string
     {
         return match ($type) {
-            'dues_overdue' => 'take_fee',
+            'dues_overdue', 'overdue_payment' => 'take_fee',
             'expiring_membership', 'expired_membership' => 'renew',
             'absent_member' => 'call',
             'birthday_today' => 'remind',
-            'lead_followup' => 'call',
+            'lead_followup', 'uncontacted_lead' => 'call',
             default => 'open',
         };
     }

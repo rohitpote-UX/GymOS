@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
-import { Check, MessageCircle, Phone, Receipt, RotateCw } from 'lucide-react';
+import { Check, ClipboardList, MessageCircle, Package, Phone, Receipt, RotateCw, UserPlus } from 'lucide-react';
 import { money, relativeDay, shortDate } from '../../lib/formatters';
 import { Button, Card, IconButton } from '../../components/ui';
 import type { TodayWorkItem } from './useToday';
@@ -18,16 +18,31 @@ function initialsFor(name: string): string {
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
 
-function buildReason(item: TodayWorkItem, lang: string, t: TFunction): string {
+function isDatePast(dateStr?: string | null): boolean {
+  if (!dateStr) return false;
+  const parsed = new Date(`${dateStr.slice(0, 10)}T00:00:00`);
+  if (isNaN(parsed.getTime())) return false;
+  const now = new Date();
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  return parsed.getTime() < todayStart.getTime();
+}
+
+function buildReason(item: TodayWorkItem, lang: string, t: TFunction): string | null {
   switch (item.type) {
-    case 'dues_overdue': {
-      const amt = item.amount ? money(item.amount, lang) : '₹0';
-      if (item.date) {
-        return t('today.reason_due', { amount: amt, date: shortDate(item.date, lang) });
+    case 'dues_overdue':
+    case 'overdue_payment': {
+      if (item.amount !== null && item.amount > 0) {
+        const amt = money(item.amount, lang);
+        return item.date
+          ? t('today.reason_due', { amount: amt, date: shortDate(item.date, lang) })
+          : t('today.reason_due_short', { amount: amt });
       }
-      return t('today.reason_due_short', { amount: amt });
+      return t('today.reason_store_due');
     }
     case 'expiring_membership':
+      if (isDatePast(item.date)) {
+        return t('today.reason_expired', { when: item.date ? relativeDay(item.date, lang) : '' });
+      }
       return t('today.reason_ending', { when: item.date ? relativeDay(item.date, lang) : '' });
     case 'expired_membership':
       return t('today.reason_expired', { when: item.date ? relativeDay(item.date, lang) : '' });
@@ -36,9 +51,14 @@ function buildReason(item: TodayWorkItem, lang: string, t: TFunction): string {
     case 'birthday_today':
       return t('today.reason_birthday');
     case 'lead_followup':
-      return t('today.reason_lead');
+    case 'uncontacted_lead':
+      return t('today.reason_lead_today');
+    case 'low_stock':
+      return t('today.reason_low_stock');
+    case 'expiring_product':
+      return t('today.reason_expiring_product');
     default:
-      return item.title;
+      return null;
   }
 }
 
@@ -48,12 +68,27 @@ export function WorkCard({ item, onDone }: WorkCardProps) {
   const digits = (item.phone || '').replace(/\D/g, '');
   const waPhone = digits.length === 10 ? `91${digits}` : digits;
 
+  const isStock = item.subject_kind === 'stock' || item.type === 'low_stock' || item.type === 'expiring_product';
+  const isLead = item.subject_kind === 'lead' || item.type === 'lead_followup' || item.type === 'uncontacted_lead';
+  const isPerson = item.subject_kind === 'member' || (
+    !isStock && !isLead && [
+      'dues_overdue', 'overdue_payment', 'expiring_membership', 'expired_membership', 'absent_member', 'birthday_today',
+    ].includes(item.type)
+  );
+
   const avatarTone =
     item.severity === 'critical'
       ? 'bg-ak-danger-tint text-[var(--ak-danger-pill-ink)]'
       : item.severity === 'warning'
         ? 'bg-ak-amber-tint text-[var(--ak-amber-pill-ink)]'
         : 'bg-ak-sunken text-ak-ink-2';
+
+  const renderLeadingBadge = () => {
+    if (isStock) return <Package className="w-5 h-5" aria-hidden="true" />;
+    if (isLead) return <UserPlus className="w-5 h-5" aria-hidden="true" />;
+    if (!isPerson) return <ClipboardList className="w-5 h-5" aria-hidden="true" />;
+    return initialsFor(item.member_name);
+  };
 
   const renderPrimaryAction = () => {
     if (item.action === 'take_fee') {
@@ -68,7 +103,6 @@ export function WorkCard({ item, onDone }: WorkCardProps) {
     }
 
     if (item.action === 'renew') {
-      // Members.tsx does not yet handle ?action=renew (Phase 08); deep-link search opens the member directly
       const q = encodeURIComponent(item.member_code || item.member_name);
       return (
         <Link to={`/members?search=${q}`}>
@@ -100,8 +134,9 @@ export function WorkCard({ item, onDone }: WorkCardProps) {
       );
     }
 
+    const openTarget = isStock ? '/inventory' : isLead ? '/leads' : '/action-center';
     return (
-      <Link to="/action-center">
+      <Link to={openTarget}>
         <Button variant="secondary" size="sm">{t('shell.open_outbox')}</Button>
       </Link>
     );
@@ -114,11 +149,11 @@ export function WorkCard({ item, onDone }: WorkCardProps) {
           aria-hidden="true"
           className={['w-11 h-11 rounded-full font-bold ak-small flex items-center justify-center shrink-0', avatarTone].join(' ')}
         >
-          {initialsFor(item.member_name)}
+          {renderLeadingBadge()}
         </div>
         <div className="min-w-0">
           <div className="ak-body font-semibold text-ak-ink truncate">{item.member_name}</div>
-          <div className="ak-tiny text-ak-muted truncate mt-0.5 tabular-nums">{reason}</div>
+          {reason && <div className="ak-tiny text-ak-muted truncate mt-0.5 tabular-nums">{reason}</div>}
         </div>
       </div>
 

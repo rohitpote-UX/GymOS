@@ -1,14 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import api from '../../api/client';
 import { toast } from '../../components/feedback/feedbackStore';
 import { useAuth } from '../../context/AuthContext';
+import { money } from '../../lib/formatters';
 
 export interface TodayWorkItem {
   id: number;
-  type: 'dues_overdue' | 'expiring_membership' | 'expired_membership' | 'absent_member' | 'birthday_today' | 'lead_followup' | string;
+  type: 'dues_overdue' | 'overdue_payment' | 'expiring_membership' | 'expired_membership' | 'absent_member' | 'birthday_today' | 'lead_followup' | 'uncontacted_lead' | 'low_stock' | 'expiring_product' | string;
   severity: 'critical' | 'warning' | 'info' | string;
   title: string;
+  subject_kind?: 'member' | 'lead' | 'stock' | 'other';
   member_id: number | null;
   member_code?: string | null;
   member_name: string;
@@ -18,13 +21,43 @@ export interface TodayWorkItem {
   action: 'take_fee' | 'renew' | 'call' | 'remind' | 'open';
 }
 
+export interface TodayMoneyMethods {
+  cash: number;
+  upi: number;
+  card: number;
+  bank_transfer: number;
+  online: number;
+  other: number;
+}
+
+export function formatMethodSplit(
+  byMethod: Partial<TodayMoneyMethods> | undefined,
+  lang: string,
+  t: TFunction,
+): string {
+  if (!byMethod) return '';
+  const ordered: Array<{ key: keyof TodayMoneyMethods; labelKey: string }> = [
+    { key: 'cash', labelKey: 'today.cash' },
+    { key: 'upi', labelKey: 'today.upi' },
+    { key: 'card', labelKey: 'today.card' },
+    { key: 'bank_transfer', labelKey: 'today.bank_transfer' },
+    { key: 'online', labelKey: 'today.online' },
+    { key: 'other', labelKey: 'today.other' },
+  ];
+  return ordered
+    .filter(({ key }) => Number(byMethod[key] ?? 0) > 0)
+    .map(({ key, labelKey }) => `${t(labelKey)} ${money(Number(byMethod[key]), lang)}`)
+    .join(' · ');
+}
+
 export interface TodayData {
   date: string;
   money: {
     visible: boolean;
     in_total: number;
-    by_method: { cash: number; upi: number; card: number; online: number };
+    by_method: TodayMoneyMethods;
     out_total: number;
+    expected_cash: number;
   };
   inside_now: number;
   checkins_today: number;
@@ -34,7 +67,7 @@ export interface TodayData {
   setup: { plans: number; members: number; qr: number };
 }
 
-export function useToday() {
+export function useToday(limit = 5) {
   const { t } = useTranslation();
   const { activeBranchId } = useAuth();
   const [data, setData] = useState<TodayData | null>(null);
@@ -53,7 +86,10 @@ export function useToday() {
       setLoading(true);
       setError(false);
       const res = await api.get<TodayData>('/today', {
-        params: activeBranchId ? { branch_id: activeBranchId } : undefined,
+        params: {
+          limit,
+          ...(activeBranchId ? { branch_id: activeBranchId } : {}),
+        },
       });
       if (mountedRef.current) setData(res.data);
     } catch {
@@ -61,7 +97,7 @@ export function useToday() {
     } finally {
       if (mountedRef.current) setLoading(false);
     }
-  }, [activeBranchId]);
+  }, [activeBranchId, limit]);
 
   useEffect(() => {
     setData(null);

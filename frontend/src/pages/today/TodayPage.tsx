@@ -8,7 +8,7 @@ import {
 } from '../../components/ui';
 import { NewGymSteps } from './NewGymSteps';
 import { WorkCard } from './WorkCard';
-import { useToday } from './useToday';
+import { formatMethodSplit, useToday } from './useToday';
 
 export default function TodayPage() {
   const { t, i18n } = useTranslation();
@@ -49,7 +49,7 @@ export default function TodayPage() {
       ) : data ? (
         <>
           {data.money.visible && (
-            <div className="space-y-1.5">
+            <div className="space-y-1">
               <HisaabStrip
                 label={t('today.collected_today')}
                 amount={data.money.in_total}
@@ -59,9 +59,14 @@ export default function TodayPage() {
                   </Link>
                 }
               />
-              <p className="ak-tiny text-ak-muted px-1 tabular-nums">
-                {t('today.cash')} {money(data.money.by_method.cash, lang)} · {t('today.upi')} {money(data.money.by_method.upi, lang)} · {t('today.online')} {money(data.money.by_method.online, lang)}
-              </p>
+              <div className="ak-tiny text-ak-muted px-1 tabular-nums flex flex-wrap gap-x-3 gap-y-0.5">
+                {formatMethodSplit(data.money.by_method, lang, t) && (
+                  <span>{formatMethodSplit(data.money.by_method, lang, t)}</span>
+                )}
+                <span>
+                  {t('today.money_out')} {money(data.money.out_total, lang)} · {t('today.drawer_cash')} {money(data.money.expected_cash, lang)}
+                </span>
+              </div>
             </div>
           )}
 
