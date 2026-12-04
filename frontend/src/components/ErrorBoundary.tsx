@@ -2,6 +2,8 @@ import React from 'react';
 import { AlertTriangle, Home, RefreshCw } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { Button } from './ui/Button';
+import { Card } from './ui/Card';
 
 interface InnerProps {
   children: React.ReactNode;
@@ -39,36 +41,39 @@ class ErrorBoundaryInner extends React.Component<InnerProps, InnerState> {
     }
 
     return (
-      <div
+      <Card
         role="alert"
-        className="w-full max-w-md mx-auto my-8 p-6 bg-[var(--bg-card)] text-[var(--text-primary)] border border-[var(--border-main)] rounded-2xl shadow-lg text-center space-y-4"
+        padding="lg"
+        className="w-full max-w-md mx-auto my-8 text-center space-y-4"
       >
-        <div className="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center bg-[var(--brand-red-subtle)] text-[var(--semantic-danger)]">
-          <AlertTriangle className="w-6 h-6" />
+        <div className="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center bg-ak-danger-tint text-[var(--ak-danger-pill-ink)]">
+          <AlertTriangle className="w-6 h-6" aria-hidden="true" />
         </div>
-        <h2 className="text-lg font-bold text-[var(--text-primary)]">{this.props.title}</h2>
+        <h2 className="ak-title text-ak-ink">{this.props.title}</h2>
         <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
-          <button
-            type="button"
+          <Button
+            variant="primary"
+            size="md"
+            fullWidth
+            icon={<RefreshCw className="w-4 h-4" />}
             onClick={() => this.setState({ hasError: false })}
-            className="min-h-[44px] flex-1 px-4 rounded-xl bg-[var(--brand-red)] hover:bg-[var(--brand-red-hover)] text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
           >
-            <RefreshCw className="w-4 h-4" />
-            <span>{this.props.tryAgainLabel}</span>
-          </button>
-          <button
-            type="button"
+            {this.props.tryAgainLabel}
+          </Button>
+          <Button
+            variant="secondary"
+            size="md"
+            fullWidth
+            icon={<Home className="w-4 h-4" />}
             onClick={() => {
               this.setState({ hasError: false });
               this.props.onGoHome();
             }}
-            className="min-h-[44px] flex-1 px-4 rounded-xl border border-[var(--border-main)] bg-[var(--bg-card-hover)] text-[var(--text-primary)] text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
           >
-            <Home className="w-4 h-4" />
-            <span>{this.props.goHomeLabel}</span>
-          </button>
+            {this.props.goHomeLabel}
+          </Button>
         </div>
-      </div>
+      </Card>
     );
   }
 }

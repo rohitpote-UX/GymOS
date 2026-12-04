@@ -38,13 +38,16 @@ export function Sheet({
     const prevFocus = document.activeElement as HTMLElement | null;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-
     let closedByPop = false;
     let pushed = false;
     try { window.history.pushState({ akSheet: true }, ''); pushed = true; } catch { /* noop */ }
-
-    const onPop = () => { closedByPop = true; closeRef.current(); };
+    const isTop = () => {
+      const all = document.querySelectorAll('[data-ak-sheet]');
+      return all.length === 0 || all[all.length - 1] === panelRef.current;
+    };
+    const onPop = () => { if (isTop()) { closedByPop = true; closeRef.current(); } };
     const onKey = (e: KeyboardEvent) => {
+      if (!isTop()) return;
       if (e.key === 'Escape') { e.stopPropagation(); return closeRef.current(); }
       if (e.key !== 'Tab' || !panelRef.current) return;
       const nodes = [...panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE)];
@@ -72,7 +75,7 @@ export function Sheet({
   if (!open) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-4">
+    <div className="fixed inset-0 z-[65] flex items-end sm:items-center justify-center sm:p-4">
       <div
         aria-hidden="true"
         onClick={closeOnBackdrop ? onClose : undefined}
@@ -80,6 +83,7 @@ export function Sheet({
       />
       <div
         ref={panelRef}
+        data-ak-sheet="true"
         role="dialog"
         aria-modal="true"
         aria-labelledby={title ? titleId : undefined}
