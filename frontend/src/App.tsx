@@ -6,9 +6,11 @@ import UpdateBanner from './components/UpdateBanner';
 import OutboxPanel from './components/feedback/OutboxPanel';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
+import { UiModeProvider } from './context/UiModeContext';
 import Login from './pages/Login';
 
 const loadLayout = () => import('./components/Layout');
+const loadToday = () => import('./pages/today/TodayPage');
 const loadDashboard = () => import('./pages/Dashboard');
 const loadMembers = () => import('./pages/Members');
 const loadPayments = () => import('./pages/Payments');
@@ -25,6 +27,8 @@ const Billing = lazy(() => import('./pages/Billing'));
 const Branches = lazy(() => import('./pages/Branches'));
 const CashClosing = lazy(() => import('./pages/CashClosing'));
 const Dashboard = lazy(loadDashboard);
+const TodayPage = lazy(loadToday);
+const MorePage = lazy(() => import('./components/shell/MoreSheet').then((m) => ({ default: m.MorePage })));
 const DietPlans = lazy(() => import('./pages/DietPlans'));
 const ExerciseLibrary = lazy(() => import('./pages/ExerciseLibrary'));
 const Expenses = lazy(() => import('./pages/Expenses'));
@@ -80,7 +84,7 @@ const StaffIndexRoute: React.FC = () => {
     return <Navigate to={target} replace />;
   }
 
-  return <Dashboard />;
+  return <TodayPage />;
 };
 
 const LazyLayoutShell: React.FC = () => (
@@ -98,8 +102,8 @@ const OutletSuspense: React.FC = () => (
 );
 
 const IDLE_PREFETCH_BY_ROLE: Record<string, Array<() => Promise<unknown>>> = {
-  gym_owner: [loadDashboard, loadMembers, loadPayments],
-  branch_manager: [loadDashboard, loadMembers, loadPayments],
+  gym_owner: [loadToday, loadMembers, loadPayments],
+  branch_manager: [loadToday, loadMembers, loadPayments],
   front_desk: [loadAttendance, loadMembers, loadPayments],
   receptionist: [loadAttendance, loadMembers, loadPayments],
   trainer: [loadTrainerPortal, loadMembers, loadWorkoutPlans],
@@ -181,6 +185,7 @@ const AppRoutes: React.FC = () => {
             <Route path="/attendance" element={<Attendance />} />
             <Route path="/members" element={<Members />} />
             <Route path="/support" element={<SupportTickets />} />
+            <Route path="/more" element={<MorePage />} />
             <Route path="*" element={<Navigate to="/trainer-portal" replace />} />
           </Route>
         </Route>
@@ -190,6 +195,8 @@ const AppRoutes: React.FC = () => {
           <Route element={<OutletSuspense />}>
             {/* Core BI & Action Center */}
             <Route index element={<StaffIndexRoute />} />
+            <Route path="/business" element={<Dashboard />} />
+            <Route path="/more" element={<MorePage />} />
             <Route path="/action-center" element={<ActionCenter />} />
             <Route path="/ai-advisor" element={<AiAdvisor />} />
             <Route path="/whatsapp" element={<WhatsAppAutomation />} />
@@ -249,9 +256,11 @@ export default function App() {
     <BrowserRouter>
       <ThemeProvider>
         <AuthProvider>
-          <AppRoutes />
-          <UpdateBanner />
-          <OutboxPanel />
+          <UiModeProvider>
+            <AppRoutes />
+            <UpdateBanner />
+            <OutboxPanel />
+          </UiModeProvider>
         </AuthProvider>
       </ThemeProvider>
     </BrowserRouter>
