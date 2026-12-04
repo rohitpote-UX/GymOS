@@ -106,7 +106,18 @@
     "severity_info": "Info",
     "severity_all": "All Severities",
     "status_all": "All Statuses",
-    "search_placeholder": "Search across members, invoices, products..."
+    "search_placeholder": "Search across members, invoices, products...",
+    "copied": "Copied",
+    "copy": "Copy",
+    "days": "Days",
+    "member": "Member",
+    "menu": "Menu",
+    "off": "Off",
+    "on": "On",
+    "retry": "Retry",
+    "saving": "Saving...",
+    "theme": "Appearance",
+    "udhar": "Udhar"
   },
   "nav": {
     "group_overview": "Overview",
@@ -220,7 +231,13 @@
     "step_member_desc": "Register a member with phone number and plan",
     "step_attendance": "4. Try Daily Attendance Check-in",
     "step_attendance_desc": "Search name or scan QR pass for attendance",
-    "dismiss_guide": "Dismiss Guide"
+    "dismiss_guide": "Dismiss Guide",
+    "col_branch": "Branch",
+    "col_expenses": "Expenses",
+    "col_profit": "Operating Profit",
+    "col_supplements": "Store Sales",
+    "last_30_days": "Last 30 Days",
+    "this_month": "This Month"
   },
   "members": {
     "title": "Member Directory",
@@ -326,7 +343,24 @@
     "col_member_code": "Member Code",
     "col_floor_status": "Floor Status",
     "empty_today": "No members checked in yet today",
-    "empty_today_desc": "Search a member above or scan their QR code to record their check-in."
+    "empty_today_desc": "Search a member above or scan their QR code to record their check-in.",
+    "branch_qrs": "Branch Self Check-In QR Posters",
+    "branch_qrs_subtitle": "Generate high-resolution printable posters for gym entrance",
+    "btn_check_in": "Check In",
+    "log_subtitle": "Real-time record of members currently checked in or completed",
+    "manual_lookup": "Manual Receptionist Lookup",
+    "manual_tip": "Quick check-in when members forget their digital pass or smartphone.",
+    "morning_eve": "Morning / Eve",
+    "no_checkins": "No check-ins recorded yet today.",
+    "qr_self": "Self QR Scans",
+    "scan_input_placeholder": "Scan digital card or enter member code...",
+    "scan_member_pass": "Front Desk Barcode / QR Scanner",
+    "scan_tip": "Works with standard hardware USB laser scanners and digital member wallet cards.",
+    "search_placeholder": "Search by athlete name, mobile or member code...",
+    "tab_daily": "Daily Check-In & Floor",
+    "tab_self_qr": "Member Self Check-In QR",
+    "today_log": "Today's Floor Punch Log",
+    "usb_camera": "USB / Scanner Ready"
   },
   "pos": {
     "title": "Supplements & Store POS",
@@ -350,7 +384,12 @@
     "change_due": "Change to Return",
     "complete_sale": "Complete Sale & Print Receipt",
     "receipt_title": "Tax Invoice / Sale Receipt",
-    "stock_available": "In Stock"
+    "stock_available": "In Stock",
+    "col_balance_due": "Balance Due",
+    "col_customer": "Customer / Member",
+    "col_order_no": "Order #",
+    "col_paid": "Paid",
+    "col_total": "Total"
   },
   "inventory": {
     "title": "Stock & Inventory Management",
@@ -376,7 +415,11 @@
     "col_selling_price": "Selling Price",
     "col_gst": "GST %",
     "col_supplier": "Supplier",
-    "col_action": "Action"
+    "col_action": "Action",
+    "add_stock": "Record Stock Purchase",
+    "profitability": "Supplement Profitability & COGS Engine",
+    "purchases": "Purchases & Supplier Ledger",
+    "supplier": "Supplier"
   },
   "finance": {
     "title": "Financial Ledger & Cash Flow",
@@ -579,7 +622,35 @@
     "language_preference": "Language Preference",
     "language_help": "Select your preferred display language. Each staff member can have an independent preference.",
     "save_settings": "Save Settings",
-    "branches": "Multi-Branch Management"
+    "branches": "Multi-Branch Management",
+    "currency": "Currency",
+    "enable_online_payments": "Accept online payments",
+    "enter_key_secret": "Enter Key Secret",
+    "enter_webhook_secret": "Enter Webhook Secret",
+    "gst_help": "Leave off if you are not GST registered.",
+    "gst_inclusive": "Prices include GST",
+    "gst_rate": "GST Rate (%)",
+    "gst_rate_placeholder": "Ask your CA",
+    "gst_title": "GST",
+    "gstin": "GSTIN",
+    "invoice_prefix": "Invoice Prefix",
+    "online_pay_disabled": "Disabled",
+    "online_pay_enabled": "Enabled",
+    "online_payments_saved": "Online payment settings saved.",
+    "online_payments_subtitle": "Money from members and visitors goes directly to this Razorpay account.",
+    "online_payments_title": "Online payments (Razorpay)",
+    "razorpay_key_id": "Razorpay Key ID",
+    "razorpay_key_secret": "Razorpay Key Secret",
+    "razorpay_webhook_secret": "Webhook Secret",
+    "sac_code": "SAC Code (Optional)",
+    "save_config": "Save Configuration",
+    "save_razorpay_settings": "Save payment settings",
+    "saved_leave_empty": "Saved, leave empty to keep",
+    "secret_saved": "Key secret saved",
+    "test_connection": "Test connection",
+    "testing_connection": "Testing...",
+    "webhook_secret_saved": "Webhook secret saved",
+    "webhook_url": "Razorpay Webhook URL"
   },
   "navigation": {
     "group_overview": "Overview",
@@ -774,7 +845,8 @@
     "next_followup": "Next Scheduled Follow-up",
     "conversion_rate": "Conversion Rate",
     "total_leads": "Total Prospects",
-    "hot_leads": "Hot Leads"
+    "hot_leads": "Hot Leads",
+    "follow_up": "Follow Up"
   },
   "staff": {
     "title": "Staff & Team Roster",
@@ -850,7 +922,10 @@
     "refund_modal_title": "Process Payment Refund",
     "refund_amount": "Refund Amount (₹) *",
     "refund_mode": "Refund Mode *",
-    "refund_reason": "Reason / Notes *"
+    "refund_reason": "Reason / Notes *",
+    "amount_to_collect": "Paid Amount (₹)",
+    "discount": "Discount (₹)",
+    "no_plan_option": "No Plan (Partial Payment / Dues Clear)"
   },
   "super_admin": {
     "platform_title": "Super Admin Control Plane",
@@ -950,5 +1025,52 @@
     "target_protein": "Target Protein",
     "target_carbs": "Target Carbs",
     "target_fats": "Target Fats"
+  },
+  "billing": {
+    "annual_save": "Annual (Save 17%)",
+    "confirm_test_payment": "Test payment: Confirm simulated subscription renewal?",
+    "contact_support_renew": "Contact support to renew",
+    "monthly_billing": "Monthly Billing",
+    "online_pay_unavailable": "Online payment is not set up yet. Contact support to renew.",
+    "processing_razorpay": "Processing via Razorpay...",
+    "renew_current_plan": "Renew Current Plan",
+    "upgrade_license": "Upgrade License"
+  },
+  "cash_closing": {
+    "cash_by_person": "Cash by person",
+    "close_button": "Lock & Close Register",
+    "closed_success": "Cash register closed and locked successfully for today.",
+    "money_in": "Money in",
+    "money_out": "Money out",
+    "no_cash_collected": "No cash collections recorded for this date.",
+    "owner_only_reclose": "Only the gym owner can reopen a closed day.",
+    "reclose_button": "Re-close Register",
+    "reclosed_success": "Cash register updated and re-closed successfully.",
+    "reopen_reason": "Reason to reopen & re-close",
+    "reopen_reason_placeholder": "e.g. Recounted drawer cash",
+    "saving": "Saving...",
+    "source_expenses": "Expenses",
+    "source_payment_refunds": "Membership refunds",
+    "source_payments": "Memberships & fees",
+    "source_pos_orders": "Store sales",
+    "source_pos_refunds": "Store refunds",
+    "source_supplier_payments": "Supplier payments",
+    "source_visitor_passes": "Visitor passes"
+  },
+  "checkin": {
+    "confirm_test_payment": "Test payment: Confirm simulated 1-Day Visitor Pass payment?",
+    "pay_and_get_pass": "Pay ₹{{amount}} & Get 1-Day Pass",
+    "pay_at_reception": "Please pay at the reception counter",
+    "processing_order": "Processing Order..."
+  },
+  "member_portal": {
+    "confirm_test_payment": "Test payment: Confirm simulated dues payment?",
+    "online_pay_unavailable_dues": "Online payment is not enabled right now. Please pay at the gym reception counter.",
+    "opening_gateway": "Opening Payment Gateway...",
+    "outstanding_online_desc": "You have an outstanding membership balance. Clear your dues easily online via UPI, Credit/Debit Cards, or NetBanking.",
+    "pay_at_counter_dues": "You have an outstanding membership balance. Please pay at the gym reception counter.",
+    "pay_dues_amount": "Pay Dues (₹{{amount}})",
+    "pay_invoice_amount": "Pay ₹{{amount}}",
+    "payment_received": "Payment of ₹{{amount}} received successfully!"
   }
 }

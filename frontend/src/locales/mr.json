@@ -106,7 +106,18 @@
     "severity_info": "माहिती",
     "severity_all": "सर्व तीव्रता",
     "status_all": "सर्व स्थिती",
-    "search_placeholder": "सदस्य, पावत्या, उत्पादने शोधा..."
+    "search_placeholder": "सदस्य, पावत्या, उत्पादने शोधा...",
+    "copied": "कॉपी झाले",
+    "copy": "कॉपी करा",
+    "days": "दिवस",
+    "member": "सदस्य",
+    "menu": "मेनू",
+    "off": "बंद",
+    "on": "चालू",
+    "retry": "पुन्हा प्रयत्न करा",
+    "saving": "सेव्ह होत आहे...",
+    "theme": "दिसणे",
+    "udhar": "थकबाकी / उधार"
   },
   "nav": {
     "group_overview": "आढावा",
@@ -220,7 +231,13 @@
     "step_member_desc": "मोबाईल नंबर आणि प्लॅन निवडून नोंदणी करा",
     "step_attendance": "४. दैनंदिन हजेरी नोंदवून पहा",
     "step_attendance_desc": "नावाने शोधा किंवा क्यूआर स्कॅन करून हजेरी घ्या",
-    "dismiss_guide": "मार्गदर्शक लपवा"
+    "dismiss_guide": "मार्गदर्शक लपवा",
+    "col_branch": "शाखा",
+    "col_expenses": "खर्च",
+    "col_profit": "निव्वळ नफा",
+    "col_supplements": "स्टोअर विक्री",
+    "last_30_days": "मागील 30 दिवस",
+    "this_month": "या महिन्यात"
   },
   "members": {
     "title": "सदस्य यादी",
@@ -326,7 +343,24 @@
     "col_member_code": "सदस्य कोड",
     "col_floor_status": "फ्लोअर स्थिती",
     "empty_today": "आज अद्याप कोणाचीही हजेरी नोंदवलेली नाही",
-    "empty_today_desc": "हजेरी नोंदवण्यासाठी वर सदस्याचे नाव शोधा किंवा क्यूआर कोड स्कॅन करा."
+    "empty_today_desc": "हजेरी नोंदवण्यासाठी वर सदस्याचे नाव शोधा किंवा क्यूआर कोड स्कॅन करा.",
+    "branch_qrs": "शाखा सेल्फ चेक-इन QR पोस्टर",
+    "branch_qrs_subtitle": "जिमच्या प्रवेशद्वारासाठी प्रिंट करता येणारे QR पोस्टर तयार करा",
+    "btn_check_in": "चेक-इन करा",
+    "log_subtitle": "सध्या जिममध्ये असलेल्या किंवा आज आलेल्या सदस्यांची यादी",
+    "manual_lookup": "नाव किंवा नंबरवरून शोधा",
+    "manual_tip": "सदस्य त्यांचा पास किंवा फोन विसरल्यास लगेच हजेरी लावा.",
+    "morning_eve": "सकाळ / संध्याकाळ",
+    "no_checkins": "आज अद्याप कोणतीही हजेरी नोंदवली नाही.",
+    "qr_self": "सेल्फ QR स्कॅन",
+    "scan_input_placeholder": "डिजिटल कार्ड स्कॅन करा किंवा सदस्य कोड टाका...",
+    "scan_member_pass": "डेस्क बारकोड / QR स्कॅनर",
+    "scan_tip": "USB स्कॅनर आणि सदस्यांच्या डिजिटल कार्डसह काम करते.",
+    "search_placeholder": "नाव, मोबाईल नंबर किंवा सदस्य कोडने शोधा...",
+    "tab_daily": "दैनंदिन हजेरी",
+    "tab_self_qr": "सदस्य सेल्फ चेक-इन QR",
+    "today_log": "आजची हजेरी यादी",
+    "usb_camera": "USB / स्कॅनर तयार"
   },
   "pos": {
     "title": "सप्लिमेंट्स आणि स्टोअर पीओएस",
@@ -350,7 +384,12 @@
     "change_due": "परत द्यायची रक्कम",
     "complete_sale": "विक्री पूर्ण करा व पावती द्या",
     "receipt_title": "कर बीजक / विक्री पावती",
-    "stock_available": "उपलब्ध शिल्लक"
+    "stock_available": "उपलब्ध शिल्लक",
+    "col_balance_due": "बाकी रक्कम",
+    "col_customer": "ग्राहक / सदस्य",
+    "col_order_no": "ऑर्डर #",
+    "col_paid": "जमा",
+    "col_total": "एकूण"
   },
   "inventory": {
     "title": "स्टॉक आणि इन्व्हेंटरी व्यवस्थापन",
@@ -376,7 +415,11 @@
     "col_selling_price": "विक्री किंमत",
     "col_gst": "जीएसटी %",
     "col_supplier": "पुरवठादार",
-    "col_action": "कृती"
+    "col_action": "कृती",
+    "add_stock": "नवीन स्टॉक खरेदी नोंदवा",
+    "profitability": "स्टोअर नफा आणि खर्च हिशोब",
+    "purchases": "खरेदी आणि पुरवठादार खाते",
+    "supplier": "पुरवठादार"
   },
   "finance": {
     "title": "आर्थिक लेजर आणि कॅश फ्लो",
@@ -579,7 +622,35 @@
     "language_preference": "भाषा निवड (Language Preference)",
     "language_help": "तुमची पसंतीची भाषा निवडा. प्रत्येक कर्मचाऱ्याची भाषा स्वतंत्र असू शकते.",
     "save_settings": "सेटिंग्ज जतन करा",
-    "branches": "अनेक शाखा व्यवस्थापन"
+    "branches": "अनेक शाखा व्यवस्थापन",
+    "currency": "चलन (Currency)",
+    "enable_online_payments": "ऑनलाईन पेमेंट स्वीकारा",
+    "enter_key_secret": "Key Secret टाका",
+    "enter_webhook_secret": "Webhook Secret टाका",
+    "gst_help": "तुमची GST नोंदणी नसेल तर हे बंद ठेवा.",
+    "gst_inclusive": "किंमतीत GST समाविष्ट आहे",
+    "gst_rate": "GST दर (%)",
+    "gst_rate_placeholder": "तुमच्या CA ला विचारा",
+    "gst_title": "GST",
+    "gstin": "GSTIN",
+    "invoice_prefix": "बिल क्रमांक सुरुवात",
+    "online_pay_disabled": "बंद",
+    "online_pay_enabled": "सुरू",
+    "online_payments_saved": "ऑनलाईन पेमेंट सेटिंग्ज सेव्ह झाल्या.",
+    "online_payments_subtitle": "सदस्य आणि व्हिजिटर्सचे पैसे थेट या Razorpay खात्यात जमा होतील.",
+    "online_payments_title": "ऑनलाईन पेमेंट (Razorpay)",
+    "razorpay_key_id": "Razorpay Key ID",
+    "razorpay_key_secret": "Razorpay Key Secret",
+    "razorpay_webhook_secret": "Webhook Secret",
+    "sac_code": "SAC कोड (पर्यायी)",
+    "save_config": "सेटिंग्ज सेव्ह करा",
+    "save_razorpay_settings": "पेमेंट सेटिंग्ज सेव्ह करा",
+    "saved_leave_empty": "सेव्ह आहे, बदलण्यासाठीच टाका",
+    "secret_saved": "Key secret सेव्ह आहे",
+    "test_connection": "कनेक्शन तपासा",
+    "testing_connection": "तपासणी सुरू आहे...",
+    "webhook_secret_saved": "Webhook secret सेव्ह आहे",
+    "webhook_url": "Razorpay Webhook URL"
   },
   "navigation": {
     "group_overview": "अवलोकन (डॅशबोर्ड)",
@@ -774,7 +845,8 @@
     "next_followup": "पुढील फॉलो-अप दिनांक",
     "conversion_rate": "रूपांतरण दर",
     "total_leads": "एकूण चौकशी",
-    "hot_leads": "तातडीने इच्छुक ग्राहक"
+    "hot_leads": "तातडीने इच्छुक ग्राहक",
+    "follow_up": "पाठपुरावा"
   },
   "staff": {
     "title": "कर्मचारी व प्रशिक्षक यादी",
@@ -850,7 +922,10 @@
     "refund_modal_title": "शुल्क परतावा नोंदवा",
     "refund_amount": "परतावा रक्कम (₹) *",
     "refund_mode": "परतावा पद्धत *",
-    "refund_reason": "परताव्याचे कारण *"
+    "refund_reason": "परताव्याचे कारण *",
+    "amount_to_collect": "भरलेली रक्कम (₹)",
+    "discount": "सूट (₹)",
+    "no_plan_option": "प्लॅन नाही (फक्त थकबाकी जमा)"
   },
   "super_admin": {
     "platform_title": "सुपर ॲडमिन कंट्रोल प्लेन",
@@ -950,5 +1025,52 @@
     "target_protein": "लक्ष्य प्रथिने (प्रोटीन)",
     "target_carbs": "लक्ष्य कर्बोदके (कार्ब्स)",
     "target_fats": "लक्ष्य स्निग्धता (फॅट)"
+  },
+  "billing": {
+    "annual_save": "वार्षिक (17% बचत)",
+    "confirm_test_payment": "चाचणी पेमेंट: नकली सबस्क्रिप्शन नूतनीकरण पक्के करायचे का?",
+    "contact_support_renew": "नूतनीकरणासाठी सहाय्य टीमशी संपर्क साधा",
+    "monthly_billing": "मासिक बिलिंग",
+    "online_pay_unavailable": "ऑनलाईन पेमेंट अद्याप सुरू नाही. नूतनीकरणासाठी मदतीशी संपर्क साधा.",
+    "processing_razorpay": "Razorpay द्वारे पेमेंट सुरू आहे...",
+    "renew_current_plan": "सध्याचा प्लॅन रिन्यू करा",
+    "upgrade_license": "लायसन्स अपग्रेड करा"
+  },
+  "cash_closing": {
+    "cash_by_person": "कोणी किती रोख घेतली",
+    "close_button": "गल्ला लॉक करून बंद करा",
+    "closed_success": "आजचा कॅश रजिस्टर यशस्वीरित्या बंद आणि लॉक झाला.",
+    "money_in": "आलेले पैसे",
+    "money_out": "गेलेले पैसे",
+    "no_cash_collected": "या तारखेला कोणतीही रोख जमा नाही.",
+    "owner_only_reclose": "बंद केलेला दिवस फक्त जिम मालकच पुन्हा उघडू शकतात.",
+    "reclose_button": "रजिस्टर पुन्हा बंद करा",
+    "reclosed_success": "कॅश रजिस्टर अपडेट होऊन पुन्हा बंद झाला.",
+    "reopen_reason": "पुन्हा उघडून बंद करण्याचे कारण",
+    "reopen_reason_placeholder": "उदा. गल्ल्यातील रोख पुन्हा मोजली",
+    "saving": "सेव्ह होत आहे...",
+    "source_expenses": "खर्च",
+    "source_payment_refunds": "सदस्यता रिफंड",
+    "source_payments": "सदस्यता व शुल्क",
+    "source_pos_orders": "स्टोअर विक्री",
+    "source_pos_refunds": "स्टोअर रिफंड",
+    "source_supplier_payments": "पुरवठादार पेमेंट",
+    "source_visitor_passes": "व्हिजिटर पास"
+  },
+  "checkin": {
+    "confirm_test_payment": "चाचणी पेमेंट: 1 दिवसाच्या व्हिजिटर पासचे नकली पेमेंट पक्के करायचे का?",
+    "pay_and_get_pass": "₹{{amount}} भरा आणि 1 दिवसाचा पास मिळवा",
+    "pay_at_reception": "कृपया काउंटरवर पैसे भरा",
+    "processing_order": "ऑर्डर प्रक्रिया सुरू आहे..."
+  },
+  "member_portal": {
+    "confirm_test_payment": "चाचणी पेमेंट: थकबाकीचे नकली पेमेंट पक्के करायचे का?",
+    "online_pay_unavailable_dues": "ऑनलाईन पेमेंट सध्या बंद आहे. कृपया जिम काउंटरवर पैसे भरा.",
+    "opening_gateway": "पेमेंट गेटवे उघडत आहे...",
+    "outstanding_online_desc": "तुमचे शुल्क बाकी आहे. UPI, कार्ड किंवा नेटबँकिंगने सहज ऑनलाईन भरा.",
+    "pay_at_counter_dues": "तुमचे शुल्क बाकी आहे. कृपया जिम काउंटरवर पैसे भरा.",
+    "pay_dues_amount": "थकबाकी ₹{{amount}} भरा",
+    "pay_invoice_amount": "₹{{amount}} भरा",
+    "payment_received": "₹{{amount}} चे पेमेंट यशस्वीरित्या मिळाले!"
   }
 }
