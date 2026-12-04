@@ -314,8 +314,19 @@ class BusinessSnapshotTest extends TestCase
             ->assertJsonCount(30, 'trend_30d')
             ->assertJsonCount(2, 'branches');
 
+        $this->assertSame(4700.0, round((float) array_sum($res->json('today.by_method')), 2));
         $this->assertArrayNotHasKey('profit', $res->json('branches.0'));
         $this->assertLessThanOrEqual(25, count($queries), 'Expected <= 25 queries, got ' . count($queries));
+
+        // Cross-endpoint numeric parity: Udhar = Pending Payments, Month collections = Payments page
+        $pendingRes = $this->actingAs($this->owner)->getJson('/api/pending-payments?branch_id=' . $this->branchA->id);
+        $pendingRes->assertOk();
+        $this->assertSame((float) $res->json('month.udhar.total'), (float) $pendingRes->json('kpis.total_with_store'));
+        $this->assertSame((float) $res->json('month.udhar.overdue'), (float) $pendingRes->json('kpis.overdue_amount'));
+
+        $paymentsRes = $this->actingAs($this->owner)->getJson('/api/payments?branch_id=' . $this->branchA->id . '&from=2026-12-01&to=2026-12-15');
+        $paymentsRes->assertOk();
+        $this->assertSame((float) $res->json('month.collections'), (float) $paymentsRes->json('summary.total_amount'));
 
         // All-branches aggregate works for owner
         $allRes = $this->actingAs($this->owner)->getJson('/api/today/business?branch_id=all');
