@@ -1,12 +1,13 @@
 @import "tailwindcss";
+@import "./theme/fonts.css";
 @import "./theme/tokens.css";
 @import "./theme/palette.css";
 
 @custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
 
 @theme {
-  --font-display: 'Barlow Condensed', 'Teko', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: 'Inter', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: 'Anek Devanagari Variable', system-ui, 'Noto Sans Devanagari', sans-serif;
+  --font-sans: 'Anek Devanagari Variable', system-ui, 'Noto Sans Devanagari', sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -26,12 +27,14 @@
     background-color: var(--bg-main);
     color: var(--text-primary);
     font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     margin: 0;
     padding: 0;
     min-height: 100vh;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: background-color 0.18s ease, color 0.18s ease;
   }
 
   /* Comfortable 44px touch targets. Transparent inline inputs (embedded in chips/search bars) opt out. */
@@ -50,9 +53,16 @@
     background-color: var(--bg-input);
     color: var(--text-primary);
     border-color: var(--border-main);
-    border-radius: 0.75rem;
-    font-size: 0.875rem;
+    border-radius: 0.875rem;
+    font-size: 1rem;
     transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+  }
+  @media (min-width: 640px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+    textarea,
+    select {
+      font-size: 0.9375rem;
+    }
   }
 
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"])::placeholder,
@@ -78,17 +88,29 @@
   html[lang="mr"], html[lang="hi"],
   [lang="mr"], [lang="hi"] {
     text-transform: none !important;
-    line-height: 1.55 !important;
+    line-height: 1.7 !important;
     letter-spacing: normal !important;
   }
 
   :lang(mr) .text-gym-micro,
   :lang(hi) .text-gym-micro,
   html[lang="mr"] .text-gym-micro,
-  html[lang="hi"] .text-gym-micro {
+  html[lang="hi"] .text-gym-micro,
+  :lang(mr) .ak-tiny,
+  :lang(hi) .ak-tiny,
+  html[lang="mr"] .ak-tiny,
+  html[lang="hi"] .ak-tiny {
     text-transform: none !important;
     letter-spacing: normal !important;
-    font-size: 0.75rem !important;
+    font-size: 0.8125rem !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 
   /* Custom Minimal Scrollbar */
@@ -109,62 +131,75 @@
 }
 
 @layer components {
-  /* Standardized Typography Scale Tokens */
+  /* Akhada Typography Scale */
+  .ak-display,
   .text-gym-hero {
     font-family: var(--font-display);
     font-size: clamp(2rem, 4.5vw, 2.75rem);
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1.15;
     letter-spacing: -0.01em;
     font-variant-numeric: tabular-nums;
   }
 
+  .ak-title,
   .text-gym-title {
     font-family: var(--font-display);
-    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-size: clamp(1.5rem, 3vw, 1.75rem);
     font-weight: 700;
     line-height: 1.25;
-    letter-spacing: 0.01em;
   }
 
+  .ak-section,
   .text-gym-section {
     font-family: var(--font-display);
-    font-size: clamp(1.15rem, 2.2vw, 1.35rem);
-    font-weight: 600;
+    font-size: clamp(1.125rem, 2.2vw, 1.5rem);
+    font-weight: 700;
     line-height: 1.3;
-    letter-spacing: 0.01em;
   }
 
   .text-gym-card-title {
     font-family: var(--font-sans);
-    font-size: 1rem;
+    font-size: 1.0625rem;
     font-weight: 600;
     line-height: 1.4;
   }
 
+  .ak-body,
   .text-gym-body {
     font-family: var(--font-sans);
-    font-size: 0.875rem;
+    font-size: 1rem;
     font-weight: 400;
     line-height: 1.55;
   }
 
+  .ak-small,
   .text-gym-sub {
     font-family: var(--font-sans);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
     font-weight: 500;
     line-height: 1.45;
     color: var(--text-secondary);
   }
 
+  .ak-tiny,
   .text-gym-micro {
     font-family: var(--font-sans);
-    font-size: 0.6875rem;
+    font-size: 0.8125rem;
     font-weight: 600;
-    line-height: 1.3;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    line-height: 1.35;
+    letter-spacing: 0.02em;
     color: var(--text-muted);
+  }
+
+  @keyframes ak-tick-draw {
+    from { stroke-dashoffset: 60; }
+    to { stroke-dashoffset: 0; }
+  }
+  .ak-tick-stroke {
+    stroke-dasharray: 60;
+    stroke-dashoffset: 60;
+    animation: ak-tick-draw 380ms ease-out forwards;
   }
 
   /* Primary Action Button (Athletic, High Contrast, Mobile-Friendly) */
@@ -273,11 +308,11 @@
   /* Status Badges */
   .badge-gym-red {
     background-color: var(--brand-red-subtle);
-    color: var(--brand-red);
+    color: var(--ak-red-pill-ink);
     border: 1px solid var(--brand-red-border);
-    font-size: 0.6875rem;
+    font-size: 0.8125rem;
     font-weight: 700;
-    padding: 0.1875rem 0.625rem;
+    padding: 0.25rem 0.625rem;
     border-radius: 9999px;
     display: inline-flex;
     align-items: center;
@@ -288,9 +323,9 @@
     background-color: var(--bg-card-hover);
     color: var(--text-secondary);
     border: 1px solid var(--border-main);
-    font-size: 0.6875rem;
+    font-size: 0.8125rem;
     font-weight: 600;
-    padding: 0.1875rem 0.625rem;
+    padding: 0.25rem 0.625rem;
     border-radius: 9999px;
     display: inline-flex;
     align-items: center;
