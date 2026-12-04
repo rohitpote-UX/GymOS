@@ -1257,6 +1257,7 @@
     "low_stock_count": "Low stock",
     "expiring_stock": "Expiring soon",
     "branch_name": "Branch",
-    "retry_snapshot": "Could not load business overview"
+    "retry_snapshot": "Could not load business overview",
+    "visits_today": "Visits today"
   }
 }

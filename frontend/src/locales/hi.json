@@ -1257,6 +1257,7 @@
     "low_stock_count": "कम स्टॉक",
     "expiring_stock": "जल्द एक्सपायर",
     "branch_name": "शाखा",
-    "retry_snapshot": "बिज़नेस सारांश लोड नहीं हो सका"
+    "retry_snapshot": "बिज़नेस सारांश लोड नहीं हो सका",
+    "visits_today": "आज की हाज़िरी"
   }
 }

@@ -1257,6 +1257,7 @@
     "low_stock_count": "कमी साठा",
     "expiring_stock": "लवकरच एक्सपायर",
     "branch_name": "शाखा",
-    "retry_snapshot": "व्यवसाय सारांश लोड झाला नाही"
+    "retry_snapshot": "व्यवसाय सारांश लोड झाला नाही",
+    "visits_today": "आजची हजेरी"
   }
 }
