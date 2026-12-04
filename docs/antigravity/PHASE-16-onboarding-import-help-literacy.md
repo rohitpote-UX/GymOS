@@ -12,6 +12,7 @@ You are working on **Gym Business OS**, a multi-gym management app for Indian gy
 7. Every new visible text goes through t() with en, hi and mr. From Phase 5 on, add keys with `node frontend/scripts/i18n.mjs add`. Before that, use the default-value form of t().
 8. No new dependency unless this prompt names it. No console errors. Keep it light.
 9. Never ask for, print or store real keys or passwords.
+10. Look and feel: follow `docs/antigravity/THEME.md` ("Iron & Signal": tokens only, one red main action per screen, green only for paid/received, `.ak-card` cards, hero card only for the key number, sentence case, `npm run theme:lint` clean for the files you touch).
 
 ## Start
 - `git status` must be clean (Phase 00 is the only exception). `git switch -c improve/phase-16` from the previous phase's merged work.
