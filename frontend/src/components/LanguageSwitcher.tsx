@@ -2,7 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Globe, ChevronDown, Check } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { SUPPORTED_LANGUAGES, type SupportedLanguage } from '../i18n';
+import { setAppLanguage, SUPPORTED_LANGUAGES, type SupportedLanguage } from '../i18n';
 
 interface LanguageSwitcherProps {
   variant?: 'pill' | 'dropdown' | 'compact';
@@ -32,12 +32,10 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
       if (user && setLanguage) {
         await setLanguage(code);
       } else {
-        await i18n.changeLanguage(code);
-        localStorage.setItem('gym_user_language', code);
+        await setAppLanguage(code);
       }
     } catch {
-      await i18n.changeLanguage(code);
-      localStorage.setItem('gym_user_language', code);
+      await setAppLanguage(code);
     }
 
     setIsOpen(false);

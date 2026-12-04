@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import i18n from '../i18n';
+import { setAppLanguage } from '../i18n';
 import api, {
   branchStore,
   setExpiredHandler,
@@ -155,8 +155,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setUser(data.user);
 
       if (data.user.language && ['en', 'mr', 'hi'].includes(data.user.language)) {
-        i18n.changeLanguage(data.user.language);
-        localStorage.setItem('gym_user_language', data.user.language);
+        await setAppLanguage(data.user.language);
       }
 
       // Auto-select primary branch if active branch not set or invalid
@@ -193,8 +192,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUser(data.user);
 
     if (data.user.language && ['en', 'mr', 'hi'].includes(data.user.language)) {
-      i18n.changeLanguage(data.user.language);
-      localStorage.setItem('gym_user_language', data.user.language);
+      await setAppLanguage(data.user.language);
     }
 
     if (data.user.branches && data.user.branches.length > 0) {
@@ -210,8 +208,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUser(data.user);
 
     if (data.user.language && ['en', 'mr', 'hi'].includes(data.user.language)) {
-      i18n.changeLanguage(data.user.language);
-      localStorage.setItem('gym_user_language', data.user.language);
+      await setAppLanguage(data.user.language);
     }
 
     if (data.user.branches && data.user.branches.length > 0) {
@@ -220,8 +217,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const setLanguage = useCallback(async (lang: 'en' | 'mr' | 'hi') => {
-    i18n.changeLanguage(lang);
-    localStorage.setItem('gym_user_language', lang);
+    await setAppLanguage(lang);
     if (user) {
       const updatedUser: UserInfo = { ...user, language: lang };
       setUser(updatedUser);

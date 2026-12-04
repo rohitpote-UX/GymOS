@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { setAppLanguage } from '../i18n';
 import {
   CheckCircle2,
   AlertCircle,
@@ -161,9 +162,9 @@ export default function SelfCheckIn() {
   useEffect(() => {
     const savedLang = localStorage.getItem('gym_checkin_lang');
     if (savedLang && ['en', 'mr', 'hi'].includes(savedLang)) {
-      i18n.changeLanguage(savedLang);
+      void setAppLanguage(savedLang, 'gym_checkin_lang');
     }
-  }, [i18n]);
+  }, []);
 
   // Load facility info by either Token or GymSlug + BranchCode
   useEffect(() => {
@@ -213,8 +214,7 @@ export default function SelfCheckIn() {
   }, [token, gymSlug, branchCode]);
 
   const changeLanguage = (lang: string) => {
-    i18n.changeLanguage(lang);
-    localStorage.setItem('gym_checkin_lang', lang);
+    void setAppLanguage(lang, 'gym_checkin_lang');
   };
 
   const autoVerify = async (phoneNum: string, qrToken: string) => {
