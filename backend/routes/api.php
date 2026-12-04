@@ -183,6 +183,9 @@ Route::middleware(['auth:sanctum', 'gym', 'branch'])->group(function () {
     Route::middleware('staff')->group(function () {
         // Executive Dashboard & Overview (Core)
         Route::get('/today', TodayController::class);
+        Route::get('/today/business', [TodayController::class, 'business'])
+            ->withoutMiddleware('branch')
+            ->middleware('permission:dashboard.owner');
         Route::get('/dashboard', DashboardController::class);
         Route::get('/owner-dashboard', OwnerDashboardController::class)->middleware('permission:dashboard.owner');
         Route::get('/action-center', [ActionCenterController::class, 'index']);

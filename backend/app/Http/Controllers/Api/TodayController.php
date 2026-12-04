@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Branch;
 use App\Models\User;
+use App\Services\BusinessSnapshotService;
 use App\Services\CashSummaryService;
 use App\Support\CurrentBranch;
 use App\Support\CurrentGym;
@@ -231,5 +233,50 @@ class TodayController extends Controller
             'lead_followup', 'uncontacted_lead' => 'call',
             default => 'open',
         };
+    }
+
+    public function business(Request $request, BusinessSnapshotService $snapshotService)
+    {
+        /** @var User $user */
+        $user = $request->user();
+        $gym = CurrentGym::get() ?? $user->gym;
+        $isOwner = $user->isOwner() || $user->isSuperAdmin();
+
+        $rawBranch = $request->query('branch_id');
+        if ($rawBranch === null && !$isOwner) {
+            $rawBranch = $request->header('X-Branch-ID');
+        } elseif ($rawBranch === null && $request->header('X-Branch-ID')) {
+            $rawBranch = $request->header('X-Branch-ID');
+        }
+
+        if ($rawBranch === 'all') {
+            $branchId = $isOwner ? null : ($user->primary_branch_id ? (int) $user->primary_branch_id : null);
+        } elseif ($rawBranch !== null && $rawBranch !== '') {
+            $candidate = (int) $rawBranch;
+            $branch = Branch::where('id', $candidate)->where('gym_id', $gym->id)->first();
+            if (!$branch) {
+                return response()->json(['message' => 'Specified branch not found for this gym.'], 404);
+            }
+            if (!$isOwner) {
+                $hasAccess = $user->primary_branch_id === $candidate
+                    || $user->branches()->where('branches.id', $candidate)->exists();
+                if (!$hasAccess) {
+                    return response()->json(['message' => 'You do not have access to this branch.'], 403);
+                }
+            }
+            $branchId = $candidate;
+        } else {
+            $branchId = $user->primary_branch_id ? (int) $user->primary_branch_id : null;
+        }
+
+        CurrentBranch::set($branchId);
+
+        $branchKey = $branchId === null ? 'all' : (string) $branchId;
+        $today = now('Asia/Kolkata')->toDateString();
+        $cacheKey = "today_business:{$gym->id}:{$branchKey}:" . ($isOwner ? '1' : '0') . ":{$today}";
+
+        $payload = Cache::remember($cacheKey, 60, fn () => $snapshotService->build($gym, $branchId, $isOwner));
+
+        return response()->json($payload);
     }
 }
