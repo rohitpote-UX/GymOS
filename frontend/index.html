@@ -25,6 +25,10 @@
           root.setAttribute('data-theme', 'dark');
           root.style.colorScheme = 'dark';
         }
+        var metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+          metaTheme.setAttribute('content', isLight ? '#F7F4EE' : '#14110F');
+        }
       } catch (e) {}
     })();
   </script>
