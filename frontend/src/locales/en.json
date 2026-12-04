@@ -1098,5 +1098,22 @@
     "title": "Something went wrong on this screen",
     "try_again": "Try again",
     "go_home": "Go to home"
+  },
+  "status": {
+    "active": "Active",
+    "ending": "Ending soon",
+    "expired": "Expired",
+    "frozen": "Frozen",
+    "due": "Due",
+    "paid": "Paid",
+    "new": "New"
+  },
+  "ui": {
+    "full": "Full",
+    "step_of": "Step {{step}} of {{total}}",
+    "clear": "Clear",
+    "loading": "Loading...",
+    "collected": "Collected",
+    "pending": "Pending"
   }
 }
