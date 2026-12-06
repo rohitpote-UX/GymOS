@@ -122,7 +122,8 @@
     "tomorrow": "Tomorrow",
     "in_days": "In {{count}} days",
     "days_ago": "{{count}} days ago",
-    "language": "Language"
+    "language": "Language",
+    "saved": "Saved"
   },
   "nav": {
     "group_overview": "Overview",
@@ -1565,6 +1566,29 @@
     "send_app_access": "Send app access",
     "send_on_whatsapp": "Send on WhatsApp",
     "copy_link": "Copy link",
-    "access_link_ready": "App login link ready (valid 48 hours)"
+    "access_link_ready": "App login link ready (valid 48 hours)",
+    "pay_via_upi": "Pay via UPI",
+    "open_upi_app": "Open UPI App",
+    "total_due": "Total Due",
+    "membership_due": "Membership Fee",
+    "store_due": "Store & Items",
+    "ask_to_renew": "Ask to renew",
+    "days_left": "{{count}} days left",
+    "tap_to_enlarge": "Tap QR to enlarge",
+    "add_todays_weight": "Add today's weight",
+    "weekly_target_days": "Days per week",
+    "weight_trend": "Weight Trend",
+    "recent_checkins": "Recent Check-ins",
+    "help_support": "Help & Support",
+    "call_gym": "Call Gym Desk",
+    "sign_out": "Sign Out",
+    "app_settings": "Language & Display",
+    "receipts_history": "Payment Receipts",
+    "view_receipt": "Receipt",
+    "notes_optional": "Reason or note (optional)",
+    "request_sent": "Request sent to your gym team.",
+    "invite_sent": "Invite saved! Opening WhatsApp...",
+    "pay_now": "Pay Now",
+    "weekly_diet_btn": "Full Diet Schedule"
   }
 }

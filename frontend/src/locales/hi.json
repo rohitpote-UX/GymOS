@@ -122,7 +122,8 @@
     "tomorrow": "कल",
     "in_days": "{{count}} दिन में",
     "days_ago": "{{count}} दिन पहले",
-    "language": "भाषा"
+    "language": "भाषा",
+    "saved": "सेव किया गया"
   },
   "nav": {
     "group_overview": "अवलोकन",
@@ -1565,6 +1566,29 @@
     "send_app_access": "ऐप एक्सेस भेजें",
     "send_on_whatsapp": "व्हाट्सएप पर भेजें",
     "copy_link": "लिंक कॉपी करें",
-    "access_link_ready": "ऐप लॉगिन लिंक तैयार है (48 घंटे मान्य)"
+    "access_link_ready": "ऐप लॉगिन लिंक तैयार है (48 घंटे मान्य)",
+    "pay_via_upi": "यूपीआई से भुगतान करें",
+    "open_upi_app": "यूपीआई ऐप खोलें",
+    "total_due": "कुल बकाया",
+    "membership_due": "मेंबरशिप शुल्क",
+    "store_due": "स्टोर और सामान",
+    "ask_to_renew": "रिन्यूअल के लिए पूछें",
+    "days_left": "{{count}} दिन शेष",
+    "tap_to_enlarge": "बड़ा देखने के लिए QR दबाएं",
+    "add_todays_weight": "आज का वजन जोड़ें",
+    "weekly_target_days": "सप्ताह में दिन",
+    "weight_trend": "वजन का रुझान",
+    "recent_checkins": "हाल के चेक-इन",
+    "help_support": "सहायता और सपोर्ट",
+    "call_gym": "जिम डेस्क को कॉल करें",
+    "sign_out": "लॉग आउट करें",
+    "app_settings": "भाषा और डिस्प्ले",
+    "receipts_history": "भुगतान रसीदें",
+    "view_receipt": "रसीद",
+    "notes_optional": "कारण या नोट (वैकल्पिक)",
+    "request_sent": "आपकी जिम टीम को अनुरोध भेजा गया।",
+    "invite_sent": "आमंत्रण सेव हुआ! व्हाट्सएप खुल रहा है...",
+    "pay_now": "अभी भुगतान करें",
+    "weekly_diet_btn": "पूरा डाइट प्लान"
   }
 }
