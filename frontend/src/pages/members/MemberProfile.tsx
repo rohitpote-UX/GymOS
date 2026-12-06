@@ -163,7 +163,7 @@ export default function MemberProfile({
               )}
             </div>
             {canRecordPayments && (
-              <Button variant="secondary" size="sm" onClick={onOpenCollect}>
+              <Button variant="secondary" size="sm" onClick={() => navigate(`/counter?member_id=${member.id}&mode=due`)}>
                 {t('members.take_fee')}
               </Button>
             )}
@@ -177,7 +177,7 @@ export default function MemberProfile({
                 variant="primary"
                 size="lg"
                 icon={<RotateCcw className="w-4 h-4" />}
-                onClick={onOpenRenew}
+                onClick={() => navigate(`/counter?member_id=${member.id}&mode=renew`)}
                 className="flex-1 min-w-[140px]"
               >
                 {t('members.renew')}
@@ -187,7 +187,7 @@ export default function MemberProfile({
               <Button
                 variant="secondary"
                 size="lg"
-                onClick={() => navigate(`/payments?action=new&member_id=${member.id}`)}
+                onClick={() => navigate(`/counter?member_id=${member.id}`)}
               >
                 {t('members.take_fee')}
               </Button>

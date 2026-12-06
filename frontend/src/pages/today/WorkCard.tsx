@@ -92,7 +92,7 @@ export function WorkCard({ item, onDone }: WorkCardProps) {
 
   const renderPrimaryAction = () => {
     if (item.action === 'take_fee') {
-      const to = item.member_id ? `/payments?action=new&member_id=${item.member_id}` : '/payments?action=new';
+      const to = item.member_id ? `/counter?member_id=${item.member_id}&mode=due` : '/counter?mode=due';
       return (
         <Link to={to}>
           <Button variant="primary" size="sm" icon={<Receipt className="w-4 h-4" />}>
@@ -103,9 +103,11 @@ export function WorkCard({ item, onDone }: WorkCardProps) {
     }
 
     if (item.action === 'renew') {
-      const q = encodeURIComponent(item.member_code || item.member_name);
+      const to = item.member_id
+        ? `/counter?member_id=${item.member_id}&mode=renew`
+        : `/members?search=${encodeURIComponent(item.member_code || item.member_name)}`;
       return (
-        <Link to={`/members?search=${q}`}>
+        <Link to={to}>
           <Button variant="secondary" size="sm" icon={<RotateCw className="w-4 h-4" />}>
             {t('today.act_renew')}
           </Button>

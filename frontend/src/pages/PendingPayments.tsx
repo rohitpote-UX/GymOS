@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   AlertTriangle,
@@ -93,6 +94,7 @@ interface PendingKPIs {
 
 export default function PendingPayments() {
   const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
   const { user, activeBranchId } = useAuth();
   const branches = user?.branches || [];
 
@@ -167,12 +169,7 @@ export default function PendingPayments() {
   };
 
   const openCollectModal = (inv: InvoiceItem) => {
-    setCollectModalInvoice(inv);
-    setCollectAmount(String(inv.balance_due));
-    setCollectMethod('upi');
-    setCollectRef('');
-    setCollectDate(new Date().toISOString().split('T')[0]);
-    setCollectNotes('');
+    navigate(`/counter?invoice_id=${inv.id}`);
   };
 
   const handleConfirmCollection = async (e: React.FormEvent) => {

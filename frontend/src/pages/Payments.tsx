@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
   Calendar,
@@ -71,13 +71,21 @@ interface MembershipPlan {
 export default function Payments() {
   const { t, i18n } = useTranslation();
   const [searchParams] = useSearchParams();
+  const navigate = useNavigate();
   const { user, activeBranchId } = useAuth();
   const [payments, setPayments] = useState<PaymentItem[]>([]);
   const [summary, setSummary] = useState({ total_amount: 0, total_refunded: 0, net_amount: 0 });
   const [loading, setLoading] = useState(true);
 
   // Modal State
-  const [collectModalOpen, setCollectModalOpen] = useState(searchParams.get('action') === 'new');
+  const [collectModalOpen, setCollectModalOpen] = useState(false);
+
+  useEffect(() => {
+    if (searchParams.get('action') === 'new') {
+      const mId = searchParams.get('member_id');
+      navigate(mId ? `/counter?member_id=${mId}` : '/counter', { replace: true });
+    }
+  }, [searchParams, navigate]);
   const [refundModalPayment, setRefundModalPayment] = useState<PaymentItem | null>(null);
   const [refundAmount, setRefundAmount] = useState('');
   const [refundNotes, setRefundNotes] = useState('');
@@ -233,10 +241,7 @@ export default function Payments() {
         </div>
 
         <button
-          onClick={() => {
-            resetForm();
-            setCollectModalOpen(true);
-          }}
+          onClick={() => navigate('/counter')}
           className="px-4 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold flex items-center gap-1.5 transition-colors shadow-[var(--ak-shadow-card)] cursor-pointer self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />

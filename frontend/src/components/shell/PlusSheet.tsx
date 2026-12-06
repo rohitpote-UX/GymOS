@@ -30,7 +30,7 @@ function hasPerm(user: UserInfo | null, perm?: string): boolean {
 
 const TILES: PlusTile[] = [
   { id: 'new_member', labelKey: 'shell.new_member', to: '/members?action=new', icon: UserPlus, module: 'members', permission: 'members.manage' },
-  { id: 'take_fee', labelKey: 'shell.take_fee', to: '/payments?action=new', icon: Receipt, module: 'finance', permission: 'payments.record' },
+  { id: 'take_fee', labelKey: 'shell.take_fee', to: '/counter', icon: Receipt, module: 'finance', permission: 'payments.record' },
   { id: 'checkin', labelKey: 'shell.mark_checkin', to: '/attendance', icon: CalendarCheck, module: 'attendance', permission: 'attendance.record' },
   // Expenses.tsx does not read ?action=new yet, so navigate directly to /expenses
   { id: 'expense', labelKey: 'shell.add_expense', to: '/expenses', icon: TrendingDown, module: 'finance', permission: 'expenses.manage' },
