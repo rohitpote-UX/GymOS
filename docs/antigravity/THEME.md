@@ -56,4 +56,4 @@ Source of truth: `frontend/src/theme/tokens.css` (colours, cards, hero), `fronte
 160-220 ms, transform/opacity only; card hover lift 1px; the `SuccessTick` after money or check-in. Respect `prefers-reduced-motion`.
 
 ## 7. Before you finish any screen
-`npm run build` (includes the i18n check), `node src/theme/contrast.mjs`, `npm run theme:lint` (after Phase 07C creates it), and look at it at 375px and 1280px, light and dark, in Marathi.
+`npm run build` (includes the i18n check), `node src/theme/contrast.mjs`, `npm run theme:lint` (created in Phase 07C), and look at it at 375px and 1280px, light and dark, in Marathi.
