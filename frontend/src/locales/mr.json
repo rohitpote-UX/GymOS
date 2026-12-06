@@ -124,7 +124,12 @@
     "days_ago": "{{count}} दिवसांपूर्वी",
     "language": "भाषा",
     "saved": "जतन केले",
-    "invalid_amount": "योग्य रक्कम टाका"
+    "invalid_amount": "योग्य रक्कम टाका",
+    "due_date": "देय तारीख",
+    "invoices": "बिले",
+    "more": "आणखी",
+    "next": "पुढे",
+    "no_data": "माहिती सापडली नाही"
   },
   "nav": {
     "group_overview": "आढावा",
@@ -1480,7 +1485,9 @@
     "undo_reason_default": "काउंटरवर चुकीची नोंद",
     "undone_ok": "नोंद रद्द केली",
     "dup_title": "या सदस्याची विक्री आत्ताच झाली आहे.",
-    "open_it": "ती उघडा"
+    "open_it": "ती उघडा",
+    "paid_label": "भरले",
+    "total_label": "एकूण बिल"
   },
   "receipt": {
     "title": "पैसे पावती",

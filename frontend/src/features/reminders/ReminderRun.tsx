@@ -2,17 +2,15 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   AlertCircle,
-  Check,
-  Clock,
   MessageCircle,
-  PhoneOff,
   RefreshCw,
   SkipForward,
   TrendingUp,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { money } from '../../lib/formatters';
-import { Button, Card, Sheet, SkeletonCard, StatusPill, SuccessTick } from '../../components/ui';
+import { Button, Card, SkeletonCard, StatusPill, SuccessTick } from '../../components/ui';
+import { ReminderConfirmSheet } from './ReminderConfirmSheet';
 import { formatReminderReason } from './messages';
 import { useReminderRun } from './useReminderRun';
 
@@ -203,51 +201,13 @@ export const ReminderRun: React.FC<Props> = ({ focusMemberId }) => {
       )}
 
       {/* Confirmation Sheet on return from WhatsApp */}
-      <Sheet
+      <ReminderConfirmSheet
         open={run.showConfirmSheet}
+        memberName={run.currentItem?.member_name}
+        submitting={run.submittingResult}
         onClose={() => run.setShowConfirmSheet(false)}
-        title={t('reminders.did_you_send', 'Did you send it?')}
-        subtitle={run.currentItem?.member_name}
-      >
-        <div className="space-y-2.5">
-          <Button
-            size="lg"
-            fullWidth
-            loading={run.submittingResult}
-            onClick={() => run.submitResult('confirmed')}
-            icon={<Check className="w-5 h-5" />}
-          >
-            {t('reminders.yes_sent', 'Yes, sent')}
-          </Button>
-          <Button
-            variant="secondary"
-            fullWidth
-            disabled={run.submittingResult}
-            onClick={() => run.submitResult('skipped')}
-            icon={<SkipForward className="w-4 h-4" />}
-          >
-            {t('reminders.no_skip', 'No, skip')}
-          </Button>
-          <Button
-            variant="secondary"
-            fullWidth
-            disabled={run.submittingResult}
-            onClick={() => run.submitResult('later')}
-            icon={<Clock className="w-4 h-4" />}
-          >
-            {t('reminders.later', 'Later')}
-          </Button>
-          <Button
-            variant="danger"
-            fullWidth
-            disabled={run.submittingResult}
-            onClick={() => run.submitResult('wrong_number')}
-            icon={<PhoneOff className="w-4 h-4" />}
-          >
-            {t('reminders.wrong_number', 'Wrong number')}
-          </Button>
-        </div>
-      </Sheet>
+        onResult={run.submitResult}
+      />
     </div>
   );
 };

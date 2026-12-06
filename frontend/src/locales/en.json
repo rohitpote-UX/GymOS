@@ -124,7 +124,12 @@
     "days_ago": "{{count}} days ago",
     "language": "Language",
     "saved": "Saved",
-    "invalid_amount": "Enter a valid amount"
+    "invalid_amount": "Enter a valid amount",
+    "due_date": "Due date",
+    "invoices": "bills",
+    "more": "More",
+    "next": "Next",
+    "no_data": "No records found"
   },
   "nav": {
     "group_overview": "Overview",
@@ -1480,7 +1485,9 @@
     "undo_reason_default": "Wrong entry at counter",
     "undone_ok": "Entry reversed",
     "dup_title": "A sale for this member was just made.",
-    "open_it": "Open it"
+    "open_it": "Open it",
+    "paid_label": "Paid",
+    "total_label": "Bill amount"
   },
   "receipt": {
     "title": "Payment receipt",

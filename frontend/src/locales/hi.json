@@ -124,7 +124,12 @@
     "days_ago": "{{count}} दिन पहले",
     "language": "भाषा",
     "saved": "सेव किया गया",
-    "invalid_amount": "सही रकम डालें"
+    "invalid_amount": "सही रकम डालें",
+    "due_date": "देय तारीख",
+    "invoices": "बिल",
+    "more": "और",
+    "next": "आगे",
+    "no_data": "कोई जानकारी नहीं मिली"
   },
   "nav": {
     "group_overview": "अवलोकन",
@@ -1480,7 +1485,9 @@
     "undo_reason_default": "काउंटर पर गलत एंट्री",
     "undone_ok": "एंट्री रद्द की गई",
     "dup_title": "इस सदस्य के लिए अभी-अभी बिक्री हुई थी।",
-    "open_it": "उसे खोलें"
+    "open_it": "उसे खोलें",
+    "paid_label": "जमा",
+    "total_label": "कुल बिल"
   },
   "receipt": {
     "title": "भुगतान रसीद",
