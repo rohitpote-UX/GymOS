@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import api, { errorMessage } from '../api/client';
+import { toast } from '../components/feedback/feedbackStore';
 import { useAuth } from '../context/AuthContext';
 import { ThemeSwitcher } from '../components/ThemeSwitcher';
 import { formatDate, formatCurrency } from '../lib/formatters';
@@ -124,6 +125,7 @@ export default function SelfCheckIn() {
   const [phone, setPhone] = useState('');
   const [rememberDevice, setRememberDevice] = useState(true);
   const [verifying, setVerifying] = useState(false);
+  const [staffPunching, setStaffPunching] = useState(false);
   const [verifiedMember, setVerifiedMember] = useState<VerifiedMember | null>(null);
   const [confirmationToken, setConfirmationToken] = useState<string | null>(null);
   const [alreadyCheckedInMessage, setAlreadyCheckedInMessage] = useState<string | null>(null);
@@ -774,6 +776,34 @@ export default function SelfCheckIn() {
             {/* ======================================================== */}
             {/* OPTION 1: EXISTING MEMBER WORKFLOW                       */}
             {/* ======================================================== */}
+            {user && user.role !== 'member' && activeToken && (
+              <div className="ak-card p-4 flex items-center justify-between gap-3">
+                <p className="text-sm font-semibold text-ak-ink">{t('selfcheck.staff_hint', 'You are logged in as staff')}</p>
+                <button
+                  type="button"
+                  disabled={staffPunching}
+                  onClick={async () => {
+                    setStaffPunching(true);
+                    try {
+                      const res = await api.post<{ state: 'in' | 'out'; today: { in: string | null; out: string | null } }>('/attendance/staff/punch', { qr_token: activeToken });
+                      toast.success(
+                        res.data.state === 'in'
+                          ? t('staff_att.punched_in', 'Punched in at {{time}}', { time: res.data.today.in })
+                          : t('staff_att.punched_out', 'Punched out at {{time}}', { time: res.data.today.out })
+                      );
+                    } catch (err) {
+                      toast.error(errorMessage(err));
+                    } finally {
+                      setStaffPunching(false);
+                    }
+                  }}
+                  className="min-h-[44px] px-4 rounded-xl bg-ak-red-solid text-white text-sm font-bold cursor-pointer disabled:opacity-60"
+                >
+                  {t('selfcheck.punch_staff', 'Punch in as staff')}
+                </button>
+              </div>
+            )}
+
             {activeMode === 'member' && (
               <div className="bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-[1.25rem] p-5 shadow-[var(--ak-shadow-card)] space-y-4">
                 {alreadyCheckedInMessage ? (
@@ -898,6 +928,18 @@ export default function SelfCheckIn() {
                       <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">
                         {verifiedMember.name}
                       </h3>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          localStorage.removeItem('gym_remembered_phone');
+                          setVerifiedMember(null);
+                          setConfirmationToken(null);
+                          setPhone('');
+                        }}
+                        className="text-xs font-semibold text-ak-muted underline cursor-pointer"
+                      >
+                        {t('selfcheck.not_you', 'Not you? Use another number')}
+                      </button>
                       <p className="text-xs text-ak-red font-semibold mt-0.5">
                         {verifiedMember.plan_name}
                       </p>

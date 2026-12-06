@@ -118,8 +118,8 @@ class TodayController extends Controller
                     (SELECT COUNT(*) FROM members WHERE gym_id = ? AND deleted_at IS NULL) AS members_count,
                     (SELECT COUNT(*) FROM membership_plans WHERE gym_id = ? AND deleted_at IS NULL) AS plans_count,
                     (SELECT COUNT(*) FROM gym_qr_codes WHERE gym_id = ? AND is_active = 1) AS qr_count,
-                    (SELECT COUNT(*) FROM attendance_logs WHERE gym_id = ? AND branch_id = ? AND DATE(check_in_at) = ?) AS checkins_today,
-                    (SELECT COUNT(*) FROM attendance_logs WHERE gym_id = ? AND branch_id = ? AND DATE(check_in_at) = ? AND check_out_at IS NULL) AS inside_now
+                    (SELECT COUNT(*) FROM attendance_logs WHERE user_id IS NULL AND gym_id = ? AND branch_id = ? AND DATE(check_in_at) = ?) AS checkins_today,
+                    (SELECT COUNT(*) FROM attendance_logs WHERE user_id IS NULL AND gym_id = ? AND branch_id = ? AND DATE(check_in_at) = ? AND check_out_at IS NULL) AS inside_now
                 FROM action_items
                 LEFT JOIN member_memberships mm ON action_items.reference_type = 'member_membership' AND mm.id = action_items.reference_id
                 LEFT JOIN invoices inv ON action_items.reference_type = 'invoice' AND inv.id = action_items.reference_id
@@ -151,8 +151,8 @@ class TodayController extends Controller
                         (SELECT COUNT(*) FROM members WHERE gym_id = ? AND deleted_at IS NULL) AS members_count,
                         (SELECT COUNT(*) FROM membership_plans WHERE gym_id = ? AND deleted_at IS NULL) AS plans_count,
                         (SELECT COUNT(*) FROM gym_qr_codes WHERE gym_id = ? AND is_active = 1) AS qr_count,
-                        (SELECT COUNT(*) FROM attendance_logs WHERE gym_id = ? AND branch_id = ? AND DATE(check_in_at) = ?) AS checkins_today,
-                        (SELECT COUNT(*) FROM attendance_logs WHERE gym_id = ? AND branch_id = ? AND DATE(check_in_at) = ? AND check_out_at IS NULL) AS inside_now',
+                        (SELECT COUNT(*) FROM attendance_logs WHERE user_id IS NULL AND gym_id = ? AND branch_id = ? AND DATE(check_in_at) = ?) AS checkins_today,
+                        (SELECT COUNT(*) FROM attendance_logs WHERE user_id IS NULL AND gym_id = ? AND branch_id = ? AND DATE(check_in_at) = ? AND check_out_at IS NULL) AS inside_now',
                     [$gymId, $gymId, $gymId, $gymId, $branchId, $today, $gymId, $branchId, $today]
                 );
             } else {

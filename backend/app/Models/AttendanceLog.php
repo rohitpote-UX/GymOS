@@ -11,10 +11,26 @@ class AttendanceLog extends Model
 {
     use HasFactory, BelongsToGym;
 
+    public const SCOPE_EXCLUDE_STAFF = 'exclude_staff';
+
+    /**
+     * Staff punches live in the same table but must never count as member visits.
+     * Staff queries use withoutGlobalScope(AttendanceLog::SCOPE_EXCLUDE_STAFF)->where('person_type', 'staff').
+     */
+    protected static function booted(): void
+    {
+        static::addGlobalScope(self::SCOPE_EXCLUDE_STAFF, function (\Illuminate\Database\Eloquent\Builder $q) {
+            $q->where(function ($w) use ($q) {
+                $w->whereNull($q->qualifyColumn('person_type'))->orWhere($q->qualifyColumn('person_type'), '!=', 'staff');
+            });
+        });
+    }
+
     protected $fillable = [
         'gym_id',
         'branch_id',
         'member_id',
+        'user_id',
         'gym_qr_code_id',
         'client_uuid',
         'check_in_at',
@@ -42,6 +58,11 @@ class AttendanceLog extends Model
     public function member(): BelongsTo
     {
         return $this->belongsTo(Member::class);
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 
     public function visitorPass(): BelongsTo

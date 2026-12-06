@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AttendanceLog;
 use App\Models\AuditLog;
 use App\Models\Member;
+use App\Support\CheckInDesk;
 use App\Support\CurrentBranch;
 use App\Support\CurrentGym;
 use Carbon\Carbon;
@@ -54,7 +55,7 @@ class AttendanceController extends Controller
             'member_id' => ['required', 'exists:members,id'],
             'branch_id' => ['nullable', 'exists:branches,id'],
             'check_in_at' => ['nullable', 'date'],
-            'method' => ['nullable', 'in:front_desk,qr_scan,biometric,manual'],
+            'method' => ['nullable', 'in:front_desk,qr_scan,biometric,manual,kiosk'],
             'client_uuid' => ['nullable', 'uuid'],
             'override' => ['nullable', 'boolean'],
             'reason_note' => ['nullable', 'string', 'max:255'],
@@ -82,6 +83,7 @@ class AttendanceController extends Controller
                 'message' => __('messages.already_checked_in'),
                 'log' => $alreadyCheckedIn->load('member'),
                 'already_checked_in' => true,
+                'result' => CheckInDesk::result($member, $member->attendanceEligibility(), $alreadyCheckedIn, true),
             ], 200);
         }
 
@@ -98,6 +100,7 @@ class AttendanceController extends Controller
                     'message' => ($request->boolean('override') && $reasonNote === '')
                         ? 'Please provide reason_note to override check-in.'
                         : $eligibility['message'],
+                    'result' => CheckInDesk::result($member, $eligibility, null, false, $needsPhotoCheck ?? false),
                 ], 422);
             }
             $isOverride = true;
@@ -135,12 +138,43 @@ class AttendanceController extends Controller
             'is_expired' => $isExpired,
             'is_frozen' => $isFrozen,
             'outstanding_balance' => (float) $member->outstanding_balance,
+            'result' => CheckInDesk::result($member, $eligibility, $log, false),
         ], 201);
     }
 
     /**
      * QR check-in endpoint with instant member detection & validity inspection
      */
+    /**
+     * Phase 10: resolve a scanned pass to a member (no attendance row). Used by the counter.
+     */
+    public function resolvePass(Request $request)
+    {
+        $validated = $request->validate(['pass_payload' => ['required', 'string', 'max:500']]);
+        $resolved = CheckInDesk::resolvePass($validated['pass_payload'], CurrentGym::require());
+        $member = $resolved['member'];
+
+        if (!$member) {
+            return response()->json([
+                'success' => false,
+                'message' => $resolved['error'] ?? 'Member not found.',
+            ], $resolved['status'] === 200 ? 404 : $resolved['status']);
+        }
+
+        return response()->json([
+            'success' => true,
+            'needs_photo_check' => $resolved['needs_photo_check'],
+            'member' => [
+                'id' => $member->id,
+                'first_name' => $member->first_name,
+                'last_name' => $member->last_name,
+                'member_code' => $member->member_code,
+                'phone' => $member->phone,
+                'photo_url' => CheckInDesk::photoUrl($member),
+            ],
+        ]);
+    }
+
     public function qrCheckIn(Request $request)
     {
         $validated = $request->validate([
@@ -150,33 +184,15 @@ class AttendanceController extends Controller
             'reason_note' => ['nullable', 'string', 'max:255'],
         ]);
 
-        $query = Member::with(['activeMembership.plan', 'primaryBranch']);
-
-        $qrInput = trim($validated['qr_data']);
-
-        // Check if QR data is JSON: {"id":12,"code":"MEM-0001"}
-        if (str_starts_with($qrInput, '{') && str_ends_with($qrInput, '}')) {
-            $parsed = json_decode($qrInput, true);
-            if (!empty($parsed['id'])) {
-                $member = $query->find($parsed['id']);
-            } elseif (!empty($parsed['code'])) {
-                $member = $query->where('member_code', $parsed['code'])->first();
-            }
-        }
-
-        if (empty($member)) {
-            // Match by member_code or phone or ID
-            $member = $query->where('member_code', $qrInput)
-                ->orWhere('phone', $qrInput)
-                ->orWhere('id', is_numeric($qrInput) ? (int)$qrInput : 0)
-                ->first();
-        }
+        $resolved = CheckInDesk::resolvePass($validated['qr_data'], CurrentGym::require());
+        $member = $resolved['member'];
+        $needsPhotoCheck = $resolved['needs_photo_check'];
 
         if (!$member) {
             return response()->json([
                 'success' => false,
-                'message' => 'Member not found for QR / Code: ' . $qrInput,
-            ], 404);
+                'message' => $resolved['error'] ?? 'Member not found.',
+            ], $resolved['status'] === 200 ? 404 : $resolved['status']);
         }
 
         $branchId = $validated['branch_id'] ?? CurrentBranch::id() ?? $member->primary_branch_id;
@@ -215,6 +231,8 @@ class AttendanceController extends Controller
                 'is_frozen' => $isFrozen,
                 'remaining_days' => $remainingDays,
                 'outstanding_balance' => (float) $member->outstanding_balance,
+                'needs_photo_check' => $needsPhotoCheck,
+                'result' => CheckInDesk::result($member, $eligibility, $alreadyCheckedIn, true, $needsPhotoCheck),
             ], 200);
         }
 
@@ -230,6 +248,7 @@ class AttendanceController extends Controller
                     'message' => ($request->boolean('override') && $reasonNote === '')
                         ? 'Please provide reason_note to override check-in.'
                         : $eligibility['message'],
+                    'result' => CheckInDesk::result($member, $eligibility, null, false, $needsPhotoCheck ?? false),
                 ], 422);
             }
             $isOverride = true;
@@ -266,6 +285,8 @@ class AttendanceController extends Controller
             'is_frozen' => $isFrozen,
             'remaining_days' => $remainingDays,
             'outstanding_balance' => (float) $member->outstanding_balance,
+            'needs_photo_check' => $needsPhotoCheck,
+            'result' => CheckInDesk::result($member, $eligibility, $log, false, $needsPhotoCheck),
         ], 201);
     }
 

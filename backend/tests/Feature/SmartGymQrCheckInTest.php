@@ -67,6 +67,9 @@ class SmartGymQrCheckInTest extends TestCase
                 'dues_policy' => 'allow_with_warning',
                 'visitor_pass_enabled' => true,
                 'tax_rate' => 18.00,
+                // Since Phase 10 visitor passes add GST only when the gym switched GST on (Phase 04B rule)
+                'gst_enabled' => true,
+                'gst_rate' => 18.00,
             ],
         ]);
 

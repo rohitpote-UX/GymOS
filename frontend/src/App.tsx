@@ -23,6 +23,7 @@ const Layout = lazy(loadLayout);
 const ActionCenter = lazy(() => import('./pages/ActionCenter'));
 const AiAdvisor = lazy(() => import('./pages/AiAdvisor'));
 const Attendance = lazy(loadAttendance);
+const KioskPage = lazy(() => import('./pages/attendance/KioskPage'));
 const Billing = lazy(() => import('./pages/Billing'));
 const Branches = lazy(() => import('./pages/Branches'));
 const CashClosing = lazy(() => import('./pages/CashClosing'));
@@ -198,6 +199,7 @@ const AppRoutes: React.FC = () => {
         <>
           <Route element={<OutletSuspense />}>
             <Route path="/counter" element={<CounterPage />} />
+            <Route path="/attendance/kiosk" element={<KioskPage />} />
           </Route>
           <Route element={<LazyLayoutShell />}>
           <Route element={<OutletSuspense />}>

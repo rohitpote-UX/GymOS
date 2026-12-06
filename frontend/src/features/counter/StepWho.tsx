@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChevronRight } from 'lucide-react';
-import api from '../../api/client';
-import { EmptyState, ListRow, SearchBox, SkeletonRow } from '../../components/ui';
+import { ChevronRight, ScanLine } from 'lucide-react';
+import api, { errorMessage } from '../../api/client';
+import { EmptyState, IconButton, ListRow, SearchBox, SkeletonRow } from '../../components/ui';
+import { toast } from '../../components/feedback/feedbackStore';
+import { CameraScanner } from '../scanner/CameraScanner';
 import { money, phoneDisplay } from '../../lib/formatters';
 import type { CounterMemberSummary } from './types';
 
@@ -17,6 +19,17 @@ export default function StepWho({ recentToday, onSelectMember }: StepWhoProps) {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<CounterMemberSummary[]>([]);
   const [loading, setLoading] = useState(true);
+  const [scanning, setScanning] = useState(false);
+
+  const onScan = async (code: string) => {
+    setScanning(false);
+    try {
+      const res = await api.post<{ member: CounterMemberSummary }>('/attendance/resolve-pass', { pass_payload: code });
+      onSelectMember(res.data.member);
+    } catch (err) {
+      toast.error(errorMessage(err));
+    }
+  };
 
   useEffect(() => {
     const controller = new AbortController();
@@ -48,13 +61,25 @@ export default function StepWho({ recentToday, onSelectMember }: StepWhoProps) {
 
   return (
     <div className="space-y-4">
-      <SearchBox
-        value={query}
-        onChange={setQuery}
-        placeholder={t('counter.search_placeholder')}
-        loading={loading}
-        autoFocus
-      />
+      <div className="flex gap-2 items-stretch">
+        <div className="flex-1 min-w-0">
+          <SearchBox
+            value={query}
+            onChange={setQuery}
+            placeholder={t('counter.search_placeholder')}
+            loading={loading}
+            autoFocus
+          />
+        </div>
+        <IconButton
+          label={t('checkin.scan_pass', 'Scan pass')}
+          icon={<ScanLine className="w-5 h-5" />}
+          variant="surface"
+          size="md"
+          onClick={() => setScanning(true)}
+        />
+      </div>
+      <CameraScanner open={scanning} onClose={() => setScanning(false)} onCode={onScan} onManual={onScan} />
 
       {!query.trim() && recentToday.length > 0 && (
         <div className="space-y-2">

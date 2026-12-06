@@ -42,6 +42,7 @@ class Gym extends Model
         'razorpay_key_id',
         'razorpay_key_secret',
         'razorpay_webhook_secret',
+        'kiosk_pin_hash',
     ];
 
     protected function casts(): array
