@@ -224,7 +224,7 @@ class BusinessIntelligenceAndAutomationTest extends TestCase
 
         $sendRes->assertStatus(201)
             ->assertJsonPath('log.category', 'welcome')
-            ->assertJsonPath('log.status', 'sent');
+            ->assertJsonPath('log.status', 'opened'); // Phase 12: no API token = honest 'opened', never 'sent'
 
         // 4. Verify in delivery logs
         $logsRes = $this->getJson('/api/whatsapp/logs', $this->authHeaders());
