@@ -145,6 +145,36 @@ class AttendanceController extends Controller
     /**
      * QR check-in endpoint with instant member detection & validity inspection
      */
+    /**
+     * Phase 10: resolve a scanned pass to a member (no attendance row). Used by the counter.
+     */
+    public function resolvePass(Request $request)
+    {
+        $validated = $request->validate(['pass_payload' => ['required', 'string', 'max:500']]);
+        $resolved = CheckInDesk::resolvePass($validated['pass_payload'], CurrentGym::require());
+        $member = $resolved['member'];
+
+        if (!$member) {
+            return response()->json([
+                'success' => false,
+                'message' => $resolved['error'] ?? 'Member not found.',
+            ], $resolved['status'] === 200 ? 404 : $resolved['status']);
+        }
+
+        return response()->json([
+            'success' => true,
+            'needs_photo_check' => $resolved['needs_photo_check'],
+            'member' => [
+                'id' => $member->id,
+                'first_name' => $member->first_name,
+                'last_name' => $member->last_name,
+                'member_code' => $member->member_code,
+                'phone' => $member->phone,
+                'photo_url' => CheckInDesk::photoUrl($member),
+            ],
+        ]);
+    }
+
     public function qrCheckIn(Request $request)
     {
         $validated = $request->validate([

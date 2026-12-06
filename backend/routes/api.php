@@ -290,6 +290,10 @@ Route::middleware(['auth:sanctum', 'gym', 'branch'])->group(function () {
             });
         });
 
+        // Phase 10: find a member from a scanned pass without checking them in (counter "Scan pass")
+        Route::post('/attendance/resolve-pass', [AttendanceController::class, 'resolvePass'])
+            ->middleware('permission:attendance.record|payments.record');
+
         // Module 3: Attendance & Access Control
         Route::middleware('module:attendance')->group(function () {
             Route::middleware('permission:attendance.view')->group(function () {

@@ -235,6 +235,24 @@ class AttendanceScanTest extends TestCase
         $this->actingAs($this->frontDesk)->postJson('/api/attendance/kiosk/unlock', ['pin' => '1234'], $this->headers())->assertStatus(429);
     }
 
+    public function test_resolve_pass_finds_member_without_checking_in(): void
+    {
+        $token = MemberPassToken::issue($this->member)['token'];
+
+        $this->actingAs($this->frontDesk)
+            ->postJson('/api/attendance/resolve-pass', ['pass_payload' => $token], $this->headers())
+            ->assertOk()
+            ->assertJsonPath('member.id', $this->member->id)
+            ->assertJsonPath('needs_photo_check', false);
+
+        $this->assertSame(0, CurrentGym::run($this->gym, fn () => AttendanceLog::count()));
+
+        $foreign = MemberPassToken::issue($this->otherMember)['token'];
+        $this->actingAs($this->frontDesk)
+            ->postJson('/api/attendance/resolve-pass', ['pass_payload' => $foreign], $this->headers())
+            ->assertStatus(422);
+    }
+
     public function test_visitor_pass_has_no_gst_unless_gym_enabled_it(): void
     {
         $pricing = app(\App\Services\VisitorPassService::class)->getPassPricing($this->branch->fresh());

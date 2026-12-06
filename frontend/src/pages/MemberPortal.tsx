@@ -54,6 +54,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
+import { useMemberPass } from '../features/pass/useMemberPass';
 import api, { errorMessage } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { LanguageSwitcher } from '../components/LanguageSwitcher';
@@ -713,6 +714,8 @@ export default function MemberPortal() {
     );
   };
 
+  const { value: memberPassQrData } = useMemberPass(profile?.id, profile?.member_code);
+
   if (loading && !profile) {
     return (
       <div className="p-8 flex items-center justify-center min-h-[60vh] text-slate-400">
@@ -728,16 +731,6 @@ export default function MemberPortal() {
     ? new Date(profile.active_membership.end_date) < new Date()
     : true;
 
-  const memberPassQrData = profile
-    ? JSON.stringify({
-        type: 'member_pass',
-        code: profile.member_code,
-        id: profile.id,
-        gym_id: user?.gym?.id,
-        name: `${profile.first_name} ${profile.last_name}`,
-        phone: profile.phone,
-      })
-    : 'GYM-MEMBER';
 
   const latestLog = progressLogs[0];
   const initialLog = progressLogs[progressLogs.length - 1];

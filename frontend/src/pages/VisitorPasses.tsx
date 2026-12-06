@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import api, { errorMessage } from '../api/client';
+import { toast } from '../components/feedback/feedbackStore';
 import { useAuth } from '../context/AuthContext';
 import { formatCurrency, formatDate } from '../lib/formatters';
 
@@ -140,7 +141,7 @@ export default function VisitorPasses() {
   const handleWalkInSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!walkInForm.full_name.trim() || !walkInForm.phone.trim()) {
-      alert('Please fill in visitor full name and mobile number.');
+      toast.error(t('visitor.fill_name_phone', 'Please fill in visitor full name and mobile number.'));
       return;
     }
 
@@ -161,7 +162,7 @@ export default function VisitorPasses() {
       fetchPasses();
       setReceiptPass(res.data.pass);
     } catch (err) {
-      alert(errorMessage(err));
+      toast.error(errorMessage(err));
     } finally {
       setSubmittingWalkIn(false);
     }
