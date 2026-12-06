@@ -207,6 +207,8 @@ Route::middleware(['auth:sanctum', 'gym', 'branch'])->group(function () {
             ->middleware('permission:staff.manage');
 
         // Module 1: Member Management (Core)
+        Route::get('/members/counts', [MemberController::class, 'counts'])
+            ->middleware('permission:members.view');
         Route::apiResource('members', MemberController::class)
             ->only(['index', 'show'])
             ->middleware('permission:members.view');
