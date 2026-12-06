@@ -11,6 +11,7 @@ use App\Models\WhatsAppTemplate;
 use App\Services\WhatsAppService;
 use App\Support\CurrentBranch;
 use App\Support\CurrentGym;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 
 class WhatsAppController extends Controller
@@ -47,6 +48,10 @@ class WhatsAppController extends Controller
         }
 
         $query = WhatsAppTemplate::where('gym_id', $gymId);
+        if ($request->query('scope') !== 'all') {
+            $query->whereIn('category', WhatsAppService::CORE_CATEGORIES);
+        }
+
         if ($request->query('language') === 'all') {
             // return all languages
         } elseif ($request->filled('language')) {
@@ -58,12 +63,13 @@ class WhatsAppController extends Controller
 
         $templates = $query->get();
 
-        $metaConfigured = !empty(config('services.whatsapp.token')) && !empty(config('services.whatsapp.phone_number_id'));
+        $gym = Gym::find($gymId);
+        $creds = WhatsAppService::resolveApiCredentials($gym);
 
         return response()->json([
             'templates' => $templates,
-            'meta_api_configured' => $metaConfigured,
-            'api_status' => $metaConfigured ? 'live_meta_cloud_api' : 'integration_ready_simulation',
+            'meta_api_configured' => $creds['configured'],
+            'api_status' => $creds['configured'] ? 'live_meta_cloud_api' : 'manual_whatsapp_link',
         ]);
     }
 
@@ -101,7 +107,7 @@ class WhatsAppController extends Controller
         $gymId = CurrentGym::require();
         $branchId = $request->query('branch_id') ?: CurrentBranch::id();
 
-        $query = WhatsAppLog::where('gym_id', $gymId);
+        $query = WhatsAppLog::where('gym_id', $gymId)->where('status', '!=', 'simulated');
 
         if ($branchId) {
             $query->where(function ($q) use ($branchId) {
@@ -124,26 +130,27 @@ class WhatsAppController extends Controller
         $logs = $query->latest('id')->paginate((int) $request->query('per_page', 25));
 
         $totalSent = WhatsAppLog::where('gym_id', $gymId)->where('status', 'sent')->count();
-        $totalDelivered = WhatsAppLog::where('gym_id', $gymId)->where('status', 'delivered')->count();
+        $totalDelivered = WhatsAppLog::where('gym_id', $gymId)->whereIn('status', ['delivered', 'read'])->count();
         $totalFailed = WhatsAppLog::where('gym_id', $gymId)->where('status', 'failed')->count();
+        $totalReal = WhatsAppLog::where('gym_id', $gymId)->where('status', '!=', 'simulated')->count();
 
         return response()->json([
             'logs' => $logs,
             'summary' => [
-                'total_messages' => WhatsAppLog::where('gym_id', $gymId)->count(),
+                'total_messages' => $totalReal,
                 'delivered' => $totalDelivered + $totalSent,
                 'failed' => $totalFailed,
-            ]
+            ],
         ]);
     }
 
     /**
-     * Send manual or test WhatsApp message to a member.
+     * Send manual WhatsApp message or open WhatsApp link cleanly (never fabricates 'sent').
      */
     public function send(Request $request)
     {
         $validated = $request->validate([
-            'category' => 'required|string|in:welcome,payment_receipt,renewal_reminder,attendance,trial_booking,lead_followup,payment_due',
+            'category' => 'required|string|in:welcome,payment_receipt,renewal_reminder,attendance,trial_booking,lead_followup,payment_due,due_before,due_today,due_after,plan_ending,plan_ended,winback,absent,birthday,new_member',
             'recipient_phone' => 'required|string|max:30',
             'recipient_name' => 'required|string|max:120',
             'variables' => 'required|array',
@@ -155,7 +162,7 @@ class WhatsAppController extends Controller
         $variables = array_merge(['gym_name' => $gym->name], $validated['variables']);
         $lang = $validated['language'] ?? app()->getLocale() ?: 'en';
 
-        $log = $this->service->dispatchMessage(
+        $res = $this->service->dispatchWithResult(
             $gym->id,
             $validated['recipient_phone'],
             $validated['recipient_name'],
@@ -166,8 +173,10 @@ class WhatsAppController extends Controller
         );
 
         return response()->json([
-            'message' => 'WhatsApp message dispatched',
-            'log' => $log,
+            'message' => $res['mode'] === 'api' ? 'WhatsApp message dispatched' : 'WhatsApp link prepared',
+            'mode' => $res['mode'],
+            'wa_url' => $res['wa_url'],
+            'log' => $res['log'],
         ], 201);
     }
 
@@ -224,6 +233,15 @@ class WhatsAppController extends Controller
                         }
 
                         $log->update($updates);
+                        if (in_array($status, ['delivered', 'read', 'failed'], true)) {
+                            DB::table('reminder_sends')
+                                ->where('gym_id', $log->gym_id)
+                                ->where('whatsapp_log_id', $log->id)
+                                ->update([
+                                    'status' => $status,
+                                    'updated_at' => now(),
+                                ]);
+                        }
                     });
                 }
             }

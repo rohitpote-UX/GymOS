@@ -367,7 +367,7 @@ class FinanceService
     }
 
     /**
-     * Dispatch WhatsApp reminder for pending invoice.
+     * Prepare a WhatsApp payment reminder link and log an honest `opened` send (confirmed only after staff confirmation).
      */
     public function sendPaymentReminder(int $invoiceId, ?User $sender = null, ?string $language = null): array
     {
@@ -386,6 +386,12 @@ class FinanceService
             ]);
         }
 
+        if (!empty($member->do_not_message)) {
+            throw ValidationException::withMessages([
+                'member' => ['Member has opted out of reminder messages.'],
+            ]);
+        }
+
         $lang = $language ?: $member->language_preference ?: 'en';
         $gymName = $invoice->gym?->name ?? 'Gym Business';
         $memberName = $member->first_name;
@@ -401,24 +407,32 @@ class FinanceService
             $msg = "Hello {$memberName}, this is a gentle reminder from {$gymName}. Your gym membership has an outstanding balance of ₹{$balanceDue} (Due Date: {$dueDate}). Please complete your payment at your earliest convenience. Thank you!";
         }
 
-        // Record reminder
-        $reminder = PaymentReminder::create([
+        $now = now();
+        $sendId = DB::table('reminder_sends')->insertGetId([
             'gym_id' => $invoice->gym_id,
             'branch_id' => $invoice->branch_id,
             'member_id' => $member->id,
             'invoice_id' => $invoice->id,
+            'rule_key' => 'manual',
             'phone' => $member->phone,
-            'channel' => 'whatsapp',
             'language' => $lang,
-            'amount_due' => $invoice->balance_due,
             'message' => $msg,
-            'status' => 'sent',
+            'channel' => 'wa_link',
+            'status' => 'opened',
+            'amount_due' => $invoice->balance_due,
             'sent_by_user_id' => $sender?->id,
+            'opened_at' => $now,
+            'created_at' => $now,
+            'updated_at' => $now,
         ]);
+
+        $waUrl = WhatsAppService::buildWaUrl($member->phone, $msg);
 
         return [
             'success' => true,
-            'reminder' => $reminder,
+            'reminder_send_id' => $sendId,
+            'status' => 'opened',
+            'wa_url' => $waUrl,
             'message' => $msg,
             'phone' => $member->phone,
         ];
