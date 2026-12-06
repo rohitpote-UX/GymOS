@@ -436,7 +436,7 @@ export default function TrainerPortal() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-100/80 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-200 dark:border-slate-800">
+              <thead className="bg-slate-100/80 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 text-[10px] border-b border-slate-200 dark:border-slate-800">
                 <tr>
                   <th className="py-2.5 px-3">Member</th>
                   <th className="py-2.5 px-3">Scheduled Time</th>
@@ -534,7 +534,7 @@ export default function TrainerPortal() {
                     </span>
                   </div>
 
-                  <h4 className="text-sm font-black text-slate-900 dark:text-white mt-1.5">
+                  <h4 className="text-sm font-extrabold text-slate-900 dark:text-white mt-1.5">
                     {m.first_name} {m.last_name}
                   </h4>
                   <p className="text-xs text-slate-500 dark:text-slate-400">{m.phone}</p>
@@ -588,7 +588,7 @@ export default function TrainerPortal() {
       {/* Complete Session Modal */}
       {completeModalSession && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-4">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-md shadow-[var(--ak-shadow-card)] space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">Complete PT Session</h3>
               <button
@@ -644,7 +644,7 @@ export default function TrainerPortal() {
       {/* Assign Workout Plan Modal */}
       {workoutModalMember && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-lg shadow-2xl space-y-4">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-lg shadow-[var(--ak-shadow-card)] space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                 Assign Routine: {workoutModalMember.first_name} {workoutModalMember.last_name}
@@ -745,7 +745,7 @@ export default function TrainerPortal() {
       {/* Log Progress Modal */}
       {progressModalMember && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-4">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-md shadow-[var(--ak-shadow-card)] space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                 Log Biometrics: {progressModalMember.first_name} {progressModalMember.last_name}
@@ -851,7 +851,7 @@ export default function TrainerPortal() {
       {/* Assign Diet Plan Modal */}
       {dietModalMember && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-lg shadow-2xl space-y-4">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-lg shadow-[var(--ak-shadow-card)] space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Utensils className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />

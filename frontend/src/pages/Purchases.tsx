@@ -348,7 +348,7 @@ export const Purchases: React.FC = () => {
 
           <button
             onClick={() => setShowNewInvoiceModal(true)}
-            className="flex items-center gap-1.5 px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-bold rounded-lg shadow-lg shadow-emerald-500/20 cursor-pointer"
+            className="flex items-center gap-1.5 px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-bold rounded-lg shadow-[var(--ak-shadow-card)] cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             {t('inventory.add_stock', 'Record Stock Purchase')}
@@ -414,10 +414,10 @@ export const Purchases: React.FC = () => {
             </div>
           )}
 
-          <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xl">
+          <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-[var(--ak-shadow-card)]">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50 dark:bg-slate-950/60 text-slate-500 dark:text-slate-400 uppercase tracking-wider font-semibold border-b border-slate-200 dark:border-slate-800">
+                <thead className="bg-slate-50 dark:bg-slate-950/60 text-slate-500 dark:text-slate-400 font-semibold border-b border-slate-200 dark:border-slate-800">
                   <tr>
                     <th className="p-3">Invoice #</th>
                     <th className="p-3">Date</th>
@@ -452,13 +452,13 @@ export const Purchases: React.FC = () => {
                         <td className="p-3 text-right font-bold text-slate-900 dark:text-white">₹{parseFloat(inv.total_amount as string).toFixed(2)}</td>
                         <td className="p-3 text-right text-emerald-600 dark:text-emerald-400">₹{parseFloat(inv.paid_amount as string).toFixed(2)}</td>
                         <td className="p-3 text-center">
-                          <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">
                             {inv.status}
                           </span>
                         </td>
                         <td className="p-3 text-center">
                           <span
-                            className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
+                            className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                               inv.payment_status === 'paid'
                                 ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
                                 : 'bg-amber-500/20 text-amber-700 dark:text-amber-300'
@@ -495,10 +495,10 @@ export const Purchases: React.FC = () => {
             </div>
           )}
 
-          <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xl">
+          <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-[var(--ak-shadow-card)]">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-50 dark:bg-slate-950/60 text-slate-500 dark:text-slate-400 uppercase tracking-wider font-semibold border-b border-slate-200 dark:border-slate-800">
+                <thead className="bg-slate-50 dark:bg-slate-950/60 text-slate-500 dark:text-slate-400 font-semibold border-b border-slate-200 dark:border-slate-800">
                   <tr>
                     <th className="p-3">Supplier Name</th>
                     <th className="p-3">Contact</th>
@@ -579,7 +579,7 @@ export const Purchases: React.FC = () => {
       {/* Modal: Register Supplier */}
       {showAddSupplierModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-[var(--ak-shadow-card)] space-y-4">
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
               <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Building className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
@@ -695,7 +695,7 @@ export const Purchases: React.FC = () => {
       {/* Modal: Record Supplier Payment */}
       {showPaymentModal && selectedSupplier && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-[var(--ak-shadow-card)] space-y-4">
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
               <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <DollarSign className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
@@ -774,7 +774,7 @@ export const Purchases: React.FC = () => {
       {/* Modal: Record New Stock Purchase Invoice */}
       {showNewInvoiceModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-4">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto p-6 shadow-[var(--ak-shadow-card)] space-y-4">
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
               <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Truck className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
@@ -978,7 +978,7 @@ export const Purchases: React.FC = () => {
       {/* Supplier Ledger Drawer */}
       {showLedgerDrawer && selectedSupplier && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex justify-end">
-          <div className="bg-white dark:bg-ak-surface border-l border-slate-200 dark:border-slate-800 w-full max-w-lg h-full overflow-y-auto p-6 shadow-2xl space-y-4 text-xs">
+          <div className="bg-white dark:bg-ak-surface border-l border-slate-200 dark:border-slate-800 w-full max-w-lg h-full overflow-y-auto p-6 shadow-[var(--ak-shadow-card)] space-y-4 text-xs">
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
               <div>
                 <h3 className="text-base font-bold text-slate-900 dark:text-white">{selectedSupplier.name}</h3>
@@ -1011,14 +1011,14 @@ export const Purchases: React.FC = () => {
             </div>
 
             <div className="space-y-2">
-              <h4 className="font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-[11px]">Ledger Journal Entries</h4>
+              <h4 className="font-bold text-slate-700 dark:text-slate-300 text-[11px]">Ledger Journal Entries</h4>
               {supplierLedger.length === 0 ? (
                 <div className="text-center py-8 text-slate-500 dark:text-slate-400">No journal transactions recorded.</div>
               ) : (
                 supplierLedger.map((item) => (
                   <div key={item.id} className="p-3 bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-xl space-y-1">
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-slate-900 dark:text-white uppercase text-[11px]">{item.transaction_type.replace('_', ' ')}</span>
+                      <span className="font-bold text-slate-900 dark:text-white text-[11px]">{item.transaction_type.replace('_', ' ')}</span>
                       <span className="text-slate-500 dark:text-slate-400 text-[10px]">{item.transaction_date}</span>
                     </div>
                     <div className="text-slate-500 dark:text-slate-400 text-[11px]">{item.notes || item.reference_number || '—'}</div>

@@ -682,7 +682,7 @@ export default function MemberPortal() {
           key={`day-${d}`}
           className={`h-8 sm:h-9 rounded-lg sm:rounded-xl flex items-center justify-center text-[11px] sm:text-xs font-bold transition-all relative ${
             isAttended
-              ? 'bg-ak-red-solid text-white shadow-md shadow-red-500/25 ring-2 ring-red-400/50'
+              ? 'bg-ak-red-solid text-white shadow-[var(--ak-shadow-card)] ring-2 ring-red-400/50'
               : isToday
               ? 'bg-red-500/10 text-ak-red dark:text-ak-red border border-ak-red'
               : isPast
@@ -693,7 +693,7 @@ export default function MemberPortal() {
         >
           <span>{d}</span>
           {isAttended && (
-            <span className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 text-slate-950 text-[8px] flex items-center justify-center font-black">
+            <span className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 text-slate-950 text-[8px] flex items-center justify-center font-extrabold">
               ✓
             </span>
           )}
@@ -703,7 +703,7 @@ export default function MemberPortal() {
 
     return (
       <div className="space-y-3">
-        <div className="grid grid-cols-7 gap-1 sm:gap-2 text-center text-[10px] font-black uppercase text-slate-400">
+        <div className="grid grid-cols-7 gap-1 sm:gap-2 text-center text-[10px] font-extrabold text-slate-400">
           {dayLabels.map((l, i) => (
             <span key={i}>{l}</span>
           ))}
@@ -764,7 +764,7 @@ export default function MemberPortal() {
       {/* ------------------------------------------------------------- */}
       {/* 1. PERSONALIZED HERO GREETING & STATUS BANNER                 */}
       {/* ------------------------------------------------------------- */}
-      <div className="p-4 sm:p-6 md:p-8 rounded-3xl bg-linear-to-r from-red-600 via-rose-600 to-orange-500 text-white shadow-xl relative overflow-hidden">
+      <div className="p-4 sm:p-6 md:p-8 rounded-[1.25rem] bg-linear-to-r from-red-600 via-rose-600 to-orange-500 text-white shadow-[var(--ak-shadow-card)] relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -776,18 +776,18 @@ export default function MemberPortal() {
                 className="w-16 h-16 rounded-2xl object-cover ring-4 ring-white/30 shrink-0"
               />
             ) : (
-              <div className="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-md ring-4 ring-white/30 flex items-center justify-center text-white text-2xl font-black shrink-0">
+              <div className="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-md ring-4 ring-white/30 flex items-center justify-center text-white text-2xl font-extrabold shrink-0">
                 {profile?.first_name?.charAt(0) || 'U'}
               </div>
             )}
 
             <div className="space-y-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-[10px] font-black uppercase tracking-widest bg-white/25 px-2.5 py-0.5 rounded-full inline-block">
+                <span className="text-[10px] font-extrabold bg-white/25 px-2.5 py-0.5 rounded-full inline-block">
                   {profile?.branch?.name || 'Main Flagship Branch'}
                 </span>
                 <span
-                  className={`text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full ${
+                  className={`text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${
                     !isExpired ? 'bg-emerald-400 text-slate-950' : 'bg-white text-red-600'
                   }`}
                 >
@@ -797,7 +797,7 @@ export default function MemberPortal() {
                 </span>
               </div>
 
-              <h1 className="text-2xl md:text-3xl font-black tracking-tight text-white">
+              <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-white">
                 {getGreeting()}, {profile?.first_name}!
               </h1>
 
@@ -825,7 +825,7 @@ export default function MemberPortal() {
             </button>
             <button
               onClick={() => setActiveTab('pass')}
-              className="px-3.5 sm:px-4 py-2 rounded-xl bg-white text-red-600 hover:bg-red-50 text-xs font-black shadow-lg flex items-center gap-1.5 transition-all cursor-pointer"
+              className="px-3.5 sm:px-4 py-2 rounded-xl bg-white text-red-600 hover:bg-red-50 text-xs font-extrabold shadow-[var(--ak-shadow-card)] flex items-center gap-1.5 transition-all cursor-pointer"
             >
               <QrCode className="w-4 h-4" />
               <span>Gym Pass</span>
@@ -860,9 +860,9 @@ export default function MemberPortal() {
       <div className="flex items-center gap-2 overflow-x-auto pb-1 border-b border-slate-200 dark:border-ak-line no-scrollbar">
         <button
           onClick={() => setActiveTab('today')}
-          className={`px-4 py-2.5 rounded-2xl text-xs font-black flex items-center gap-2 shrink-0 transition-all cursor-pointer ${
+          className={`px-4 py-2.5 rounded-2xl text-xs font-extrabold flex items-center gap-2 shrink-0 transition-all cursor-pointer ${
             activeTab === 'today'
-              ? 'bg-ak-red-solid text-white shadow-lg shadow-red-500/20'
+              ? 'bg-ak-red-solid text-white shadow-[var(--ak-shadow-card)]'
               : 'bg-slate-100 dark:bg-ak-surface text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
@@ -872,9 +872,9 @@ export default function MemberPortal() {
 
         <button
           onClick={() => setActiveTab('diet')}
-          className={`px-4 py-2.5 rounded-2xl text-xs font-black flex items-center gap-2 shrink-0 transition-all cursor-pointer ${
+          className={`px-4 py-2.5 rounded-2xl text-xs font-extrabold flex items-center gap-2 shrink-0 transition-all cursor-pointer ${
             activeTab === 'diet'
-              ? 'bg-ak-red-solid text-white shadow-lg shadow-red-500/20'
+              ? 'bg-ak-red-solid text-white shadow-[var(--ak-shadow-card)]'
               : 'bg-slate-100 dark:bg-ak-surface text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
@@ -884,9 +884,9 @@ export default function MemberPortal() {
 
         <button
           onClick={() => setActiveTab('progress')}
-          className={`px-4 py-2.5 rounded-2xl text-xs font-black flex items-center gap-2 shrink-0 transition-all cursor-pointer ${
+          className={`px-4 py-2.5 rounded-2xl text-xs font-extrabold flex items-center gap-2 shrink-0 transition-all cursor-pointer ${
             activeTab === 'progress'
-              ? 'bg-ak-red-solid text-white shadow-lg shadow-red-500/20'
+              ? 'bg-ak-red-solid text-white shadow-[var(--ak-shadow-card)]'
               : 'bg-slate-100 dark:bg-ak-surface text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
@@ -896,9 +896,9 @@ export default function MemberPortal() {
 
         <button
           onClick={() => setActiveTab('attendance')}
-          className={`px-4 py-2.5 rounded-2xl text-xs font-black flex items-center gap-2 shrink-0 transition-all cursor-pointer ${
+          className={`px-4 py-2.5 rounded-2xl text-xs font-extrabold flex items-center gap-2 shrink-0 transition-all cursor-pointer ${
             activeTab === 'attendance'
-              ? 'bg-ak-red-solid text-white shadow-lg shadow-red-500/20'
+              ? 'bg-ak-red-solid text-white shadow-[var(--ak-shadow-card)]'
               : 'bg-slate-100 dark:bg-ak-surface text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
@@ -908,9 +908,9 @@ export default function MemberPortal() {
 
         <button
           onClick={() => setActiveTab('pass')}
-          className={`px-4 py-2.5 rounded-2xl text-xs font-black flex items-center gap-2 shrink-0 transition-all cursor-pointer ${
+          className={`px-4 py-2.5 rounded-2xl text-xs font-extrabold flex items-center gap-2 shrink-0 transition-all cursor-pointer ${
             activeTab === 'pass'
-              ? 'bg-ak-red-solid text-white shadow-lg shadow-red-500/20'
+              ? 'bg-ak-red-solid text-white shadow-[var(--ak-shadow-card)]'
               : 'bg-slate-100 dark:bg-ak-surface text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
@@ -920,9 +920,9 @@ export default function MemberPortal() {
 
         <button
           onClick={() => setActiveTab('payments')}
-          className={`px-4 py-2.5 rounded-2xl text-xs font-black flex items-center gap-2 shrink-0 transition-all cursor-pointer ${
+          className={`px-4 py-2.5 rounded-2xl text-xs font-extrabold flex items-center gap-2 shrink-0 transition-all cursor-pointer ${
             activeTab === 'payments'
-              ? 'bg-ak-red-solid text-white shadow-lg shadow-red-500/20'
+              ? 'bg-ak-red-solid text-white shadow-[var(--ak-shadow-card)]'
               : 'bg-slate-100 dark:bg-ak-surface text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
@@ -940,7 +940,7 @@ export default function MemberPortal() {
       {activeTab === 'today' && (
         <div className="space-y-6">
           {/* SECTION A: TODAY'S WORKOUT CARD */}
-          <div className="p-6 md:p-7 rounded-3xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-sm space-y-5">
+          <div className="p-6 md:p-7 rounded-[1.25rem] bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-sm space-y-5">
             <div className="flex items-start justify-between gap-4 flex-wrap">
               <div className="flex items-center gap-3.5">
                 <div className="p-3.5 rounded-2xl bg-red-500/10 text-ak-red dark:text-ak-red">
@@ -948,16 +948,16 @@ export default function MemberPortal() {
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">
+                    <span className="text-[10px] font-extrabold text-slate-400">
                       {t('fitness_dashboard.todays_workout', "Today's Workout")}
                     </span>
                     {todayWorkout?.session?.status === 'completed' && (
-                      <span className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
+                      <span className="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
                         {t('fitness_dashboard.workout_completed', 'Completed Today')}
                       </span>
                     )}
                   </div>
-                  <h2 className="text-xl md:text-2xl font-black text-slate-900 dark:text-white mt-0.5">
+                  <h2 className="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
                     {todayWorkout?.day_name || (todayWorkout?.is_rest_day ? 'Rest & Recovery Day' : 'Workout Routine')}
                   </h2>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
@@ -1003,7 +1003,7 @@ export default function MemberPortal() {
                     }
                     setWorkoutTrackerOpen(true);
                   }}
-                  className="px-6 py-3 rounded-2xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-black shadow-lg shadow-red-500/30 flex items-center gap-2 cursor-pointer transition-all transform active:scale-95"
+                  className="px-6 py-3 rounded-2xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-extrabold shadow-[var(--ak-shadow-card)] flex items-center gap-2 cursor-pointer transition-all transform active:scale-95"
                 >
                   <PlayCircle className="w-4 h-4" />
                   <span>
@@ -1040,7 +1040,7 @@ export default function MemberPortal() {
               /* Exercise Cards Preview */
               <div className="space-y-3 pt-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                  <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
                     Prescribed Exercises ({todayWorkout.exercises.length})
                   </span>
                   <span className="text-[11px] text-slate-400">
@@ -1055,7 +1055,7 @@ export default function MemberPortal() {
                       className="p-4 rounded-2xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line flex items-center justify-between gap-3 hover:border-red-500/30 transition-all"
                     >
                       <div className="space-y-1 min-w-0">
-                        <span className="text-xs font-black text-slate-900 dark:text-white truncate block">
+                        <span className="text-xs font-extrabold text-slate-900 dark:text-white truncate block">
                           {idx + 1}. {item.name}
                         </span>
                         {item.notes && (
@@ -1080,7 +1080,7 @@ export default function MemberPortal() {
                           <Play className="w-2.5 h-2.5 fill-current text-ak-red" />
                           <span>{item.has_playable_video ? 'Watch Tutorial' : 'Form Guide'}</span>
                           {item.video_source === 'gym_custom' && (
-                            <span className="text-[8px] px-1 py-0.2 rounded-full bg-ak-red-solid text-white font-black">
+                            <span className="text-[8px] px-1 py-0.2 rounded-full bg-ak-red-solid text-white font-extrabold">
                               Gym Video
                             </span>
                           )}
@@ -1088,7 +1088,7 @@ export default function MemberPortal() {
                       </div>
 
                       <div className="text-right shrink-0">
-                        <span className="text-xs font-black text-ak-red dark:text-ak-red block">
+                        <span className="text-xs font-extrabold text-ak-red dark:text-ak-red block">
                           {item.sets} Sets × {item.reps}
                         </span>
                         {item.target_weight_kg && item.target_weight_kg > 0 ? (
@@ -1107,17 +1107,17 @@ export default function MemberPortal() {
           {/* SECTION B: TODAY'S DIET & WATER INTAKE TRACKER */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Diet Checklist (2 cols) */}
-            <div className="md:col-span-2 p-6 rounded-3xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-sm space-y-5">
+            <div className="md:col-span-2 p-6 rounded-[1.25rem] bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-sm space-y-5">
               <div className="flex items-start justify-between gap-3 flex-wrap">
                 <div className="flex items-center gap-3">
                   <div className="p-3 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
                     <Utensils className="w-6 h-6" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 block">
+                    <span className="text-[10px] font-extrabold text-slate-400 block">
                       {t('fitness_dashboard.todays_diet', "Today's Nutrition")}
                     </span>
-                    <h3 className="text-lg font-black text-slate-900 dark:text-white">
+                    <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
                       {todayDiet?.title || 'Nutrient Balanced Plan'}
                     </h3>
                     <span className="text-xs text-slate-500 capitalize">
@@ -1139,26 +1139,26 @@ export default function MemberPortal() {
               {todayDiet && (
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
                   <div className="p-2.5 rounded-2xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line">
-                    <span className="text-[9px] uppercase font-bold text-slate-400 block">Calories</span>
-                    <span className="text-xs font-black text-amber-500 font-mono mt-0.5 block">
+                    <span className="text-[9px] font-bold text-slate-400 block">Calories</span>
+                    <span className="text-xs font-extrabold text-amber-500 font-mono mt-0.5 block">
                       {todayDiet.target_calories} kcal
                     </span>
                   </div>
                   <div className="p-2.5 rounded-2xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line">
-                    <span className="text-[9px] uppercase font-bold text-slate-400 block">Protein</span>
-                    <span className="text-xs font-black text-emerald-500 font-mono mt-0.5 block">
+                    <span className="text-[9px] font-bold text-slate-400 block">Protein</span>
+                    <span className="text-xs font-extrabold text-emerald-500 font-mono mt-0.5 block">
                       {todayDiet.target_protein_g}g
                     </span>
                   </div>
                   <div className="p-2.5 rounded-2xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line">
-                    <span className="text-[9px] uppercase font-bold text-slate-400 block">Carbs</span>
-                    <span className="text-xs font-black text-blue-500 font-mono mt-0.5 block">
+                    <span className="text-[9px] font-bold text-slate-400 block">Carbs</span>
+                    <span className="text-xs font-extrabold text-blue-500 font-mono mt-0.5 block">
                       {todayDiet.target_carbs_g}g
                     </span>
                   </div>
                   <div className="p-2.5 rounded-2xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line">
-                    <span className="text-[9px] uppercase font-bold text-slate-400 block">Fats</span>
-                    <span className="text-xs font-black text-rose-500 font-mono mt-0.5 block">
+                    <span className="text-[9px] font-bold text-slate-400 block">Fats</span>
+                    <span className="text-xs font-extrabold text-rose-500 font-mono mt-0.5 block">
                       {todayDiet.target_fat_g}g
                     </span>
                   </div>
@@ -1167,7 +1167,7 @@ export default function MemberPortal() {
 
               {/* Meal Slots Checklist */}
               <div className="space-y-2.5 pt-1">
-                <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
+                <span className="text-xs font-bold text-slate-500 dark:text-slate-400 block">
                   Today's Meal Checklist (Tap to mark eaten)
                 </span>
 
@@ -1190,7 +1190,7 @@ export default function MemberPortal() {
                         <div
                           className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition-colors ${
                             slot.is_completed
-                              ? 'bg-emerald-500 text-slate-950 font-black'
+                              ? 'bg-emerald-500 text-slate-950 font-extrabold'
                               : 'border-2 border-slate-400 text-transparent'
                           }`}
                         >
@@ -1200,7 +1200,7 @@ export default function MemberPortal() {
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
                             <h4
-                              className={`text-xs font-black truncate ${
+                              className={`text-xs font-extrabold truncate ${
                                 slot.is_completed ? 'line-through text-slate-400' : 'text-slate-900 dark:text-white'
                               }`}
                             >
@@ -1225,7 +1225,7 @@ export default function MemberPortal() {
                       </div>
 
                       <span
-                        className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-full shrink-0 ${
+                        className={`text-[9px] font-extrabold px-2 py-0.5 rounded-full shrink-0 ${
                           slot.is_completed
                             ? 'bg-emerald-500 text-slate-950'
                             : 'bg-slate-200 dark:bg-ak-sunken text-slate-500'
@@ -1240,7 +1240,7 @@ export default function MemberPortal() {
             </div>
 
             {/* Interactive Water Tracker Widget (1 col) */}
-            <div className="p-6 rounded-3xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-sm flex flex-col justify-between space-y-4">
+            <div className="p-6 rounded-[1.25rem] bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-sm flex flex-col justify-between space-y-4">
               <div>
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
@@ -1248,19 +1248,19 @@ export default function MemberPortal() {
                       <Droplets className="w-5 h-5" />
                     </div>
                     <div>
-                      <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 block">
+                      <span className="text-[10px] font-extrabold text-slate-400 block">
                         {t('fitness_dashboard.water_tracker', 'Water Tracker')}
                       </span>
-                      <h4 className="text-base font-black text-slate-900 dark:text-white">Hydration Level</h4>
+                      <h4 className="text-base font-extrabold text-slate-900 dark:text-white">Hydration Level</h4>
                     </div>
                   </div>
-                  <span className="text-xs font-mono font-black text-cyan-500">
+                  <span className="text-xs font-mono font-extrabold text-cyan-500">
                     {waterData.percent}%
                   </span>
                 </div>
 
                 <div className="text-center my-6 space-y-1">
-                  <div className="text-3xl font-black text-slate-900 dark:text-white font-mono">
+                  <div className="text-3xl font-extrabold text-slate-900 dark:text-white font-mono">
                     {waterData.consumed_ml.toLocaleString('en-IN')}{' '}
                     <span className="text-xs font-normal text-slate-400">/ {waterData.target_ml} ml</span>
                   </div>
@@ -1272,7 +1272,7 @@ export default function MemberPortal() {
                 {/* Animated Water Bar */}
                 <div className="w-full bg-slate-200 dark:bg-ak-sunken h-3.5 rounded-full overflow-hidden p-0.5">
                   <div
-                    className="bg-linear-to-r from-cyan-500 to-blue-500 h-full rounded-full transition-all duration-500 shadow-sm shadow-cyan-500/50"
+                    className="bg-linear-to-r from-cyan-500 to-blue-500 h-full rounded-full transition-all duration-500 shadow-sm"
                     style={{ width: `${Math.min(100, waterData.percent)}%` }}
                   />
                 </div>
@@ -1282,7 +1282,7 @@ export default function MemberPortal() {
               <div className="space-y-2 pt-2">
                 <button
                   onClick={() => handleIncrementWater(250, 'add')}
-                  className="w-full py-2.5 rounded-2xl bg-cyan-500 hover:bg-cyan-600 text-white text-xs font-black shadow-lg shadow-cyan-500/25 flex items-center justify-center gap-2 transition-all cursor-pointer transform active:scale-95"
+                  className="w-full py-2.5 rounded-2xl bg-cyan-500 hover:bg-cyan-600 text-white text-xs font-extrabold shadow-[var(--ak-shadow-card)] flex items-center justify-center gap-2 transition-all cursor-pointer transform active:scale-95"
                 >
                   <Plus className="w-4 h-4" />
                   <span>{t('fitness_dashboard.add_water_250', '+250 ml (One Tap)')}</span>
@@ -1310,7 +1310,7 @@ export default function MemberPortal() {
           {/* SECTION C & SECTION D: PROGRESS & ATTENDANCE ROW */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* SECTION C: GOAL & PROGRESS OVERVIEW */}
-            <div className="p-6 rounded-3xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-sm space-y-5 flex flex-col justify-between">
+            <div className="p-6 rounded-[1.25rem] bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-sm space-y-5 flex flex-col justify-between">
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
@@ -1318,10 +1318,10 @@ export default function MemberPortal() {
                       <Target className="w-5 h-5" />
                     </div>
                     <div>
-                      <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 block">
+                      <span className="text-[10px] font-extrabold text-slate-400 block">
                         {t('fitness_dashboard.your_progress', 'Your Progress')}
                       </span>
-                      <h3 className="text-base font-black text-slate-900 dark:text-white">
+                      <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
                         {progressOverview?.goal?.title || 'Target Fitness Goal'}
                       </h3>
                     </div>
@@ -1329,7 +1329,7 @@ export default function MemberPortal() {
 
                   <button
                     onClick={() => setRecordProgressOpen(true)}
-                    className="px-3 py-1.5 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-black shadow-md cursor-pointer flex items-center gap-1"
+                    className="px-3 py-1.5 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-extrabold shadow-[var(--ak-shadow-card)] cursor-pointer flex items-center gap-1"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>{t('fitness_dashboard.record_measurements', '+ Record')}</span>
@@ -1339,28 +1339,28 @@ export default function MemberPortal() {
                 {/* Weight Numbers Strip */}
                 <div className="grid grid-cols-3 gap-2 p-3.5 rounded-2xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-center">
                   <div>
-                    <span className="text-[10px] uppercase font-bold text-slate-400 block">
+                    <span className="text-[10px] font-bold text-slate-400 block">
                       {t('fitness_dashboard.starting_weight', 'Starting')}
                     </span>
-                    <span className="text-sm font-black text-slate-800 dark:text-slate-200 font-mono mt-0.5 block">
+                    <span className="text-sm font-extrabold text-slate-800 dark:text-slate-200 font-mono mt-0.5 block">
                       {startWeightDisplay} kg
                     </span>
                   </div>
 
                   <div className="border-x border-slate-200 dark:border-ak-line">
-                    <span className="text-[10px] uppercase font-bold text-ak-red dark:text-ak-red block">
+                    <span className="text-[10px] font-bold text-ak-red dark:text-ak-red block">
                       {t('fitness_dashboard.current_weight', 'Current')}
                     </span>
-                    <span className="text-sm font-black text-slate-900 dark:text-white font-mono mt-0.5 block">
+                    <span className="text-sm font-extrabold text-slate-900 dark:text-white font-mono mt-0.5 block">
                       {currentWeightDisplay} kg
                     </span>
                   </div>
 
                   <div>
-                    <span className="text-[10px] uppercase font-bold text-emerald-500 block">
+                    <span className="text-[10px] font-bold text-emerald-500 block">
                       {t('fitness_dashboard.target_weight', 'Target Goal')}
                     </span>
-                    <span className="text-sm font-black text-slate-800 dark:text-slate-200 font-mono mt-0.5 block">
+                    <span className="text-sm font-extrabold text-slate-800 dark:text-slate-200 font-mono mt-0.5 block">
                       {targetWeightDisplay} kg
                     </span>
                   </div>
@@ -1384,7 +1384,7 @@ export default function MemberPortal() {
                   <div className="p-3 rounded-xl bg-slate-100 dark:bg-ak-surface flex items-center justify-between text-xs">
                     <span className="text-slate-500">Weight Delta since inception:</span>
                     <span
-                      className={`font-black font-mono ${
+                      className={`font-extrabold font-mono ${
                         weightChange < 0 ? 'text-emerald-500' : 'text-blue-500'
                       }`}
                     >
@@ -1403,7 +1403,7 @@ export default function MemberPortal() {
             </div>
 
             {/* SECTION D: ATTENDANCE & CONSISTENCY */}
-            <div className="p-6 rounded-3xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-sm space-y-5 flex flex-col justify-between">
+            <div className="p-6 rounded-[1.25rem] bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-sm space-y-5 flex flex-col justify-between">
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
@@ -1411,15 +1411,15 @@ export default function MemberPortal() {
                       <Calendar className="w-5 h-5" />
                     </div>
                     <div>
-                      <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 block">
+                      <span className="text-[10px] font-extrabold text-slate-400 block">
                         {t('fitness_dashboard.monthly_attendance', 'Monthly Attendance')}
                       </span>
-                      <h3 className="text-base font-black text-slate-900 dark:text-white">Consistency Calendar</h3>
+                      <h3 className="text-base font-extrabold text-slate-900 dark:text-white">Consistency Calendar</h3>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <div className="px-3 py-1 rounded-xl bg-amber-500/15 text-amber-500 font-black text-xs flex items-center gap-1">
+                    <div className="px-3 py-1 rounded-xl bg-amber-500/15 text-amber-500 font-extrabold text-xs flex items-center gap-1">
                       <Flame className="w-3.5 h-3.5" />
                       <span>{attendance?.streak_days || 0}d Streak</span>
                     </div>
@@ -1434,16 +1434,16 @@ export default function MemberPortal() {
                 {/* Summary Strip */}
                 <div className="grid grid-cols-2 gap-2 text-center text-xs">
                   <div className="p-2.5 rounded-xl bg-slate-100 dark:bg-ak-surface">
-                    <span className="text-[9px] uppercase font-bold text-slate-400 block">
+                    <span className="text-[9px] font-bold text-slate-400 block">
                       {t('fitness_dashboard.visits_month', 'Visits This Month')}
                     </span>
-                    <span className="text-sm font-black text-slate-900 dark:text-white font-mono mt-0.5 block">
+                    <span className="text-sm font-extrabold text-slate-900 dark:text-white font-mono mt-0.5 block">
                       {attendance?.total_visits_this_month || 0} Visits
                     </span>
                   </div>
 
                   <div className="p-2.5 rounded-xl bg-slate-100 dark:bg-ak-surface">
-                    <span className="text-[9px] uppercase font-bold text-slate-400 block">
+                    <span className="text-[9px] font-bold text-slate-400 block">
                       {t('fitness_dashboard.last_checkin', 'Last Check-in')}
                     </span>
                     <span className="text-[11px] font-bold text-slate-900 dark:text-white mt-0.5 block truncate">
@@ -1463,7 +1463,7 @@ export default function MemberPortal() {
           </div>
 
           {/* SECTION E: MY PERSONAL TRAINER CARD */}
-          <div className="p-6 rounded-3xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div className="p-6 rounded-[1.25rem] bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-5">
             <div className="flex items-center gap-4">
               {assignedTrainer?.avatar_url ? (
                 <img
@@ -1472,16 +1472,16 @@ export default function MemberPortal() {
                   className="w-14 h-14 rounded-2xl object-cover ring-2 ring-red-500 shrink-0"
                 />
               ) : (
-                <div className="w-14 h-14 rounded-2xl bg-red-500/10 text-ak-red dark:text-ak-red flex items-center justify-center text-xl font-black shrink-0">
+                <div className="w-14 h-14 rounded-2xl bg-red-500/10 text-ak-red dark:text-ak-red flex items-center justify-center text-xl font-extrabold shrink-0">
                   <User className="w-7 h-7" />
                 </div>
               )}
 
               <div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-slate-400 block">
+                <span className="text-[10px] font-extrabold text-slate-400 block">
                   {t('fitness_dashboard.my_trainer', 'My Personal Trainer')}
                 </span>
-                <h3 className="text-lg font-black text-slate-900 dark:text-white">
+                <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
                   {assignedTrainer?.name || 'Assigned Floor Coach'}
                 </h3>
                 <p className="text-xs text-slate-500">
@@ -1497,7 +1497,7 @@ export default function MemberPortal() {
                   href={assignedTrainer.whatsapp_url}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-lg shadow-emerald-600/20 flex items-center gap-1.5 transition-all"
+                  className="px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-[var(--ak-shadow-card)] flex items-center gap-1.5 transition-all"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>{t('fitness_dashboard.chat_whatsapp', 'WhatsApp Chat')}</span>
@@ -1507,7 +1507,7 @@ export default function MemberPortal() {
               {assignedTrainer?.call_url ? (
                 <a
                   href={assignedTrainer.call_url}
-                  className="px-4 py-2.5 rounded-2xl bg-slate-200 dark:bg-ak-sunken hover:bg-ak-red-solid hover:text-white text-slate-800 dark:text-slate-200 text-xs font-black transition-all flex items-center gap-1.5"
+                  className="px-4 py-2.5 rounded-2xl bg-slate-200 dark:bg-ak-sunken hover:bg-ak-red-solid hover:text-white text-slate-800 dark:text-slate-200 text-xs font-extrabold transition-all flex items-center gap-1.5"
                 >
                   <Phone className="w-4 h-4" />
                   <span>{t('fitness_dashboard.call_trainer', 'Call Trainer')}</span>
@@ -1527,7 +1527,7 @@ export default function MemberPortal() {
         <div className="space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-lg font-black text-slate-900 dark:text-white">
+              <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
                 Assigned Nutrition & Meal Plan
               </h2>
               <p className="text-xs text-slate-400">
@@ -1542,30 +1542,30 @@ export default function MemberPortal() {
           {/* Full Macros strip */}
           {todayDiet && (
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div className="p-4 rounded-3xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
-                <span className="text-[10px] uppercase font-bold text-slate-400 block">Daily Energy</span>
-                <span className="text-2xl font-black text-amber-500 font-mono mt-1 block">
+              <div className="p-4 rounded-[1.25rem] bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
+                <span className="text-[10px] font-bold text-slate-400 block">Daily Energy</span>
+                <span className="text-2xl font-extrabold text-amber-500 font-mono mt-1 block">
                   {todayDiet.target_calories}{' '}
                   <span className="text-xs font-normal text-slate-400">kcal</span>
                 </span>
               </div>
-              <div className="p-4 rounded-3xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
-                <span className="text-[10px] uppercase font-bold text-slate-400 block">Protein Target</span>
-                <span className="text-2xl font-black text-emerald-500 font-mono mt-1 block">
+              <div className="p-4 rounded-[1.25rem] bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
+                <span className="text-[10px] font-bold text-slate-400 block">Protein Target</span>
+                <span className="text-2xl font-extrabold text-emerald-500 font-mono mt-1 block">
                   {todayDiet.target_protein_g}{' '}
                   <span className="text-xs font-normal text-slate-400">g</span>
                 </span>
               </div>
-              <div className="p-4 rounded-3xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
-                <span className="text-[10px] uppercase font-bold text-slate-400 block">Carbohydrates</span>
-                <span className="text-2xl font-black text-blue-500 font-mono mt-1 block">
+              <div className="p-4 rounded-[1.25rem] bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
+                <span className="text-[10px] font-bold text-slate-400 block">Carbohydrates</span>
+                <span className="text-2xl font-extrabold text-blue-500 font-mono mt-1 block">
                   {todayDiet.target_carbs_g}{' '}
                   <span className="text-xs font-normal text-slate-400">g</span>
                 </span>
               </div>
-              <div className="p-4 rounded-3xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
-                <span className="text-[10px] uppercase font-bold text-slate-400 block">Healthy Fats</span>
-                <span className="text-2xl font-black text-rose-500 font-mono mt-1 block">
+              <div className="p-4 rounded-[1.25rem] bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
+                <span className="text-[10px] font-bold text-slate-400 block">Healthy Fats</span>
+                <span className="text-2xl font-extrabold text-rose-500 font-mono mt-1 block">
                   {todayDiet.target_fat_g}{' '}
                   <span className="text-xs font-normal text-slate-400">g</span>
                 </span>
@@ -1574,8 +1574,8 @@ export default function MemberPortal() {
           )}
 
           {/* Structured Meal Slots */}
-          <div className="p-6 rounded-3xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line space-y-4">
-            <h3 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
+          <div className="p-6 rounded-[1.25rem] bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line space-y-4">
+            <h3 className="text-xs font-bold text-slate-800 dark:text-slate-200">
               Assigned Daily Meal Schedule
             </h3>
 
@@ -1592,11 +1592,11 @@ export default function MemberPortal() {
                   >
                     <div className="flex items-center justify-between border-b border-slate-100 dark:border-[#222] pb-3">
                       <div className="flex items-center gap-2">
-                        <span className="p-2 rounded-xl bg-emerald-500/10 text-emerald-500 font-black text-xs">
+                        <span className="p-2 rounded-xl bg-emerald-500/10 text-emerald-500 font-extrabold text-xs">
                           {sIdx + 1}
                         </span>
                         <div>
-                          <h4 className="text-sm font-black text-slate-900 dark:text-white">
+                          <h4 className="text-sm font-extrabold text-slate-900 dark:text-white">
                             {slot.slot_title}
                           </h4>
                           <span className="text-[11px] text-slate-400 font-mono">
@@ -1609,7 +1609,7 @@ export default function MemberPortal() {
                         onClick={() => handleToggleMeal(slot.slot, slot.is_completed)}
                         className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                           slot.is_completed
-                            ? 'bg-emerald-500 text-slate-950 font-black'
+                            ? 'bg-emerald-500 text-slate-950 font-extrabold'
                             : 'bg-slate-100 dark:bg-ak-surface text-slate-600 dark:text-slate-300 hover:border-emerald-500'
                         }`}
                       >
@@ -1653,13 +1653,13 @@ export default function MemberPortal() {
         <div className="space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-lg font-black text-slate-900 dark:text-white">Body Progress & Measurements</h2>
+              <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">Body Progress & Measurements</h2>
               <p className="text-xs text-slate-400">Track weight trends, body fat %, and tape measurements over time</p>
             </div>
 
             <button
               onClick={() => setRecordProgressOpen(true)}
-              className="px-4 py-2 rounded-2xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-black flex items-center gap-1.5 shadow-lg shadow-red-500/20 cursor-pointer"
+              className="px-4 py-2 rounded-2xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-extrabold flex items-center gap-1.5 shadow-[var(--ak-shadow-card)] cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>+ Record New Measurements</span>
@@ -1668,9 +1668,9 @@ export default function MemberPortal() {
 
           {/* Highlights Row */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="p-4 rounded-3xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
-              <span className="text-[10px] uppercase font-bold text-slate-400 block">Current Weight</span>
-              <span className="text-2xl font-black text-slate-900 dark:text-white mt-1 block font-mono">
+            <div className="p-4 rounded-[1.25rem] bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
+              <span className="text-[10px] font-bold text-slate-400 block">Current Weight</span>
+              <span className="text-2xl font-extrabold text-slate-900 dark:text-white mt-1 block font-mono">
                 {latestLog?.weight_kg || currentWeightDisplay || '—'}{' '}
                 <span className="text-xs font-normal text-slate-400">kg</span>
               </span>
@@ -1685,27 +1685,27 @@ export default function MemberPortal() {
               )}
             </div>
 
-            <div className="p-4 rounded-3xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
-              <span className="text-[10px] uppercase font-bold text-slate-400 block">Body Fat %</span>
-              <span className="text-2xl font-black text-slate-900 dark:text-white mt-1 block font-mono">
+            <div className="p-4 rounded-[1.25rem] bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
+              <span className="text-[10px] font-bold text-slate-400 block">Body Fat %</span>
+              <span className="text-2xl font-extrabold text-slate-900 dark:text-white mt-1 block font-mono">
                 {latestLog?.body_fat_percent || '—'}{' '}
                 <span className="text-xs font-normal text-slate-400">%</span>
               </span>
               <span className="text-[10px] text-slate-400 block mt-0.5">Calibrated scan</span>
             </div>
 
-            <div className="p-4 rounded-3xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
-              <span className="text-[10px] uppercase font-bold text-slate-400 block">Chest & Waist</span>
-              <span className="text-base font-black text-slate-900 dark:text-white mt-2 block font-mono">
+            <div className="p-4 rounded-[1.25rem] bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
+              <span className="text-[10px] font-bold text-slate-400 block">Chest & Waist</span>
+              <span className="text-base font-extrabold text-slate-900 dark:text-white mt-2 block font-mono">
                 {latestLog?.chest_cm ? `${latestLog.chest_cm}cm` : '—'} /{' '}
                 {latestLog?.waist_cm ? `${latestLog.waist_cm}cm` : '—'}
               </span>
               <span className="text-[10px] text-slate-400 block mt-0.5">Circumference</span>
             </div>
 
-            <div className="p-4 rounded-3xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
-              <span className="text-[10px] uppercase font-bold text-slate-400 block">Arms (Biceps)</span>
-              <span className="text-2xl font-black text-slate-900 dark:text-white mt-1 block font-mono">
+            <div className="p-4 rounded-[1.25rem] bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
+              <span className="text-[10px] font-bold text-slate-400 block">Arms (Biceps)</span>
+              <span className="text-2xl font-extrabold text-slate-900 dark:text-white mt-1 block font-mono">
                 {latestLog?.arms_cm ? `${latestLog.arms_cm} cm` : '—'}
               </span>
               <span className="text-[10px] text-slate-400 block mt-0.5">Flexed</span>
@@ -1713,8 +1713,8 @@ export default function MemberPortal() {
           </div>
 
           {/* Progress Logs Table */}
-          <div className="p-5 rounded-3xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line space-y-4">
-            <h3 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
+          <div className="p-5 rounded-[1.25rem] bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line space-y-4">
+            <h3 className="text-xs font-bold text-slate-800 dark:text-slate-200">
               Historical Check-In Records ({progressLogs.length})
             </h3>
 
@@ -1725,7 +1725,7 @@ export default function MemberPortal() {
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[520px] text-left text-xs">
-                  <thead className="bg-slate-200/50 dark:bg-slate-800/50 text-slate-500 uppercase text-[10px] tracking-wider">
+                  <thead className="bg-slate-200/50 dark:bg-slate-800/50 text-slate-500 text-[10px]">
                     <tr>
                       <th className="py-2.5 px-3">Date</th>
                       <th className="py-2.5 px-3">Weight</th>
@@ -1765,11 +1765,11 @@ export default function MemberPortal() {
         <div className="space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-lg font-black text-slate-900 dark:text-white">Attendance Log & Consistency</h2>
+              <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">Attendance Log & Consistency</h2>
               <p className="text-xs text-slate-400">Turnstile scans and check-in timeline records</p>
             </div>
             <div className="flex items-center gap-2">
-              <span className="px-3 py-1 rounded-full text-xs font-black bg-amber-500/15 text-amber-500 flex items-center gap-1">
+              <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/15 text-amber-500 flex items-center gap-1">
                 <Flame className="w-3.5 h-3.5" />
                 <span>{attendance?.streak_days || 0} Days Consecutive</span>
               </span>
@@ -1777,8 +1777,8 @@ export default function MemberPortal() {
           </div>
 
           {/* Calendar Display */}
-          <div className="p-6 rounded-3xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line space-y-4">
-            <h3 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
+          <div className="p-6 rounded-[1.25rem] bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line space-y-4">
+            <h3 className="text-xs font-bold text-slate-800 dark:text-slate-200">
               Monthly Consistency Calendar
             </h3>
             <div className="p-4 rounded-2xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line">
@@ -1787,8 +1787,8 @@ export default function MemberPortal() {
           </div>
 
           {/* Recent Logs Table */}
-          <div className="p-6 rounded-3xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line space-y-4">
-            <h3 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
+          <div className="p-6 rounded-[1.25rem] bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line space-y-4">
+            <h3 className="text-xs font-bold text-slate-800 dark:text-slate-200">
               Recent Check-Ins ({attendance?.recent_logs?.length || 0})
             </h3>
 
@@ -1797,7 +1797,7 @@ export default function MemberPortal() {
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[520px] text-left text-xs">
-                  <thead className="bg-slate-200/50 dark:bg-slate-800/50 text-slate-500 uppercase text-[10px] tracking-wider">
+                  <thead className="bg-slate-200/50 dark:bg-slate-800/50 text-slate-500 text-[10px]">
                     <tr>
                       <th className="py-2.5 px-3">Date & Time</th>
                       <th className="py-2.5 px-3">Facility Branch</th>
@@ -1833,18 +1833,18 @@ export default function MemberPortal() {
       {/* ------------------------------------------------------------- */}
       {activeTab === 'pass' && (
         <div className="space-y-6">
-          <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-slate-900 via-slate-900 to-red-950 border border-slate-700/80 p-6 md:p-8 shadow-2xl text-white">
+          <div className="relative overflow-hidden rounded-[1.25rem] bg-linear-to-br from-slate-900 via-slate-900 to-red-950 border border-slate-700/80 p-6 md:p-8 shadow-[var(--ak-shadow-card)] text-white">
             <div className="absolute top-0 right-0 w-64 h-64 bg-red-500/10 rounded-full blur-3xl pointer-events-none" />
 
             <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="space-y-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-black tracking-widest uppercase px-2.5 py-0.5 rounded-full bg-red-500/20 text-red-400 border border-red-500/30">
+                  <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-red-500/20 text-red-400 border border-red-500/30">
                     {user?.gym?.name || 'IRONCORE FITNESS'}
                   </span>
                   <span
-                    className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${
-                      !isExpired ? 'bg-emerald-500 text-slate-950 font-black' : 'bg-rose-500 text-white'
+                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                      !isExpired ? 'bg-emerald-500 text-slate-950 font-extrabold' : 'bg-rose-500 text-white'
                     }`}
                   >
                     {!isExpired ? 'Active Member' : 'Expired'}
@@ -1852,7 +1852,7 @@ export default function MemberPortal() {
                 </div>
 
                 <div>
-                  <h2 className="text-2xl md:text-3xl font-black text-white tracking-tight">
+                  <h2 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
                     {profile?.first_name} {profile?.last_name}
                   </h2>
                   <p className="text-xs text-slate-400 font-mono mt-0.5">
@@ -1862,13 +1862,13 @@ export default function MemberPortal() {
 
                 <div className="grid grid-cols-2 gap-4 text-xs">
                   <div>
-                    <span className="text-[10px] uppercase text-slate-400 block font-semibold">Active Plan</span>
+                    <span className="text-[10px] text-slate-400 block font-semibold">Active Plan</span>
                     <span className="font-bold text-white text-sm">
                       {profile?.active_membership?.plan?.name || 'No Active Plan'}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[10px] uppercase text-slate-400 block font-semibold">Valid Until</span>
+                    <span className="text-[10px] text-slate-400 block font-semibold">Valid Until</span>
                     <span className="font-bold text-emerald-400 text-sm font-mono">
                       {profile?.active_membership?.end_date
                         ? formatDate(profile.active_membership.end_date, i18n.language)
@@ -1898,7 +1898,7 @@ export default function MemberPortal() {
                     includeMargin={false}
                   />
                 </div>
-                <span className="text-[10px] text-slate-400 font-mono tracking-wider">TAP TO ENLARGE PASS</span>
+                <span className="text-[10px] text-slate-400 font-mono">TAP TO ENLARGE PASS</span>
               </div>
             </div>
 
@@ -1918,7 +1918,7 @@ export default function MemberPortal() {
 
               <button
                 onClick={() => setRenewalModalOpen(true)}
-                className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold transition-colors shadow-lg shadow-red-950/40 cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold transition-colors shadow-[var(--ak-shadow-card)] cursor-pointer"
               >
                 Request Membership Renewal
               </button>
@@ -1946,15 +1946,15 @@ export default function MemberPortal() {
 
           {/* Outstanding Balance Hero Card */}
           {portalBalance > 0 ? (
-            <div className="p-6 rounded-3xl bg-linear-to-r from-red-600 via-rose-600 to-orange-600 text-white shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+            <div className="p-6 rounded-[1.25rem] bg-linear-to-r from-red-600 via-rose-600 to-orange-600 text-white shadow-[var(--ak-shadow-card)] flex flex-col sm:flex-row sm:items-center justify-between gap-5">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-white/20 text-white backdrop-blur-xs">
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-white/20 text-white backdrop-blur-xs">
                     Pending Balance / बाकी रक्कम
                   </span>
                   <span className="text-xs text-red-100 font-medium">Action Required</span>
                 </div>
-                <h2 className="text-3xl sm:text-4xl font-black tracking-tight">
+                <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
                   ₹{Number(portalBalance).toLocaleString('en-IN')}
                 </h2>
                 <p className="text-xs text-red-100 max-w-md">
@@ -1977,7 +1977,7 @@ export default function MemberPortal() {
                     if (firstDue) handlePayInvoiceOnline(firstDue);
                   }}
                   disabled={payOnlineLoading}
-                  className="min-h-[44px] px-6 py-3 bg-white text-red-600 hover:bg-red-50 font-black text-sm rounded-2xl shadow-xl flex items-center justify-center gap-2 transition-all transform active:scale-95 cursor-pointer shrink-0"
+                  className="min-h-[44px] px-6 py-3 bg-white text-red-600 hover:bg-red-50 font-extrabold text-sm rounded-2xl shadow-[var(--ak-shadow-card)] flex items-center justify-center gap-2 transition-all transform active:scale-95 cursor-pointer shrink-0"
                 >
                   <CreditCard className="w-4 h-4" />
                   <span>
@@ -1991,7 +1991,7 @@ export default function MemberPortal() {
               )}
             </div>
           ) : (
-            <div className="p-5 rounded-3xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-between">
+            <div className="p-5 rounded-[1.25rem] bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-2xl bg-emerald-500/20 flex items-center justify-center text-emerald-500 shrink-0">
                   <ShieldCheck className="w-5 h-5" />
@@ -2008,7 +2008,7 @@ export default function MemberPortal() {
           )}
 
           {/* Invoices List */}
-          <div className="bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line rounded-3xl p-5 space-y-4">
+          <div className="bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line rounded-[1.25rem] p-5 space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-ak-line">
               <div>
                 <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -2024,7 +2024,7 @@ export default function MemberPortal() {
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[520px] text-left text-xs">
-                  <thead className="bg-slate-200/50 dark:bg-slate-800/50 text-slate-500 uppercase text-[10px] tracking-wider border-b border-slate-200 dark:border-ak-line">
+                  <thead className="bg-slate-200/50 dark:bg-slate-800/50 text-slate-500 text-[10px] border-b border-slate-200 dark:border-ak-line">
                     <tr>
                       <th className="py-2.5 px-3">Invoice No</th>
                       <th className="py-2.5 px-3">Date</th>
@@ -2070,7 +2070,7 @@ export default function MemberPortal() {
                           </td>
                           <td className="py-2.5 px-3">
                             <span
-                              className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border ${
+                              className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
                                 st === 'paid'
                                   ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20'
                                   : st === 'overdue'
@@ -2118,13 +2118,13 @@ export default function MemberPortal() {
       {/* ------------------------------------------------------------- */}
       {workoutTrackerOpen && todayWorkout && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-3xl w-full max-w-2xl max-h-[92vh] overflow-y-auto shadow-2xl p-6 space-y-6">
+          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-[1.25rem] w-full max-w-2xl max-h-[92vh] overflow-y-auto shadow-[var(--ak-shadow-card)] p-6 space-y-6">
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-ak-line pb-4">
               <div>
-                <span className="text-[10px] font-black uppercase text-ak-red tracking-wider">
+                <span className="text-[10px] font-extrabold text-ak-red">
                   Live Workout Execution
                 </span>
-                <h3 className="text-xl font-black text-slate-900 dark:text-white mt-0.5">
+                <h3 className="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">
                   {todayWorkout.day_name}
                 </h3>
               </div>
@@ -2147,8 +2147,8 @@ export default function MemberPortal() {
                   <Timer className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-slate-400 block">Rest Countdown</span>
-                  <span className="text-lg font-black font-mono text-slate-900 dark:text-white">
+                  <span className="text-[10px] font-bold text-slate-400 block">Rest Countdown</span>
+                  <span className="text-lg font-extrabold font-mono text-slate-900 dark:text-white">
                     {Math.floor(restTimerSeconds / 60)}:
                     {String(restTimerSeconds % 60).padStart(2, '0')}
                   </span>
@@ -2180,7 +2180,7 @@ export default function MemberPortal() {
             {/* Set Recording Form */}
             <form onSubmit={handleLogSet} className="p-5 rounded-2xl bg-red-500/10 border border-red-500/20 space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-black uppercase text-ak-red dark:text-ak-red tracking-wider block">
+                <span className="text-xs font-extrabold text-ak-red dark:text-ak-red block">
                   Log Active Set Performance
                 </span>
                 <span className="text-[10px] text-slate-400">Pre-filled with trainer targets</span>
@@ -2253,7 +2253,7 @@ export default function MemberPortal() {
                   <button
                     type="submit"
                     disabled={loggingSet}
-                    className="w-full py-2.5 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-black shadow-md cursor-pointer flex items-center justify-center gap-1.5"
+                    className="w-full py-2.5 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-extrabold shadow-[var(--ak-shadow-card)] cursor-pointer flex items-center justify-center gap-1.5"
                   >
                     <CheckCircle2 className="w-4 h-4" />
                     <span>{loggingSet ? 'Saving Set...' : '✓ Record Set (Rest Timer Starts)'}</span>
@@ -2264,7 +2264,7 @@ export default function MemberPortal() {
 
             {/* Prescribed Exercises Checklist */}
             <div className="space-y-3">
-              <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+              <h4 className="text-xs font-bold text-slate-500">
                 Full Prescribed Routine
               </h4>
               <div className="space-y-2">
@@ -2298,7 +2298,7 @@ export default function MemberPortal() {
 
             {/* Finish Workout Section */}
             <div className="p-5 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line space-y-4">
-              <span className="text-xs font-black uppercase text-slate-800 dark:text-slate-200 block">
+              <span className="text-xs font-extrabold text-slate-800 dark:text-slate-200 block">
                 Finish & Rate Today's Session
               </span>
 
@@ -2348,7 +2348,7 @@ export default function MemberPortal() {
                 type="button"
                 onClick={handleCompleteWorkout}
                 disabled={completingWorkout}
-                className="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-lg shadow-emerald-600/25 cursor-pointer flex items-center justify-center gap-2 transition-all transform active:scale-95"
+                className="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-[var(--ak-shadow-card)] cursor-pointer flex items-center justify-center gap-2 transition-all transform active:scale-95"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 <span>{completingWorkout ? 'Completing...' : 'Mark Workout Complete Today!'}</span>
@@ -2363,11 +2363,11 @@ export default function MemberPortal() {
       {/* ------------------------------------------------------------- */}
       {recordProgressOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-3xl p-6 w-full max-w-md shadow-2xl space-y-4">
+          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-[1.25rem] p-6 w-full max-w-md shadow-[var(--ak-shadow-card)] space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-ak-line">
               <div className="flex items-center gap-2">
                 <Scale className="w-5 h-5 text-emerald-500" />
-                <h3 className="text-sm font-black text-slate-900 dark:text-white">Record Body Measurements</h3>
+                <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">Record Body Measurements</h3>
               </div>
               <button
                 onClick={() => setRecordProgressOpen(false)}
@@ -2380,7 +2380,7 @@ export default function MemberPortal() {
             <form onSubmit={handleSaveProgress} className="space-y-3">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10px] font-bold uppercase text-slate-400 mb-1">Weight (kg) *</label>
+                  <label className="block text-[10px] font-bold text-slate-400 mb-1">Weight (kg) *</label>
                   <input
                     type="number"
                     step="0.1"
@@ -2392,7 +2392,7 @@ export default function MemberPortal() {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold uppercase text-slate-400 mb-1">Body Fat %</label>
+                  <label className="block text-[10px] font-bold text-slate-400 mb-1">Body Fat %</label>
                   <input
                     type="number"
                     step="0.1"
@@ -2404,7 +2404,7 @@ export default function MemberPortal() {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold uppercase text-slate-400 mb-1">Chest (cm)</label>
+                  <label className="block text-[10px] font-bold text-slate-400 mb-1">Chest (cm)</label>
                   <input
                     type="number"
                     step="0.5"
@@ -2416,7 +2416,7 @@ export default function MemberPortal() {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold uppercase text-slate-400 mb-1">Waist (cm)</label>
+                  <label className="block text-[10px] font-bold text-slate-400 mb-1">Waist (cm)</label>
                   <input
                     type="number"
                     step="0.5"
@@ -2428,7 +2428,7 @@ export default function MemberPortal() {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold uppercase text-slate-400 mb-1">Hips (cm)</label>
+                  <label className="block text-[10px] font-bold text-slate-400 mb-1">Hips (cm)</label>
                   <input
                     type="number"
                     step="0.5"
@@ -2440,7 +2440,7 @@ export default function MemberPortal() {
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold uppercase text-slate-400 mb-1">Arms (cm)</label>
+                  <label className="block text-[10px] font-bold text-slate-400 mb-1">Arms (cm)</label>
                   <input
                     type="number"
                     step="0.5"
@@ -2453,7 +2453,7 @@ export default function MemberPortal() {
               </div>
 
               <div>
-                <label className="block text-[10px] font-bold uppercase text-slate-400 mb-1">Personal Notes</label>
+                <label className="block text-[10px] font-bold text-slate-400 mb-1">Personal Notes</label>
                 <textarea
                   rows={2}
                   value={progNotes}
@@ -2474,7 +2474,7 @@ export default function MemberPortal() {
                 <button
                   type="submit"
                   disabled={savingProgress}
-                  className="px-5 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-black shadow-md cursor-pointer"
+                  className="px-5 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-extrabold shadow-[var(--ak-shadow-card)] cursor-pointer"
                 >
                   {savingProgress ? 'Saving...' : 'Save Progress Log'}
                 </button>
@@ -2489,23 +2489,23 @@ export default function MemberPortal() {
       {/* ------------------------------------------------------------- */}
       {activeExerciseVideo && (
         <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
-          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-3xl w-full max-w-2xl overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200">
+          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-[1.25rem] w-full max-w-2xl overflow-hidden shadow-[var(--ak-shadow-card)] animate-in zoom-in-95 duration-200">
             <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-ak-line flex items-center justify-between">
               <div>
                 <div className="flex items-center gap-2">
-                  <h3 className="text-base font-black text-slate-900 dark:text-white">
+                  <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
                     {activeExerciseVideo.name}
                   </h3>
                   {activeExerciseVideo.video_source === 'gym_custom' ? (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-ak-red-solid text-white">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-ak-red-solid text-white">
                       Gym Video
                     </span>
                   ) : activeExerciseVideo.has_playable_video ? (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700">
                       Platform Tutorial
                     </span>
                   ) : (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase bg-amber-500/15 text-amber-500 border border-amber-500/30">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-500/15 text-amber-500 border border-amber-500/30">
                       Instructions
                     </span>
                   )}
@@ -2549,7 +2549,7 @@ export default function MemberPortal() {
             <div className="p-5 space-y-3 max-h-60 overflow-y-auto text-xs">
               {activeExerciseVideo.instructions && (
                 <div>
-                  <h4 className="font-bold text-slate-900 dark:text-white uppercase tracking-wider text-[10px] mb-1">
+                  <h4 className="font-bold text-slate-900 dark:text-white text-[10px] mb-1">
                     Correct Execution Form
                   </h4>
                   <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
@@ -2593,7 +2593,7 @@ export default function MemberPortal() {
       {/* ------------------------------------------------------------- */}
       {qrModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-3xl p-8 max-w-sm w-full text-center space-y-4 shadow-2xl">
+          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-[1.25rem] p-8 max-w-sm w-full text-center space-y-4 shadow-[var(--ak-shadow-card)]">
             <div className="flex justify-end">
               <button
                 onClick={() => setQrModalOpen(false)}
@@ -2603,7 +2603,7 @@ export default function MemberPortal() {
               </button>
             </div>
             <h3 className="text-base font-bold text-slate-900 dark:text-white">Scan at Gym Entrance</h3>
-            <div className="bg-white p-4 rounded-2xl inline-block shadow-lg">
+            <div className="bg-white p-4 rounded-2xl inline-block shadow-[var(--ak-shadow-card)]">
               <QRCodeSVG
                 value={memberPassQrData}
                 size={220}
@@ -2622,7 +2622,7 @@ export default function MemberPortal() {
       {/* ------------------------------------------------------------- */}
       {renewalModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-4">
+          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-2xl p-6 w-full max-w-md shadow-[var(--ak-shadow-card)] space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-ak-line">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">Request Membership Renewal</h3>
               <button
@@ -2687,11 +2687,11 @@ export default function MemberPortal() {
       {/* ------------------------------------------------------------- */}
       {receiptModalInvoice && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-3xl max-w-lg w-full p-6 space-y-5 shadow-2xl">
+          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-[1.25rem] max-w-lg w-full p-6 space-y-5 shadow-[var(--ak-shadow-card)]">
             <div className="flex justify-between items-start pb-4 border-b border-slate-200 dark:border-ak-line">
               <div>
-                <span className="text-[10px] uppercase font-bold tracking-wider text-ak-red">Official Receipt</span>
-                <h3 className="text-lg font-black text-slate-900 dark:text-white font-mono mt-0.5">
+                <span className="text-[10px] font-bold text-ak-red">Official Receipt</span>
+                <h3 className="text-lg font-extrabold text-slate-900 dark:text-white font-mono mt-0.5">
                   {receiptModalInvoice.invoice_number}
                 </h3>
                 <p className="text-xs text-slate-400">Date: {receiptModalInvoice.invoice_date}</p>
@@ -2748,7 +2748,7 @@ export default function MemberPortal() {
             {/* Installments History */}
             {receiptModalInvoice.allocations && receiptModalInvoice.allocations.length > 0 && (
               <div className="space-y-2">
-                <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Payment Installments</span>
+                <span className="text-[10px] font-bold text-slate-400">Payment Installments</span>
                 <div className="space-y-1.5">
                   {receiptModalInvoice.allocations.map((alloc) => (
                     <div
@@ -2759,7 +2759,7 @@ export default function MemberPortal() {
                         <span className="font-mono text-slate-700 dark:text-slate-300 font-semibold">
                           {alloc.payment?.receipt_number || 'RECEIPT'}
                         </span>
-                        <span className="text-[10px] text-slate-400 ml-2 uppercase">
+                        <span className="text-[10px] text-slate-400 ml-2">
                           ({alloc.payment?.payment_method || 'Cash'})
                         </span>
                       </div>

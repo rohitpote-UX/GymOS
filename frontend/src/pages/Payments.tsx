@@ -223,7 +223,7 @@ export default function Payments() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200 dark:border-slate-800">
         <div>
-          <h2 className="text-xl md:text-2xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+          <h2 className="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
             <Receipt className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
             <span>POS Billing & Member Ledger</span>
           </h2>
@@ -237,7 +237,7 @@ export default function Payments() {
             resetForm();
             setCollectModalOpen(true);
           }}
-          className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition-colors shadow-lg shadow-emerald-950/40 cursor-pointer self-start sm:self-auto"
+          className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition-colors shadow-[var(--ak-shadow-card)] cursor-pointer self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>Collect Fee Payment</span>
@@ -254,30 +254,30 @@ export default function Payments() {
       {/* Summary KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 p-5 rounded-2xl flex flex-col justify-between">
-          <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
             {t('finance.total_collected', 'Gross Collections')}
           </span>
-          <div className="mt-2 text-2xl font-black text-emerald-600 dark:text-emerald-400 font-mono">
+          <div className="mt-2 text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 font-mono">
             {formatCurrency(summary.total_amount, i18n.language)}
           </div>
           <span className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Total completed payments</span>
         </div>
 
         <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 p-5 rounded-2xl flex flex-col justify-between">
-          <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
             {t('finance.total_expenses', 'Total Refunded')}
           </span>
-          <div className="mt-2 text-2xl font-black text-rose-600 dark:text-rose-400 font-mono">
+          <div className="mt-2 text-2xl font-extrabold text-rose-600 dark:text-rose-400 font-mono">
             {formatCurrency(summary.total_refunded, i18n.language)}
           </div>
           <span className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Cancellations & adjustments</span>
         </div>
 
         <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 p-5 rounded-2xl flex flex-col justify-between">
-          <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
             {t('finance.net_cash_flow', 'Net Revenue')}
           </span>
-          <div className="mt-2 text-2xl font-black text-slate-900 dark:text-white font-mono">
+          <div className="mt-2 text-2xl font-extrabold text-slate-900 dark:text-white font-mono">
             {formatCurrency(summary.net_amount, i18n.language)}
           </div>
           <span className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Net cash retained</span>
@@ -327,7 +327,7 @@ export default function Payments() {
                         <div className={`font-mono font-bold text-base ${isRefund ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
                           {isRefund ? '-' : ''}₹{Number(p.amount).toLocaleString('en-IN')}
                         </div>
-                        <span className="px-2 py-0.5 rounded-md text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono uppercase inline-block mt-1">
+                        <span className="px-2 py-0.5 rounded-md text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono inline-block mt-1">
                           {p.payment_method}
                         </span>
                       </div>
@@ -363,7 +363,7 @@ export default function Payments() {
             {/* Desktop Table View (>= md) */}
             <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-100/80 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[10px] border-b border-slate-200 dark:border-slate-800">
+                <thead className="bg-slate-100/80 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 text-[10px] border-b border-slate-200 dark:border-slate-800">
                   <tr>
                     <th className="py-3.5 px-4">{t('payments.col_receipt_no', 'Receipt #')}</th>
                     <th className="py-3.5 px-4">{t('payments.col_member', 'Member')}</th>
@@ -405,7 +405,7 @@ export default function Payments() {
                           {isRefund ? '-' : ''}₹{Number(p.amount).toLocaleString('en-IN')}
                         </td>
                         <td className="py-3.5 px-4">
-                          <span className="px-2 py-0.5 rounded-md text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono uppercase">
+                          <span className="px-2 py-0.5 rounded-md text-[10px] bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono">
                             {p.payment_method}
                           </span>
                         </td>
@@ -462,7 +462,7 @@ export default function Payments() {
                 resetForm();
                 setCollectModalOpen(true);
               }}
-              className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 shadow-lg shadow-emerald-950/40 cursor-pointer mt-2"
+              className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 shadow-[var(--ak-shadow-card)] cursor-pointer mt-2"
             >
               <Plus className="w-4 h-4" />
               <span>{t('members.collect_due', 'Collect Fee Payment')}</span>
@@ -474,7 +474,7 @@ export default function Payments() {
       {/* Collect Payment Modal */}
       {collectModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-[var(--ak-shadow-card)]">
             <div className="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-slate-800">
               <h3 className="font-bold text-slate-900 dark:text-white text-base flex items-center gap-2">
                 <Receipt className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
@@ -600,7 +600,7 @@ export default function Payments() {
       {/* Process Refund Modal */}
       {refundModalPayment && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-[var(--ak-shadow-card)]">
             <div className="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-slate-800">
               <h3 className="font-bold text-slate-900 dark:text-white text-base flex items-center gap-2">
                 <Undo2 className="w-5 h-5 text-rose-500" />

@@ -436,7 +436,7 @@ export default function Attendance() {
       {/* Top Header & Tab Navigation */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 pb-2 border-b border-ak-line dark:border-ak-line">
         <div className="min-w-0">
-          <h2 className="text-lg sm:text-xl md:text-2xl font-black text-ak-ink dark:text-white tracking-tight flex items-center gap-2">
+          <h2 className="text-lg sm:text-xl md:text-2xl font-extrabold text-ak-ink dark:text-white tracking-tight flex items-center gap-2">
             <CalendarCheck className="w-5 h-5 sm:w-6 sm:h-6 text-ak-red dark:text-ak-red shrink-0" />
             <span className="truncate">{t('attendance.title', 'Attendance & Access Control')}</span>
           </h2>
@@ -451,7 +451,7 @@ export default function Attendance() {
             onClick={() => setActiveTab('daily')}
             className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 cursor-pointer ${
               activeTab === 'daily'
-                ? 'bg-ak-red-solid dark:bg-ak-red-solid text-white shadow-md shadow-red-600/30'
+                ? 'bg-ak-red-solid dark:bg-ak-red-solid text-white shadow-[var(--ak-shadow-card)]'
                 : 'text-ak-muted dark:text-ak-muted hover:text-ak-ink dark:hover:text-white'
             }`}
           >
@@ -462,13 +462,13 @@ export default function Attendance() {
             onClick={() => setActiveTab('self_qr')}
             className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 cursor-pointer relative ${
               activeTab === 'self_qr'
-                ? 'bg-ak-red-solid dark:bg-ak-red-solid text-white shadow-md shadow-red-600/30'
+                ? 'bg-ak-red-solid dark:bg-ak-red-solid text-white shadow-[var(--ak-shadow-card)]'
                 : 'text-ak-muted dark:text-ak-muted hover:text-ak-ink dark:hover:text-white'
             }`}
           >
             <QrCode className="w-4 h-4" />
             <span>{t('attendance.tab_self_qr', 'Member Self Check-In QR')}</span>
-            <span className="px-1.5 py-0.2 bg-ak-red-solid/10 dark:bg-ak-red-solid/20 text-ak-red dark:text-ak-red text-[9px] font-black rounded-md border border-ak-red/30 uppercase">
+            <span className="px-1.5 py-0.2 bg-ak-red-solid/10 dark:bg-ak-red-solid/20 text-ak-red dark:text-ak-red text-[9px] font-extrabold rounded-md border border-ak-red/30">
               New
             </span>
           </button>
@@ -476,7 +476,7 @@ export default function Attendance() {
       </div>
 
       {toastMessage && (
-        <div className="p-3 bg-slate-100 dark:bg-slate-800 border border-emerald-500/40 rounded-xl text-xs text-emerald-700 dark:text-emerald-300 flex items-center justify-between shadow-lg">
+        <div className="p-3 bg-slate-100 dark:bg-slate-800 border border-emerald-500/40 rounded-xl text-xs text-emerald-700 dark:text-emerald-300 flex items-center justify-between shadow-[var(--ak-shadow-card)]">
           <div className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
             <span>{toastMessage}</span>
@@ -497,10 +497,10 @@ export default function Attendance() {
                 <Activity className="w-5 h-5 animate-pulse" />
               </div>
               <div>
-                <span className="text-slate-500 dark:text-slate-400 uppercase tracking-wider block text-[10px] font-semibold">
+                <span className="text-slate-500 dark:text-slate-400 block text-[10px] font-semibold">
                   {t('attendance.inside_now', 'On Floor')}
                 </span>
-                <span className="text-2xl font-black text-slate-900 dark:text-white">
+                <span className="text-2xl font-extrabold text-slate-900 dark:text-white">
                   {formatNumber(stats.currently_inside, i18n.language)}
                 </span>
               </div>
@@ -511,10 +511,10 @@ export default function Attendance() {
                 <Users className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-slate-500 dark:text-slate-400 uppercase tracking-wider block text-[10px] font-semibold">
+                <span className="text-slate-500 dark:text-slate-400 block text-[10px] font-semibold">
                   {t('dashboard.today_attendance', "Today's Total")}
                 </span>
-                <span className="text-2xl font-black text-slate-900 dark:text-white">
+                <span className="text-2xl font-extrabold text-slate-900 dark:text-white">
                   {formatNumber(stats.total_check_ins, i18n.language)}
                 </span>
               </div>
@@ -525,10 +525,10 @@ export default function Attendance() {
                 <Smartphone className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-slate-500 dark:text-slate-400 uppercase tracking-wider block text-[10px] font-semibold">
+                <span className="text-slate-500 dark:text-slate-400 block text-[10px] font-semibold">
                   {t('attendance.qr_self', 'Self QR Scans')}
                 </span>
-                <span className="text-2xl font-black text-slate-900 dark:text-white">
+                <span className="text-2xl font-extrabold text-slate-900 dark:text-white">
                   {formatNumber(stats.qr_self_check_ins || 0, i18n.language)}
                 </span>
               </div>
@@ -539,7 +539,7 @@ export default function Attendance() {
                 <Clock className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-slate-500 dark:text-slate-400 uppercase tracking-wider block text-[10px] font-semibold">
+                <span className="text-slate-500 dark:text-slate-400 block text-[10px] font-semibold">
                   {t('attendance.morning_eve', 'Morning / Eve')}
                 </span>
                 <span className="text-base font-bold text-slate-900 dark:text-white">
@@ -552,7 +552,7 @@ export default function Attendance() {
           {/* QR Scanner & Quick Search Console */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
             {/* Box 1: Receptionist Barcode/QR Reader Input */}
-            <div className="bg-gradient-to-br from-white to-emerald-50/40 dark:from-ak-surface dark:to-ak-surface border border-emerald-500/30 p-4 sm:p-5 rounded-2xl shadow-xl space-y-3">
+            <div className="bg-white dark:bg-ak-surface border border-emerald-500/30 p-4 sm:p-5 rounded-2xl shadow-[var(--ak-shadow-card)] space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <QrCode className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
@@ -588,7 +588,7 @@ export default function Attendance() {
             </div>
 
             {/* Box 2: Manual Member Search */}
-            <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 p-4 sm:p-5 rounded-2xl shadow-xl space-y-3 relative">
+            <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 p-4 sm:p-5 rounded-2xl shadow-[var(--ak-shadow-card)] space-y-3 relative">
               <div className="flex items-center gap-2">
                 <Search className="w-5 h-5 text-sky-600 dark:text-sky-400" />
                 <h3 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">
@@ -609,7 +609,7 @@ export default function Attendance() {
 
               {/* Autocomplete dropdown */}
               {searchResults.length > 0 && (
-                <div className="absolute left-4 right-4 top-[105px] z-20 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl shadow-2xl overflow-hidden max-h-60 overflow-y-auto divide-y divide-slate-200 dark:divide-slate-800">
+                <div className="absolute left-4 right-4 top-[105px] z-20 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl shadow-[var(--ak-shadow-float)] overflow-hidden max-h-60 overflow-y-auto divide-y divide-slate-200 dark:divide-slate-800">
                   {searchResults.map((m) => (
                     <div
                       key={m.id}
@@ -642,7 +642,7 @@ export default function Attendance() {
           </div>
 
           {/* Today's Attendance Punch Logs */}
-          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-[var(--ak-shadow-card)]">
             <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
               <div>
                 <h3 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">
@@ -698,7 +698,7 @@ export default function Attendance() {
 
                         <div className="flex items-center justify-between text-xs pt-1 border-t border-slate-200 dark:border-slate-800/60">
                           <div className="space-y-0.5">
-                            <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold block">In: {item.check_in_at}</span>
+                            <span className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold block">In: {item.check_in_at}</span>
                             <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono block">
                               Out: {item.check_out_at || 'Currently on floor'}
                             </span>
@@ -728,7 +728,7 @@ export default function Attendance() {
                 {/* Desktop Table View (>= md) */}
                 <div className="hidden md:block overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-100/80 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[10px] border-b border-slate-200 dark:border-slate-800">
+                    <thead className="bg-slate-100/80 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 text-[10px] border-b border-slate-200 dark:border-slate-800">
                       <tr>
                         <th className="py-3 px-4">{t('attendance.col_member_name', 'Member Name')}</th>
                         <th className="py-3 px-4">{t('attendance.col_member_code', 'Member Code')}</th>
@@ -799,7 +799,7 @@ export default function Attendance() {
       {activeTab === 'self_qr' && (
         <div className="space-y-6">
           {/* Branch Filter & Quick Creation Bar */}
-          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 p-4 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[var(--ak-shadow-card)]">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
                 <QrCode className="w-5 h-5" />
@@ -835,7 +835,7 @@ export default function Attendance() {
               <button
                 onClick={() => handleGenerateNewQr()}
                 disabled={generatingQr}
-                className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs flex items-center gap-2 transition cursor-pointer shadow-md shadow-emerald-600/20 disabled:opacity-50"
+                className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs flex items-center gap-2 transition cursor-pointer shadow-[var(--ak-shadow-card)] disabled:opacity-50"
               >
                 <QrCode className="w-4 h-4" />
                 <span>{generatingQr ? 'Generating...' : 'Generate New QR'}</span>
@@ -845,7 +845,7 @@ export default function Attendance() {
 
           {/* Main QR Workbench */}
           {qrCodes.length === 0 ? (
-            <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-3xl p-12 text-center shadow-xl space-y-4">
+            <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-[1.25rem] p-12 text-center shadow-[var(--ak-shadow-card)] space-y-4">
               <div className="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mx-auto text-emerald-600 dark:text-emerald-400">
                 <QrCode className="w-8 h-8" />
               </div>
@@ -860,7 +860,7 @@ export default function Attendance() {
               <button
                 onClick={() => handleGenerateNewQr()}
                 disabled={generatingQr}
-                className="px-6 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-sm transition cursor-pointer shadow-lg shadow-emerald-600/30"
+                className="px-6 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-sm transition cursor-pointer shadow-[var(--ak-shadow-card)]"
               >
                 {generatingQr ? 'Generating...' : 'Generate First QR Poster'}
               </button>
@@ -868,7 +868,7 @@ export default function Attendance() {
           ) : (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               {/* Left Column: QR Code Visual & Actions (7 cols) */}
-              <div className="lg:col-span-7 bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xl space-y-5">
+              <div className="lg:col-span-7 bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-[var(--ak-shadow-card)] space-y-5">
                 {/* QR Selector Pills if multiple */}
                 {qrCodes.length > 1 && (
                   <div className="flex gap-2 overflow-x-auto pb-2 border-b border-slate-200 dark:border-slate-800">
@@ -905,7 +905,7 @@ export default function Attendance() {
                           <h3 className="font-extrabold text-slate-900 dark:text-white text-base">
                             {selectedQr.name}
                           </h3>
-                          <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider ${
+                          <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                             selectedQr.is_active
                               ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
                               : 'bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/30'
@@ -930,7 +930,7 @@ export default function Attendance() {
                     {/* QR Code Presentation Box */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800/80 p-5 rounded-2xl">
                       {/* Live Canvas / SVG Preview */}
-                      <div className="flex flex-col items-center justify-center p-4 bg-white rounded-2xl shadow-xl w-fit mx-auto sm:mx-0">
+                      <div className="flex flex-col items-center justify-center p-4 bg-white rounded-2xl shadow-[var(--ak-shadow-card)] w-fit mx-auto sm:mx-0">
                         <QRCodeCanvas
                           id="qr-canvas-download"
                           value={publicUrl}
@@ -943,7 +943,7 @@ export default function Attendance() {
                       {/* Details & Direct URL */}
                       <div className="space-y-3">
                         <div>
-                          <label className="text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400 block mb-1">
+                          <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 block mb-1">
                             Public Self Check-In URL
                           </label>
                           <div className="flex items-center gap-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2 rounded-xl text-xs font-mono text-emerald-600 dark:text-emerald-400 overflow-hidden">
@@ -960,7 +960,7 @@ export default function Attendance() {
                         <div className="grid grid-cols-2 gap-2 text-xs">
                           <div className="bg-white/95 dark:bg-slate-900/90 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800/60">
                             <span className="text-[10px] text-slate-500 dark:text-slate-400 block">Total Scans</span>
-                            <span className="text-base font-black text-slate-900 dark:text-white">
+                            <span className="text-base font-extrabold text-slate-900 dark:text-white">
                               {selectedQr.scan_count || 0}
                             </span>
                           </div>
@@ -978,7 +978,7 @@ export default function Attendance() {
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2">
                       <button
                         onClick={() => setPosterModalOpen(true)}
-                        className="py-2.5 px-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 transition cursor-pointer shadow-md shadow-emerald-600/30"
+                        className="py-2.5 px-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 transition cursor-pointer shadow-[var(--ak-shadow-card)]"
                       >
                         <Printer className="w-4 h-4" />
                         <span>Print A4 Poster</span>
@@ -1018,7 +1018,7 @@ export default function Attendance() {
               </div>
 
               {/* Right Column: Security & Fraud Prevention (5 cols) */}
-              <div className="lg:col-span-5 bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+              <div className="lg:col-span-5 bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-[var(--ak-shadow-card)] space-y-4">
                 <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                   <div className="flex items-center gap-2">
                     <ShieldCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
@@ -1125,7 +1125,7 @@ export default function Attendance() {
               </div>
 
               {/* Bottom Row: Today's Self Check-in Activity Log (12 cols) */}
-              <div className="lg:col-span-12 bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+              <div className="lg:col-span-12 bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-[var(--ak-shadow-card)]">
                 <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Smartphone className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
@@ -1155,7 +1155,7 @@ export default function Attendance() {
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-slate-100/80 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[10px] border-b border-slate-200 dark:border-slate-800">
+                      <thead className="bg-slate-100/80 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 text-[10px] border-b border-slate-200 dark:border-slate-800">
                         <tr>
                           <th className="py-2.5 px-4">Member Name</th>
                           <th className="py-2.5 px-4">Member Code</th>
@@ -1206,7 +1206,7 @@ export default function Attendance() {
       {posterModalOpen && selectedQr && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-md overflow-y-auto">
           {/* Print container with screen controls */}
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col my-auto max-h-[92vh]">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[1.25rem] max-w-2xl w-full shadow-[var(--ak-shadow-card)] overflow-hidden flex flex-col my-auto max-h-[92vh]">
             {/* Modal Screen-only Toolbar */}
             <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-white/95 dark:bg-slate-950/90 print:hidden">
               <div className="flex items-center gap-3">
@@ -1280,7 +1280,7 @@ export default function Attendance() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={printPoster}
-                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 transition cursor-pointer shadow-md shadow-emerald-600/30"
+                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs flex items-center gap-1.5 transition cursor-pointer shadow-[var(--ak-shadow-card)]"
                 >
                   <Printer className="w-4 h-4" />
                   <span>Print ({posterFormat.toUpperCase()})</span>
@@ -1300,20 +1300,20 @@ export default function Attendance() {
                 id="printable-poster"
                 className={`w-full ${
                   posterFormat === 'a4' ? 'max-w-[520px]' : 'max-w-[420px]'
-                } bg-white text-slate-900 rounded-2xl p-8 border-2 border-slate-200 shadow-2xl flex flex-col justify-between items-center text-center print:border-none print:shadow-none print:rounded-none print:max-w-none print:w-full print:p-8`}
+                } bg-white text-slate-900 rounded-2xl p-8 border-2 border-slate-200 shadow-[var(--ak-shadow-card)] flex flex-col justify-between items-center text-center print:border-none print:shadow-none print:rounded-none print:max-w-none print:w-full print:p-8`}
                 style={{ minHeight: posterFormat === 'a4' ? '700px' : '580px' }}
               >
                 {/* Gym Logo & Header */}
                 <div className="space-y-2 mb-4 w-full">
                   <div className="flex items-center justify-center gap-3">
-                    <div className="w-12 h-12 rounded-2xl bg-slate-900 flex items-center justify-center font-black text-emerald-400 text-xl shadow-md">
+                    <div className="w-12 h-12 rounded-2xl bg-slate-900 flex items-center justify-center font-extrabold text-emerald-400 text-xl shadow-[var(--ak-shadow-card)]">
                       <Dumbbell className="w-7 h-7 text-emerald-400" />
                     </div>
                     <div className="text-left">
-                      <h1 className="text-2xl font-black text-slate-900 tracking-tight leading-tight uppercase">
+                      <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight leading-tight">
                         {user?.gym?.name || 'GYMOS FITNESS'}
                       </h1>
-                      <p className="text-xs font-bold text-emerald-600 uppercase tracking-widest">
+                      <p className="text-xs font-bold text-emerald-600">
                         {selectedQr.branch?.name || 'Main Branch'}
                       </p>
                     </div>
@@ -1326,20 +1326,20 @@ export default function Attendance() {
                 </div>
 
                 {/* Banner Call To Action */}
-                <div className="my-3 space-y-1.5 w-full bg-slate-900 text-white py-3.5 px-4 rounded-xl shadow-md">
+                <div className="my-3 space-y-1.5 w-full bg-slate-900 text-white py-3.5 px-4 rounded-xl shadow-[var(--ak-shadow-card)]">
                   {(posterLanguage === 'all' || posterLanguage === 'en') && (
                     <div>
-                      <h2 className="text-base font-black tracking-wide text-white uppercase">
+                      <h2 className="text-base font-extrabold text-white">
                         SCAN TO CHECK IN
                       </h2>
-                      <p className="text-[11px] text-slate-300 font-bold tracking-wider uppercase">
+                      <p className="text-[11px] text-slate-300 font-bold">
                         Existing Members | Visitors
                       </p>
                     </div>
                   )}
                   {(posterLanguage === 'all' || posterLanguage === 'mr') && (
                     <div className="pt-0.5">
-                      <h2 className="text-base font-black text-emerald-400">
+                      <h2 className="text-base font-extrabold text-emerald-400">
                         हजेरी व वन-डे पाससाठी स्कॅन करा
                       </h2>
                       <p className="text-[10px] text-slate-300 font-semibold">
@@ -1360,7 +1360,7 @@ export default function Attendance() {
                 </div>
 
                 {/* High-Resolution Vector QR Code */}
-                <div className="my-4 p-5 bg-white border-4 border-slate-900 rounded-3xl shadow-inner relative flex items-center justify-center">
+                <div className="my-4 p-5 bg-white border-4 border-slate-900 rounded-[1.25rem] shadow-inner relative flex items-center justify-center">
                   {/* Decorative Scan Target Corners */}
                   <div className="absolute top-2 left-2 w-4 h-4 border-t-4 border-l-4 border-emerald-500" />
                   <div className="absolute top-2 right-2 w-4 h-4 border-t-4 border-r-4 border-emerald-500" />
@@ -1414,7 +1414,7 @@ export default function Attendance() {
       {/* ============================================================== */}
       {verificationModal && verificationModal.open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-150">
-          <div className="bg-white dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-3xl max-w-sm w-full p-6 shadow-2xl relative space-y-4">
+          <div className="bg-white dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-[1.25rem] max-w-sm w-full p-6 shadow-[var(--ak-shadow-card)] relative space-y-4">
             <button
               onClick={() => setVerificationModal(null)}
               className="absolute top-4 right-4 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
@@ -1442,7 +1442,7 @@ export default function Attendance() {
                 </div>
               )}
 
-              <h3 className="text-lg font-black text-slate-900 dark:text-white">
+              <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
                 {verificationModal.member?.first_name} {verificationModal.member?.last_name}
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 font-mono">

@@ -149,7 +149,7 @@ export default function Dashboard() {
   }, [isNewGym]);
 
   const setupGuide = showSetupGuide && (
-        <div className="card-gym p-3.5 sm:p-5 bg-gradient-to-r from-red-500/5 via-transparent to-transparent border-ak-red/25 dark:border-ak-red/25 relative">
+        <div className="card-gym p-3.5 sm:p-5 bg-red-500/5 border-ak-red/25 dark:border-ak-red/25 relative">
           <div className="flex items-center justify-between gap-2">
             <button
               type="button"
@@ -768,7 +768,7 @@ export default function Dashboard() {
           {/* Desktop Table (sm+) */}
           <div className="hidden sm:block overflow-x-auto no-scrollbar">
             <table className="w-full text-left text-xs min-w-[550px] md:min-w-0">
-              <thead className="bg-slate-100 dark:bg-neutral-900/60 text-slate-600 dark:text-ak-muted uppercase tracking-wider text-[10px]">
+              <thead className="bg-slate-100 dark:bg-neutral-900/60 text-slate-600 dark:text-ak-muted text-[10px]">
                 <tr>
                   <th className="p-3.5">{t('dashboard.col_branch', 'Branch')}</th>
                   <th className="p-3.5">{t('dashboard.col_active_members', 'Active Members')}</th>

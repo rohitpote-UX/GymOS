@@ -307,7 +307,7 @@ export default function Leads() {
             setError(null);
             setCreateModalOpen(true);
           }}
-          className="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold px-4 py-2 rounded-xl text-xs flex items-center gap-2 shadow-lg shadow-emerald-500/20 cursor-pointer transition-colors"
+          className="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold px-4 py-2 rounded-xl text-xs flex items-center gap-2 shadow-[var(--ak-shadow-card)] cursor-pointer transition-colors"
         >
           <UserPlus className="w-4 h-4" />
           {t('leads.add_lead', 'Capture Enquiry')}
@@ -324,32 +324,32 @@ export default function Leads() {
       {/* Pipeline Metric Cards */}
       <div className="grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3">
         <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 sm:p-3.5 backdrop-blur-sm">
-          <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate block">Total Leads</span>
+          <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 truncate block">Total Leads</span>
           <div className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mt-1">{total}</div>
         </div>
 
         <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 sm:p-3.5 backdrop-blur-sm">
-          <span className="text-[10px] font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wider truncate block">New</span>
+          <span className="text-[10px] font-semibold text-blue-600 dark:text-blue-400 truncate block">New</span>
           <div className="text-lg sm:text-xl font-bold text-blue-600 dark:text-blue-400 mt-1">{stats.new || 0}</div>
         </div>
 
         <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 sm:p-3.5 backdrop-blur-sm">
-          <span className="text-[10px] font-semibold text-amber-600 dark:text-amber-400 uppercase tracking-wider truncate block">Contacted</span>
+          <span className="text-[10px] font-semibold text-amber-600 dark:text-amber-400 truncate block">Contacted</span>
           <div className="text-lg sm:text-xl font-bold text-amber-600 dark:text-amber-400 mt-1">{stats.contacted || 0}</div>
         </div>
 
         <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 sm:p-3.5 backdrop-blur-sm">
-          <span className="text-[10px] font-semibold text-purple-600 dark:text-purple-400 uppercase tracking-wider truncate block">Trials Booked</span>
+          <span className="text-[10px] font-semibold text-purple-600 dark:text-purple-400 truncate block">Trials Booked</span>
           <div className="text-lg sm:text-xl font-bold text-purple-600 dark:text-purple-400 mt-1">{stats.trial_booked || 0}</div>
         </div>
 
         <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 sm:p-3.5 backdrop-blur-sm">
-          <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider truncate block">Converted</span>
+          <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 truncate block">Converted</span>
           <div className="text-lg sm:text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">{stats.converted || 0}</div>
         </div>
 
         <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 sm:p-3.5 backdrop-blur-sm">
-          <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate block">Conversion %</span>
+          <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 truncate block">Conversion %</span>
           <div className="text-lg sm:text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-1 flex items-center gap-1">
             <Flame className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
             <span>{conversionRate}%</span>
@@ -682,7 +682,7 @@ export default function Leads() {
       {/* Capture Enquiry Modal */}
       {createModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-[var(--ak-shadow-card)]">
             <div className="flex justify-between items-center border-b border-slate-200 dark:border-slate-800 pb-3">
               <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <UserPlus className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
@@ -816,7 +816,7 @@ export default function Leads() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 text-slate-950 font-semibold px-5 py-2 rounded-xl shadow-lg shadow-emerald-500/20 cursor-pointer transition-colors"
+                  className="bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 text-slate-950 font-semibold px-5 py-2 rounded-xl shadow-[var(--ak-shadow-card)] cursor-pointer transition-colors"
                 >
                   {saving ? 'Saving...' : 'Save Enquiry'}
                 </button>
@@ -829,7 +829,7 @@ export default function Leads() {
       {/* Log Follow-up Modal */}
       {followupModalLead && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-[var(--ak-shadow-card)]">
             <div className="flex justify-between items-center border-b border-slate-200 dark:border-slate-800 pb-3">
               <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <PhoneCall className="w-5 h-5 text-amber-600 dark:text-amber-400" />
@@ -890,7 +890,7 @@ export default function Leads() {
       {/* 1-Click Convert Lead Modal */}
       {convertModalLead && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg p-6 space-y-4 shadow-2xl">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg p-6 space-y-4 shadow-[var(--ak-shadow-card)]">
             <div className="flex justify-between items-center border-b border-slate-200 dark:border-slate-800 pb-3">
               <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <UserCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
@@ -976,7 +976,7 @@ export default function Leads() {
 
               <div className="flex justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
                 <button type="button" onClick={() => setConvertModalLead(null)} className="px-4 py-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium cursor-pointer">Cancel</button>
-                <button type="submit" disabled={saving} className="bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 text-slate-950 font-bold px-5 py-2 rounded-xl shadow-lg shadow-emerald-500/20 cursor-pointer">
+                <button type="submit" disabled={saving} className="bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 text-slate-950 font-bold px-5 py-2 rounded-xl shadow-[var(--ak-shadow-card)] cursor-pointer">
                   {saving ? 'Converting...' : 'Convert to Member'}
                 </button>
               </div>
@@ -988,7 +988,7 @@ export default function Leads() {
       {/* Book Trial Modal */}
       {trialModalLead && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-[var(--ak-shadow-card)]">
             <div className="flex justify-between items-center border-b border-slate-200 dark:border-slate-800 pb-3">
               <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Calendar className="w-5 h-5 text-purple-600 dark:text-purple-400" />
@@ -1034,7 +1034,7 @@ export default function Leads() {
       {/* Mark Lost Modal */}
       {lostModalLead && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-[var(--ak-shadow-card)]">
             <div className="flex justify-between items-center border-b border-slate-200 dark:border-slate-800 pb-3">
               <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <XCircle className="w-5 h-5 text-rose-500" />

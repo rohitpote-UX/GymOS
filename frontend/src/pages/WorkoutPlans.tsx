@@ -403,7 +403,7 @@ export default function WorkoutPlans() {
     <div className="p-4 md:p-8 max-w-7xl mx-auto space-y-6">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 bg-emerald-600 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-2 text-sm font-semibold animate-in slide-in-from-bottom">
+        <div className="fixed bottom-6 right-6 z-50 bg-emerald-600 text-white px-5 py-3 rounded-2xl shadow-[var(--ak-shadow-float)] flex items-center gap-2 text-sm font-semibold animate-in slide-in-from-bottom">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{toastMessage}</span>
         </div>
@@ -417,7 +417,7 @@ export default function WorkoutPlans() {
               <Dumbbell className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="text-2xl md:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+              <h1 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
                 Workout Routines & Exercises
               </h1>
               <p className="text-xs md:text-sm text-slate-500 dark:text-ak-muted mt-0.5">
@@ -446,7 +446,7 @@ export default function WorkoutPlans() {
 
           <button
             onClick={() => openNewPlanBuilder()}
-            className="px-5 py-2.5 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover dark:bg-ak-red-solid dark:hover:bg-ak-red-hover text-white text-xs font-black flex items-center gap-2 shadow-lg shadow-red-500/20 cursor-pointer transition-all"
+            className="px-5 py-2.5 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover dark:bg-ak-red-solid dark:hover:bg-ak-red-hover text-white text-xs font-extrabold flex items-center gap-2 shadow-[var(--ak-shadow-card)] cursor-pointer transition-all"
           >
             <Plus className="w-4 h-4" />
             <span>+ Create Workout Plan</span>
@@ -457,11 +457,11 @@ export default function WorkoutPlans() {
       {/* Metrics Row */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
-          <span className="text-[11px] font-bold text-slate-500 dark:text-ak-muted uppercase tracking-wider block">
+          <span className="text-[11px] font-bold text-slate-500 dark:text-ak-muted block">
             Active Routines
           </span>
           <div className="flex items-center justify-between mt-2">
-            <span className="text-2xl font-black text-slate-900 dark:text-white">
+            <span className="text-2xl font-extrabold text-slate-900 dark:text-white">
               {plans.filter((p) => p.status === 'active').length}
             </span>
             <Flame className="w-5 h-5 text-ak-red dark:text-ak-red" />
@@ -469,11 +469,11 @@ export default function WorkoutPlans() {
         </div>
 
         <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
-          <span className="text-[11px] font-bold text-slate-500 dark:text-ak-muted uppercase tracking-wider block">
+          <span className="text-[11px] font-bold text-slate-500 dark:text-ak-muted block">
             Drafts & Revisions
           </span>
           <div className="flex items-center justify-between mt-2">
-            <span className="text-2xl font-black text-slate-900 dark:text-white">
+            <span className="text-2xl font-extrabold text-slate-900 dark:text-white">
               {plans.filter((p) => p.status === 'draft' || p.status === 'paused').length}
             </span>
             <History className="w-5 h-5 text-amber-500" />
@@ -481,21 +481,21 @@ export default function WorkoutPlans() {
         </div>
 
         <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
-          <span className="text-[11px] font-bold text-slate-500 dark:text-ak-muted uppercase tracking-wider block">
+          <span className="text-[11px] font-bold text-slate-500 dark:text-ak-muted block">
             Exercise Database
           </span>
           <div className="flex items-center justify-between mt-2">
-            <span className="text-2xl font-black text-slate-900 dark:text-white">{exercises.length}</span>
+            <span className="text-2xl font-extrabold text-slate-900 dark:text-white">{exercises.length}</span>
             <Dumbbell className="w-5 h-5 text-emerald-500" />
           </div>
         </div>
 
         <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
-          <span className="text-[11px] font-bold text-slate-500 dark:text-ak-muted uppercase tracking-wider block">
+          <span className="text-[11px] font-bold text-slate-500 dark:text-ak-muted block">
             Ready Templates
           </span>
           <div className="flex items-center justify-between mt-2">
-            <span className="text-2xl font-black text-slate-900 dark:text-white">{(Array.isArray(templates) ? templates : []).length}</span>
+            <span className="text-2xl font-extrabold text-slate-900 dark:text-white">{(Array.isArray(templates) ? templates : []).length}</span>
             <Sparkles className="w-5 h-5 text-indigo-500" />
           </div>
         </div>
@@ -554,7 +554,7 @@ export default function WorkoutPlans() {
           <p className="text-xs font-medium">Loading workout routines...</p>
         </div>
       ) : filteredPlans.length === 0 ? (
-        <div className="p-12 text-center rounded-3xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line space-y-3">
+        <div className="p-12 text-center rounded-[1.25rem] bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line space-y-3">
           <Dumbbell className="w-10 h-10 text-slate-400 mx-auto opacity-40" />
           <h3 className="text-base font-bold text-slate-800 dark:text-slate-200">No Workout Plans Found</h3>
           <p className="text-xs text-slate-400 max-w-md mx-auto">
@@ -580,14 +580,14 @@ export default function WorkoutPlans() {
             return (
               <div
                 key={plan.id}
-                className="rounded-3xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line p-5 shadow-sm hover:border-ak-red/40 transition-all flex flex-col justify-between"
+                className="rounded-[1.25rem] bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line p-5 shadow-sm hover:border-ak-red/40 transition-all flex flex-col justify-between"
               >
                 <div className="space-y-4">
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <span
-                          className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${
+                          className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
                             plan.status === 'active'
                               ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
                               : plan.status === 'draft'
@@ -598,7 +598,7 @@ export default function WorkoutPlans() {
                           {plan.status}
                         </span>
 
-                        <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
                           v{plan.version}
                         </span>
 
@@ -607,7 +607,7 @@ export default function WorkoutPlans() {
                         </span>
                       </div>
 
-                      <h3 className="text-base font-black text-slate-900 dark:text-white mt-2 leading-snug">
+                      <h3 className="text-base font-extrabold text-slate-900 dark:text-white mt-2 leading-snug">
                         {plan.title}
                       </h3>
                       <p className="text-[11px] font-medium text-slate-500 dark:text-ak-muted capitalize">
@@ -653,13 +653,13 @@ export default function WorkoutPlans() {
                   {/* Schedule Snapshot */}
                   <div className="grid grid-cols-2 gap-2 text-xs">
                     <div className="p-2.5 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line">
-                      <span className="text-[10px] uppercase text-slate-400 block font-semibold">Weekly Frequency</span>
+                      <span className="text-[10px] text-slate-400 block font-semibold">Weekly Frequency</span>
                       <span className="font-bold text-slate-900 dark:text-white mt-0.5 block">
                         {plan.days_per_week} Days / Week
                       </span>
                     </div>
                     <div className="p-2.5 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line">
-                      <span className="text-[10px] uppercase text-slate-400 block font-semibold">Total Exercises</span>
+                      <span className="text-[10px] text-slate-400 block font-semibold">Total Exercises</span>
                       <span className="font-bold text-slate-900 dark:text-white mt-0.5 block">
                         {exercisesCount} Prescribed
                       </span>
@@ -675,7 +675,7 @@ export default function WorkoutPlans() {
                       return (
                         <span
                           key={d}
-                          className={`text-[9px] font-bold uppercase px-1.5 py-0.5 rounded-md ${
+                          className={`text-[9px] font-bold px-1.5 py-0.5 rounded-md ${
                             !isRest && hasItems
                               ? 'bg-red-500/15 text-ak-red dark:text-ak-red'
                               : 'bg-slate-200 dark:bg-ak-sunken text-slate-400'
@@ -727,14 +727,14 @@ export default function WorkoutPlans() {
       {/* PLAN BUILDER MODAL */}
       {builderOpen && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-3xl w-full max-w-4xl max-h-[92vh] overflow-y-auto shadow-2xl p-6 md:p-8 space-y-6">
+          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-[1.25rem] w-full max-w-4xl max-h-[92vh] overflow-y-auto shadow-[var(--ak-shadow-card)] p-6 md:p-8 space-y-6">
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-ak-line pb-4">
               <div className="flex items-center gap-2.5">
                 <div className="p-2 rounded-xl bg-red-500/10 text-ak-red dark:text-ak-red">
                   <Dumbbell className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-black text-slate-900 dark:text-white">
+                  <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
                     {editingPlanId ? 'Edit Workout Routine' : 'Build Personalized Workout Plan'}
                   </h2>
                   <p className="text-xs text-slate-400">
@@ -890,7 +890,7 @@ export default function WorkoutPlans() {
                     >
                       <div className="flex items-center justify-between gap-3 flex-wrap">
                         <div className="flex items-center gap-2 flex-1">
-                          <span className="text-xs font-black uppercase text-slate-700 dark:text-slate-300 w-24">
+                          <span className="text-xs font-extrabold text-slate-700 dark:text-slate-300 w-24">
                             {dayKey}
                           </span>
                           <input
@@ -959,7 +959,7 @@ export default function WorkoutPlans() {
 
                                 <div className="sm:col-span-2">
                                   <div className="flex items-center gap-1">
-                                    <span className="text-[10px] text-slate-400 uppercase">Sets</span>
+                                    <span className="text-[10px] text-slate-400">Sets</span>
                                     <input
                                       type="number"
                                       min={1}
@@ -973,7 +973,7 @@ export default function WorkoutPlans() {
 
                                 <div className="sm:col-span-2">
                                   <div className="flex items-center gap-1">
-                                    <span className="text-[10px] text-slate-400 uppercase">Reps</span>
+                                    <span className="text-[10px] text-slate-400">Reps</span>
                                     <input
                                       type="text"
                                       value={item.reps}
@@ -986,7 +986,7 @@ export default function WorkoutPlans() {
 
                                 <div className="sm:col-span-2">
                                   <div className="flex items-center gap-1">
-                                    <span className="text-[10px] text-slate-400 uppercase">Kg</span>
+                                    <span className="text-[10px] text-slate-400">Kg</span>
                                     <input
                                       type="number"
                                       value={item.target_weight_kg || 0}
@@ -1064,7 +1064,7 @@ export default function WorkoutPlans() {
                 type="button"
                 onClick={() => handleSavePlan(false)}
                 disabled={savingPlan}
-                className="px-6 py-2.5 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-black shadow-lg shadow-red-500/20 cursor-pointer flex items-center gap-2"
+                className="px-6 py-2.5 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-extrabold shadow-[var(--ak-shadow-card)] cursor-pointer flex items-center gap-2"
               >
                 {savingPlan ? 'Saving...' : 'Publish Active Plan'}
               </button>
@@ -1076,14 +1076,14 @@ export default function WorkoutPlans() {
       {/* EXERCISE LIBRARY MODAL */}
       {libraryOpen && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-3xl w-full max-w-4xl max-h-[92vh] overflow-y-auto shadow-2xl p-6 md:p-8 space-y-6">
+          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-[1.25rem] w-full max-w-4xl max-h-[92vh] overflow-y-auto shadow-[var(--ak-shadow-card)] p-6 md:p-8 space-y-6">
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-ak-line pb-4">
               <div className="flex items-center gap-2.5">
                 <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-500">
                   <BookOpen className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-black text-slate-900 dark:text-white">Centralized Exercise Library</h2>
+                  <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">Centralized Exercise Library</h2>
                   <p className="text-xs text-slate-400">
                     Comprehensive muscle-grouped library with instructions, equipment tags, and safety cues
                   </p>
@@ -1102,7 +1102,7 @@ export default function WorkoutPlans() {
               onSubmit={handleCreateCustomExercise}
               className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line space-y-3"
             >
-              <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider flex items-center gap-1.5">
+              <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                 <Plus className="w-3.5 h-3.5 text-ak-red" />
                 <span>Add Custom Exercise to Gym Library</span>
               </h4>
@@ -1200,7 +1200,7 @@ export default function WorkoutPlans() {
                   >
                     <div className="flex items-start justify-between gap-1">
                       <div>
-                        <h4 className="text-xs font-black text-slate-900 dark:text-white leading-tight">
+                        <h4 className="text-xs font-extrabold text-slate-900 dark:text-white leading-tight">
                           {ex.name}
                         </h4>
                         {(ex.name_mr || ex.name_hi) && (
@@ -1209,7 +1209,7 @@ export default function WorkoutPlans() {
                           </span>
                         )}
                       </div>
-                      <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-500 shrink-0">
+                      <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-500 shrink-0">
                         {ex.target_muscle}
                       </span>
                     </div>
@@ -1235,14 +1235,14 @@ export default function WorkoutPlans() {
       {/* TEMPLATES MODAL */}
       {templatesOpen && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-3xl w-full max-w-3xl max-h-[92vh] overflow-y-auto shadow-2xl p-6 md:p-8 space-y-6">
+          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-[1.25rem] w-full max-w-3xl max-h-[92vh] overflow-y-auto shadow-[var(--ak-shadow-card)] p-6 md:p-8 space-y-6">
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-ak-line pb-4">
               <div className="flex items-center gap-2.5">
                 <div className="p-2 rounded-xl bg-amber-500/10 text-amber-500">
                   <Sparkles className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-black text-slate-900 dark:text-white">Ready-Made Workout Templates</h2>
+                  <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">Ready-Made Workout Templates</h2>
                   <p className="text-xs text-slate-400">
                     Scientifically structured routine templates. Click "Use Template" to auto-populate the plan builder.
                   </p>
@@ -1264,7 +1264,7 @@ export default function WorkoutPlans() {
                 >
                   <div className="space-y-1 flex-1">
                     <div className="flex items-center gap-2">
-                      <h4 className="text-sm font-black text-slate-900 dark:text-white">{tmpl.title}</h4>
+                      <h4 className="text-sm font-extrabold text-slate-900 dark:text-white">{tmpl.title}</h4>
                       <span className="text-[10px] font-bold capitalize px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-500">
                         {tmpl.difficulty}
                       </span>
@@ -1295,18 +1295,18 @@ export default function WorkoutPlans() {
       {/* VIEW SCHEDULE MODAL */}
       {viewPlan && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-3xl w-full max-w-3xl max-h-[92vh] overflow-y-auto shadow-2xl p-6 md:p-8 space-y-6">
+          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-[1.25rem] w-full max-w-3xl max-h-[92vh] overflow-y-auto shadow-[var(--ak-shadow-card)] p-6 md:p-8 space-y-6">
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-ak-line pb-4">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500">
                     {viewPlan.status} • v{viewPlan.version}
                   </span>
                   <span className="text-xs text-slate-400">
                     For {viewPlan.member?.first_name} {viewPlan.member?.last_name}
                   </span>
                 </div>
-                <h2 className="text-xl font-black text-slate-900 dark:text-white mt-1">{viewPlan.title}</h2>
+                <h2 className="text-xl font-extrabold text-slate-900 dark:text-white mt-1">{viewPlan.title}</h2>
               </div>
               <button
                 onClick={() => setViewPlan(null)}
@@ -1328,11 +1328,11 @@ export default function WorkoutPlans() {
                     className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line space-y-2"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-black uppercase text-slate-800 dark:text-slate-200">
+                      <span className="text-xs font-extrabold text-slate-800 dark:text-slate-200">
                         {d} — {day.day_name}
                       </span>
                       {day.is_rest_day && (
-                        <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-md bg-slate-200 dark:bg-ak-sunken text-slate-500">
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-200 dark:bg-ak-sunken text-slate-500">
                           Rest Day
                         </span>
                       )}

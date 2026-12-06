@@ -294,7 +294,7 @@ export const Settings: React.FC = () => {
   return (
     <div className="p-4 md:p-8 max-w-5xl mx-auto space-y-6">
       <div className="pb-2 border-b border-slate-200 dark:border-slate-800">
-        <h2 className="text-xl md:text-2xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+        <h2 className="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
           <SettingsIcon className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
           <span>{t('settings.title', 'Gym Settings & Localization')}</span>
         </h2>
@@ -335,7 +335,7 @@ export const Settings: React.FC = () => {
                 onClick={() => setLanguage(lang.code as SupportedLanguage)}
                 className={`px-4 py-2.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer flex items-center gap-2 ${
                   isSelected
-                    ? 'bg-emerald-500 text-slate-950 border-emerald-400 shadow-md shadow-emerald-950/30'
+                    ? 'bg-emerald-500 text-slate-950 border-emerald-400 shadow-[var(--ak-shadow-card)]'
                     : 'bg-slate-50 dark:bg-ak-surface text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:border-slate-600 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -462,7 +462,7 @@ export const Settings: React.FC = () => {
                     value={gstin}
                     onChange={(e) => setGstin(e.target.value.toUpperCase())}
                     placeholder="27ABCDE1234F1Z5"
-                    className="min-h-[44px] w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 font-mono uppercase"
+                    className="min-h-[44px] w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 font-mono"
                   />
                 </div>
                 <div>
@@ -617,7 +617,7 @@ export const Settings: React.FC = () => {
                 type="button"
                 onClick={handleSaveModules}
                 disabled={modulesSaving}
-                className="px-4 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover dark:bg-ak-red-solid dark:hover:bg-ak-red-hover text-white font-bold text-xs flex items-center gap-1.5 transition-all shadow-md shadow-red-600/30 cursor-pointer disabled:opacity-50 self-start sm:self-auto"
+                className="px-4 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover dark:bg-ak-red-solid dark:hover:bg-ak-red-hover text-white font-bold text-xs flex items-center gap-1.5 transition-all shadow-[var(--ak-shadow-card)] cursor-pointer disabled:opacity-50 self-start sm:self-auto"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>{modulesSaving ? 'Saving...' : 'Apply Module Changes'}</span>
@@ -716,7 +716,7 @@ export const Settings: React.FC = () => {
           <button
             type="submit"
             disabled={saving}
-            className="min-h-[44px] px-6 py-2.5 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover dark:bg-ak-red-solid dark:hover:bg-ak-red-hover text-white font-bold text-xs flex items-center gap-2 cursor-pointer disabled:opacity-50 shadow-lg shadow-red-600/30"
+            className="min-h-[44px] px-6 py-2.5 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover dark:bg-ak-red-solid dark:hover:bg-ak-red-hover text-white font-bold text-xs flex items-center gap-2 cursor-pointer disabled:opacity-50 shadow-[var(--ak-shadow-card)]"
           >
             <Save className="w-4 h-4" />
             <span>{saving ? t('common.saving', 'Saving...') : t('settings.save_config', 'Save Configuration')}</span>

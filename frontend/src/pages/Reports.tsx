@@ -247,7 +247,7 @@ export default function Reports() {
         <div className="space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-2xl p-5 backdrop-blur-sm">
-              <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Gross Collections Today</span>
+              <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Gross Collections Today</span>
               <div className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-2 font-mono">
                 ₹{Number(dailyData.collections || 0).toLocaleString('en-IN')}
               </div>
@@ -255,7 +255,7 @@ export default function Reports() {
             </div>
 
             <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-2xl p-5 backdrop-blur-sm">
-              <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Expenses Paid Today</span>
+              <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Expenses Paid Today</span>
               <div className="text-2xl font-bold text-rose-600 dark:text-rose-400 mt-2 font-mono">
                 ₹{Number(dailyData.expenses || 0).toLocaleString('en-IN')}
               </div>
@@ -263,7 +263,7 @@ export default function Reports() {
             </div>
 
             <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-2xl p-5 backdrop-blur-sm">
-              <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Net Cash Flow Today</span>
+              <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Net Cash Flow Today</span>
               <div className="text-2xl font-bold text-slate-900 dark:text-white mt-2 font-mono">
                 ₹{Number(dailyData.net_cash_flow || 0).toLocaleString('en-IN')}
               </div>
@@ -271,7 +271,7 @@ export default function Reports() {
             </div>
 
             <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-2xl p-5 backdrop-blur-sm">
-              <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Daily Activity</span>
+              <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Daily Activity</span>
               <div className="flex items-center gap-4 mt-2">
                 <div>
                   <div className="text-lg font-bold text-slate-900 dark:text-white">{dailyData.total_check_ins || 0}</div>
@@ -293,7 +293,7 @@ export default function Reports() {
 
           {/* Collections by Payment Method */}
           <div className="bg-slate-50 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 backdrop-blur-sm">
-            <h3 className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wider mb-4">
+            <h3 className="font-bold text-slate-900 dark:text-white text-xs mb-4">
               Collections by Payment Method (Today)
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
@@ -301,7 +301,7 @@ export default function Reports() {
                 const amt = dailyData.collections_by_method?.[method] || 0;
                 return (
                   <div key={method} className="bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-xl p-3.5">
-                    <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold block">{method.replace('_', ' ')}</span>
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold block">{method.replace('_', ' ')}</span>
                     <span className="text-base font-bold text-slate-900 dark:text-white mt-1 block font-mono">
                       ₹{Number(amt).toLocaleString('en-IN')}
                     </span>
@@ -318,22 +318,22 @@ export default function Reports() {
         <div className="space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-2xl p-5 backdrop-blur-sm">
-              <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Month-To-Date Revenue</span>
-              <div className="text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-2 font-mono">
+              <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Month-To-Date Revenue</span>
+              <div className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-2 font-mono">
                 ₹{Number(monthlyData.total_collections || 0).toLocaleString('en-IN')}
               </div>
             </div>
 
             <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-2xl p-5 backdrop-blur-sm">
-              <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Month-To-Date Expenses</span>
-              <div className="text-2xl font-black text-rose-600 dark:text-rose-400 mt-2 font-mono">
+              <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Month-To-Date Expenses</span>
+              <div className="text-2xl font-extrabold text-rose-600 dark:text-rose-400 mt-2 font-mono">
                 ₹{Number(monthlyData.total_expenses || 0).toLocaleString('en-IN')}
               </div>
             </div>
 
             <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-2xl p-5 backdrop-blur-sm">
-              <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Net Operating Profit</span>
-              <div className="text-2xl font-black text-slate-900 dark:text-white mt-2 font-mono">
+              <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Net Operating Profit</span>
+              <div className="text-2xl font-extrabold text-slate-900 dark:text-white mt-2 font-mono">
                 ₹{Number(monthlyData.net_operating_profit || 0).toLocaleString('en-IN')}
               </div>
             </div>
@@ -342,7 +342,7 @@ export default function Reports() {
           {/* Daily Trend Table */}
           <div className="bg-slate-50 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden backdrop-blur-sm">
             <div className="p-4 border-b border-slate-200 dark:border-slate-800">
-              <h3 className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wider">
+              <h3 className="font-bold text-slate-900 dark:text-white text-xs">
                 Daily Timeline (Current Month)
               </h3>
             </div>
@@ -384,22 +384,22 @@ export default function Reports() {
         <div className="space-y-6">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-2xl p-4 backdrop-blur-sm">
-              <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">Active Members</span>
+              <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">Active Members</span>
               <div className="text-2xl font-bold text-slate-900 dark:text-white mt-1">{membershipData.total_active || 0}</div>
             </div>
 
             <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-2xl p-4 backdrop-blur-sm">
-              <span className="text-[10px] font-semibold text-rose-600 dark:text-rose-400 uppercase tracking-wider">Expiring in 7 Days</span>
+              <span className="text-[10px] font-semibold text-rose-600 dark:text-rose-400">Expiring in 7 Days</span>
               <div className="text-2xl font-bold text-rose-600 dark:text-rose-400 mt-1">{membershipData.expiring_7_days_count || 0}</div>
             </div>
 
             <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-2xl p-4 backdrop-blur-sm">
-              <span className="text-[10px] font-semibold text-amber-600 dark:text-amber-400 uppercase tracking-wider">Expiring in 15 Days</span>
+              <span className="text-[10px] font-semibold text-amber-600 dark:text-amber-400">Expiring in 15 Days</span>
               <div className="text-2xl font-bold text-amber-600 dark:text-amber-400 mt-1">{membershipData.expiring_15_days_count || 0}</div>
             </div>
 
             <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-2xl p-4 backdrop-blur-sm">
-              <span className="text-[10px] font-semibold text-blue-600 dark:text-blue-400 uppercase tracking-wider">Frozen Members</span>
+              <span className="text-[10px] font-semibold text-blue-600 dark:text-blue-400">Frozen Members</span>
               <div className="text-2xl font-bold text-blue-600 dark:text-blue-400 mt-1">{membershipData.total_frozen || 0}</div>
             </div>
           </div>
@@ -407,7 +407,7 @@ export default function Reports() {
           {/* Members Expiring in 7 Days List */}
           <div className="bg-slate-50 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden backdrop-blur-sm">
             <div className="p-4 border-b border-slate-200 dark:border-slate-800">
-              <h3 className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wider flex items-center gap-2">
+              <h3 className="font-bold text-slate-900 dark:text-white text-xs flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4 text-rose-600 dark:text-rose-400" />
                 Urgent Renewal Candidates (Expiring within 7 Days)
               </h3>
@@ -461,7 +461,7 @@ export default function Reports() {
       {!loading && activeTab === 'attendance' && attendanceData && (
         <div className="space-y-6">
           <div className="bg-slate-50 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 backdrop-blur-sm">
-            <h3 className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wider mb-4">
+            <h3 className="font-bold text-slate-900 dark:text-white text-xs mb-4">
               Gym Floor Hourly Peak Traffic Distribution (Past 30 Days)
             </h3>
             <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
@@ -478,7 +478,7 @@ export default function Reports() {
           {/* Inactive Members List */}
           <div className="bg-slate-50 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden backdrop-blur-sm">
             <div className="p-4 border-b border-slate-200 dark:border-slate-800">
-              <h3 className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wider flex items-center gap-2">
+              <h3 className="font-bold text-slate-900 dark:text-white text-xs flex items-center gap-2">
                 <Users className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                 Inactive Members (Has active membership, but absent for &gt; 14 Days)
               </h3>
@@ -529,10 +529,10 @@ export default function Reports() {
         <div className="space-y-6">
           <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-2xl p-5 backdrop-blur-sm flex justify-between items-center">
             <div>
-              <span className="text-[10px] font-semibold text-rose-600 dark:text-rose-400 uppercase tracking-wider">
+              <span className="text-[10px] font-semibold text-rose-600 dark:text-rose-400">
                 Total Outstanding Dues Balance
               </span>
-              <div className="text-3xl font-black text-rose-600 dark:text-rose-400 mt-1 font-mono">
+              <div className="text-3xl font-extrabold text-rose-600 dark:text-rose-400 mt-1 font-mono">
                 ₹{Number(duesData.total_dues_amount || 0).toLocaleString('en-IN')}
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Pending payments across all active member accounts</p>
@@ -584,10 +584,10 @@ export default function Reports() {
         <div className="space-y-6">
           <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-2xl p-5 backdrop-blur-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
-              <span className="text-[10px] font-semibold text-rose-600 dark:text-rose-400 uppercase tracking-wider">
+              <span className="text-[10px] font-semibold text-rose-600 dark:text-rose-400">
                 Audited Debt Aging Overview (थकीत उधारी वयोमान)
               </span>
-              <div className="text-3xl font-black text-rose-600 dark:text-rose-400 mt-1 font-mono">
+              <div className="text-3xl font-extrabold text-rose-600 dark:text-rose-400 mt-1 font-mono">
                 ₹{Number(agingData?.summary?.total_outstanding || 0).toLocaleString('en-IN')}
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -606,36 +606,36 @@ export default function Reports() {
           {/* 5 Aging Bucket Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
             <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800">
-              <span className="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 block">Not Yet Due</span>
-              <span className="text-lg font-black text-slate-900 dark:text-white font-mono mt-1 block">
+              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 block">Not Yet Due</span>
+              <span className="text-lg font-extrabold text-slate-900 dark:text-white font-mono mt-1 block">
                 ₹{Number(agingData?.summary?.current_not_due || 0).toLocaleString('en-IN')}
               </span>
               <span className="text-[10px] text-emerald-600 dark:text-emerald-400">Within payment terms</span>
             </div>
             <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
-              <span className="text-[10px] font-bold uppercase text-amber-600 dark:text-amber-400 block">1–7 Days</span>
-              <span className="text-lg font-black text-amber-700 dark:text-amber-300 font-mono mt-1 block">
+              <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400 block">1–7 Days</span>
+              <span className="text-lg font-extrabold text-amber-700 dark:text-amber-300 font-mono mt-1 block">
                 ₹{Number(agingData?.summary?.days_1_to_7 || 0).toLocaleString('en-IN')}
               </span>
               <span className="text-[10px] text-amber-400/80">Gentle Reminder</span>
             </div>
             <div className="p-4 rounded-xl bg-orange-500/10 border border-orange-500/20">
-              <span className="text-[10px] font-bold uppercase text-orange-600 dark:text-orange-400 block">8–30 Days</span>
-              <span className="text-lg font-black text-orange-700 dark:text-orange-300 font-mono mt-1 block">
+              <span className="text-[10px] font-bold text-orange-600 dark:text-orange-400 block">8–30 Days</span>
+              <span className="text-lg font-extrabold text-orange-700 dark:text-orange-300 font-mono mt-1 block">
                 ₹{Number(agingData?.summary?.days_8_to_30 || 0).toLocaleString('en-IN')}
               </span>
               <span className="text-[10px] text-orange-400/80">Follow-up Call</span>
             </div>
             <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20">
-              <span className="text-[10px] font-bold uppercase text-rose-600 dark:text-rose-400 block">31–60 Days</span>
-              <span className="text-lg font-black text-rose-700 dark:text-rose-300 font-mono mt-1 block">
+              <span className="text-[10px] font-bold text-rose-600 dark:text-rose-400 block">31–60 Days</span>
+              <span className="text-lg font-extrabold text-rose-700 dark:text-rose-300 font-mono mt-1 block">
                 ₹{Number(agingData?.summary?.days_31_to_60 || 0).toLocaleString('en-IN')}
               </span>
               <span className="text-[10px] text-rose-400/80">Urgent Notice</span>
             </div>
             <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-500/30">
-              <span className="text-[10px] font-bold uppercase text-red-600 dark:text-red-400 block">&gt; 60 Days</span>
-              <span className="text-lg font-black text-red-600 dark:text-red-400 font-mono mt-1 block">
+              <span className="text-[10px] font-bold text-red-600 dark:text-red-400 block">&gt; 60 Days</span>
+              <span className="text-lg font-extrabold text-red-600 dark:text-red-400 font-mono mt-1 block">
                 ₹{Number(agingData?.summary?.days_over_60 || 0).toLocaleString('en-IN')}
               </span>
               <span className="text-[10px] text-red-600 dark:text-red-400">Critical Overdue</span>
@@ -645,7 +645,7 @@ export default function Reports() {
           {/* Aging Invoices Table */}
           <div className="bg-slate-50 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden backdrop-blur-sm">
             <div className="p-4 border-b border-slate-200 dark:border-slate-800">
-              <h3 className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wider">
+              <h3 className="font-bold text-slate-900 dark:text-white text-xs">
                 Unsettled Membership Invoices by Age
               </h3>
             </div>
@@ -680,7 +680,7 @@ export default function Reports() {
                         <td className="py-2.5 px-4 text-slate-700 dark:text-slate-300 font-mono">{inv.member?.phone}</td>
                         <td className="py-2.5 px-4 text-slate-500 dark:text-slate-400 font-mono">{inv.due_date}</td>
                         <td className="py-2.5 px-4">
-                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase border ${
+                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
                             inv.aging_bracket === 'days_over_60'
                               ? 'bg-red-500/20 text-red-600 dark:text-red-400 border-red-500/40'
                               : inv.aging_bracket === 'days_31_to_60'
@@ -714,10 +714,10 @@ export default function Reports() {
         <div className="space-y-6">
           <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-2xl p-5 backdrop-blur-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
-              <span className="text-[10px] font-semibold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
+              <span className="text-[10px] font-semibold text-indigo-600 dark:text-indigo-400">
                 Membership Discount Audit Trail & Compliance
               </span>
-              <div className="text-3xl font-black text-indigo-600 dark:text-indigo-400 mt-1 font-mono">
+              <div className="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1 font-mono">
                 ₹{Number(discountData?.summary?.total_discount_amount || 0).toLocaleString('en-IN')}
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -726,11 +726,11 @@ export default function Reports() {
             </div>
             <div className="flex gap-4 text-xs font-mono">
               <div className="bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-3 rounded-xl">
-                <span className="text-[10px] text-slate-500 dark:text-slate-400 block uppercase">Discounts Granted</span>
+                <span className="text-[10px] text-slate-500 dark:text-slate-400 block">Discounts Granted</span>
                 <span className="font-bold text-slate-900 dark:text-white text-base">{discountData?.summary?.discounted_invoices_count || 0}</span>
               </div>
               <div className="bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-3 rounded-xl">
-                <span className="text-[10px] text-slate-500 dark:text-slate-400 block uppercase">Avg Discount</span>
+                <span className="text-[10px] text-slate-500 dark:text-slate-400 block">Avg Discount</span>
                 <span className="font-bold text-indigo-600 dark:text-indigo-400 text-base">₹{Number(discountData?.summary?.average_discount || 0).toLocaleString('en-IN')}</span>
               </div>
             </div>
@@ -742,10 +742,10 @@ export default function Reports() {
               {Object.entries(discountData.summary.by_staff_role).map(([role, stats]: [string, any]) => (
                 <div key={role} className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 flex justify-between items-center">
                   <div>
-                    <span className="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 block">{role.replace(/_/g, ' ')}</span>
+                    <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 block">{role.replace(/_/g, ' ')}</span>
                     <span className="text-xs text-slate-500 dark:text-slate-400">{stats.count} approved discounts</span>
                   </div>
-                  <span className="text-base font-black text-indigo-600 dark:text-indigo-400 font-mono">
+                  <span className="text-base font-extrabold text-indigo-600 dark:text-indigo-400 font-mono">
                     ₹{Number(stats.total).toLocaleString('en-IN')}
                   </span>
                 </div>
@@ -756,7 +756,7 @@ export default function Reports() {
           {/* Discounts Audit Table */}
           <div className="bg-slate-50 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden backdrop-blur-sm">
             <div className="p-4 border-b border-slate-200 dark:border-slate-800">
-              <h3 className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wider">
+              <h3 className="font-bold text-slate-900 dark:text-white text-xs">
                 Discount Incident Audit Records
               </h3>
             </div>
@@ -817,10 +817,10 @@ export default function Reports() {
         <div className="space-y-6">
           <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-2xl p-5 backdrop-blur-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
             <div>
-              <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
+              <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
                 Invoiced Sales vs Actual Cash Collections
               </span>
-              <div className="text-3xl font-black text-emerald-600 dark:text-emerald-400 mt-1 font-mono">
+              <div className="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1 font-mono">
                 {salesVsColsData?.summary?.collection_efficiency || 100}%
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -831,29 +831,29 @@ export default function Reports() {
 
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 font-mono">
             <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800">
-              <span className="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 block font-sans">Invoiced Sales (Accrual)</span>
-              <span className="text-xl font-black text-slate-900 dark:text-white mt-1 block">
+              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 block font-sans">Invoiced Sales (Accrual)</span>
+              <span className="text-xl font-extrabold text-slate-900 dark:text-white mt-1 block">
                 ₹{Number(salesVsColsData?.summary?.invoiced_sales || 0).toLocaleString('en-IN')}
               </span>
               <span className="text-[10px] text-slate-500 dark:text-slate-400 font-sans">Total memberships booked</span>
             </div>
             <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
-              <span className="text-[10px] font-bold uppercase text-emerald-600 dark:text-emerald-400 block font-sans">Actual Cash Collections</span>
-              <span className="text-xl font-black text-emerald-600 dark:text-emerald-400 mt-1 block">
+              <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 block font-sans">Actual Cash Collections</span>
+              <span className="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1 block">
                 ₹{Number(salesVsColsData?.summary?.cash_collections || 0).toLocaleString('en-IN')}
               </span>
               <span className="text-[10px] text-emerald-400/80 font-sans">Real bank & cash receipts</span>
             </div>
             <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20">
-              <span className="text-[10px] font-bold uppercase text-rose-600 dark:text-rose-400 block font-sans">Uncollected Balance</span>
-              <span className="text-xl font-black text-rose-600 dark:text-rose-400 mt-1 block">
+              <span className="text-[10px] font-bold text-rose-600 dark:text-rose-400 block font-sans">Uncollected Balance</span>
+              <span className="text-xl font-extrabold text-rose-600 dark:text-rose-400 mt-1 block">
                 ₹{Number(salesVsColsData?.summary?.net_variance || 0).toLocaleString('en-IN')}
               </span>
               <span className="text-[10px] text-rose-400/80 font-sans">Pending Udhar</span>
             </div>
             <div className="p-4 rounded-xl bg-indigo-500/10 border border-indigo-500/20">
-              <span className="text-[10px] font-bold uppercase text-indigo-600 dark:text-indigo-400 block font-sans">Collection Efficiency</span>
-              <span className="text-xl font-black text-indigo-700 dark:text-indigo-300 mt-1 block">
+              <span className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 block font-sans">Collection Efficiency</span>
+              <span className="text-xl font-extrabold text-indigo-700 dark:text-indigo-300 mt-1 block">
                 {salesVsColsData?.summary?.collection_efficiency || 100}%
               </span>
               <span className="text-[10px] text-indigo-400/80 font-sans">Cash conversion rate</span>
@@ -864,15 +864,15 @@ export default function Reports() {
           {salesVsColsData?.collections_by_method && (
             <div className="bg-slate-50 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden backdrop-blur-sm">
               <div className="p-4 border-b border-slate-200 dark:border-slate-800">
-                <h3 className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wider">
+                <h3 className="font-bold text-slate-900 dark:text-white text-xs">
                   Cash Inflow Breakdown by Payment Method
                 </h3>
               </div>
               <div className="p-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {Object.entries(salesVsColsData.collections_by_method).map(([method, stats]: [string, any]) => (
                   <div key={method} className="p-3 bg-white dark:bg-slate-900/80 rounded-xl border border-slate-200 dark:border-slate-800">
-                    <span className="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 block">{method.replace(/_/g, ' ')}</span>
-                    <span className="text-base font-black text-emerald-600 dark:text-emerald-400 font-mono mt-1 block">
+                    <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 block">{method.replace(/_/g, ' ')}</span>
+                    <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400 font-mono mt-1 block">
                       ₹{Number(stats.total).toLocaleString('en-IN')}
                     </span>
                     <span className="text-[10px] text-slate-500 dark:text-slate-400">{stats.count} transactions</span>
@@ -888,7 +888,7 @@ export default function Reports() {
       {!loading && activeTab === 'branches' && branchRevenueData && (
         <div className="bg-slate-50 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden backdrop-blur-sm">
           <div className="p-4 border-b border-slate-200 dark:border-slate-800">
-            <h3 className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wider">
+            <h3 className="font-bold text-slate-900 dark:text-white text-xs">
               Multi-Branch Performance & P&L Matrix (Current Month)
             </h3>
           </div>

@@ -77,7 +77,7 @@ export const Login: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gym-main flex items-center justify-center p-3 sm:p-4 md:p-8 transition-colors duration-200">
-      <div className="w-full max-w-md bg-gym-card border border-gym rounded-2xl shadow-2xl p-4 sm:p-6 md:p-8 backdrop-blur-xl min-w-0">
+      <div className="w-full max-w-md bg-gym-card border border-gym rounded-2xl shadow-[var(--ak-shadow-card)] p-4 sm:p-6 md:p-8 backdrop-blur-xl min-w-0">
         {/* Top Controls Bar: Language + Theme Toggle */}
         <div className="flex justify-between items-center mb-6 pb-4 border-b border-gym">
           <LanguageSwitcher variant="pill" />
@@ -86,10 +86,10 @@ export const Login: React.FC = () => {
 
         {/* Brand Header */}
         <div className="text-center mb-6">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-tr from-ak-red-solid to-ak-red-hover dark:from-ak-red-solid dark:to-ak-red-hover text-white mb-3 shadow-lg shadow-red-600/30">
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-ak-red-solid dark:bg-ak-red-solid text-white mb-3 shadow-[var(--ak-shadow-card)]">
             <Dumbbell className="w-7 h-7" />
           </div>
-          <h1 className="text-2xl font-black text-gym-primary tracking-tight">
+          <h1 className="text-2xl font-extrabold text-gym-primary tracking-tight">
             {t('common.app_title', 'Gym Business OS')}
           </h1>
           <p className="text-xs text-gym-secondary mt-1">
@@ -186,14 +186,14 @@ export const Login: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 rounded-xl bg-gym-red hover:bg-ak-red-hover dark:hover:bg-ak-red-hover text-white font-bold text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 shadow-lg shadow-red-600/25"
+              className="w-full py-2.5 rounded-xl bg-gym-red hover:bg-ak-red-hover dark:hover:bg-ak-red-hover text-white font-bold text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 shadow-[var(--ak-shadow-card)]"
             >
               {loading ? t('common.loading', 'Signing in...') : t('auth.sign_in', 'Sign In')}
             </button>
 
             {/* Quick Demo Credentials */}
             <div className="pt-4 border-t border-gym mt-6">
-              <p className="text-[11px] font-semibold text-gym-secondary uppercase tracking-wider mb-2 flex items-center gap-1">
+              <p className="text-[11px] font-semibold text-gym-secondary mb-2 flex items-center gap-1">
                 <Zap className="w-3 h-3 text-gym-red" /> Demo Quick Login:
               </p>
               <div className="grid grid-cols-2 gap-2 text-[11px]">
@@ -356,7 +356,7 @@ export const Login: React.FC = () => {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 rounded-xl bg-gym-red hover:bg-ak-red-hover dark:hover:bg-ak-red-hover text-white font-bold text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-4 shadow-lg shadow-red-600/25"
+              className="w-full py-2.5 rounded-xl bg-gym-red hover:bg-ak-red-hover dark:hover:bg-ak-red-hover text-white font-bold text-xs transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-4 shadow-[var(--ak-shadow-card)]"
             >
               {loading ? t('common.loading', 'Creating Gym OS...') : t('auth.create_account', 'Start 14-Day Free Trial')}
             </button>

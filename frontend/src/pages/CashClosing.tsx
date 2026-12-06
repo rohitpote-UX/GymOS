@@ -219,7 +219,7 @@ export default function CashClosing() {
         {/* Cash Drawer Calculator */}
         <div className="lg:col-span-2 space-y-4">
           <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-2xl p-6 backdrop-blur-sm">
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider mb-4 flex items-center gap-2">
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
               <Wallet className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               Live Cash Drawer Balance (Today)
             </h2>
@@ -260,12 +260,12 @@ export default function CashClosing() {
             </div>
 
             {/* Expected Cash in Hand Big Card */}
-            <div className="bg-gradient-to-r from-emerald-50 via-white to-white dark:from-emerald-950/40 dark:via-slate-900 dark:to-slate-900 border border-emerald-500/30 rounded-2xl p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div className="bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/30 rounded-2xl p-5 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
               <div>
-                <span className="text-xs uppercase font-semibold tracking-wider text-emerald-600 dark:text-emerald-400">
+                <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
                   Target / Expected Physical Cash in Hand
                 </span>
-                <div className="text-3xl font-black text-slate-900 dark:text-white mt-1">
+                <div className="text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
                   ₹{Number(expected).toLocaleString('en-IN')}
                 </div>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -279,7 +279,7 @@ export default function CashClosing() {
 
             {/* Non-Cash Digital Collections Breakdown */}
             <div className="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800">
-              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-3">
+              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 block mb-3">
                 Digital & Bank Collections (Direct to Bank)
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 text-xs">
@@ -408,7 +408,7 @@ export default function CashClosing() {
         <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-2xl p-6 backdrop-blur-sm flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3 mb-4">
-              <h2 className="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
+              <h2 className="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2">
                 <Lock className="w-4 h-4 text-amber-600 dark:text-amber-400" />
                 Shift Closing Audit
               </h2>
@@ -540,7 +540,7 @@ export default function CashClosing() {
                 <button
                   type="submit"
                   disabled={submitting || actualCash === '' || (isClosedToday && reopenReason.trim() === '')}
-                  className="min-h-[44px] w-full bg-ak-red-solid hover:bg-ak-red-hover dark:bg-ak-red-solid dark:hover:bg-ak-red-hover disabled:opacity-50 text-white font-bold py-2.5 rounded-xl shadow-lg shadow-red-600/30 cursor-pointer transition-colors flex items-center justify-center gap-2 mt-4"
+                  className="min-h-[44px] w-full bg-ak-red-solid hover:bg-ak-red-hover dark:bg-ak-red-solid dark:hover:bg-ak-red-hover disabled:opacity-50 text-white font-bold py-2.5 rounded-xl shadow-[var(--ak-shadow-card)] cursor-pointer transition-colors flex items-center justify-center gap-2 mt-4"
                 >
                   <Lock className="w-4 h-4" />
                   {submitting
@@ -559,7 +559,7 @@ export default function CashClosing() {
       <div className="bg-slate-50 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden backdrop-blur-sm">
         <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center gap-2">
           <History className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-          <h3 className="font-semibold text-slate-900 dark:text-white text-xs uppercase tracking-wider">
+          <h3 className="font-semibold text-slate-900 dark:text-white text-xs">
             Past Shift Closings Audit Log
           </h3>
         </div>

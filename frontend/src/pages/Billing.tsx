@@ -131,7 +131,7 @@ export const Billing: React.FC = () => {
     <div className="p-4 md:p-8 max-w-7xl mx-auto space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200 dark:border-slate-800">
         <div>
-          <h2 className="text-xl md:text-2xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+          <h2 className="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
             <CreditCard className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
             <span>SaaS Subscription & Plans</span>
           </h2>
@@ -144,7 +144,7 @@ export const Billing: React.FC = () => {
         <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 px-4 py-2 rounded-xl flex items-center gap-3">
           <Clock className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
           <div>
-            <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase tracking-wider block">Valid Until</span>
+            <span className="text-[10px] text-slate-500 dark:text-slate-400 block">Valid Until</span>
             <span className="text-xs font-bold text-slate-900 dark:text-white">
               {user?.gym?.subscription_expires_at
                 ? new Date(user.gym.subscription_expires_at).toLocaleDateString()
@@ -213,25 +213,25 @@ export const Billing: React.FC = () => {
               key={p.id}
               className={`bg-white dark:bg-ak-surface border rounded-2xl p-6 flex flex-col justify-between relative transition-all ${
                 isCurrent
-                  ? 'border-emerald-500 shadow-xl shadow-emerald-950/20'
+                  ? 'border-emerald-500 shadow-[var(--ak-shadow-card)]'
                   : 'border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
               }`}
             >
               {isCurrent && (
-                <span className="absolute -top-3 left-6 px-3 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[10px] font-black tracking-wider uppercase">
+                <span className="absolute -top-3 left-6 px-3 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[10px] font-extrabold">
                   Active Plan
                 </span>
               )}
 
               <div>
-                <h3 className="text-lg font-black text-slate-900 dark:text-white mb-1">{p.name}</h3>
+                <h3 className="text-lg font-extrabold text-slate-900 dark:text-white mb-1">{p.name}</h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
                   {p.branch_limit} Branch{p.branch_limit > 1 ? 'es' : ''} • Up to {p.member_limit} Members
                 </p>
 
                 <div className="flex items-baseline gap-1 mb-6">
                   <span className="text-sm text-slate-500 dark:text-slate-400 font-semibold">₹</span>
-                  <span className="text-3xl font-black text-slate-900 dark:text-white">
+                  <span className="text-3xl font-extrabold text-slate-900 dark:text-white">
                     {displayPrice.toLocaleString('en-IN')}
                   </span>
                   <span className="text-xs text-slate-500 dark:text-slate-400 ml-1">/{interval}</span>
@@ -254,7 +254,7 @@ export const Billing: React.FC = () => {
                   className={`w-full min-h-[44px] py-2.5 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 ${
                     isCurrent
                       ? 'bg-slate-100 dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 hover:bg-slate-200 dark:hover:bg-slate-700 border border-emerald-500/30'
-                      : 'bg-emerald-500 text-slate-950 hover:bg-emerald-400 shadow-lg shadow-emerald-950/30'
+                      : 'bg-emerald-500 text-slate-950 hover:bg-emerald-400 shadow-[var(--ak-shadow-card)]'
                   }`}
                 >
                   {processingPlanId === p.id
@@ -281,7 +281,7 @@ export const Billing: React.FC = () => {
         {payments.length > 0 ? (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[540px] text-left text-xs">
-            <thead className="bg-slate-100/80 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[10px] border-b border-slate-200 dark:border-slate-800">
+            <thead className="bg-slate-100/80 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 text-[10px] border-b border-slate-200 dark:border-slate-800">
               <tr>
                 <th className="py-3 px-4">Payment ID</th>
                 <th className="py-3 px-4">Amount</th>

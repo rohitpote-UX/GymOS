@@ -215,7 +215,7 @@ export default function SupportTickets() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-slate-200 dark:border-slate-800">
         <div>
           <div className="flex items-center gap-3">
-            <h1 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+            <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
               <LifeBuoy className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
               <span>{t('support.title', 'Support & Helpdesk Management')}</span>
             </h1>
@@ -235,7 +235,7 @@ export default function SupportTickets() {
           </button>
           <button
             onClick={() => setCreateModalOpen(true)}
-            className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition-colors shadow-lg shadow-emerald-950/40 cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition-colors shadow-[var(--ak-shadow-card)] cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>{t('support.new_ticket', 'Open New Ticket')}</span>
@@ -256,7 +256,7 @@ export default function SupportTickets() {
           onClick={() => setActiveScope('gym_member')}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
             activeScope === 'gym_member'
-              ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-950/30'
+              ? 'bg-emerald-500 text-slate-950 shadow-[var(--ak-shadow-card)]'
               : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'
           }`}
         >
@@ -271,7 +271,7 @@ export default function SupportTickets() {
           onClick={() => setActiveScope('saas_platform')}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
             activeScope === 'saas_platform'
-              ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-950/30'
+              ? 'bg-emerald-500 text-slate-950 shadow-[var(--ak-shadow-card)]'
               : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'
           }`}
         >
@@ -341,7 +341,7 @@ export default function SupportTickets() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-slate-100/80 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-200 dark:border-slate-800">
+                <thead className="bg-slate-100/80 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 text-[10px] border-b border-slate-200 dark:border-slate-800">
                   <tr>
                     <th className="py-3 px-4">Ticket</th>
                     <th className="py-3 px-4">Subject & Context</th>
@@ -375,7 +375,7 @@ export default function SupportTickets() {
 
                       <td className="py-3.5 px-4">
                         <span
-                          className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                          className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                             t.priority === 'urgent'
                               ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20'
                               : t.priority === 'high'
@@ -412,7 +412,7 @@ export default function SupportTickets() {
 
         {/* Selected Ticket Thread Drawer */}
         {selectedTicket && (
-          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col h-[600px] overflow-hidden shadow-xl">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col h-[600px] overflow-hidden shadow-[var(--ak-shadow-card)]">
             {/* Thread Header */}
             <div className="p-4 bg-white dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
               <div>
@@ -507,7 +507,7 @@ export default function SupportTickets() {
       {/* New Ticket Modal */}
       {createModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-lg shadow-2xl space-y-4">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-lg shadow-[var(--ak-shadow-card)] space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">Create Support Ticket</h3>
               <button

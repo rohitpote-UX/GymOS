@@ -168,7 +168,7 @@ export default function AiAdvisor() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-slate-200 dark:border-slate-800">
         <div>
           <div className="flex items-center gap-3">
-            <h1 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+            <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
               <BrainCircuit className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
               <span>{t('ai_advisor.title')}</span>
             </h1>
@@ -209,7 +209,7 @@ export default function AiAdvisor() {
                   </span>
                 )}
               </div>
-              <div className="text-2xl font-black text-slate-900 dark:text-white mt-2">
+              <div className="text-2xl font-extrabold text-slate-900 dark:text-white mt-2">
                 ₹{insights.revenue_delta.current_month_collections.toLocaleString('en-IN')}
               </div>
               <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
@@ -235,7 +235,7 @@ export default function AiAdvisor() {
                   {insights.churn_risks.length} at risk
                 </span>
               </div>
-              <div className="text-2xl font-black text-slate-900 dark:text-white mt-2">
+              <div className="text-2xl font-extrabold text-slate-900 dark:text-white mt-2">
                 {insights.churn_risks.length} Members
               </div>
               <div className="mt-2 space-y-1">
@@ -280,7 +280,7 @@ export default function AiAdvisor() {
       )}
 
       {/* Interactive AI Chat & Advisor Console */}
-      <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col h-[560px] overflow-hidden shadow-xl">
+      <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl flex flex-col h-[560px] overflow-hidden shadow-[var(--ak-shadow-card)]">
         {/* Chat Header */}
         <div className="p-3.5 bg-white dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
@@ -309,8 +309,8 @@ export default function AiAdvisor() {
               <div
                 className={`max-w-2xl rounded-2xl p-4 text-xs leading-relaxed space-y-2 ${
                   msg.sender === 'user'
-                    ? 'bg-emerald-500 text-slate-950 font-medium rounded-tr-xs shadow-md shadow-emerald-950/20'
-                    : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 rounded-tl-xs shadow-lg'
+                    ? 'bg-emerald-500 text-slate-950 font-medium rounded-tr-xs shadow-[var(--ak-shadow-card)]'
+                    : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 rounded-tl-xs shadow-[var(--ak-shadow-card)]'
                 }`}
               >
                 <div className="whitespace-pre-wrap">{msg.text}</div>
@@ -355,7 +355,7 @@ export default function AiAdvisor() {
 
         {/* Quick Question Chips */}
         <div className="p-2.5 bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border-t border-slate-200 dark:border-slate-800/80 overflow-x-auto flex items-center gap-2">
-          <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold shrink-0 px-1">Quick Inquiries:</span>
+          <span className="text-[10px] text-slate-500 dark:text-slate-400 font-bold shrink-0 px-1">Quick Inquiries:</span>
           {QUICK_PROMPTS.map((q, idx) => (
             <button
               key={idx}
@@ -388,7 +388,7 @@ export default function AiAdvisor() {
             <button
               type="submit"
               disabled={isAsking || !inputQuestion.trim()}
-              className="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition-colors disabled:opacity-50 shadow-md shadow-emerald-950/30 cursor-pointer"
+              className="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition-colors disabled:opacity-50 shadow-[var(--ak-shadow-card)] cursor-pointer"
             >
               <Send className="w-3.5 h-3.5" />
               <span>Ask</span>
