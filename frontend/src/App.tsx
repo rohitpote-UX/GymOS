@@ -184,6 +184,7 @@ const AppRoutes: React.FC = () => {
             <Route path="/exercise-library" element={<ExerciseLibrary />} />
             <Route path="/attendance" element={<Attendance />} />
             <Route path="/members" element={<Members />} />
+            <Route path="/members/:id" element={<Members />} />
             <Route path="/support" element={<SupportTickets />} />
             <Route path="/more" element={<MorePage />} />
             <Route path="*" element={<Navigate to="/trainer-portal" replace />} />
@@ -210,6 +211,7 @@ const AppRoutes: React.FC = () => {
             <Route path="/attendance" element={<Attendance />} />
             <Route path="/visitor-passes" element={<VisitorPasses />} />
             <Route path="/members" element={<Members />} />
+            <Route path="/members/:id" element={<Members />} />
             <Route path="/workouts" element={<WorkoutPlans />} />
             <Route path="/diets" element={<DietPlans />} />
             <Route path="/exercise-library" element={<ExerciseLibrary />} />
