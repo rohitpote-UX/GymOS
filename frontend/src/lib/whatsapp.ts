@@ -1,3 +1,5 @@
+import { buildReceiptText } from '../features/counter/receiptText';
+
 /**
  * WhatsApp Integration Architecture for Gym Business OS
  * Generates direct dispatch links for receipts, renewal reminders, and member welcomes.
@@ -23,23 +25,16 @@ export const WhatsAppTemplates = {
     gymName: string;
     memberName: string;
     amount: number;
-    receiptNumber: string;
+    receiptNumber?: string;
     paymentMethod: string;
-    planName?: string;
-    validUntil?: string;
+    planName?: string | null;
+    validUntil?: string | null;
+    remainingDue?: number;
+    footer?: string | null;
+    receiptUrl?: string | null;
+    lang?: string | null;
   }): string {
-    return (
-      `*Receipt from ${params.gymName}*\n\n` +
-      `Dear ${params.memberName},\n` +
-      `Thank you for your payment! Here are your receipt details:\n\n` +
-      `• *Receipt No:* ${params.receiptNumber}\n` +
-      `• *Amount Paid:* ₹${params.amount.toLocaleString('en-IN')}\n` +
-      `• *Mode:* ${params.paymentMethod.toUpperCase()}\n` +
-      (params.planName ? `• *Package:* ${params.planName}\n` : '') +
-      (params.validUntil ? `• *Valid Until:* ${params.validUntil}\n` : '') +
-      `\nStay strong & keep crushing your goals! 💪\n` +
-      `_${params.gymName} Team_`
-    );
+    return buildReceiptText(params);
   },
 
   membershipExpiring(params: {
