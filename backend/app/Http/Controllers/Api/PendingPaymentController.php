@@ -158,6 +158,7 @@ class PendingPaymentController extends Controller
             'amount' => ['required', 'numeric', 'min:1'],
             'payment_method' => ['required', 'in:cash,upi,card,online,bank_transfer,cheque'],
             'payment_date' => ['nullable', 'date'],
+            'next_due_date' => ['nullable', 'date'],
             'reference_id' => ['nullable', 'string', 'max:100'],
             'notes' => ['nullable', 'string', 'max:500'],
             'client_uuid' => ['nullable', 'uuid'],
@@ -173,6 +174,11 @@ class PendingPaymentController extends Controller
             user: $request->user(),
             clientUuid: $validated['client_uuid'] ?? null
         );
+
+        if (!empty($validated['next_due_date']) && $result['invoice'] && empty($result['idempotent'])) {
+            $result['invoice']->due_date = Carbon::parse($validated['next_due_date'])->toDateString();
+            $result['invoice']->save();
+        }
 
         return response()->json([
             'message' => 'Payment installment collected successfully.',

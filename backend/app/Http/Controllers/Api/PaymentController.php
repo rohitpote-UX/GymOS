@@ -11,6 +11,7 @@ use App\Models\MemberMembership;
 use App\Models\MembershipPlan;
 use App\Models\Payment;
 use App\Models\PaymentAllocation;
+use App\Models\User;
 use App\Services\FinanceService;
 use App\Services\MembershipSaleService;
 use App\Services\NumberSequence;
@@ -313,67 +314,147 @@ class PaymentController extends Controller
             /** @var Payment $lockedOriginal */
             $lockedOriginal = Payment::with('member')->where('id', $originalPayment->id)->lockForUpdate()->firstOrFail();
             $refundAmount = round((float) $validated['refund_amount'], 2);
+            $remainingRefundable = $this->remainingRefundable($lockedOriginal);
 
-            $alreadyRefunded = (float) Payment::where('gym_id', $lockedOriginal->gym_id)
-                ->where('refund_payment_id', $lockedOriginal->id)
-                ->where('type', 'refund')
-                ->where('status', 'completed')
-                ->sum('amount');
-
-            $remainingRefundable = round(max(0.0, (float) $lockedOriginal->amount - $alreadyRefunded), 2);
             if ($refundAmount > $remainingRefundable + 0.005) {
                 return response()->json([
                     'message' => 'Refund amount exceeds remaining refundable amount (₹' . number_format($remainingRefundable, 2, '.', '') . ').',
                 ], 422);
             }
 
-            $receiptNumber = NumberSequence::next($lockedOriginal->gym_id, 'refund');
-
-            $refundPayment = Payment::create([
-                'gym_id' => $lockedOriginal->gym_id,
-                'branch_id' => $lockedOriginal->branch_id,
-                'member_id' => $lockedOriginal->member_id,
-                'member_membership_id' => $lockedOriginal->member_membership_id,
-                'refund_payment_id' => $lockedOriginal->id,
-                'receipt_number' => $receiptNumber,
-                'type' => 'refund',
-                'amount' => $refundAmount,
-                'payment_method' => $validated['payment_method'] ?? $lockedOriginal->payment_method,
-                'payment_date' => now()->toDateString(),
-                'status' => 'completed',
-                'notes' => "Refund against receipt #{$lockedOriginal->receipt_number}: {$validated['notes']}",
-                'collected_by_user_id' => $request->user()->id,
-            ]);
-
-            MemberLedger::create([
-                'gym_id' => $lockedOriginal->gym_id,
-                'branch_id' => $lockedOriginal->branch_id,
-                'member_id' => $lockedOriginal->member_id,
-                'type' => 'refund',
-                'reference_type' => 'payment',
-                'reference_id' => $refundPayment->id,
-                'description' => "Refund #{$receiptNumber} against #{$lockedOriginal->receipt_number}",
-                'debit' => $refundAmount,
-                'credit' => 0,
-                'running_balance' => round((float) $lockedOriginal->member->outstanding_balance + $refundAmount, 2),
-                'transaction_date' => now()->toDateString(),
-                'created_by_user_id' => $request->user()->id,
-            ]);
-
-            $lockedOriginal->member->recalculateBalances();
-
-            AuditLog::record('payment.refunded', [
-                'original_payment_id' => $lockedOriginal->id,
-                'refund_payment_id' => $refundPayment->id,
-                'amount' => $refundAmount,
-                'receipt' => $receiptNumber,
-            ], $lockedOriginal->branch_id);
+            $refundPayment = $this->createReversal(
+                lockedOriginal: $lockedOriginal,
+                amount: $refundAmount,
+                method: $validated['payment_method'] ?? $lockedOriginal->payment_method,
+                notes: "Refund against receipt #{$lockedOriginal->receipt_number}: {$validated['notes']}",
+                actor: $request->user(),
+                auditEvent: 'payment.refunded',
+                ledgerLabel: 'Refund'
+            );
 
             return response()->json([
                 'message' => 'Refund processed successfully.',
                 'refund' => $refundPayment->load('member'),
             ], 201);
         });
+    }
+
+    /**
+     * Void a recent entry (collector within 10 minutes) or any payment for refund managers.
+     */
+    public function void(Request $request, int $id)
+    {
+        $user = $request->user();
+        $originalPayment = Payment::with('member')->findOrFail($id);
+
+        $canRefund = $user->hasPermission('payments.refund');
+        $isCollectorWithin10Min = (int) $originalPayment->collected_by_user_id === (int) $user->id
+            && $originalPayment->created_at !== null
+            && $originalPayment->created_at->gte(now()->subMinutes(10));
+
+        if (!$canRefund && !$isCollectorWithin10Min) {
+            return response()->json([
+                'message' => 'Only the collector within 10 minutes or refund managers can void this payment.',
+            ], 403);
+        }
+
+        if ($originalPayment->type === 'refund') {
+            return response()->json(['message' => 'Cannot void a refund record.'], 422);
+        }
+
+        $validated = $request->validate([
+            'reason' => ['required', 'string', 'max:255'],
+        ]);
+
+        return DB::transaction(function () use ($originalPayment, $validated, $user) {
+            /** @var Payment $lockedOriginal */
+            $lockedOriginal = Payment::with('member')->where('id', $originalPayment->id)->lockForUpdate()->firstOrFail();
+            $remainingRefundable = $this->remainingRefundable($lockedOriginal);
+
+            if ($remainingRefundable <= 0.005) {
+                return response()->json(['message' => 'Payment has already been reversed.'], 422);
+            }
+
+            $voidPayment = $this->createReversal(
+                lockedOriginal: $lockedOriginal,
+                amount: $remainingRefundable,
+                method: $lockedOriginal->payment_method,
+                notes: "Voided receipt #{$lockedOriginal->receipt_number}: {$validated['reason']}",
+                actor: $user,
+                auditEvent: 'payment.voided',
+                ledgerLabel: 'Void'
+            );
+
+            return response()->json([
+                'message' => 'Payment voided successfully.',
+                'refund' => $voidPayment->load('member'),
+            ], 201);
+        });
+    }
+
+    protected function remainingRefundable(Payment $lockedOriginal): float
+    {
+        $alreadyRefunded = (float) Payment::where('gym_id', $lockedOriginal->gym_id)
+            ->where('refund_payment_id', $lockedOriginal->id)
+            ->where('type', 'refund')
+            ->where('status', 'completed')
+            ->sum('amount');
+
+        return round(max(0.0, (float) $lockedOriginal->amount - $alreadyRefunded), 2);
+    }
+
+    protected function createReversal(
+        Payment $lockedOriginal,
+        float $amount,
+        string $method,
+        string $notes,
+        User $actor,
+        string $auditEvent,
+        string $ledgerLabel
+    ): Payment {
+        $receiptNumber = NumberSequence::next($lockedOriginal->gym_id, 'refund');
+
+        $reversal = Payment::create([
+            'gym_id' => $lockedOriginal->gym_id,
+            'branch_id' => $lockedOriginal->branch_id,
+            'member_id' => $lockedOriginal->member_id,
+            'member_membership_id' => $lockedOriginal->member_membership_id,
+            'refund_payment_id' => $lockedOriginal->id,
+            'receipt_number' => $receiptNumber,
+            'type' => 'refund',
+            'amount' => $amount,
+            'payment_method' => $method,
+            'payment_date' => now()->toDateString(),
+            'status' => 'completed',
+            'notes' => $notes,
+            'collected_by_user_id' => $actor->id,
+        ]);
+
+        MemberLedger::create([
+            'gym_id' => $lockedOriginal->gym_id,
+            'branch_id' => $lockedOriginal->branch_id,
+            'member_id' => $lockedOriginal->member_id,
+            'type' => 'refund',
+            'reference_type' => 'payment',
+            'reference_id' => $reversal->id,
+            'description' => "{$ledgerLabel} #{$receiptNumber} against #{$lockedOriginal->receipt_number}",
+            'debit' => $amount,
+            'credit' => 0,
+            'running_balance' => round((float) $lockedOriginal->member->outstanding_balance + $amount, 2),
+            'transaction_date' => now()->toDateString(),
+            'created_by_user_id' => $actor->id,
+        ]);
+
+        $lockedOriginal->member->recalculateBalances();
+
+        AuditLog::record($auditEvent, [
+            'original_payment_id' => $lockedOriginal->id,
+            'refund_payment_id' => $reversal->id,
+            'amount' => $amount,
+            'receipt' => $receiptNumber,
+        ], $lockedOriginal->branch_id);
+
+        return $reversal;
     }
 
     public function show(int $id)

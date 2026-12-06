@@ -31,6 +31,7 @@ use App\Http\Controllers\Api\OwnerDashboardController;
 use App\Http\Controllers\Api\TodayController;
 use App\Http\Controllers\Api\PaymentController;
 use App\Http\Controllers\Api\PendingPaymentController;
+use App\Http\Controllers\Api\ReceiptController;
 use App\Http\Controllers\Api\PosController;
 use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\ProfitabilityController;
@@ -58,6 +59,10 @@ Route::post('/billing/webhook', [RazorpayWebhookController::class, 'platform'])-
 Route::match(['get', 'post'], '/whatsapp/webhook', [WhatsAppController::class, 'webhook']);
 
 // Public branding & PWA manifest endpoints
+Route::get('/receipts/{payment}', [ReceiptController::class, 'show'])
+    ->name('receipts.show')
+    ->middleware('throttle:60,1');
+
 Route::get('/branding', [BrandingController::class, 'platform']);
 Route::get('/manifest.webmanifest', [BrandingController::class, 'platformManifest']);
 Route::get('/gyms/{slug}/branding', [BrandingController::class, 'gym']);
@@ -326,6 +331,14 @@ Route::middleware(['auth:sanctum', 'gym', 'branch'])->group(function () {
                 Route::apiResource('payments', PaymentController::class)->only(['store']);
                 Route::post('/pending-payments/{id}/collect', [PendingPaymentController::class, 'collect']);
                 Route::post('/pending-payments/{id}/reminder', [PendingPaymentController::class, 'reminder']);
+            });
+
+            Route::middleware('permission:payments.view|payments.record')->group(function () {
+                Route::get('/receipts/{id}/link', [ReceiptController::class, 'link']);
+            });
+
+            Route::middleware('permission:payments.record|payments.refund')->group(function () {
+                Route::post('/payments/{id}/void', [PaymentController::class, 'void']);
             });
 
             Route::middleware('permission:payments.refund')->group(function () {

@@ -37,6 +37,24 @@ class SettingsController extends Controller
             }
         }
 
+        $upiOrReceiptKeys = ['upi_id', 'upi_payee_name', 'receipt_footer', 'receipt_language'];
+        $hasUpiOrReceiptUpdate = false;
+        $incomingSettings = $request->input('settings');
+        if (is_array($incomingSettings)) {
+            foreach ($upiOrReceiptKeys as $key) {
+                if (array_key_exists($key, $incomingSettings)) {
+                    $hasUpiOrReceiptUpdate = true;
+                    $val = $incomingSettings[$key];
+                    $incomingSettings[$key] = is_string($val) ? (trim($val) !== '' ? trim($val) : null) : $val;
+                }
+            }
+            $request->merge(['settings' => $incomingSettings]);
+        }
+
+        if ($hasUpiOrReceiptUpdate && !$request->user()->hasPermission('settings.edit')) {
+            return response()->json(['message' => 'Only the gym owner can update UPI and receipt settings.'], 403);
+        }
+
         $validated = $request->validate([
             'name' => ['sometimes', 'string', 'max:150'],
             'legal_name' => ['nullable', 'string', 'max:150'],
@@ -50,9 +68,14 @@ class SettingsController extends Controller
             'settings.tax_rate' => ['nullable', 'numeric', 'min:0', 'max:100'],
             'settings.gst_inclusive' => ['nullable', 'boolean'],
             'settings.sac_code' => ['nullable', 'string', 'max:20'],
+            'settings.upi_id' => ['nullable', 'string', 'regex:/^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z][a-zA-Z0-9]{1,64}$/'],
+            'settings.upi_payee_name' => ['nullable', 'string', 'max:50'],
+            'settings.receipt_footer' => ['nullable', 'string', 'max:120'],
+            'settings.receipt_language' => ['nullable', 'in:member,en,hi,mr'],
             'branding' => ['nullable', 'array'],
         ], [
             'settings.gstin.regex' => 'Enter a valid 15-character GSTIN (e.g. 27ABCDE1234F1Z5).',
+            'settings.upi_id.regex' => 'Enter a valid UPI ID (e.g. mygym@okaxis).',
         ]);
 
         if (isset($validated['name'])) {
