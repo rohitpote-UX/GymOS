@@ -40,6 +40,7 @@ use App\Http\Controllers\Api\RazorpayWebhookController;
 use App\Http\Controllers\Api\ReportController;
 use App\Http\Controllers\Api\SelfCheckInController;
 use App\Http\Controllers\Api\SettingsController;
+use App\Http\Controllers\Api\StaffAttendanceController;
 use App\Http\Controllers\Api\StaffController;
 use App\Http\Controllers\Api\SupplierController;
 use App\Http\Controllers\Api\SupportTicketController;
@@ -157,6 +158,7 @@ Route::middleware(['auth:sanctum', 'gym', 'branch'])->group(function () {
 
     // Member Experience Portal (Core)
     Route::get('/member-portal/profile', [MemberPortalController::class, 'profile']);
+    Route::get('/member-portal/pass', [MemberPortalController::class, 'pass']);
     Route::get('/member-portal/exercise-library', [MemberPortalController::class, 'exerciseLibrary']);
     Route::get('/member-portal/attendance', [MemberPortalController::class, 'attendance']);
     Route::get('/member-portal/payments', [MemberPortalController::class, 'payments']);
@@ -307,6 +309,19 @@ Route::middleware(['auth:sanctum', 'gym', 'branch'])->group(function () {
                 Route::post('/attendance/scan-member-pass', [SelfCheckInController::class, 'scanMemberPass']);
                 Route::post('/visitor-passes/manual-register', [VisitorPassController::class, 'manualRegister']);
             });
+
+            // Staff punch in/out for themselves (any staff role)
+            Route::post('/attendance/staff/punch', [StaffAttendanceController::class, 'punch']);
+            Route::get('/attendance/staff/me', [StaffAttendanceController::class, 'me']);
+            Route::middleware('permission:staff.view')->group(function () {
+                Route::get('/attendance/staff/today', [StaffAttendanceController::class, 'today']);
+                Route::get('/attendance/staff/month', [StaffAttendanceController::class, 'month']);
+            });
+            Route::middleware('permission:attendance.record')->group(function () {
+                Route::get('/attendance/kiosk/status', [StaffAttendanceController::class, 'kioskStatus']);
+                Route::post('/attendance/kiosk/unlock', [StaffAttendanceController::class, 'unlockKiosk']);
+            });
+            Route::post('/attendance/kiosk/pin', [StaffAttendanceController::class, 'setKioskPin'])->middleware('permission:settings.edit');
 
             Route::middleware('permission:attendance.manage')->group(function () {
                 Route::post('/attendance/qr-codes', [GymQrCodeController::class, 'store']);

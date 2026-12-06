@@ -24,7 +24,9 @@ use App\Models\PosOrder;
 use App\Models\PtSession;
 use App\Services\ExerciseVideoResolverService;
 use App\Services\FinanceService;
+use App\Support\CheckInDesk;
 use App\Support\CurrentGym;
+use App\Support\MemberPassToken;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -96,6 +98,30 @@ class MemberPortalController extends Controller
             'code' => 'forbidden',
             'message' => 'You do not have permission to access the member portal.',
         ], 403));
+    }
+
+    /**
+     * Rotating member pass: a signed token valid for 60 seconds, shown as the pass QR.
+     * A screenshot of an old pass stops working a minute later.
+     */
+    public function pass(Request $request)
+    {
+        $member = $this->resolveMember($request);
+        $eligibility = $member->attendanceEligibility();
+        $issued = MemberPassToken::issue($member);
+
+        return response()->json([
+            'token' => $issued['token'],
+            'expires_at' => $issued['expires_at'],
+            'ttl_seconds' => MemberPassToken::TTL_SECONDS,
+            'member' => [
+                'first_name' => $member->first_name,
+                'member_code' => $member->member_code,
+                'photo_url' => CheckInDesk::photoUrl($member),
+            ],
+            'valid_today' => (bool) $eligibility['valid'],
+            'days_left' => (int) $eligibility['remaining_days'],
+        ]);
     }
 
     public function profile(Request $request)

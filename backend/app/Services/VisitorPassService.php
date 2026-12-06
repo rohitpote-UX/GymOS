@@ -27,7 +27,11 @@ class VisitorPassService
         }
 
         $basePrice = $branch->getEffectiveOneDayPassPrice();
-        $gstRate = (float) ($branch->one_day_pass_gst_rate ?? $gymSettings['tax_rate'] ?? 18.00);
+        // GST only when the gym has switched it on (Phase 04B rule); the rate is the gym's own setting.
+        $gstEnabled = (bool) ($gymSettings['gst_enabled'] ?? false);
+        $gstRate = $gstEnabled
+            ? (float) ($gymSettings['gst_rate'] ?? $branch->one_day_pass_gst_rate ?? 0)
+            : 0.0;
         $gstAmount = round(($basePrice * $gstRate) / 100, 2);
         $totalAmount = round($basePrice + $gstAmount, 2);
         $accessHours = $branch->visitor_access_hours ?: ($gymSettings['visitor_access_hours'] ?? '06:00 AM - 10:00 PM');

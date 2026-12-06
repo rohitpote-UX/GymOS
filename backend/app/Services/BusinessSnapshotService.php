@@ -163,8 +163,8 @@ class BusinessSnapshotService
                 (SELECT COUNT(DISTINCT member_id) FROM member_memberships WHERE gym_id = ? AND status = 'active' AND DATE(start_date) <= ? AND DATE(end_date) >= ? {$mmBranchSql}) AS active_members,
                 (SELECT COUNT(*) FROM members WHERE gym_id = ? AND deleted_at IS NULL AND DATE(joined_date) >= ? AND DATE(joined_date) <= ? {$memberBranchSql}) AS new_this_month,
                 (SELECT COUNT(DISTINCT member_id) FROM member_memberships WHERE gym_id = ? AND status = 'active' AND DATE(start_date) <= ? AND DATE(end_date) >= ? AND DATE(end_date) <= ? {$mmBranchSql}) AS ending_7d,
-                (SELECT COUNT(*) FROM attendance_logs WHERE gym_id = ? AND DATE(check_in_at) = ? {$attBranchSql}) AS visits_today,
-                (SELECT COUNT(*) FROM attendance_logs WHERE gym_id = ? AND DATE(check_in_at) >= ? AND DATE(check_in_at) <= ? {$attBranchSql}) AS visits_30d",
+                (SELECT COUNT(*) FROM attendance_logs WHERE user_id IS NULL AND gym_id = ? AND DATE(check_in_at) = ? {$attBranchSql}) AS visits_today,
+                (SELECT COUNT(*) FROM attendance_logs WHERE user_id IS NULL AND gym_id = ? AND DATE(check_in_at) >= ? AND DATE(check_in_at) <= ? {$attBranchSql}) AS visits_30d",
             array_merge(
                 [$gymId, $today, $today], $branchId ? [$branchId] : [],
                 [$gymId, $monthStart, $today], $branchId ? [$branchId] : [],

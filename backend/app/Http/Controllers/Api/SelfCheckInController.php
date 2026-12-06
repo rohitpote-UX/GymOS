@@ -10,6 +10,7 @@ use App\Models\Gym;
 use App\Models\GymQrCode;
 use App\Models\Member;
 use App\Services\VisitorPassService;
+use App\Support\CheckInDesk;
 use App\Support\CurrentGym;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -144,7 +145,7 @@ class SelfCheckInController extends Controller
         }
 
         return CurrentGym::run($qr->gym_id, function () use ($qr) {
-            $qr->load(['gym:id,name,slug,logo_url,phone,status,settings', 'branch:id,name,code,address,city,phone,visitor_pass_enabled,one_day_pass_price,one_day_pass_gst_rate,visitor_access_hours']);
+            $qr->load(['gym:id,name,slug,logo_url,phone,status,settings', 'branch:id,gym_id,name,code,address,city,phone,visitor_pass_enabled,one_day_pass_price,one_day_pass_gst_rate,visitor_access_hours']);
 
             if ($qr->gym && in_array($qr->gym->status, ['suspended', 'cancelled'])) {
                 return response()->json([
@@ -681,33 +682,15 @@ class SelfCheckInController extends Controller
         ]);
 
         $gymId = CurrentGym::require();
-        $payloadRaw = trim($validated['pass_payload']);
-
-        // Check if JSON payload (from new rich pass QR)
-        $memberCode = $payloadRaw;
-        if (str_starts_with($payloadRaw, '{') && str_ends_with($payloadRaw, '}')) {
-            $decoded = json_decode($payloadRaw, true);
-            if (isset($decoded['code'])) {
-                $memberCode = $decoded['code'];
-            }
-        } elseif (str_starts_with($payloadRaw, 'MEM:')) {
-            $memberCode = substr($payloadRaw, 4);
-        }
-
-        $member = Member::with(['activeMembership.plan', 'primaryBranch'])
-            ->where('gym_id', $gymId)
-            ->where(function ($q) use ($memberCode) {
-                $q->where('member_code', $memberCode)
-                  ->orWhere('phone', $memberCode)
-                  ->orWhere('id', is_numeric($memberCode) ? (int)$memberCode : 0);
-            })
-            ->first();
+        $resolved = CheckInDesk::resolvePass($validated['pass_payload'], $gymId);
+        $member = $resolved['member'];
+        $needsPhotoCheck = $resolved['needs_photo_check'];
 
         if (!$member) {
             return response()->json([
                 'success' => false,
-                'message' => 'Unrecognized member QR pass.',
-            ], 404);
+                'message' => $resolved['error'] ?? 'Unrecognized member QR pass.',
+            ], $resolved['status'] === 200 ? 404 : $resolved['status']);
         }
 
         $eligibility = $member->attendanceEligibility();
@@ -724,6 +707,8 @@ class SelfCheckInController extends Controller
                         ? 'Please provide reason_note to override check-in.'
                         : $eligibility['message'],
                     'member' => $member,
+                    'needs_photo_check' => $needsPhotoCheck,
+                    'result' => CheckInDesk::result($member, $eligibility, null, false, $needsPhotoCheck),
                 ], 422);
             }
             $isOverride = true;
@@ -743,6 +728,8 @@ class SelfCheckInController extends Controller
                 'already_checked_in' => true,
                 'message' => "{$member->full_name} already checked in at {$already->check_in_at->format('h:i A')}.",
                 'member' => $member,
+                'needs_photo_check' => $needsPhotoCheck,
+                'result' => CheckInDesk::result($member, $eligibility, $already, true, $needsPhotoCheck),
             ]);
         }
 
@@ -775,6 +762,8 @@ class SelfCheckInController extends Controller
             'message' => "Check-in recorded for {$member->full_name}.",
             'log' => $log,
             'member' => $member,
+            'needs_photo_check' => $needsPhotoCheck,
+            'result' => CheckInDesk::result($member, $eligibility, $log, false, $needsPhotoCheck),
         ], 201);
     }
 
