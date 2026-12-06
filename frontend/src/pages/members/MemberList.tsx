@@ -1,87 +1,225 @@
+import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Plus, Users } from 'lucide-react';
+import { MessageCircle, Phone, Plus, Users } from 'lucide-react';
+import {
+  Button, Card, type Column, DataTable, EmptyState, IconButton, SkeletonRow, StatusPill,
+} from '../../components/ui';
+import { money, phoneDisplay, shortDate } from '../../lib/formatters';
 import MemberRow from './MemberRow';
-import type { Member } from './types';
+import { getMemberInitials, resolveMemberStatus } from './memberStatus';
+import type { MemberFilterKey, MemberListItem } from './types';
 
 interface MemberListProps {
-  members: Member[];
+  members: MemberListItem[];
+  loading: boolean;
+  loadingMore: boolean;
+  hasMore: boolean;
+  filter: MemberFilterKey;
+  search: string;
+  selectedMemberId: number | null;
+  canManage: boolean;
   onSelectMember: (id: number) => void;
-  onSendWelcome: (member: Member) => void;
+  onSendWhatsApp: (member: MemberListItem) => void;
   onOpenAddModal: () => void;
+  onClearFilters: () => void;
+  onLoadMore: () => void;
 }
 
 export default function MemberList({
   members,
+  loading,
+  loadingMore,
+  hasMore,
+  filter,
+  search,
+  selectedMemberId,
+  canManage,
   onSelectMember,
-  onSendWelcome,
+  onSendWhatsApp,
   onOpenAddModal,
+  onClearFilters,
+  onLoadMore,
 }: MemberListProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const lang = i18n.language;
+  const sentinelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!hasMore || loading || loadingMore) return;
+    const node = sentinelRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') return;
+    const obs = new IntersectionObserver((entries) => {
+      if (entries[0]?.isIntersecting) onLoadMore();
+    }, { rootMargin: '180px' });
+    obs.observe(node);
+    return () => obs.disconnect();
+  }, [hasMore, loading, loadingMore, onLoadMore]);
+
+  if (loading && members.length === 0) {
+    return (
+      <Card padding="none" className="divide-y divide-ak-line">
+        <SkeletonRow /><SkeletonRow /><SkeletonRow /><SkeletonRow /><SkeletonRow />
+      </Card>
+    );
+  }
+
+  if (members.length === 0) {
+    if (search.trim()) {
+      return (
+        <EmptyState
+          icon={<Users className="w-6 h-6" />}
+          title={t('members.empty_search_title')}
+          description={t('members.empty_search_desc')}
+          action={<Button variant="secondary" onClick={onClearFilters}>{t('members.clear_filters')}</Button>}
+        />
+      );
+    }
+
+    const emptyTitles: Record<MemberFilterKey, { title: string; desc?: string }> = {
+      all: { title: t('members.empty_title'), desc: t('members.empty_desc') },
+      due: { title: t('members.empty_due_title'), desc: t('members.empty_due_desc') },
+      ending: { title: t('members.empty_ending_title') },
+      expired: { title: t('members.empty_expired_title') },
+      absent: { title: t('members.empty_absent_title') },
+      new: { title: t('members.empty_new_title') },
+      frozen: { title: t('members.empty_frozen_title') },
+    };
+    const cfg = emptyTitles[filter];
+
+    return (
+      <EmptyState
+        icon={<Users className="w-6 h-6" />}
+        title={cfg.title}
+        description={cfg.desc}
+        action={
+          filter === 'all' && canManage ? (
+            <Button variant="primary" size="lg" icon={<Plus className="w-4 h-4" />} onClick={onOpenAddModal}>
+              {t('members.add_btn')}
+            </Button>
+          ) : filter !== 'all' ? (
+            <Button variant="secondary" onClick={onClearFilters}>{t('members.clear_filters')}</Button>
+          ) : undefined
+        }
+      />
+    );
+  }
+
+  const columns: Column<MemberListItem>[] = [
+    {
+      key: 'member',
+      header: t('members.col_member'),
+      render: (m) => {
+        const initials = getMemberInitials(m.first_name, m.last_name, m.name);
+        return (
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-full bg-ak-sunken border border-ak-line flex items-center justify-center ak-tiny font-bold text-ak-ink overflow-hidden shrink-0">
+              {m.photo_url ? (
+                <img src={m.photo_url} alt="" loading="lazy" className="w-full h-full object-cover" />
+              ) : (
+                initials
+              )}
+            </div>
+            <div className="min-w-0">
+              <div className={['ak-small font-semibold truncate', selectedMemberId === m.id ? 'text-ak-red' : 'text-ak-ink'].join(' ')}>
+                {m.name}
+              </div>
+              <div className="ak-tiny text-ak-muted truncate">
+                <span className="font-mono">{m.member_code}</span> · <span className="tabular-nums">{phoneDisplay(m.phone)}</span>
+              </div>
+            </div>
+          </div>
+        );
+      },
+    },
+    {
+      key: 'plan',
+      header: t('members.col_plan'),
+      render: (m) => (
+        <div>
+          <div className="ak-small font-medium text-ak-ink truncate">
+            {m.plan_name || t('members.no_plan')}
+          </div>
+          <div className="ak-tiny text-ak-muted tabular-nums">
+            {m.plan_end_date ? shortDate(m.plan_end_date, lang) : '—'}
+          </div>
+        </div>
+      ),
+    },
+    {
+      key: 'status',
+      header: t('members.col_status'),
+      render: (m) => {
+        const info = resolveMemberStatus(m);
+        const label = info.daysLeft !== undefined ? t(info.labelKey, { count: info.daysLeft }) : t(info.labelKey);
+        return <StatusPill status={info.kind} label={label} />;
+      },
+    },
+    {
+      key: 'due',
+      header: t('members.col_balance'),
+      align: 'right',
+      render: (m) => {
+        const due = Number(m.due ?? m.outstanding_balance ?? 0);
+        return due > 0 ? (
+          <StatusPill status="due" label={money(due, lang)} />
+        ) : (
+          <span className="ak-tiny text-ak-muted">—</span>
+        );
+      },
+    },
+    {
+      key: 'actions',
+      header: t('members.col_actions'),
+      align: 'right',
+      render: (m) => (
+        <div className="inline-flex items-center justify-end gap-1" onClick={(e) => e.stopPropagation()}>
+          <a
+            href={`tel:${m.phone}`}
+            aria-label={t('members.call')}
+            title={phoneDisplay(m.phone)}
+            className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-xl text-ak-ink-2 hover:bg-ak-sunken hover:text-ak-ink transition-colors"
+          >
+            <Phone className="w-4 h-4" aria-hidden="true" />
+          </a>
+          <IconButton
+            label={t('members.whatsapp')}
+            icon={<MessageCircle className="w-4 h-4" />}
+            onClick={() => onSendWhatsApp(m)}
+          />
+        </div>
+      ),
+    },
+  ];
 
   return (
-    <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
-      {members.length > 0 ? (
-        <>
-          <div className="md:hidden divide-y divide-slate-200 dark:divide-slate-800/70">
-            {members.map((m) => (
-              <MemberRow
-                key={m.id}
-                member={m}
-                variant="mobile"
-                onSelect={onSelectMember}
-                onSendWelcome={onSendWelcome}
-              />
-            ))}
-          </div>
+    <div className="space-y-3">
+      <Card padding="none" className="lg:hidden divide-y divide-ak-line overflow-hidden">
+        {members.map((m) => (
+          <MemberRow
+            key={m.id}
+            member={m}
+            selected={selectedMemberId === m.id}
+            onSelect={onSelectMember}
+            onSendWhatsApp={onSendWhatsApp}
+          />
+        ))}
+      </Card>
 
-          <div className="hidden md:block overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-slate-100/80 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[10px] border-b border-slate-200 dark:border-slate-800">
-                <tr>
-                  <th className="py-3.5 px-4">{t('members.full_name', 'Member')}</th>
-                  <th className="py-3.5 px-4">{t('auth.phone', 'Contact')}</th>
-                  <th className="py-3.5 px-4">{t('members.assigned_trainer', 'Trainer')}</th>
-                  <th className="py-3.5 px-4">{t('members.plan', 'Active Plan')}</th>
-                  <th className="py-3.5 px-4">{t('members.expires_on', 'Expiry Date')}</th>
-                  <th className="py-3.5 px-4">{t('members.balance', 'Outstanding Due')}</th>
-                  <th className="py-3.5 px-4">{t('common.status', 'Status')}</th>
-                  <th className="py-3.5 px-4 text-right">{t('common.actions', 'Actions')}</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60 text-slate-800 dark:text-slate-200">
-                {members.map((m) => (
-                  <MemberRow
-                    key={m.id}
-                    member={m}
-                    variant="desktop"
-                    onSelect={onSelectMember}
-                    onSendWelcome={onSendWelcome}
-                  />
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </>
-      ) : (
-        <div className="py-16 text-center flex flex-col items-center justify-center space-y-3">
-          <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-            <Users className="w-7 h-7" />
-          </div>
-          <div className="max-w-md">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-              {t('members.empty_title', 'No members added yet')}
-            </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              {t('members.empty_desc', 'Start by registering your first gym member with their mobile number and plan.')}
-            </p>
-          </div>
-          <button
-            onClick={onOpenAddModal}
-            className="px-4 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover dark:bg-ak-red-solid dark:hover:bg-ak-red-hover text-white text-xs font-bold flex items-center gap-1.5 shadow-lg shadow-red-600/30 cursor-pointer mt-2"
-          >
-            <Plus className="w-4 h-4" />
-            <span>{t('members.add_member', 'Add First Member')}</span>
-          </button>
+      <div className="hidden lg:block">
+        <DataTable
+          columns={columns}
+          data={members}
+          keyExtractor={(m) => m.id}
+          onRowClick={(m) => onSelectMember(m.id)}
+          mobileLayout="scroll"
+        />
+      </div>
+
+      {hasMore && (
+        <div ref={sentinelRef} className="pt-1">
+          <Button variant="secondary" fullWidth loading={loadingMore} onClick={onLoadMore}>
+            {t('members.load_more')}
+          </Button>
         </div>
       )}
     </div>

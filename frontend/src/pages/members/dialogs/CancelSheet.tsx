@@ -1,4 +1,5 @@
-import { XCircle } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { Button, ChoiceChips, Field, MoneyField, Sheet } from '../../../components/ui';
 import type { MemberDetail } from '../types';
 
 interface CancelSheetProps {
@@ -15,82 +16,52 @@ interface CancelSheetProps {
 }
 
 export default function CancelSheet({
-  member,
-  cancelReason,
-  setCancelReason,
-  refundAmount,
-  setRefundAmount,
-  refundMode,
-  setRefundMode,
-  saving,
-  onClose,
-  onConfirm,
+  member, cancelReason, setCancelReason, refundAmount, setRefundAmount, refundMode, setRefundMode,
+  saving, onClose, onConfirm,
 }: CancelSheetProps) {
-  if (!member.active_membership) return null;
+  const { t } = useTranslation();
+  const target = member.current_membership || member.active_membership;
+  if (!target) return null;
+
+  const refundModes = [
+    { value: 'cash', label: t('today.cash') },
+    { value: 'upi', label: t('today.upi') },
+    { value: 'bank_transfer', label: t('today.bank_transfer') },
+  ];
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
-        <h3 className="font-bold text-slate-900 dark:text-white text-sm flex items-center gap-2">
-          <XCircle className="w-5 h-5 text-rose-500" />
-          Cancel Membership: {member.first_name}
-        </h3>
-        <div className="space-y-3 text-xs">
-          <div>
-            <label className="block text-slate-500 dark:text-slate-400 font-medium mb-1">
-              Cancellation Reason *
-            </label>
-            <input
-              type="text"
-              required
-              placeholder="e.g. Relocating, medical issue..."
-              value={cancelReason}
-              onChange={(e) => setCancelReason(e.target.value)}
-              className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
-            />
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="block text-slate-500 dark:text-slate-400 font-medium mb-1">Refund Amount (₹)</label>
-              <input
-                type="number"
-                min="0"
-                step="0.01"
-                value={refundAmount}
-                onChange={(e) => setRefundAmount(e.target.value)}
-                className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
-              />
-            </div>
-            <div>
-              <label className="block text-slate-500 dark:text-slate-400 font-medium mb-1">Refund Mode</label>
-              <select
-                value={refundMode}
-                onChange={(e) => setRefundMode(e.target.value)}
-                className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500"
-              >
-                <option value="cash">Cash</option>
-                <option value="upi">UPI</option>
-                <option value="bank_transfer">Bank Transfer</option>
-              </select>
-            </div>
-          </div>
-          <div className="flex justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
-            <button
-              onClick={onClose}
-              className="px-4 py-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
-            >
-              Back
-            </button>
-            <button
-              onClick={() => onConfirm(member.active_membership!.id)}
-              disabled={saving}
-              className="bg-rose-500 hover:bg-rose-600 font-bold px-4 py-2 rounded-xl text-white cursor-pointer"
-            >
-              Cancel & Process Refund
-            </button>
-          </div>
+    <Sheet
+      open
+      onClose={onClose}
+      title={t('members.cancel_plan')}
+      subtitle={`${member.first_name} ${member.last_name || ''}`.trim()}
+      footer={
+        <>
+          <Button variant="ghost" onClick={onClose} disabled={saving}>{t('common.close')}</Button>
+          <Button variant="danger" size="lg" loading={saving} onClick={() => onConfirm(target.id)}>
+            {t('members.cancel_plan')}
+          </Button>
+        </>
+      }
+    >
+      <div className="space-y-4">
+        <Field
+          label={t('members.modal_reason')}
+          required
+          value={cancelReason}
+          onChange={(e) => setCancelReason(e.target.value)}
+        />
+        <MoneyField
+          label={t('members.modal_refund_amount')}
+          value={refundAmount === '' ? '' : Number(refundAmount)}
+          presets={[500, 1000]}
+          onChange={(v) => setRefundAmount(v === '' ? '0' : String(v))}
+        />
+        <div className="space-y-1.5">
+          <span className="ak-small font-semibold text-ak-ink-2 block">{t('members.modal_refund_mode')}</span>
+          <ChoiceChips options={refundModes} value={refundMode} onChange={setRefundMode} />
         </div>
       </div>
-    </div>
+    </Sheet>
   );
 }
