@@ -192,7 +192,7 @@ export default function VisitorPasses() {
 
           <button
             onClick={() => setWalkInModalOpen(true)}
-            className="btn-gym-primary text-xs min-h-[38px] px-4 py-2 cursor-pointer flex items-center gap-2 shadow-md shadow-red-500/20"
+            className="btn-gym-primary text-xs min-h-[38px] px-4 py-2 cursor-pointer flex items-center gap-2 shadow-[var(--ak-shadow-card)]"
           >
             <Plus className="w-4 h-4" />
             <span>+ Register Walk-In Visitor</span>
@@ -204,10 +204,10 @@ export default function VisitorPasses() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-xs">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
-            <span className="text-[11px] font-bold uppercase tracking-wider">Today's Paid Passes</span>
+            <span className="text-[11px] font-bold">Today's Paid Passes</span>
             <Ticket className="w-4 h-4 text-emerald-500" />
           </div>
-          <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-2 font-mono">
+          <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2 tabular-nums">
             {stats.today_passes_count}
           </div>
           <span className="text-[11px] text-slate-400 mt-1 block">Checked-in & paid today</span>
@@ -215,10 +215,10 @@ export default function VisitorPasses() {
 
         <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-xs">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
-            <span className="text-[11px] font-bold uppercase tracking-wider">Today's Revenue</span>
+            <span className="text-[11px] font-bold">Today's Revenue</span>
             <Wallet className="w-4 h-4 text-ak-red" />
           </div>
-          <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-2 font-mono">
+          <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2 tabular-nums">
             ₹{stats.today_revenue.toLocaleString('en-IN')}
           </div>
           <span className="text-[11px] text-emerald-600 dark:text-emerald-400 mt-1 block font-semibold">
@@ -228,10 +228,10 @@ export default function VisitorPasses() {
 
         <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-xs">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
-            <span className="text-[11px] font-bold uppercase tracking-wider">Month Total Passes</span>
+            <span className="text-[11px] font-bold">Month Total Passes</span>
             <Users className="w-4 h-4 text-sky-500" />
           </div>
-          <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-2 font-mono">
+          <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2 tabular-nums">
             {stats.month_passes_count}
           </div>
           <span className="text-[11px] text-slate-400 mt-1 block">Calendar month walk-ins</span>
@@ -239,10 +239,10 @@ export default function VisitorPasses() {
 
         <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-xs">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
-            <span className="text-[11px] font-bold uppercase tracking-wider">Pending Orders</span>
+            <span className="text-[11px] font-bold">Pending Orders</span>
             <Clock className="w-4 h-4 text-amber-500" />
           </div>
-          <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-2 font-mono">
+          <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2 tabular-nums">
             {stats.today_pending}
           </div>
           <span className="text-[11px] text-slate-400 mt-1 block">Awaiting checkout completion</span>
@@ -318,7 +318,7 @@ export default function VisitorPasses() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 dark:bg-ak-surface text-slate-500 uppercase text-[10px] tracking-wider border-b border-slate-200 dark:border-ak-line">
+              <thead className="bg-slate-50 dark:bg-ak-surface text-slate-500 text-[10px] border-b border-slate-200 dark:border-ak-line">
                 <tr>
                   <th className="py-3 px-4">Pass Code</th>
                   <th className="py-3 px-4">Visitor Name & Phone</th>
@@ -339,7 +339,7 @@ export default function VisitorPasses() {
                       <span className="font-bold text-slate-900 dark:text-white block">
                         {pass.full_name}
                       </span>
-                      <span className="text-[11px] text-slate-400 font-mono">
+                      <span className="text-[11px] text-slate-400 tabular-nums">
                         {pass.phone} {pass.gender ? `• ${pass.gender}` : ''}
                       </span>
                     </td>
@@ -361,7 +361,7 @@ export default function VisitorPasses() {
                       )}
                     </td>
                     <td className="py-3 px-4">
-                      <span className="font-bold text-slate-900 dark:text-white block font-mono">
+                      <span className="font-bold text-slate-900 dark:text-white block tabular-nums">
                         ₹{pass.total_amount}
                       </span>
                       <span className="text-[10px] text-slate-400">
@@ -371,7 +371,7 @@ export default function VisitorPasses() {
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-1.5">
                         <span
-                          className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                          className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                             pass.payment_status === 'paid'
                               ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
                               : pass.payment_status === 'pending'
@@ -407,7 +407,7 @@ export default function VisitorPasses() {
       {/* ============================================================== */}
       {walkInModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line rounded-3xl p-6 w-full max-w-lg shadow-2xl space-y-4 animate-in zoom-in-95 duration-150">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line rounded-[1.25rem] p-6 w-full max-w-lg shadow-[var(--ak-shadow-card)] space-y-4 animate-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-ak-line">
               <div className="flex items-center gap-2">
                 <div className="p-2 rounded-xl bg-red-500/10 text-ak-red">
@@ -437,7 +437,7 @@ export default function VisitorPasses() {
                   <select
                     value={walkInForm.branch_id}
                     onChange={(e) => setWalkInForm({ ...walkInForm, branch_id: Number(e.target.value) })}
-                    className="w-full px-3 py-2 bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-[#333] rounded-xl text-xs text-slate-900 dark:text-white"
+                    className="w-full px-3 py-2 bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line rounded-xl text-xs text-slate-900 dark:text-white"
                   >
                     {branches.map((b) => (
                       <option key={b.id} value={b.id}>
@@ -457,7 +457,7 @@ export default function VisitorPasses() {
                     value={walkInForm.full_name}
                     onChange={(e) => setWalkInForm({ ...walkInForm, full_name: e.target.value })}
                     placeholder="e.g. Sameer Patel"
-                    className="w-full px-3 py-2 bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-[#333] rounded-xl text-xs text-slate-900 dark:text-white"
+                    className="w-full px-3 py-2 bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line rounded-xl text-xs text-slate-900 dark:text-white"
                   />
                 </div>
                 <div>
@@ -468,7 +468,7 @@ export default function VisitorPasses() {
                     value={walkInForm.phone}
                     onChange={(e) => setWalkInForm({ ...walkInForm, phone: e.target.value })}
                     placeholder="e.g. 98220 99881"
-                    className="w-full px-3 py-2 bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-[#333] rounded-xl text-xs text-slate-900 dark:text-white"
+                    className="w-full px-3 py-2 bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line rounded-xl text-xs text-slate-900 dark:text-white"
                   />
                 </div>
               </div>
@@ -481,7 +481,7 @@ export default function VisitorPasses() {
                     value={walkInForm.email}
                     onChange={(e) => setWalkInForm({ ...walkInForm, email: e.target.value })}
                     placeholder="visitor@gmail.com"
-                    className="w-full px-3 py-2 bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-[#333] rounded-xl text-xs text-slate-900 dark:text-white"
+                    className="w-full px-3 py-2 bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line rounded-xl text-xs text-slate-900 dark:text-white"
                   />
                 </div>
                 <div>
@@ -489,7 +489,7 @@ export default function VisitorPasses() {
                   <select
                     value={walkInForm.gender}
                     onChange={(e) => setWalkInForm({ ...walkInForm, gender: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-[#333] rounded-xl text-xs text-slate-900 dark:text-white"
+                    className="w-full px-3 py-2 bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line rounded-xl text-xs text-slate-900 dark:text-white"
                   >
                     <option value="male">Male</option>
                     <option value="female">Female</option>
@@ -506,10 +506,10 @@ export default function VisitorPasses() {
                       key={m}
                       type="button"
                       onClick={() => setWalkInForm({ ...walkInForm, payment_method: m })}
-                      className={`py-2 px-3 rounded-xl border text-xs font-bold uppercase transition cursor-pointer ${
+                      className={`py-2 px-3 rounded-xl border text-xs font-bold transition cursor-pointer ${
                         walkInForm.payment_method === m
                           ? 'bg-ak-red-solid text-white border-red-500'
-                          : 'bg-slate-100 dark:bg-ak-surface border-slate-200 dark:border-[#333] text-slate-600 dark:text-slate-300'
+                          : 'bg-slate-100 dark:bg-ak-surface border-slate-200 dark:border-ak-line text-slate-600 dark:text-slate-300'
                       }`}
                     >
                       {m.replace('_', ' ')}
@@ -525,7 +525,7 @@ export default function VisitorPasses() {
                   value={walkInForm.notes}
                   onChange={(e) => setWalkInForm({ ...walkInForm, notes: e.target.value })}
                   placeholder="e.g. Friend of member ICF-0012"
-                  className="w-full px-3 py-2 bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-[#333] rounded-xl text-xs text-slate-900 dark:text-white"
+                  className="w-full px-3 py-2 bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line rounded-xl text-xs text-slate-900 dark:text-white"
                 />
               </div>
 
@@ -540,7 +540,7 @@ export default function VisitorPasses() {
                 <button
                   type="submit"
                   disabled={submittingWalkIn}
-                  className="px-5 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold transition disabled:opacity-50 cursor-pointer shadow-md"
+                  className="px-5 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold transition disabled:opacity-50 cursor-pointer shadow-[var(--ak-shadow-card)]"
                 >
                   {submittingWalkIn ? 'Issuing Pass...' : 'Issue Pass & Check In'}
                 </button>
@@ -555,9 +555,9 @@ export default function VisitorPasses() {
       {/* ============================================================== */}
       {receiptPass && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white text-slate-900 rounded-3xl p-6 sm:p-8 w-full max-w-sm shadow-2xl space-y-4 text-center border-2 border-slate-200">
+          <div className="bg-white text-slate-900 rounded-[1.25rem] p-6 sm:p-8 w-full max-w-sm shadow-[var(--ak-shadow-card)] space-y-4 text-center border-2 border-slate-200">
             <div className="flex justify-between items-center pb-2 border-b border-slate-100">
-              <span className="text-[10px] font-black uppercase tracking-wider text-emerald-600">
+              <span className="text-[10px] font-extrabold text-emerald-600">
                 Official Gym Pass Receipt
               </span>
               <button
@@ -569,7 +569,7 @@ export default function VisitorPasses() {
             </div>
 
             <div>
-              <h3 className="text-xl font-black text-slate-900">
+              <h3 className="text-xl font-extrabold text-slate-900">
                 {receiptPass.full_name}
               </h3>
               <p className="text-xs font-mono font-bold text-ak-red mt-0.5">
@@ -598,7 +598,7 @@ export default function VisitorPasses() {
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-500">Method:</span>
-                <span className="font-semibold text-slate-700 uppercase">{receiptPass.payment_method}</span>
+                <span className="font-semibold text-slate-700">{receiptPass.payment_method}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-500">Branch:</span>

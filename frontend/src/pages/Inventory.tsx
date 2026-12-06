@@ -311,7 +311,7 @@ export const Inventory: React.FC = () => {
 
           <button
             onClick={() => setShowAddModal(true)}
-            className="flex items-center gap-1.5 px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-bold rounded-lg shadow-lg shadow-emerald-500/20 transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-4 py-2 bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold rounded-lg shadow-[var(--ak-shadow-card)] transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             New Product
@@ -400,7 +400,7 @@ export const Inventory: React.FC = () => {
             onClick={() => setSelectedCategory(cat.key)}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
               selectedCategory === cat.key
-                ? 'bg-emerald-500 text-slate-950 font-bold'
+                ? 'bg-ak-ink text-ak-chalk font-bold'
                 : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
@@ -410,10 +410,10 @@ export const Inventory: React.FC = () => {
       </div>
 
       {/* Products Table */}
-      <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xl">
+      <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-[var(--ak-shadow-card)]">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 dark:bg-slate-950/60 text-slate-500 dark:text-slate-400 uppercase tracking-wider font-semibold border-b border-slate-200 dark:border-slate-800">
+            <thead className="bg-slate-50 dark:bg-slate-950/60 text-slate-500 dark:text-slate-400 font-semibold border-b border-slate-200 dark:border-slate-800">
               <tr>
                 <th className="p-3">{t('inventory.col_product', 'Product')}</th>
                 <th className="p-3">{t('inventory.col_sku_barcode', 'SKU / Barcode')}</th>
@@ -504,7 +504,7 @@ export const Inventory: React.FC = () => {
       {/* Modal: Add New Product */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-4">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 shadow-[var(--ak-shadow-card)] space-y-4">
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
               <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Plus className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
@@ -729,7 +729,7 @@ export const Inventory: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold rounded-lg cursor-pointer"
+                  className="px-4 py-2 bg-ak-red-solid hover:bg-ak-red-hover text-white font-bold rounded-lg cursor-pointer"
                 >
                   Create Product & Record Stock
                 </button>
@@ -742,7 +742,7 @@ export const Inventory: React.FC = () => {
       {/* Modal: Adjust Stock */}
       {showAdjustModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-[var(--ak-shadow-card)] space-y-4">
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
               <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <SlidersHorizontal className="w-5 h-5 text-amber-600 dark:text-amber-400" />
@@ -823,7 +823,7 @@ export const Inventory: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-lg cursor-pointer"
+                  className="px-4 py-2 bg-ak-red-solid hover:bg-ak-red-hover text-white font-bold rounded-lg cursor-pointer"
                 >
                   Apply Stock Adjustment
                 </button>
@@ -836,7 +836,7 @@ export const Inventory: React.FC = () => {
       {/* Modal: Inter-Branch Stock Transfer */}
       {showTransferModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-[var(--ak-shadow-card)] space-y-4">
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
               <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <ArrowRightLeft className="w-5 h-5 text-blue-600 dark:text-blue-400" />
@@ -933,7 +933,7 @@ export const Inventory: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-slate-950 font-bold rounded-lg cursor-pointer"
+                  className="px-4 py-2 bg-ak-red-solid hover:bg-ak-red-hover text-white font-bold rounded-lg cursor-pointer"
                 >
                   Transfer Stock
                 </button>
@@ -946,7 +946,7 @@ export const Inventory: React.FC = () => {
       {/* Details & Movement History Drawer */}
       {showDetailsDrawer && selectedProduct && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex justify-end">
-          <div className="bg-white dark:bg-ak-surface border-l border-slate-200 dark:border-slate-800 w-full max-w-lg h-full overflow-y-auto p-6 shadow-2xl space-y-6">
+          <div className="bg-white dark:bg-ak-surface border-l border-slate-200 dark:border-slate-800 w-full max-w-lg h-full overflow-y-auto p-6 shadow-[var(--ak-shadow-card)] space-y-6">
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
               <div>
                 <h3 className="text-base font-bold text-slate-900 dark:text-white">{selectedProduct.name}</h3>
@@ -971,7 +971,7 @@ export const Inventory: React.FC = () => {
 
             {/* Batches Table */}
             <div>
-              <h4 className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+              <h4 className="text-xs font-bold text-slate-700 dark:text-slate-300 mb-2 flex items-center gap-1.5">
                 <Layers className="w-4 h-4 text-emerald-600 dark:text-emerald-400" /> Active Batches & Expiry
               </h4>
               <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-xs">
@@ -997,7 +997,7 @@ export const Inventory: React.FC = () => {
 
             {/* Permanent Movement Audit Ledger */}
             <div>
-              <h4 className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+              <h4 className="text-xs font-bold text-slate-700 dark:text-slate-300 mb-2 flex items-center gap-1.5">
                 <History className="w-4 h-4 text-blue-600 dark:text-blue-400" /> Permanent Movement Audit Trail
               </h4>
               <div className="space-y-2 text-xs">

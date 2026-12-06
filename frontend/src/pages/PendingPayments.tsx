@@ -279,7 +279,7 @@ export default function PendingPayments() {
       {/* Toast Notification */}
       {toastMsg && (
         <div
-          className={`fixed top-4 right-4 z-50 p-4 rounded-2xl shadow-2xl flex items-center gap-3 border text-sm font-semibold transition-all ${
+          className={`fixed top-4 right-4 z-50 p-4 rounded-2xl shadow-[var(--ak-shadow-float)] flex items-center gap-3 border text-sm font-semibold transition-all ${
             toastMsg.type === 'error'
               ? 'bg-rose-50 dark:bg-rose-950/90 text-rose-700 dark:text-rose-200 border-rose-200 dark:border-rose-800'
               : 'bg-emerald-50 dark:bg-emerald-950/90 text-emerald-700 dark:text-emerald-200 border-emerald-200 dark:border-emerald-800'
@@ -294,12 +294,12 @@ export default function PendingPayments() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-rose-500/10 text-rose-500 border border-rose-500/20">
+            <span className="px-2.5 py-0.5 rounded-md text-[10px] font-extrabold bg-rose-500/10 text-rose-500 border border-rose-500/20">
               Smart Gym Finance
             </span>
             <span className="text-xs text-slate-400">Udhar & Installment Tracker</span>
           </div>
-          <h1 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight mt-1 flex items-center gap-2">
+          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-1 flex items-center gap-2">
             <CreditCard className="w-6 h-6 text-rose-500" />
             <span>Pending Payments / बाकी रक्कम (Udhar)</span>
           </h1>
@@ -337,9 +337,9 @@ export default function PendingPayments() {
       {/* TOP 4 KPI CARDS */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {/* KPI 1: Total Outstanding */}
-        <div className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-sm relative overflow-hidden">
+        <div className="p-4 sm:p-5 rounded-[1.25rem] bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
               Total Outstanding
             </span>
             <div className="p-2 rounded-xl bg-rose-500/10 text-rose-500">
@@ -347,7 +347,7 @@ export default function PendingPayments() {
             </div>
           </div>
           <div className="mt-2">
-            <span className="text-2xl sm:text-3xl font-black text-rose-600 dark:text-rose-400 font-mono tracking-tight">
+            <span className="text-2xl sm:text-3xl font-extrabold text-rose-600 dark:text-rose-400 tabular-nums tracking-tight">
               ₹{Number(kpis.total_outstanding || 0).toLocaleString('en-IN')}
             </span>
           </div>
@@ -355,9 +355,9 @@ export default function PendingPayments() {
         </div>
 
         {/* KPI 2: Overdue Amount */}
-        <div className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-sm relative overflow-hidden">
+        <div className="p-4 sm:p-5 rounded-[1.25rem] bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
               Overdue Amount
             </span>
             <div className="p-2 rounded-xl bg-amber-500/10 text-amber-500">
@@ -365,7 +365,7 @@ export default function PendingPayments() {
             </div>
           </div>
           <div className="mt-2">
-            <span className="text-2xl sm:text-3xl font-black text-amber-600 dark:text-amber-400 font-mono tracking-tight">
+            <span className="text-2xl sm:text-3xl font-extrabold text-amber-600 dark:text-amber-400 tabular-nums tracking-tight">
               ₹{Number(kpis.overdue_amount || 0).toLocaleString('en-IN')}
             </span>
           </div>
@@ -373,9 +373,9 @@ export default function PendingPayments() {
         </div>
 
         {/* KPI 3: Partial Invoices Count */}
-        <div className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-sm relative overflow-hidden">
+        <div className="p-4 sm:p-5 rounded-[1.25rem] bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
               Partial Invoices
             </span>
             <div className="p-2 rounded-xl bg-blue-500/10 text-blue-500">
@@ -383,7 +383,7 @@ export default function PendingPayments() {
             </div>
           </div>
           <div className="mt-2">
-            <span className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white font-mono tracking-tight">
+            <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tabular-nums tracking-tight">
               {kpis.partial_invoices_count || 0}
             </span>
           </div>
@@ -391,9 +391,9 @@ export default function PendingPayments() {
         </div>
 
         {/* KPI 4: Collected Today */}
-        <div className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-sm relative overflow-hidden">
+        <div className="p-4 sm:p-5 rounded-[1.25rem] bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-sm relative overflow-hidden">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
               Collected Today
             </span>
             <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-500">
@@ -401,7 +401,7 @@ export default function PendingPayments() {
             </div>
           </div>
           <div className="mt-2">
-            <span className="text-2xl sm:text-3xl font-black text-emerald-600 dark:text-emerald-400 font-mono tracking-tight">
+            <span className="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums tracking-tight">
               ₹{Number(kpis.collected_today || 0).toLocaleString('en-IN')}
             </span>
           </div>
@@ -410,7 +410,7 @@ export default function PendingPayments() {
       </div>
 
       {/* FILTER TABS & SEARCH BAR */}
-      <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line rounded-3xl p-4 sm:p-5 space-y-4">
+      <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line rounded-[1.25rem] p-4 sm:p-5 space-y-4">
         {/* Status Tabs */}
         <div className="flex items-center justify-between border-b border-slate-100 dark:border-ak-line pb-3 overflow-x-auto no-scrollbar gap-2">
           <div className="flex items-center gap-1.5 shrink-0">
@@ -426,7 +426,7 @@ export default function PendingPayments() {
                 onClick={() => setStatusTab(tab.id as any)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer transition-all ${
                   statusTab === tab.id
-                    ? 'bg-rose-500 text-white shadow-md shadow-rose-500/20'
+                    ? 'bg-rose-500 text-white shadow-[var(--ak-shadow-card)]'
                     : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-ak-surface'
                 }`}
               >
@@ -533,7 +533,7 @@ export default function PendingPayments() {
                             <span className="font-bold text-sm text-slate-900 dark:text-white block truncate">
                               {inv.member ? `${inv.member.first_name} ${inv.member.last_name || ''}` : 'Member'}
                             </span>
-                            <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono block truncate">
+                            <span className="text-[11px] text-slate-500 dark:text-slate-400 block truncate">
                               {inv.member?.phone} • {inv.membership?.plan?.name || 'Plan'}
                             </span>
                           </div>
@@ -543,20 +543,20 @@ export default function PendingPayments() {
 
                       <div className="grid grid-cols-3 gap-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-200/80 dark:border-ak-line p-2.5 text-center">
                         <div className="min-w-0">
-                          <span className="block text-[9px] uppercase font-bold text-slate-400">Total</span>
-                          <span className="font-mono font-bold text-xs text-slate-900 dark:text-white">
+                          <span className="block text-[9px] font-bold text-slate-400">Total</span>
+                          <span className="tabular-nums font-bold text-xs text-slate-900 dark:text-white">
                             ₹{Number(inv.total_amount).toLocaleString('en-IN')}
                           </span>
                         </div>
                         <div className="min-w-0">
-                          <span className="block text-[9px] uppercase font-bold text-slate-400">Paid</span>
-                          <span className="font-mono font-bold text-xs text-emerald-600 dark:text-emerald-400">
+                          <span className="block text-[9px] font-bold text-slate-400">Paid</span>
+                          <span className="tabular-nums font-bold text-xs text-emerald-600 dark:text-emerald-400">
                             ₹{Number(inv.paid_amount).toLocaleString('en-IN')}
                           </span>
                         </div>
                         <div className="min-w-0">
-                          <span className="block text-[9px] uppercase font-bold text-slate-400">Pending</span>
-                          <span className="font-mono font-black text-xs text-rose-600 dark:text-rose-400">
+                          <span className="block text-[9px] font-bold text-slate-400">Pending</span>
+                          <span className="tabular-nums font-extrabold text-xs text-rose-600 dark:text-rose-400">
                             ₹{balance.toLocaleString('en-IN')}
                           </span>
                         </div>
@@ -610,7 +610,7 @@ export default function PendingPayments() {
               {/* Desktop Table */}
               <div className="hidden md:block overflow-x-auto">
                 <table className="w-full min-w-[760px] text-left text-xs">
-                  <thead className="bg-slate-100/70 dark:bg-ak-surface text-slate-500 uppercase text-[10px] tracking-wider border-b border-slate-200 dark:border-ak-line">
+                  <thead className="bg-slate-100/70 dark:bg-ak-surface text-slate-500 text-[10px] border-b border-slate-200 dark:border-ak-line">
                     <tr>
                       <th className="py-3 px-3">Member</th>
                       <th className="py-3 px-3">Package / Plan</th>
@@ -667,7 +667,7 @@ export default function PendingPayments() {
                           </td>
 
                           {/* Total */}
-                          <td className="py-3 px-3 text-right font-mono font-bold text-slate-900 dark:text-white">
+                          <td className="py-3 px-3 text-right tabular-nums font-bold text-slate-900 dark:text-white">
                             ₹{Number(inv.total_amount).toLocaleString('en-IN')}
                             {Number(inv.discount_amount) > 0 && (
                               <div className="text-[9px] text-emerald-500 font-normal">
@@ -677,12 +677,12 @@ export default function PendingPayments() {
                           </td>
 
                           {/* Paid */}
-                          <td className="py-3 px-3 text-right font-mono text-emerald-600 dark:text-emerald-400 font-bold">
+                          <td className="py-3 px-3 text-right tabular-nums text-emerald-600 dark:text-emerald-400 font-bold">
                             ₹{Number(inv.paid_amount).toLocaleString('en-IN')}
                           </td>
 
                           {/* Pending Balance */}
-                          <td className="py-3 px-3 text-right font-mono font-black text-rose-600 dark:text-rose-400 text-sm">
+                          <td className="py-3 px-3 text-right tabular-nums font-extrabold text-rose-600 dark:text-rose-400 text-sm">
                             ₹{balance.toLocaleString('en-IN')}
                           </td>
 
@@ -751,14 +751,14 @@ export default function PendingPayments() {
       {/* ------------------------------------------------------------- */}
       {collectModalInvoice && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-3xl w-full max-w-lg shadow-2xl p-6 space-y-5 animate-in fade-in zoom-in-95 duration-150">
+          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-[1.25rem] w-full max-w-lg shadow-[var(--ak-shadow-card)] p-6 space-y-5 animate-in fade-in zoom-in-95 duration-150">
             {/* Modal Header */}
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-ak-line pb-3">
               <div>
-                <span className="text-[10px] font-black uppercase text-rose-500 tracking-wider">
+                <span className="text-[10px] font-extrabold text-rose-500">
                   Payment Collection
                 </span>
-                <h3 className="text-lg font-black text-slate-900 dark:text-white">
+                <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
                   Collect Installment (रक्कम जमा करा)
                 </h3>
               </div>
@@ -781,8 +781,8 @@ export default function PendingPayments() {
                 </span>
               </div>
               <div className="text-right">
-                <span className="text-[10px] uppercase font-bold text-slate-400 block">Pending Due</span>
-                <span className="text-lg font-black text-rose-500 font-mono">
+                <span className="text-[10px] font-bold text-slate-400 block">Pending Due</span>
+                <span className="text-lg font-extrabold text-rose-500 tabular-nums">
                   ₹{Number(collectModalInvoice.balance_due).toLocaleString('en-IN')}
                 </span>
               </div>
@@ -802,7 +802,7 @@ export default function PendingPayments() {
                   value={collectAmount}
                   onChange={(e) => setCollectAmount(e.target.value)}
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-slate-900 dark:text-white font-mono text-base font-bold focus:outline-none focus:border-rose-500"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-slate-900 dark:text-white tabular-nums text-base font-bold focus:outline-none focus:border-rose-500"
                 />
 
                 {/* Preset Fast Click Buttons */}
@@ -833,7 +833,7 @@ export default function PendingPayments() {
                 <div className="mt-2 text-right">
                   <span className="text-[11px] font-semibold text-slate-400">
                     Remaining balance after payment:{' '}
-                    <strong className="text-slate-800 dark:text-white font-mono">
+                    <strong className="text-slate-800 dark:text-white tabular-nums">
                       ₹{Math.max(0, collectModalInvoice.balance_due - (parseFloat(collectAmount) || 0)).toLocaleString('en-IN')}
                     </strong>
                   </span>
@@ -912,7 +912,7 @@ export default function PendingPayments() {
                 <button
                   type="submit"
                   disabled={collecting}
-                  className="px-5 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 disabled:opacity-50 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-colors shadow-lg shadow-rose-500/20"
+                  className="px-5 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 disabled:opacity-50 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-colors shadow-[var(--ak-shadow-card)]"
                 >
                   {collecting ? (
                     <>
@@ -937,14 +937,14 @@ export default function PendingPayments() {
       {/* ------------------------------------------------------------- */}
       {reminderModalInvoice && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-3xl w-full max-w-md shadow-2xl p-6 space-y-4 animate-in fade-in zoom-in-95 duration-150">
+          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-[1.25rem] w-full max-w-md shadow-[var(--ak-shadow-card)] p-6 space-y-4 animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-ak-line pb-3">
               <div className="flex items-center gap-2">
                 <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-500">
                   <MessageCircle className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-black text-slate-900 dark:text-white">WhatsApp Payment Reminder</h3>
+                  <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">WhatsApp Payment Reminder</h3>
                   <p className="text-[10px] text-slate-400">Trilingual payment notice with live balances</p>
                 </div>
               </div>
@@ -966,17 +966,17 @@ export default function PendingPayments() {
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-400">Mobile:</span>
-                <span className="font-mono text-slate-900 dark:text-white">{reminderModalInvoice.member?.phone}</span>
+                <span className="tabular-nums text-slate-900 dark:text-white">{reminderModalInvoice.member?.phone}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-400">Pending Amount:</span>
-                <span className="font-mono font-bold text-rose-500">
+                <span className="tabular-nums font-bold text-rose-500">
                   ₹{Number(reminderModalInvoice.balance_due).toLocaleString('en-IN')}
                 </span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-500 dark:text-slate-400">Due Date:</span>
-                <span className="font-mono text-slate-800 dark:text-slate-300">{reminderModalInvoice.due_date}</span>
+                <span className="tabular-nums text-slate-800 dark:text-slate-300">{reminderModalInvoice.due_date}</span>
               </div>
             </div>
 
@@ -1009,7 +1009,7 @@ export default function PendingPayments() {
 
             {/* Message Preview */}
             <div className="p-3 rounded-2xl bg-emerald-500/5 border border-emerald-500/20 text-xs text-slate-700 dark:text-slate-300 font-sans leading-relaxed">
-              <span className="text-[10px] font-bold text-emerald-500 uppercase block mb-1">Message Preview</span>
+              <span className="text-[10px] font-bold text-emerald-500 block mb-1">Message Preview</span>
               {reminderLang === 'mr' && (
                 <p>
                   नमस्कार <strong>{reminderModalInvoice.member?.first_name}</strong>,{' '}
@@ -1049,7 +1049,7 @@ export default function PendingPayments() {
                 type="button"
                 onClick={handleSendReminder}
                 disabled={sendingReminder}
-                className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-colors shadow-lg shadow-emerald-600/20"
+                className="px-5 py-2.5 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover disabled:opacity-50 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-colors shadow-[var(--ak-shadow-card)]"
               >
                 {sendingReminder ? (
                   <>
@@ -1073,12 +1073,12 @@ export default function PendingPayments() {
       {/* ------------------------------------------------------------- */}
       {detailsModalInvoice && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-3xl w-full max-w-2xl shadow-2xl p-6 sm:p-8 space-y-6 animate-in fade-in zoom-in-95 duration-150">
+          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-[1.25rem] w-full max-w-2xl shadow-[var(--ak-shadow-card)] p-6 sm:p-8 space-y-6 animate-in fade-in zoom-in-95 duration-150">
             {/* Header with Print */}
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-ak-line pb-4">
               <div>
-                <span className="text-[10px] font-black uppercase text-rose-500 tracking-wider">Official Invoice</span>
-                <h3 className="text-xl font-black text-slate-900 dark:text-white">
+                <span className="text-[10px] font-extrabold text-rose-500">Official Invoice</span>
+                <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">
                   {detailsModalInvoice.invoice_number}
                 </h3>
               </div>
@@ -1104,11 +1104,11 @@ export default function PendingPayments() {
               {/* Gym & Member metadata */}
               <div className="grid grid-cols-2 gap-4 text-xs pb-4 border-b border-slate-100 dark:border-ak-line">
                 <div>
-                  <span className="text-[10px] text-slate-400 uppercase font-bold block">Billed To (सदस्य)</span>
-                  <span className="font-black text-slate-900 dark:text-white text-sm block">
+                  <span className="text-[10px] text-slate-400 font-bold block">Billed To (सदस्य)</span>
+                  <span className="font-extrabold text-slate-900 dark:text-white text-sm block">
                     {detailsModalInvoice.member?.first_name} {detailsModalInvoice.member?.last_name}
                   </span>
-                  <span className="text-slate-400 font-mono text-[11px] block">
+                  <span className="text-slate-400 tabular-nums text-[11px] block">
                     Phone: {detailsModalInvoice.member?.phone}
                   </span>
                   <span className="text-slate-400 font-mono text-[11px] block">
@@ -1116,7 +1116,7 @@ export default function PendingPayments() {
                   </span>
                 </div>
                 <div className="text-right">
-                  <span className="text-[10px] text-slate-400 uppercase font-bold block">Facility (शाखा)</span>
+                  <span className="text-[10px] text-slate-400 font-bold block">Facility (शाखा)</span>
                   <span className="font-bold text-slate-900 dark:text-white block">
                     {detailsModalInvoice.branch?.name || 'Main Club'}
                   </span>
@@ -1128,7 +1128,7 @@ export default function PendingPayments() {
               {/* Line Items */}
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 dark:bg-ak-surface text-slate-400 uppercase text-[10px]">
+                  <thead className="bg-slate-50 dark:bg-ak-surface text-slate-400 text-[10px]">
                     <tr>
                       <th className="py-2 px-3">Description</th>
                       <th className="py-2 px-3 text-right">Subtotal</th>
@@ -1141,13 +1141,13 @@ export default function PendingPayments() {
                       <td className="py-2.5 px-3 font-semibold text-slate-800 dark:text-slate-200">
                         {detailsModalInvoice.membership?.plan?.name || 'Gym Membership'}
                       </td>
-                      <td className="py-2.5 px-3 text-right font-mono">
+                      <td className="py-2.5 px-3 text-right tabular-nums">
                         ₹{Number(detailsModalInvoice.subtotal).toLocaleString('en-IN')}
                       </td>
-                      <td className="py-2.5 px-3 text-right font-mono text-emerald-500">
+                      <td className="py-2.5 px-3 text-right tabular-nums text-emerald-500">
                         -₹{Number(detailsModalInvoice.discount_amount).toLocaleString('en-IN')}
                       </td>
-                      <td className="py-2.5 px-3 text-right font-mono font-bold text-slate-900 dark:text-white">
+                      <td className="py-2.5 px-3 text-right tabular-nums font-bold text-slate-900 dark:text-white">
                         ₹{Number(detailsModalInvoice.total_amount).toLocaleString('en-IN')}
                       </td>
                     </tr>
@@ -1165,7 +1165,7 @@ export default function PendingPayments() {
                 ) : (
                   <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-ak-line">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-slate-50 dark:bg-ak-surface text-slate-400 text-[10px] uppercase">
+                      <thead className="bg-slate-50 dark:bg-ak-surface text-slate-400 text-[10px]">
                         <tr>
                           <th className="py-2 px-3">Receipt No</th>
                           <th className="py-2 px-3">Date</th>
@@ -1180,10 +1180,10 @@ export default function PendingPayments() {
                               {alloc.payment?.receipt_number || `REC-${alloc.id}`}
                             </td>
                             <td className="py-2 px-3 text-slate-400">{alloc.payment?.payment_date || alloc.allocated_at}</td>
-                            <td className="py-2 px-3 uppercase text-slate-400 text-[10px]">
+                            <td className="py-2 px-3 text-slate-400 text-[10px]">
                               {alloc.payment?.payment_method || 'CASH'}
                             </td>
-                            <td className="py-2 px-3 text-right font-mono font-bold text-emerald-500">
+                            <td className="py-2 px-3 text-right tabular-nums font-bold text-emerald-500">
                               ₹{Number(alloc.amount).toLocaleString('en-IN')}
                             </td>
                           </tr>
@@ -1198,14 +1198,14 @@ export default function PendingPayments() {
               <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line flex items-center justify-between">
                 <div>
                   <span className="text-xs font-semibold text-slate-400">Total Confirmed Payments:</span>
-                  <div className="text-sm font-bold font-mono text-emerald-500">
+                  <div className="text-sm font-bold tabular-nums text-emerald-500">
                     ₹{Number(detailsModalInvoice.paid_amount).toLocaleString('en-IN')}
                   </div>
                 </div>
 
                 <div className="text-right">
                   <span className="text-xs font-semibold text-slate-400">Current Balance Due (बाकी):</span>
-                  <div className="text-xl font-black font-mono text-rose-500">
+                  <div className="text-xl font-extrabold tabular-nums text-rose-500">
                     ₹{Number(detailsModalInvoice.balance_due).toLocaleString('en-IN')}
                   </div>
                 </div>

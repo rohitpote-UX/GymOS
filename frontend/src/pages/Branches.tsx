@@ -89,7 +89,7 @@ export const Branches: React.FC = () => {
     <div className="p-4 md:p-8 max-w-7xl mx-auto space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200 dark:border-slate-800">
         <div>
-          <h2 className="text-xl md:text-2xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+          <h2 className="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
             <Building2 className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
             <span>{t('settings.branches', 'Multi-Branch Management')}</span>
           </h2>
@@ -103,7 +103,7 @@ export const Branches: React.FC = () => {
             resetForm();
             setModalOpen(true);
           }}
-          className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition-colors shadow-lg shadow-emerald-950/40 cursor-pointer self-start sm:self-auto"
+          className="px-4 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold flex items-center gap-1.5 transition-colors shadow-[var(--ak-shadow-card)] cursor-pointer self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>{t('common.add', 'Add')} {t('common.branch', 'Location')}</span>
@@ -118,7 +118,7 @@ export const Branches: React.FC = () => {
           >
             <div>
               <div className="flex justify-between items-start mb-2">
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 font-bold uppercase">
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 font-bold">
                   {b.code || 'BRANCH'}
                 </span>
                 {b.is_primary && (
@@ -156,7 +156,7 @@ export const Branches: React.FC = () => {
 
       {modalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-[var(--ak-shadow-card)]">
             <div className="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-slate-800">
               <h3 className="font-bold text-slate-900 dark:text-white text-base">Add New Branch Location</h3>
               <button onClick={() => setModalOpen(false)} className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
@@ -250,7 +250,7 @@ export const Branches: React.FC = () => {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold disabled:opacity-50"
+                  className="px-5 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold disabled:opacity-50"
                 >
                   {saving ? 'Creating...' : 'Add Branch'}
                 </button>

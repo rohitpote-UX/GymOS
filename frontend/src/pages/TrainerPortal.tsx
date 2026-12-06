@@ -412,7 +412,7 @@ export default function TrainerPortal() {
             <span className="text-gym-micro">Estimated PT Earnings</span>
             <TrendingUp className="w-4 h-4 text-gym-red" />
           </div>
-          <div className="text-gym-hero text-gym-red mt-2 font-mono">
+          <div className="text-gym-hero text-gym-red mt-2 tabular-nums">
             ₹{(metrics?.total_pt_earnings || 0).toLocaleString('en-IN')}
           </div>
           <span className="text-gym-sub text-[11px] mt-1">Commission & payouts</span>
@@ -436,7 +436,7 @@ export default function TrainerPortal() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-100/80 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-200 dark:border-slate-800">
+              <thead className="bg-slate-100/80 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 text-[10px] border-b border-slate-200 dark:border-slate-800">
                 <tr>
                   <th className="py-2.5 px-3">Member</th>
                   <th className="py-2.5 px-3">Scheduled Time</th>
@@ -457,7 +457,7 @@ export default function TrainerPortal() {
                       </div>
                     </td>
 
-                    <td className="py-3 px-3 text-slate-700 dark:text-slate-300 font-mono">
+                    <td className="py-3 px-3 text-slate-700 dark:text-slate-300 tabular-nums">
                       {new Date(sess.scheduled_at).toLocaleString([], {
                         dateStyle: 'short',
                         timeStyle: 'short',
@@ -487,7 +487,7 @@ export default function TrainerPortal() {
                             setCompleteModalSession(sess);
                             setCompletionNotes('');
                           }}
-                          className="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[11px] font-bold transition-colors cursor-pointer"
+                          className="px-3 py-1 rounded-lg bg-ak-surface border border-ak-line hover:bg-ak-sunken text-ak-ink text-[11px] font-bold transition-colors cursor-pointer"
                         >
                           Mark Complete
                         </button>
@@ -534,7 +534,7 @@ export default function TrainerPortal() {
                     </span>
                   </div>
 
-                  <h4 className="text-sm font-black text-slate-900 dark:text-white mt-1.5">
+                  <h4 className="text-sm font-extrabold text-slate-900 dark:text-white mt-1.5">
                     {m.first_name} {m.last_name}
                   </h4>
                   <p className="text-xs text-slate-500 dark:text-slate-400">{m.phone}</p>
@@ -588,7 +588,7 @@ export default function TrainerPortal() {
       {/* Complete Session Modal */}
       {completeModalSession && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-4">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-md shadow-[var(--ak-shadow-card)] space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">Complete PT Session</h3>
               <button
@@ -631,7 +631,7 @@ export default function TrainerPortal() {
                 <button
                   type="submit"
                   disabled={completing}
-                  className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   {completing ? 'Signing off...' : 'Confirm Completion'}
                 </button>
@@ -644,7 +644,7 @@ export default function TrainerPortal() {
       {/* Assign Workout Plan Modal */}
       {workoutModalMember && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-lg shadow-2xl space-y-4">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-lg shadow-[var(--ak-shadow-card)] space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                 Assign Routine: {workoutModalMember.first_name} {workoutModalMember.last_name}
@@ -732,7 +732,7 @@ export default function TrainerPortal() {
                 <button
                   type="submit"
                   disabled={isAssigningWorkout}
-                  className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   {isAssigningWorkout ? 'Assigning...' : 'Save & Publish Plan'}
                 </button>
@@ -745,7 +745,7 @@ export default function TrainerPortal() {
       {/* Log Progress Modal */}
       {progressModalMember && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-4">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-md shadow-[var(--ak-shadow-card)] space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                 Log Biometrics: {progressModalMember.first_name} {progressModalMember.last_name}
@@ -838,7 +838,7 @@ export default function TrainerPortal() {
                 <button
                   type="submit"
                   disabled={isLoggingProgress}
-                  className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   {isLoggingProgress ? 'Saving...' : 'Save Measurements'}
                 </button>
@@ -851,7 +851,7 @@ export default function TrainerPortal() {
       {/* Assign Diet Plan Modal */}
       {dietModalMember && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-lg shadow-2xl space-y-4">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-6 w-full max-w-lg shadow-[var(--ak-shadow-card)] space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Utensils className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
@@ -911,7 +911,7 @@ export default function TrainerPortal() {
                     type="number"
                     value={dietCals}
                     onChange={(e) => setDietCals(Number(e.target.value))}
-                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white font-mono"
+                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white tabular-nums"
                   />
                 </div>
 
@@ -921,7 +921,7 @@ export default function TrainerPortal() {
                     type="number"
                     value={dietProtein}
                     onChange={(e) => setDietProtein(Number(e.target.value))}
-                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white font-mono"
+                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white tabular-nums"
                   />
                 </div>
               </div>
@@ -948,7 +948,7 @@ export default function TrainerPortal() {
                 <button
                   type="submit"
                   disabled={isAssigningDiet}
-                  className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   {isAssigningDiet ? 'Assigning...' : 'Assign Diet Plan'}
                 </button>

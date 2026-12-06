@@ -803,7 +803,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
       case 'active':
         return (
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span className="w-1.5 h-1.5 rounded-full bg-ak-green animate-pulse"></span>
             Active
           </span>
         );
@@ -868,15 +868,15 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
           <div className="flex items-center justify-between h-16 gap-4">
             {/* Brand Logo & Platform Title */}
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-ak-red-solid to-ak-red-hover dark:from-ak-red-solid dark:to-ak-red-hover flex items-center justify-center font-bold text-white shadow-md shadow-red-950/20">
+              <div className="w-10 h-10 rounded-xl bg-ak-red-solid dark:bg-ak-red-solid flex items-center justify-center font-bold text-white shadow-[var(--ak-shadow-card)]">
                 <Crown className="w-5 h-5 text-white" />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-base font-black tracking-tight text-gym-primary">
+                  <span className="text-base font-extrabold tracking-tight text-gym-primary">
                     GymOS
                   </span>
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-gym-red-subtle text-gym-red border border-gym-red">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-gym-red-subtle text-gym-red border border-gym-red">
                     Super Admin
                   </span>
                 </div>
@@ -975,7 +975,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
       {toast && (
         <div className="fixed top-20 right-4 z-50 max-w-md animate-in fade-in slide-in-from-top-3 duration-200">
           <div
-            className={`p-3.5 rounded-xl border text-xs shadow-xl flex items-center justify-between gap-3 ${
+            className={`p-3.5 rounded-xl border text-xs shadow-[var(--ak-shadow-card)] flex items-center justify-between gap-3 ${
               toast.type === 'error'
                 ? 'bg-rose-500/10 border-rose-500/30 text-rose-500'
                 : toast.type === 'info'
@@ -1023,13 +1023,13 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                 className="bg-gym-card border border-gym p-4 rounded-2xl hover:border-gym-red transition-all cursor-pointer group"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-gym-secondary uppercase tracking-wider">
+                  <span className="text-xs font-semibold text-gym-secondary">
                     Total Registered Gyms
                   </span>
                   <Building2 className="w-4 h-4 text-gym-muted group-hover:text-gym-red transition-colors" />
                 </div>
                 <div className="mt-2 flex items-baseline gap-2">
-                  <span className="text-3xl font-black text-gym-primary">
+                  <span className="text-3xl font-extrabold text-gym-primary">
                     {metrics?.total_gyms || 0}
                   </span>
                   <span className="text-xs text-gym-muted">tenants</span>
@@ -1049,13 +1049,13 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                 className="bg-gym-card border border-gym p-4 rounded-2xl hover:border-emerald-500/50 transition-all cursor-pointer group"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-emerald-500 uppercase tracking-wider">
+                  <span className="text-xs font-semibold text-emerald-500">
                     Active Gyms
                   </span>
                   <CheckCircle2 className="w-4 h-4 text-emerald-500" />
                 </div>
                 <div className="mt-2 flex items-baseline gap-2">
-                  <span className="text-3xl font-black text-emerald-500">
+                  <span className="text-3xl font-extrabold text-emerald-500">
                     {metrics?.active_gyms || 0}
                   </span>
                   <span className="text-xs text-emerald-500/70">operating</span>
@@ -1075,13 +1075,13 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                 className="bg-gym-card border border-gym p-4 rounded-2xl hover:border-rose-500/50 transition-all cursor-pointer group"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-rose-500 uppercase tracking-wider">
+                  <span className="text-xs font-semibold text-rose-500">
                     Suspended Gyms
                   </span>
                   <PauseCircle className="w-4 h-4 text-rose-500" />
                 </div>
                 <div className="mt-2 flex items-baseline gap-2">
-                  <span className="text-3xl font-black text-rose-500">
+                  <span className="text-3xl font-extrabold text-rose-500">
                     {metrics?.suspended_gyms || 0}
                   </span>
                   <span className="text-xs text-rose-500/70">locked</span>
@@ -1101,13 +1101,13 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                 className="bg-gym-card border border-gym p-4 rounded-2xl hover:border-amber-500/50 transition-all cursor-pointer group"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-amber-500 uppercase tracking-wider">
+                  <span className="text-xs font-semibold text-amber-500">
                     Expired Subscriptions
                   </span>
                   <Clock className="w-4 h-4 text-amber-500" />
                 </div>
                 <div className="mt-2 flex items-baseline gap-2">
-                  <span className="text-3xl font-black text-amber-500">
+                  <span className="text-3xl font-extrabold text-amber-500">
                     {metrics?.expired_subscriptions || 0}
                   </span>
                   <span className="text-xs text-amber-500/70">action needed</span>
@@ -1121,13 +1121,13 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
               {/* 5. Total Branches */}
               <div className="bg-gym-card border border-gym p-4 rounded-2xl">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-gym-secondary uppercase tracking-wider">
+                  <span className="text-xs font-semibold text-gym-secondary">
                     Total Branches
                   </span>
                   <Layers className="w-4 h-4 text-gym-muted" />
                 </div>
                 <div className="mt-2 flex items-baseline gap-2">
-                  <span className="text-3xl font-black text-gym-primary">
+                  <span className="text-3xl font-extrabold text-gym-primary">
                     {metrics?.total_branches || 0}
                   </span>
                   <span className="text-xs text-gym-muted">facilities</span>
@@ -1138,13 +1138,13 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
               {/* 6. Total Members Across All Gyms */}
               <div className="bg-gym-card border border-gym p-4 rounded-2xl">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-gym-secondary uppercase tracking-wider">
+                  <span className="text-xs font-semibold text-gym-secondary">
                     Total Members
                   </span>
                   <Users className="w-4 h-4 text-gym-muted" />
                 </div>
                 <div className="mt-2 flex items-baseline gap-2">
-                  <span className="text-3xl font-black text-gym-primary">
+                  <span className="text-3xl font-extrabold text-gym-primary">
                     {metrics?.total_members || 0}
                   </span>
                   <span className="text-xs text-gym-muted">enrolled users</span>
@@ -1158,14 +1158,14 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                 className="bg-gym-card border border-gym p-4 rounded-2xl hover:border-gym-red transition-all cursor-pointer group"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-gym-red uppercase tracking-wider">
+                  <span className="text-xs font-semibold text-gym-red">
                     Monthly Recurring Revenue
                   </span>
                   <TrendingUp className="w-4 h-4 text-gym-red" />
                 </div>
                 <div className="mt-2 flex items-baseline gap-1">
                   <span className="text-sm font-bold text-gym-red">₹</span>
-                  <span className="text-3xl font-black text-gym-primary">
+                  <span className="text-3xl font-extrabold text-gym-primary">
                     {Math.round(metrics?.mrr || 0).toLocaleString('en-IN')}
                   </span>
                   <span className="text-xs text-gym-muted">/mo</span>
@@ -1176,13 +1176,13 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
               {/* 8. New Gym Registrations (30d) */}
               <div className="bg-gym-card border border-gym p-4 rounded-2xl">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-gym-secondary uppercase tracking-wider">
+                  <span className="text-xs font-semibold text-gym-secondary">
                     New Registrations
                   </span>
                   <Sparkles className="w-4 h-4 text-gym-red" />
                 </div>
                 <div className="mt-2 flex items-baseline gap-2">
-                  <span className="text-3xl font-black text-gym-primary">
+                  <span className="text-3xl font-extrabold text-gym-primary">
                     +{metrics?.new_registrations || 0}
                   </span>
                   <span className="text-xs text-gym-muted">last 30 days</span>
@@ -1192,7 +1192,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
             </div>
 
             {/* Quick Onboarding Banner */}
-            <div className="bg-gradient-to-r from-red-600/10 via-gym-card to-gym-card border border-gym-red/30 rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="bg-red-600/10 border border-gym-red/30 rounded-2xl p-4 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
                 <h3 className="text-base font-bold text-gym-primary flex items-center gap-2">
                   <Sparkles className="w-5 h-5 text-gym-red" />
@@ -1243,7 +1243,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                         className="p-3 rounded-xl bg-gym-main border border-gym hover:border-gym-red transition-all cursor-pointer flex items-center justify-between gap-3"
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-10 h-10 rounded-xl bg-gym-card border border-gym flex items-center justify-center font-bold text-xs text-gym-red shrink-0 uppercase">
+                          <div className="w-10 h-10 rounded-xl bg-gym-card border border-gym flex items-center justify-center font-bold text-xs text-gym-red shrink-0">
                             {g.name.substring(0, 2)}
                           </div>
                           <div className="min-w-0">
@@ -1256,7 +1256,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
 
                         <div className="text-right shrink-0">
                           {getStatusBadge(g.status)}
-                          <span className="text-[10px] text-gym-muted block mt-1 font-mono">
+                          <span className="text-[10px] text-gym-muted block mt-1 tabular-nums">
                             {new Date(g.created_at).toLocaleDateString()}
                           </span>
                         </div>
@@ -1351,7 +1351,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                           </span>
                         </div>
                         <div className="text-right shrink-0">
-                          <span className="text-xs font-black text-emerald-500 block">
+                          <span className="text-xs font-extrabold text-emerald-500 block">
                             ₹{Number(p.amount).toLocaleString('en-IN')}
                           </span>
                           <span className="text-[10px] text-gym-muted">
@@ -1397,7 +1397,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                             By {log.user?.name || 'Super Admin'} {log.gym ? `on ${log.gym.name}` : ''}
                           </span>
                         </div>
-                        <span className="text-[10px] text-gym-muted shrink-0 font-mono">
+                        <span className="text-[10px] text-gym-muted shrink-0 tabular-nums">
                           {new Date(log.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                         </span>
                       </div>
@@ -1561,7 +1561,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                   return (
                     <div
                       key={gym.id}
-                      className="bg-gym-card border border-gym rounded-2xl p-5 hover:border-gym-red/50 hover:shadow-lg transition-all flex flex-col justify-between space-y-4 group"
+                      className="bg-gym-card border border-gym rounded-2xl p-5 hover:border-gym-red/50 hover:shadow-[var(--ak-shadow-card)] transition-all flex flex-col justify-between space-y-4 group"
                     >
                       {/* Card Header: Logo, Name, Slug & Status */}
                       <div>
@@ -1574,7 +1574,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                                 className="w-12 h-12 rounded-xl object-cover border border-gym shrink-0"
                               />
                             ) : (
-                              <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-gym-red/20 to-gym-red/40 border border-gym-red/30 flex items-center justify-center font-black text-sm text-gym-red shrink-0 uppercase">
+                              <div className="w-12 h-12 rounded-xl bg-gym-red/20 border border-gym-red/30 flex items-center justify-center font-extrabold text-sm text-gym-red shrink-0">
                                 {gym.name.substring(0, 2)}
                               </div>
                             )}
@@ -1601,7 +1601,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                           </div>
                           <div className="flex items-center justify-between text-gym-secondary">
                             <span className="text-gym-muted">Contact:</span>
-                            <span className="font-mono text-gym-secondary">
+                            <span className="tabular-nums text-gym-secondary">
                               {gym.phone || owner?.phone || '—'}
                             </span>
                           </div>
@@ -1673,7 +1673,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                           <button
                             onClick={() => handleExtend(gym, 30)}
                             title="Extend Subscription 30 Days"
-                            className="px-2 py-1.5 rounded-lg bg-gym-main border border-gym hover:border-emerald-500 text-gym-secondary hover:text-emerald-500 text-xs font-mono font-semibold transition-colors cursor-pointer"
+                            className="px-2 py-1.5 rounded-lg bg-gym-main border border-gym hover:border-emerald-500 text-gym-secondary hover:text-emerald-500 text-xs tabular-nums font-semibold transition-colors cursor-pointer"
                           >
                             +30d
                           </button>
@@ -1730,7 +1730,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
               <div className="bg-gym-card border border-gym rounded-2xl overflow-hidden shadow-xs">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-gym-main border-b border-gym text-gym-muted uppercase text-[10px] tracking-wider font-semibold">
+                    <thead className="bg-gym-main border-b border-gym text-gym-muted text-[10px] font-semibold">
                       <tr>
                         <th className="py-3 px-4">Gym Tenant</th>
                         <th className="py-3 px-4">Slug / Domain</th>
@@ -1793,7 +1793,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                                 <button
                                   onClick={() => handleExtend(g, 30)}
                                   title="Extend 30 Days"
-                                  className="px-1.5 py-1 rounded bg-gym-main border border-gym text-gym-secondary text-[11px] font-mono cursor-pointer"
+                                  className="px-1.5 py-1 rounded bg-gym-main border border-gym text-gym-secondary text-[11px] tabular-nums cursor-pointer"
                                 >
                                   +30d
                                 </button>
@@ -1862,7 +1862,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs text-gym-red uppercase tracking-wider font-bold">
+                      <span className="font-mono text-xs text-gym-red font-bold">
                         {p.code}
                       </span>
                       <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-gym-main text-gym-secondary border border-gym">
@@ -1870,11 +1870,11 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                       </span>
                     </div>
 
-                    <h3 className="text-lg font-black text-gym-primary">{p.name}</h3>
+                    <h3 className="text-lg font-extrabold text-gym-primary">{p.name}</h3>
 
                     <div className="flex items-baseline gap-1 py-1">
                       <span className="text-sm font-bold text-gym-red">₹</span>
-                      <span className="text-3xl font-black text-gym-primary">
+                      <span className="text-3xl font-extrabold text-gym-primary">
                         {Number(p.price).toLocaleString('en-IN')}
                       </span>
                       <span className="text-xs text-gym-muted">/{p.interval}</span>
@@ -1942,7 +1942,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
 
               <div className="text-right">
                 <span className="text-xs text-gym-muted block">Total Platform Revenue</span>
-                <span className="text-xl font-black text-emerald-500">
+                <span className="text-xl font-extrabold text-emerald-500">
                   ₹{Number(metrics?.saas_revenue || 0).toLocaleString('en-IN')}
                 </span>
               </div>
@@ -1950,7 +1950,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-gym-main border-b border-gym text-gym-muted uppercase text-[10px] tracking-wider">
+                <thead className="bg-gym-main border-b border-gym text-gym-muted text-[10px]">
                   <tr>
                     <th className="py-3 px-4">Receipt / Order Ref</th>
                     <th className="py-3 px-4">Gym Tenant</th>
@@ -1980,17 +1980,17 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                         <td className="py-3.5 px-4 text-gym-secondary font-medium">
                           {p.plan?.name || 'Pro Plan'}
                         </td>
-                        <td className="py-3.5 px-4 font-black text-emerald-500">
+                        <td className="py-3.5 px-4 font-extrabold text-emerald-500">
                           ₹{Number(p.amount).toLocaleString('en-IN')}
                         </td>
-                        <td className="py-3.5 px-4 uppercase text-gym-secondary font-mono text-[11px]">
+                        <td className="py-3.5 px-4 text-gym-secondary text-[11px]">
                           {p.payment_method || 'bank_transfer'}
                         </td>
-                        <td className="py-3.5 px-4 text-gym-muted text-[11px] font-mono">
+                        <td className="py-3.5 px-4 text-gym-muted text-[11px] tabular-nums">
                           {p.period_start ? new Date(p.period_start).toLocaleDateString() : '—'} →{' '}
                           {p.period_end ? new Date(p.period_end).toLocaleDateString() : '—'}
                         </td>
-                        <td className="py-3.5 px-4 text-right font-mono text-gym-muted text-[11px]">
+                        <td className="py-3.5 px-4 text-right tabular-nums text-gym-muted text-[11px]">
                           {new Date(p.created_at).toLocaleString()}
                         </td>
                       </tr>
@@ -2026,7 +2026,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-gym-main text-gym-muted uppercase text-[10px] tracking-wider border-b border-gym">
+                    <thead className="bg-gym-main text-gym-muted text-[10px] border-b border-gym">
                       <tr>
                         <th className="py-3 px-3">Ticket ID</th>
                         <th className="py-3 px-3">Gym Tenant</th>
@@ -2053,7 +2053,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                             {t.subject}
                           </td>
                           <td className="py-3 px-3">
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-gym-main border border-gym text-gym-secondary">
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-gym-main border border-gym text-gym-secondary">
                               {t.priority}
                             </span>
                           </td>
@@ -2072,7 +2072,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
 
             {/* Selected Ticket Conversation Thread */}
             {selectedTicket && (
-              <div className="bg-gym-card border border-gym rounded-2xl flex flex-col h-[520px] overflow-hidden shadow-md">
+              <div className="bg-gym-card border border-gym rounded-2xl flex flex-col h-[520px] overflow-hidden shadow-[var(--ak-shadow-card)]">
                 <div className="p-3.5 bg-gym-main border-b border-gym flex items-center justify-between">
                   <div>
                     <span className="font-mono text-gym-red font-bold text-xs">{selectedTicket.ticket_number}</span>
@@ -2156,7 +2156,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-gym-main border-b border-gym text-gym-muted uppercase text-[10px] tracking-wider">
+                <thead className="bg-gym-main border-b border-gym text-gym-muted text-[10px]">
                   <tr>
                     <th className="py-2.5 px-4">Event</th>
                     <th className="py-2.5 px-4">Actor</th>
@@ -2176,7 +2176,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                       <td className="py-3 px-4 font-mono text-[11px] text-gym-muted max-w-xs truncate">
                         {a.payload ? JSON.stringify(a.payload) : '—'}
                       </td>
-                      <td className="py-3 px-4 text-right font-mono text-gym-muted text-[11px]">
+                      <td className="py-3 px-4 text-right tabular-nums text-gym-muted text-[11px]">
                         {new Date(a.created_at).toLocaleString()}
                       </td>
                     </tr>
@@ -2199,7 +2199,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
       {/* =========================================================== */}
       {registerModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-gym-card border border-gym rounded-3xl w-full max-w-3xl shadow-2xl overflow-hidden my-8 animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-gym-card border border-gym rounded-[1.25rem] w-full max-w-3xl shadow-[var(--ak-shadow-card)] overflow-hidden my-8 animate-in fade-in zoom-in-95 duration-200">
             {/* Modal Header */}
             <div className="p-5 sm:p-6 bg-gym-main border-b border-gym flex items-center justify-between">
               <div className="flex items-center gap-3">
@@ -2207,7 +2207,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                   <Building2 className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-base font-black text-gym-primary">
+                  <h3 className="text-base font-extrabold text-gym-primary">
                     Register New Gym Partner
                   </h3>
                   <p className="text-xs text-gym-secondary">
@@ -2231,10 +2231,10 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
               {/* --------------------------------------------------- */}
               <div className="space-y-4">
                 <div className="flex items-center gap-2 pb-2 border-b border-gym">
-                  <div className="w-6 h-6 rounded-full bg-gym-red text-white text-xs font-black flex items-center justify-center">
+                  <div className="w-6 h-6 rounded-full bg-gym-red text-white text-xs font-extrabold flex items-center justify-center">
                     A
                   </div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-gym-primary">
+                  <h4 className="text-xs font-bold text-gym-primary">
                     Section A — Gym Information
                   </h4>
                 </div>
@@ -2293,7 +2293,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                       placeholder="e.g. IFF-PUNE"
                       value={regShortName}
                       onChange={(e) => setRegShortName(e.target.value)}
-                      className="w-full px-3 py-2 bg-gym-main border border-gym rounded-xl text-xs text-gym-primary uppercase"
+                      className="w-full px-3 py-2 bg-gym-main border border-gym rounded-xl text-xs text-gym-primary"
                     />
                   </div>
 
@@ -2415,7 +2415,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                       placeholder="9820011223"
                       value={regPhone}
                       onChange={(e) => setRegPhone(e.target.value)}
-                      className="w-full px-3 py-2 bg-gym-main border border-gym rounded-xl text-xs text-gym-primary font-mono"
+                      className="w-full px-3 py-2 bg-gym-main border border-gym rounded-xl text-xs text-gym-primary tabular-nums"
                     />
                   </div>
                 </div>
@@ -2469,10 +2469,10 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
               {/* --------------------------------------------------- */}
               <div className="space-y-4 pt-4 border-t border-gym">
                 <div className="flex items-center gap-2 pb-2 border-b border-gym">
-                  <div className="w-6 h-6 rounded-full bg-gym-red text-white text-xs font-black flex items-center justify-center">
+                  <div className="w-6 h-6 rounded-full bg-gym-red text-white text-xs font-extrabold flex items-center justify-center">
                     B
                   </div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-gym-primary">
+                  <h4 className="text-xs font-bold text-gym-primary">
                     Section B — Owner Account Credentials
                   </h4>
                 </div>
@@ -2502,7 +2502,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                       placeholder="9820011223"
                       value={regOwnerMobile}
                       onChange={(e) => setRegOwnerMobile(e.target.value)}
-                      className="w-full px-3 py-2 bg-gym-main border border-gym rounded-xl text-xs text-gym-primary font-mono"
+                      className="w-full px-3 py-2 bg-gym-main border border-gym rounded-xl text-xs text-gym-primary tabular-nums"
                     />
                   </div>
 
@@ -2579,10 +2579,10 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
               {/* --------------------------------------------------- */}
               <div className="space-y-4 pt-4 border-t border-gym">
                 <div className="flex items-center gap-2 pb-2 border-b border-gym">
-                  <div className="w-6 h-6 rounded-full bg-gym-red text-white text-xs font-black flex items-center justify-center">
+                  <div className="w-6 h-6 rounded-full bg-gym-red text-white text-xs font-extrabold flex items-center justify-center">
                     C
                   </div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-gym-primary">
+                  <h4 className="text-xs font-bold text-gym-primary">
                     Section C — Subscription & Licensing
                   </h4>
                 </div>
@@ -2607,7 +2607,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                         >
                           <div className="flex items-center justify-between mb-1">
                             <span className="font-bold text-xs text-gym-primary">{p.name}</span>
-                            <span className="text-[10px] uppercase font-mono font-bold text-gym-red">
+                            <span className="text-[10px] tabular-nums font-bold text-gym-red">
                               ₹{p.price}/{p.interval}
                             </span>
                           </div>
@@ -2757,16 +2757,16 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
       {/* =========================================================== */}
       {selectedGymForDetails && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-gym-card border border-gym rounded-3xl w-full max-w-3xl shadow-2xl overflow-hidden my-8 animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-gym-card border border-gym rounded-[1.25rem] w-full max-w-3xl shadow-[var(--ak-shadow-card)] overflow-hidden my-8 animate-in fade-in zoom-in-95 duration-200">
             {/* Drawer Header */}
             <div className="p-5 sm:p-6 bg-gym-main border-b border-gym flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-gym-red-subtle border border-gym-red flex items-center justify-center font-black text-gym-red text-base uppercase">
+                <div className="w-12 h-12 rounded-2xl bg-gym-red-subtle border border-gym-red flex items-center justify-center font-extrabold text-gym-red text-base">
                   {selectedGymForDetails.name.substring(0, 2)}
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="text-base font-black text-gym-primary">
+                    <h3 className="text-base font-extrabold text-gym-primary">
                       {selectedGymForDetails.name}
                     </h3>
                     {getStatusBadge(selectedGymForDetails.status)}
@@ -2800,14 +2800,14 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
               {/* Section 1: Tenant Information & Owner */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-4 rounded-2xl bg-gym-main border border-gym space-y-2">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-gym-red flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold text-gym-red flex items-center gap-1.5">
                     <Building2 className="w-3.5 h-3.5" />
                     <span>Gym Information</span>
                   </h4>
                   <div className="space-y-1.5 text-xs">
                     <div className="flex justify-between">
                       <span className="text-gym-muted">Phone:</span>
-                      <span className="font-mono text-gym-primary">{selectedGymForDetails.phone || '—'}</span>
+                      <span className="tabular-nums text-gym-primary">{selectedGymForDetails.phone || '—'}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gym-muted">Email:</span>
@@ -2819,7 +2819,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gym-muted">Registered On:</span>
-                      <span className="font-mono text-gym-primary">
+                      <span className="tabular-nums text-gym-primary">
                         {new Date(selectedGymForDetails.created_at).toLocaleDateString()}
                       </span>
                     </div>
@@ -2827,7 +2827,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                 </div>
 
                 <div className="p-4 rounded-2xl bg-gym-main border border-gym space-y-2">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-gym-red flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold text-gym-red flex items-center gap-1.5">
                     <Users className="w-3.5 h-3.5" />
                     <span>Owner Account</span>
                   </h4>
@@ -2843,7 +2843,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                       </div>
                       <div className="flex justify-between">
                         <span className="text-gym-muted">Phone:</span>
-                        <span className="font-mono text-gym-primary">{selectedGymForDetails.users[0].phone || '—'}</span>
+                        <span className="tabular-nums text-gym-primary">{selectedGymForDetails.users[0].phone || '—'}</span>
                       </div>
                       <div className="pt-2">
                         <button
@@ -2868,7 +2868,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
               {/* Section 2: Subscription & Quick Extension */}
               <div className="p-4 rounded-2xl bg-gym-main border border-gym space-y-3">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-gym-red flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold text-gym-red flex items-center gap-1.5">
                     <Crown className="w-3.5 h-3.5" />
                     <span>SaaS Subscription & Expiry</span>
                   </h4>
@@ -2880,7 +2880,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-2 border-t border-gym text-xs">
                   <div>
                     <span className="text-gym-muted block">Expires At:</span>
-                    <span className="font-mono font-bold text-gym-primary">
+                    <span className="tabular-nums font-bold text-gym-primary">
                       {selectedGymForDetails.subscription_expires_at
                         ? new Date(selectedGymForDetails.subscription_expires_at).toLocaleString()
                         : 'Lifetime / Uncapped'}
@@ -2918,7 +2918,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
               <div className="p-4 rounded-2xl bg-gym-main border border-gym space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-gym-red flex items-center gap-1.5">
+                    <h4 className="text-xs font-bold text-gym-red flex items-center gap-1.5">
                       <Layers className="w-3.5 h-3.5" />
                       <span>Platform Feature Entitlements</span>
                     </h4>
@@ -2986,7 +2986,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                   ) : (
                     <button
                       onClick={() => handleActivate(selectedGymForDetails)}
-                      className="px-4 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 hover:bg-emerald-500 hover:text-white text-xs font-bold transition-colors cursor-pointer"
+                      className="px-4 py-2 rounded-xl bg-ak-green-tint border border-ak-green/30 text-ak-green hover:bg-ak-surface text-xs font-bold transition-colors cursor-pointer"
                     >
                       Activate Gym
                     </button>
@@ -3003,7 +3003,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
       {/* =========================================================== */}
       {resetPasswordModal && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-gym-card border border-gym rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-4">
+          <div className="bg-gym-card border border-gym rounded-2xl p-6 w-full max-w-md shadow-[var(--ak-shadow-card)] space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-gym">
               <h3 className="text-sm font-bold text-gym-primary flex items-center gap-2">
                 <Key className="w-4 h-4 text-amber-500" />
@@ -3074,7 +3074,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
       {/* =========================================================== */}
       {planModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-gym-card border border-gym rounded-2xl p-6 w-full max-w-md shadow-2xl space-y-4">
+          <div className="bg-gym-card border border-gym rounded-2xl p-6 w-full max-w-md shadow-[var(--ak-shadow-card)] space-y-4">
             <div className="flex items-center justify-between pb-3 border-b border-gym">
               <h3 className="text-sm font-bold text-gym-primary flex items-center gap-2">
                 <Layers className="w-4 h-4 text-gym-red" />

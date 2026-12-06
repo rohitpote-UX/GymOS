@@ -95,8 +95,8 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-1.5 w-36 rounded-xl bg-white dark:bg-ak-surface border border-ak-line dark:border-ak-line shadow-xl py-1 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
-          <div className="px-3 py-1.5 text-[10px] font-bold text-ak-muted dark:text-ak-muted uppercase tracking-wider border-b border-ak-line dark:border-ak-line">
+        <div className="absolute right-0 mt-1.5 w-36 rounded-xl bg-white dark:bg-ak-surface border border-ak-line dark:border-ak-line shadow-[var(--ak-shadow-float)] py-1 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
+          <div className="px-3 py-1.5 text-[10px] font-bold text-ak-muted dark:text-ak-muted border-b border-ak-line dark:border-ak-line">
             भाषा / Language
           </div>
           {SUPPORTED_LANGUAGES.map((lang) => {

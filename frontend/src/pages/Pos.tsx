@@ -407,7 +407,7 @@ export const Pos: React.FC = () => {
             onClick={() => setActiveTab('terminal')}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
               activeTab === 'terminal'
-                ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20'
+                ? 'bg-ak-ink text-ak-chalk shadow-[var(--ak-shadow-card)]'
                 : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
@@ -417,7 +417,7 @@ export const Pos: React.FC = () => {
             onClick={() => setActiveTab('orders')}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
               activeTab === 'orders'
-                ? 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/20'
+                ? 'bg-ak-ink text-ak-chalk shadow-[var(--ak-shadow-card)]'
                 : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
@@ -448,7 +448,7 @@ export const Pos: React.FC = () => {
               onClick={() => setMobilePosView('catalog')}
               className={`flex-1 py-2 font-bold rounded-lg transition-colors cursor-pointer text-center ${
                 mobilePosView === 'catalog'
-                  ? 'bg-emerald-500 text-slate-950'
+                  ? 'bg-ak-ink text-ak-chalk'
                   : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -458,7 +458,7 @@ export const Pos: React.FC = () => {
               onClick={() => setMobilePosView('cart')}
               className={`flex-1 py-2 font-bold rounded-lg transition-colors cursor-pointer text-center flex items-center justify-center gap-1.5 ${
                 mobilePosView === 'cart'
-                  ? 'bg-emerald-500 text-slate-950'
+                  ? 'bg-ak-ink text-ak-chalk'
                   : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -483,7 +483,7 @@ export const Pos: React.FC = () => {
                 />
                 <button
                   type="submit"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-xs rounded-lg cursor-pointer min-h-[32px]"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-ak-surface border border-ak-line text-ak-ink hover:bg-ak-sunken font-bold text-xs rounded-lg cursor-pointer min-h-[32px]"
                 >
                   Scan Add
                 </button>
@@ -509,7 +509,7 @@ export const Pos: React.FC = () => {
                     onClick={() => setSelectedCategory(cat.key)}
                     className={`px-3 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
                       selectedCategory === cat.key
-                        ? 'bg-emerald-500 text-slate-950 font-bold'
+                        ? 'bg-ak-ink text-ak-chalk font-bold'
                         : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
@@ -548,7 +548,7 @@ export const Pos: React.FC = () => {
                     >
                       <div>
                         <div className="flex items-center justify-between gap-1 mb-1">
-                          <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold truncate">
+                          <span className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold truncate">
                             {p.brand || p.category}
                           </span>
                           <span
@@ -585,7 +585,7 @@ export const Pos: React.FC = () => {
           </div>
 
           {/* Right Column: Checkout Cart & Order Engine (5 cols) */}
-          <div className={`lg:col-span-5 bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-2xl space-y-4 ${mobilePosView === 'catalog' ? 'hidden lg:block' : 'block'}`}>
+          <div className={`lg:col-span-5 bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-[var(--ak-shadow-card)] space-y-4 ${mobilePosView === 'catalog' ? 'hidden lg:block' : 'block'}`}>
             <button
               type="button"
               onClick={() => setMobilePosView('catalog')}
@@ -693,7 +693,7 @@ export const Pos: React.FC = () => {
                     type="button"
                     onClick={() => setCustomerType('walk_in')}
                     className={`px-2.5 py-1 rounded text-[11px] font-semibold cursor-pointer transition-colors ${
-                      customerType === 'walk_in' ? 'bg-emerald-500 text-slate-950' : 'text-slate-500 dark:text-slate-400'
+                      customerType === 'walk_in' ? 'bg-ak-ink text-ak-chalk' : 'text-slate-500 dark:text-slate-400'
                     }`}
                   >
                     Walk-in
@@ -702,7 +702,7 @@ export const Pos: React.FC = () => {
                     type="button"
                     onClick={() => setCustomerType('member')}
                     className={`px-2.5 py-1 rounded text-[11px] font-semibold cursor-pointer transition-colors ${
-                      customerType === 'member' ? 'bg-emerald-500 text-slate-950' : 'text-slate-500 dark:text-slate-400'
+                      customerType === 'member' ? 'bg-ak-ink text-ak-chalk' : 'text-slate-500 dark:text-slate-400'
                     }`}
                   >
                     Gym Member
@@ -785,9 +785,9 @@ export const Pos: React.FC = () => {
                       key={mode}
                       type="button"
                       onClick={() => setPaymentMethod(mode)}
-                      className={`py-1.5 rounded-lg font-semibold uppercase text-[10px] border transition-colors cursor-pointer ${
+                      className={`py-1.5 rounded-lg font-semibold text-[10px] border transition-colors cursor-pointer ${
                         paymentMethod === mode
-                          ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-bold'
+                          ? 'bg-ak-ink text-ak-chalk border-ak-line font-bold'
                           : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
@@ -827,7 +827,7 @@ export const Pos: React.FC = () => {
               <button
                 type="submit"
                 disabled={cart.length === 0}
-                className="w-full py-3 bg-ak-red-solid hover:bg-ak-red-hover dark:bg-ak-red-solid dark:hover:bg-ak-red-hover disabled:opacity-50 disabled:cursor-not-allowed text-white font-extrabold text-sm rounded-xl shadow-lg shadow-red-600/30 transition-all cursor-pointer flex items-center justify-center gap-2 min-h-[44px]"
+                className="w-full py-3 bg-ak-red-solid hover:bg-ak-red-hover dark:bg-ak-red-solid dark:hover:bg-ak-red-hover disabled:opacity-50 disabled:cursor-not-allowed text-white font-extrabold text-sm rounded-xl shadow-[var(--ak-shadow-card)] transition-all cursor-pointer flex items-center justify-center gap-2 min-h-[44px]"
               >
                 <CheckCircle2 className="w-5 h-5" />
                 Complete Sale & Print Receipt
@@ -841,13 +841,13 @@ export const Pos: React.FC = () => {
           <div className="lg:hidden fixed bottom-24 left-4 right-4 z-30">
             <button
               onClick={() => setMobilePosView('cart')}
-              className="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-3 px-4 rounded-2xl shadow-2xl flex items-center justify-between text-xs cursor-pointer border border-emerald-400 min-h-[48px]"
+              className="w-full bg-ak-red-solid hover:bg-ak-red-hover text-white font-extrabold py-3 px-4 rounded-2xl shadow-[var(--ak-shadow-card)] flex items-center justify-between text-xs cursor-pointer min-h-[48px]"
             >
               <span className="flex items-center gap-2">
                 <ShoppingCart className="w-4 h-4" />
                 <span>{cart.reduce((a, c) => a + c.quantity, 0)} in Cart</span>
               </span>
-              <span className="bg-slate-50 dark:bg-slate-950 text-emerald-600 dark:text-emerald-400 px-3 py-1 rounded-xl text-xs font-bold">
+              <span className="bg-white/20 text-white px-3 py-1 rounded-xl text-xs font-bold">
                 Checkout →
               </span>
             </button>
@@ -856,7 +856,7 @@ export const Pos: React.FC = () => {
       </div>
       ) : (
         /* Orders & Refunds View */
-        <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-xl">
+        <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-[var(--ak-shadow-card)]">
           <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
             <h3 className="text-sm font-bold text-slate-900 dark:text-white">Recent POS Sales Ledger</h3>
             <button
@@ -880,7 +880,7 @@ export const Pos: React.FC = () => {
                     <div className="flex items-center justify-between">
                       <span className="font-mono font-bold text-xs text-emerald-600 dark:text-emerald-400">{ord.order_number}</span>
                       <span
-                        className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
+                        className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                           ord.status === 'refunded'
                             ? 'bg-rose-500/20 text-rose-700 dark:text-rose-300'
                             : 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
@@ -896,14 +896,14 @@ export const Pos: React.FC = () => {
                         {ord.member && (
                           <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono mt-0.5">#{ord.member.member_code}</div>
                         )}
-                        <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono mt-1">{ord.order_date} • {ord.payment_method.toUpperCase()}</div>
+                        <div className="text-[10px] text-slate-500 dark:text-slate-400 tabular-nums mt-1">{ord.order_date} • {ord.payment_method.toUpperCase()}</div>
                       </div>
 
                       <div className="text-right">
-                        <div className="font-bold text-slate-900 dark:text-white text-sm font-mono">₹{parseFloat(ord.total_amount as string).toFixed(2)}</div>
-                        <div className="text-[10px] text-emerald-600 dark:text-emerald-400 font-mono">Paid: ₹{parseFloat(ord.paid_amount as string).toFixed(2)}</div>
+                        <div className="font-bold text-slate-900 dark:text-white text-sm tabular-nums">₹{parseFloat(ord.total_amount as string).toFixed(2)}</div>
+                        <div className="text-[10px] text-emerald-600 dark:text-emerald-400 tabular-nums">Paid: ₹{parseFloat(ord.paid_amount as string).toFixed(2)}</div>
                         {parseFloat(ord.balance_due as string) > 0 && (
-                          <div className="text-[10px] text-amber-600 dark:text-amber-400 font-mono">Due: ₹{parseFloat(ord.balance_due as string).toFixed(2)}</div>
+                          <div className="text-[10px] text-amber-600 dark:text-amber-400 tabular-nums">Due: ₹{parseFloat(ord.balance_due as string).toFixed(2)}</div>
                         )}
                       </div>
                     </div>
@@ -943,7 +943,7 @@ export const Pos: React.FC = () => {
               {/* Desktop Table View (>= md) */}
               <div className="hidden md:block overflow-x-auto">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 dark:bg-slate-950/60 text-slate-500 dark:text-slate-400 uppercase tracking-wider font-semibold border-b border-slate-200 dark:border-slate-800">
+                  <thead className="bg-slate-50 dark:bg-slate-950/60 text-slate-500 dark:text-slate-400 font-semibold border-b border-slate-200 dark:border-slate-800">
                     <tr>
                       <th className="p-3">{t('pos.col_order_no', 'Order #')}</th>
                       <th className="p-3">{t('common.date', 'Date')}</th>
@@ -967,7 +967,7 @@ export const Pos: React.FC = () => {
                             <div className="text-[10px] text-slate-500 dark:text-slate-400">Member #{ord.member.member_code}</div>
                           )}
                         </td>
-                        <td className="p-3 uppercase font-medium text-slate-500 dark:text-slate-400">{ord.payment_method}</td>
+                        <td className="p-3 font-medium text-slate-500 dark:text-slate-400">{ord.payment_method}</td>
                         <td className="p-3 text-right font-bold text-slate-900 dark:text-white">₹{parseFloat(ord.total_amount as string).toFixed(2)}</td>
                         <td className="p-3 text-right text-emerald-600 dark:text-emerald-400">₹{parseFloat(ord.paid_amount as string).toFixed(2)}</td>
                         <td className="p-3 text-right font-medium text-amber-600 dark:text-amber-400">
@@ -975,7 +975,7 @@ export const Pos: React.FC = () => {
                         </td>
                         <td className="p-3 text-center">
                           <span
-                            className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
+                            className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                               ord.status === 'refunded'
                                 ? 'bg-rose-500/20 text-rose-700 dark:text-rose-300'
                                 : 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
@@ -1025,9 +1025,9 @@ export const Pos: React.FC = () => {
       {/* Printable Receipt Modal */}
       {showReceiptModal && receiptOrder && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white text-slate-900 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4 font-mono text-xs">
+          <div className="bg-white text-slate-900 rounded-2xl w-full max-w-md p-6 shadow-[var(--ak-shadow-card)] space-y-4 font-mono text-xs">
             <div className="flex items-center justify-between border-b pb-2">
-              <span className="font-bold uppercase tracking-wider text-slate-700">Gym Supplement Receipt</span>
+              <span className="font-bold text-slate-700">Gym Supplement Receipt</span>
               <button onClick={() => setShowReceiptModal(false)} className="text-slate-500 hover:text-black cursor-pointer">
                 <X className="w-5 h-5" />
               </button>
@@ -1036,7 +1036,7 @@ export const Pos: React.FC = () => {
             {/* Receipt Body */}
             <div id="receipt-printable-area" className="space-y-3">
               <div className="text-center">
-                <div className="font-extrabold text-base uppercase">{user?.gym?.name || 'GYM BUSINESS OS'}</div>
+                <div className="font-extrabold text-base">{user?.gym?.name || 'GYM BUSINESS OS'}</div>
                 <div className="text-[11px] text-slate-600">Official POS Tax Invoice</div>
                 <div className="text-[11px] text-slate-500">Order: {receiptOrder.order_number}</div>
                 <div className="text-[11px] text-slate-500">Date: {receiptOrder.order_date}</div>
@@ -1095,7 +1095,7 @@ export const Pos: React.FC = () => {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 bg-ak-red-solid hover:bg-ak-red-hover text-white font-bold rounded-lg flex items-center gap-1.5 cursor-pointer"
               >
                 <Printer className="w-4 h-4" /> Print Receipt
               </button>
@@ -1107,7 +1107,7 @@ export const Pos: React.FC = () => {
       {/* Refund Modal */}
       {showRefundModal && refundOrder && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 shadow-[var(--ak-shadow-card)] space-y-4">
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
               <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <RotateCcw className="w-5 h-5 text-rose-600 dark:text-rose-400" />

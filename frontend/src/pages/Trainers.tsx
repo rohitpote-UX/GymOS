@@ -238,7 +238,7 @@ export default function Trainers() {
               setError(null);
               setScheduleModalOpen(true);
             }}
-            className="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold px-4 py-2 rounded-xl text-xs flex items-center gap-2 shadow-lg shadow-emerald-500/20 cursor-pointer transition-colors"
+            className="bg-ak-red-solid hover:bg-ak-red-hover text-white font-semibold px-4 py-2 rounded-xl text-xs flex items-center gap-2 shadow-[var(--ak-shadow-card)] cursor-pointer transition-colors"
           >
             <Plus className="w-4 h-4" />
             {t('trainers.log_session', 'Schedule PT Session')}
@@ -321,13 +321,13 @@ export default function Trainers() {
             >
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center font-bold text-white text-base">
+                  <div className="w-12 h-12 rounded-2xl bg-ak-sunken border border-ak-line flex items-center justify-center font-bold text-ak-ink text-base">
                     {t.name.substring(0, 2).toUpperCase()}
                   </div>
                   <div>
                     <h3 className="font-bold text-slate-900 dark:text-white text-sm">{t.name}</h3>
                     <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">{t.specialization || 'Fitness Coach'}</p>
-                    <p className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">{t.phone}</p>
+                    <p className="text-[10px] text-slate-500 dark:text-slate-400 tabular-nums">{t.phone}</p>
                   </div>
                 </div>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
@@ -339,14 +339,14 @@ export default function Trainers() {
 
               <div className="grid grid-cols-2 gap-2 pt-3 border-t border-slate-200 dark:border-slate-800/80 text-xs">
                 <div className="bg-slate-50 dark:bg-ak-surface p-2.5 rounded-xl border border-slate-200 dark:border-slate-800">
-                  <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold block">Base Salary</span>
-                  <span className="font-bold text-slate-900 dark:text-white mt-0.5 block font-mono">
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold block">Base Salary</span>
+                  <span className="font-bold text-slate-900 dark:text-white mt-0.5 block tabular-nums">
                     ₹{Number(t.base_salary || 0).toLocaleString('en-IN')}/mo
                   </span>
                 </div>
                 <div className="bg-slate-50 dark:bg-ak-surface p-2.5 rounded-xl border border-slate-200 dark:border-slate-800">
-                  <span className="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold block">Per Session Rate</span>
-                  <span className="font-bold text-emerald-600 dark:text-emerald-400 mt-0.5 block font-mono">
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold block">Per Session Rate</span>
+                  <span className="font-bold text-emerald-600 dark:text-emerald-400 mt-0.5 block tabular-nums">
                     ₹{Number(t.pt_session_rate || 0).toLocaleString('en-IN')}/sess
                   </span>
                 </div>
@@ -387,7 +387,7 @@ export default function Trainers() {
                     const isCompleted = sess.status === 'completed';
                     return (
                       <tr key={sess.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/30 transition-colors">
-                        <td className="py-3 px-4 text-slate-900 dark:text-white font-mono">
+                        <td className="py-3 px-4 text-slate-900 dark:text-white tabular-nums">
                           {sess.session_date}
                           {sess.start_time && <span className="text-slate-500 dark:text-slate-400 ml-1.5">{sess.start_time}</span>}
                         </td>
@@ -426,7 +426,7 @@ export default function Trainers() {
                                 setError(null);
                                 setCompleteModalSession(sess);
                               }}
-                              className="px-2.5 py-1 bg-emerald-500/20 hover:bg-emerald-500 text-emerald-600 dark:text-emerald-400 hover:text-slate-950 font-bold rounded-lg transition-colors cursor-pointer text-[10px]"
+                              className="px-2.5 py-1 bg-ak-surface border border-ak-line text-ak-ink hover:bg-ak-sunken font-bold rounded-lg transition-colors cursor-pointer text-[10px]"
                             >
                               Mark Completed
                             </button>
@@ -446,7 +446,7 @@ export default function Trainers() {
       {activeTab === 'payouts' && (
         <div className="bg-slate-50 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden backdrop-blur-sm">
           <div className="p-4 border-b border-slate-200 dark:border-slate-800">
-            <h3 className="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wider">
+            <h3 className="font-bold text-slate-900 dark:text-white text-xs">
               Trainer Compensation & Payout Audit (Month-To-Date)
             </h3>
             <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
@@ -469,11 +469,11 @@ export default function Trainers() {
                 {payouts.map((row) => (
                   <tr key={row.trainer_id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/30 transition-colors">
                     <td className="py-3 px-4 font-bold text-slate-900 dark:text-white">{row.trainer_name}</td>
-                    <td className="py-3 px-4 text-slate-700 dark:text-slate-300 font-mono">₹{Number(row.base_salary).toLocaleString('en-IN')}</td>
+                    <td className="py-3 px-4 text-slate-700 dark:text-slate-300 tabular-nums">₹{Number(row.base_salary).toLocaleString('en-IN')}</td>
                     <td className="py-3 px-4 text-emerald-600 dark:text-emerald-400 font-bold">{row.completed_sessions_count} sessions</td>
-                    <td className="py-3 px-4 text-slate-500 dark:text-slate-400 font-mono">₹{Number(row.session_rate).toLocaleString('en-IN')}</td>
-                    <td className="py-3 px-4 text-emerald-600 dark:text-emerald-400 font-mono font-bold">₹{Number(row.pt_session_earnings).toLocaleString('en-IN')}</td>
-                    <td className="py-3 px-4 text-right font-mono font-black text-slate-900 dark:text-white text-sm">
+                    <td className="py-3 px-4 text-slate-500 dark:text-slate-400 tabular-nums">₹{Number(row.session_rate).toLocaleString('en-IN')}</td>
+                    <td className="py-3 px-4 text-emerald-600 dark:text-emerald-400 tabular-nums font-bold">₹{Number(row.pt_session_earnings).toLocaleString('en-IN')}</td>
+                    <td className="py-3 px-4 text-right tabular-nums font-extrabold text-slate-900 dark:text-white text-sm">
                       ₹{Number(row.total_monthly_payout).toLocaleString('en-IN')}
                     </td>
                   </tr>
@@ -510,7 +510,7 @@ export default function Trainers() {
                     <tr key={l.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/30 transition-colors">
                       <td className="py-3 px-4 font-semibold text-slate-900 dark:text-white">{l.user?.name || 'Staff'}</td>
                       <td className="py-3 px-4 capitalize text-slate-700 dark:text-slate-300">{l.leave_type}</td>
-                      <td className="py-3 px-4 font-mono text-slate-500 dark:text-slate-400">{l.start_date} to {l.end_date}</td>
+                      <td className="py-3 px-4 tabular-nums text-slate-500 dark:text-slate-400">{l.start_date} to {l.end_date}</td>
                       <td className="py-3 px-4 font-bold text-slate-900 dark:text-white">{l.days_count} days</td>
                       <td className="py-3 px-4 text-slate-500 dark:text-slate-400">{l.reason || '—'}</td>
                       <td className="py-3 px-4">
@@ -532,7 +532,7 @@ export default function Trainers() {
                             <div className="flex items-center justify-end gap-1.5">
                               <button
                                 onClick={() => handleReviewLeave(l.id, 'approved')}
-                                className="px-2.5 py-1 bg-emerald-500/20 hover:bg-emerald-500 text-emerald-600 dark:text-emerald-400 hover:text-slate-950 font-bold rounded-lg transition-colors cursor-pointer text-[10px]"
+                                className="px-2.5 py-1 bg-ak-surface border border-ak-line text-ak-ink hover:bg-ak-sunken font-bold rounded-lg transition-colors cursor-pointer text-[10px]"
                               >
                                 Approve
                               </button>
@@ -558,7 +558,7 @@ export default function Trainers() {
       {/* Schedule PT Session Modal */}
       {scheduleModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-[var(--ak-shadow-card)]">
             <div className="flex justify-between items-center border-b border-slate-200 dark:border-slate-800 pb-3">
               <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Dumbbell className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
@@ -610,7 +610,7 @@ export default function Trainers() {
                     required
                     value={scheduleForm.session_date}
                     onChange={(e) => setScheduleForm({ ...scheduleForm, session_date: e.target.value })}
-                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white tabular-nums focus:outline-none focus:border-emerald-500"
                   />
                 </div>
                 <div>
@@ -619,7 +619,7 @@ export default function Trainers() {
                     type="time"
                     value={scheduleForm.start_time}
                     onChange={(e) => setScheduleForm({ ...scheduleForm, start_time: e.target.value })}
-                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white tabular-nums focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               </div>
@@ -637,7 +637,7 @@ export default function Trainers() {
 
               <div className="flex justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
                 <button type="button" onClick={() => setScheduleModalOpen(false)} className="px-4 py-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium cursor-pointer">Cancel</button>
-                <button type="submit" disabled={saving} className="bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 text-slate-950 font-bold px-5 py-2 rounded-xl cursor-pointer">
+                <button type="submit" disabled={saving} className="bg-ak-red-solid hover:bg-ak-red-hover disabled:opacity-50 text-white font-bold px-5 py-2 rounded-xl cursor-pointer">
                   {saving ? 'Scheduling...' : 'Confirm Schedule'}
                 </button>
               </div>
@@ -649,7 +649,7 @@ export default function Trainers() {
       {/* Complete Session Modal */}
       {completeModalSession && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-[var(--ak-shadow-card)]">
             <div className="flex justify-between items-center border-b border-slate-200 dark:border-slate-800 pb-3">
               <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
@@ -683,7 +683,7 @@ export default function Trainers() {
 
               <div className="flex justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
                 <button type="button" onClick={() => setCompleteModalSession(null)} className="px-4 py-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium cursor-pointer">Cancel</button>
-                <button type="submit" disabled={saving} className="bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 text-slate-950 font-bold px-5 py-2 rounded-xl cursor-pointer">
+                <button type="submit" disabled={saving} className="bg-ak-red-solid hover:bg-ak-red-hover disabled:opacity-50 text-white font-bold px-5 py-2 rounded-xl cursor-pointer">
                   {saving ? 'Completing...' : 'Mark Completed & Log Payout'}
                 </button>
               </div>
@@ -695,7 +695,7 @@ export default function Trainers() {
       {/* Request Leave Modal */}
       {leaveModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-[var(--ak-shadow-card)]">
             <div className="flex justify-between items-center border-b border-slate-200 dark:border-slate-800 pb-3">
               <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <Calendar className="w-5 h-5 text-amber-600 dark:text-amber-400" />
@@ -727,7 +727,7 @@ export default function Trainers() {
                     required
                     value={leaveForm.start_date}
                     onChange={(e) => setLeaveForm({ ...leaveForm, start_date: e.target.value })}
-                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white tabular-nums focus:outline-none focus:border-emerald-500"
                   />
                 </div>
                 <div>
@@ -737,7 +737,7 @@ export default function Trainers() {
                     required
                     value={leaveForm.end_date}
                     onChange={(e) => setLeaveForm({ ...leaveForm, end_date: e.target.value })}
-                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white tabular-nums focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               </div>
@@ -756,7 +756,7 @@ export default function Trainers() {
 
               <div className="flex justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
                 <button type="button" onClick={() => setLeaveModalOpen(false)} className="px-4 py-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium cursor-pointer">Cancel</button>
-                <button type="submit" disabled={saving} className="bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-slate-950 font-bold px-5 py-2 rounded-xl cursor-pointer">
+                <button type="submit" disabled={saving} className="bg-ak-red-solid hover:bg-ak-red-hover disabled:opacity-50 text-white font-bold px-5 py-2 rounded-xl cursor-pointer">
                   {saving ? 'Submitting...' : 'Submit Request'}
                 </button>
               </div>

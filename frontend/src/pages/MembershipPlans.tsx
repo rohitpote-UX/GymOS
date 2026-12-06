@@ -121,7 +121,7 @@ export default function MembershipPlans() {
     <div className="p-4 md:p-8 max-w-7xl mx-auto space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-200 dark:border-slate-800">
         <div>
-          <h2 className="text-xl md:text-2xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+          <h2 className="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
             <Dumbbell className="w-6 h-6 text-emerald-600 dark:text-emerald-400" />
             <span>{t('memberships.title', 'Membership Packages & Pricing')}</span>
           </h2>
@@ -135,7 +135,7 @@ export default function MembershipPlans() {
             resetForm();
             setModalOpen(true);
           }}
-          className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition-colors shadow-lg shadow-emerald-950/40 cursor-pointer self-start sm:self-auto"
+          className="px-4 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold flex items-center gap-1.5 transition-colors shadow-[var(--ak-shadow-card)] cursor-pointer self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>{t('memberships.add_plan', 'Create Package')}</span>
@@ -147,13 +147,13 @@ export default function MembershipPlans() {
         {plans.map((plan) => (
           <div
             key={plan.id}
-            className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-slate-300 dark:hover:border-slate-700 transition-colors shadow-xl"
+            className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl p-6 flex flex-col justify-between hover:border-slate-300 dark:hover:border-slate-700 transition-colors shadow-[var(--ak-shadow-card)]"
           >
             <div>
               <div className="flex justify-between items-start mb-3">
                 <div>
                   <h3 className="text-base font-bold text-slate-900 dark:text-white">{plan.name}</h3>
-                  <span className="text-[10px] font-semibold tracking-wider text-emerald-600 dark:text-emerald-400 uppercase mt-0.5 block">
+                  <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5 block">
                     {plan.category ? plan.category.replace('_', ' ') : `${plan.duration_days} Days`}
                   </span>
                 </div>
@@ -166,7 +166,7 @@ export default function MembershipPlans() {
               </div>
 
               <div className="my-4 pb-4 border-b border-slate-200 dark:border-slate-800">
-                <span className="text-3xl font-black text-slate-900 dark:text-white font-mono">
+                <span className="text-3xl font-extrabold text-slate-900 dark:text-white tabular-nums">
                   ₹{Number(plan.price).toLocaleString('en-IN')}
                 </span>
                 <span className="text-xs text-slate-500 dark:text-slate-400 ml-1.5">/ {plan.duration_days} days</span>
@@ -209,7 +209,7 @@ export default function MembershipPlans() {
       {/* Add Plan Modal */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-2xl">
+          <div className="bg-white dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-md p-6 space-y-4 shadow-[var(--ak-shadow-card)]">
             <div className="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-slate-800">
               <h3 className="font-bold text-slate-900 dark:text-white text-base">Create Membership Package</h3>
               <button onClick={() => setModalOpen(false)} className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer">
@@ -273,7 +273,7 @@ export default function MembershipPlans() {
                     min="1"
                     value={durationDays}
                     onChange={(e) => setDurationDays(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white tabular-nums focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               </div>
@@ -288,7 +288,7 @@ export default function MembershipPlans() {
                     placeholder="2500"
                     value={price}
                     onChange={(e) => setPrice(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white tabular-nums focus:outline-none focus:border-emerald-500"
                   />
                 </div>
                 <div>
@@ -299,7 +299,7 @@ export default function MembershipPlans() {
                     placeholder="15"
                     value={maxFreezeDays}
                     onChange={(e) => setMaxFreezeDays(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white tabular-nums focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               </div>
@@ -312,7 +312,7 @@ export default function MembershipPlans() {
                     min="1"
                     value={ptSessionsCount}
                     onChange={(e) => setPtSessionsCount(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white tabular-nums focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               )}
@@ -339,7 +339,7 @@ export default function MembershipPlans() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold cursor-pointer"
+                  className="px-5 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white font-bold cursor-pointer"
                 >
                   {saving ? 'Creating...' : 'Save Package'}
                 </button>

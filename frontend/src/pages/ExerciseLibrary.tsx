@@ -225,10 +225,10 @@ export const ExerciseLibrary: React.FC = () => {
       {/* Toast Alert */}
       {toastMessage && (
         <div
-          className={`fixed bottom-5 right-5 z-50 flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl text-sm font-semibold transition-all ${
+          className={`fixed bottom-5 right-5 z-50 flex items-center gap-3 px-4 py-3 rounded-xl shadow-[var(--ak-shadow-float)] text-sm font-semibold transition-all ${
             toastMessage.type === 'success'
-              ? 'bg-emerald-600 text-white shadow-emerald-900/30'
-              : 'bg-gym-red text-white shadow-red-900/30'
+              ? 'bg-ak-surface border border-ak-green/30 text-ak-green'
+              : 'bg-gym-red text-white'
           }`}
         >
           {toastMessage.type === 'success' ? <CheckCircle2 className="w-5 h-5" /> : <AlertCircle className="w-5 h-5" />}
@@ -240,12 +240,12 @@ export const ExerciseLibrary: React.FC = () => {
       <div className="bg-gym-card border border-gym rounded-2xl p-5 md:p-6 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-gym-red-subtle text-gym-red uppercase tracking-wider">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-gym-red-subtle text-gym-red">
               Smart Video Priority
             </span>
             <span className="text-xs text-gym-secondary font-medium">Automatic Fallback & Zero Manual Setup</span>
           </div>
-          <h1 className="text-xl md:text-2xl font-black text-gym-primary flex items-center gap-2">
+          <h1 className="text-xl md:text-2xl font-extrabold text-gym-primary flex items-center gap-2">
             <Video className="w-6 h-6 text-gym-red" />
             Exercise Video Library
           </h1>
@@ -292,7 +292,7 @@ export const ExerciseLibrary: React.FC = () => {
               onClick={() => setStatusFilter(tab.id as any)}
               className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 isActive
-                  ? 'bg-gym-red text-white shadow-md shadow-gym-red/20'
+                  ? 'bg-gym-red text-white shadow-[var(--ak-shadow-card)] shadow-gym-red/20'
                   : 'bg-gym-card border border-gym text-gym-secondary hover:text-gym-primary'
               }`}
             >
@@ -392,7 +392,7 @@ export const ExerciseLibrary: React.FC = () => {
                     ) : (
                       <div className="flex flex-col items-center justify-center text-neutral-600">
                         <Dumbbell className="w-8 h-8 mb-1" />
-                        <span className="text-[10px] uppercase font-bold tracking-wider">Instructions Fallback</span>
+                        <span className="text-[10px] font-bold">Instructions Fallback</span>
                       </div>
                     )}
 
@@ -400,7 +400,7 @@ export const ExerciseLibrary: React.FC = () => {
                     {hasVideo && (
                       <button
                         onClick={() => setActiveWatchVideo(exercise)}
-                        className={`absolute inset-0 m-auto w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-transform hover:scale-110 cursor-pointer ${
+                        className={`absolute inset-0 m-auto w-12 h-12 rounded-full flex items-center justify-center shadow-[var(--ak-shadow-float)] transition-transform hover:scale-110 cursor-pointer ${
                           isGymCustom ? 'bg-gym-red text-white' : 'bg-black/75 hover:bg-gym-red text-white backdrop-blur-xs'
                         }`}
                         title="Watch demonstration"
@@ -411,22 +411,22 @@ export const ExerciseLibrary: React.FC = () => {
 
                     {/* Badges on Video */}
                     <div className="absolute top-2 left-2 flex items-center gap-1.5">
-                      <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-black/80 text-white backdrop-blur-xs">
+                      <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-black/80 text-white backdrop-blur-xs">
                         {exercise.code || 'EX-FIT'}
                       </span>
 
                       {/* Source Indicator Badge */}
                       {isGymCustom ? (
-                        <span className="px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-gym-red text-white shadow-md flex items-center gap-1">
+                        <span className="px-2.5 py-0.5 rounded-md text-[10px] font-extrabold bg-gym-red text-white shadow-[var(--ak-shadow-card)] flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3" />
                           Gym Video
                         </span>
                       ) : hasVideo ? (
-                        <span className="px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-neutral-800 text-neutral-200 border border-neutral-700 backdrop-blur-xs">
+                        <span className="px-2.5 py-0.5 rounded-md text-[10px] font-extrabold bg-neutral-800 text-neutral-200 border border-neutral-700 backdrop-blur-xs">
                           Platform Tutorial
                         </span>
                       ) : (
-                        <span className="px-2.5 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-amber-600/90 text-white backdrop-blur-xs">
+                        <span className="px-2.5 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-600/90 text-white backdrop-blur-xs">
                           Instructions Only
                         </span>
                       )}
@@ -457,7 +457,7 @@ export const ExerciseLibrary: React.FC = () => {
                         </span>
                       )}
                       <span
-                        className={`px-2 py-0.5 rounded-md uppercase font-bold ${
+                        className={`px-2 py-0.5 rounded-md font-bold ${
                           exercise.difficulty_level === 'beginner'
                             ? 'bg-emerald-500/10 text-emerald-600'
                             : exercise.difficulty_level === 'intermediate'
@@ -544,7 +544,7 @@ export const ExerciseLibrary: React.FC = () => {
       {/* MODAL 1: WATCH VIDEO & FORM INSTRUCTIONS */}
       {activeWatchVideo && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-xs">
-          <div className="bg-gym-card border border-gym rounded-2xl w-full max-w-2xl overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200">
+          <div className="bg-gym-card border border-gym rounded-2xl w-full max-w-2xl overflow-hidden shadow-[var(--ak-shadow-card)] animate-in zoom-in-95 duration-200">
             {/* Header */}
             <div className="p-4 border-b border-gym flex items-center justify-between">
               <div>
@@ -553,11 +553,11 @@ export const ExerciseLibrary: React.FC = () => {
                     {activeWatchVideo.name}
                   </h3>
                   {activeWatchVideo.resolved_video.is_override ? (
-                    <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-gym-red text-white">
+                    <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-gym-red text-white">
                       Gym Video
                     </span>
                   ) : (
-                    <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-neutral-200 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700">
+                    <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-neutral-200 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700">
                       Platform Tutorial
                     </span>
                   )}
@@ -599,7 +599,7 @@ export const ExerciseLibrary: React.FC = () => {
             <div className="p-4 space-y-3 max-h-60 overflow-y-auto text-xs">
               {activeWatchVideo.instructions && (
                 <div>
-                  <h4 className="font-bold text-gym-primary mb-1 uppercase tracking-wider text-[10px]">
+                  <h4 className="font-bold text-gym-primary mb-1 text-[10px]">
                     Step-by-Step Technique
                   </h4>
                   <p className="text-gym-secondary leading-relaxed">{activeWatchVideo.instructions}</p>
@@ -638,7 +638,7 @@ export const ExerciseLibrary: React.FC = () => {
       {/* MODAL 2: UPLOAD / LINK CUSTOM GYM TUTORIAL */}
       {uploadModalExercise && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-xs">
-          <div className="bg-gym-card border border-gym rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200">
+          <div className="bg-gym-card border border-gym rounded-2xl w-full max-w-lg overflow-hidden shadow-[var(--ak-shadow-card)] animate-in zoom-in-95 duration-200">
             <div className="p-5 border-b border-gym flex items-center justify-between">
               <div>
                 <h3 className="text-base font-bold text-gym-primary flex items-center gap-2">
@@ -734,7 +734,7 @@ export const ExerciseLibrary: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-5 py-2 rounded-xl bg-gym-red hover:bg-gym-red-hover text-white text-xs font-bold shadow-md shadow-gym-red/20 disabled:opacity-50"
+                  className="px-5 py-2 rounded-xl bg-gym-red hover:bg-gym-red-hover text-white text-xs font-bold shadow-[var(--ak-shadow-card)] shadow-gym-red/20 disabled:opacity-50"
                 >
                   {isSubmitting ? 'Saving...' : 'Set as Gym Tutorial'}
                 </button>
@@ -747,7 +747,7 @@ export const ExerciseLibrary: React.FC = () => {
       {/* MODAL 3: GYM VIDEO SETTINGS */}
       {showSettingsModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs">
-          <div className="bg-gym-card border border-gym rounded-2xl w-full max-w-md overflow-hidden shadow-2xl animate-in zoom-in-95 duration-200">
+          <div className="bg-gym-card border border-gym rounded-2xl w-full max-w-md overflow-hidden shadow-[var(--ak-shadow-card)] animate-in zoom-in-95 duration-200">
             <div className="p-5 border-b border-gym flex items-center justify-between">
               <div>
                 <h3 className="text-base font-bold text-gym-primary flex items-center gap-2">
@@ -812,7 +812,7 @@ export const ExerciseLibrary: React.FC = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-5 py-2 rounded-xl bg-gym-red hover:bg-gym-red-hover text-white text-xs font-bold shadow-md shadow-gym-red/20 disabled:opacity-50"
+                  className="px-5 py-2 rounded-xl bg-gym-red hover:bg-gym-red-hover text-white text-xs font-bold shadow-[var(--ak-shadow-card)] shadow-gym-red/20 disabled:opacity-50"
                 >
                   {isSubmitting ? 'Saving...' : 'Save Settings'}
                 </button>

@@ -432,7 +432,7 @@ export default function DietPlans() {
     <div className="p-4 md:p-8 max-w-7xl mx-auto space-y-6">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 bg-emerald-600 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-2 text-sm font-semibold animate-in slide-in-from-bottom">
+        <div className="fixed bottom-6 right-6 z-50 bg-ak-green-tint text-ak-green border border-ak-line px-5 py-3 rounded-2xl shadow-[var(--ak-shadow-float)] flex items-center gap-2 text-sm font-semibold animate-in slide-in-from-bottom">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{toastMessage}</span>
         </div>
@@ -446,7 +446,7 @@ export default function DietPlans() {
               <Utensils className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="text-2xl md:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+              <h1 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
                 Diet & Nutrition Plans
               </h1>
               <p className="text-xs md:text-sm text-slate-500 dark:text-ak-muted mt-0.5">
@@ -475,7 +475,7 @@ export default function DietPlans() {
 
           <button
             onClick={() => openNewPlanBuilder()}
-            className="px-5 py-2.5 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover dark:bg-ak-red-solid dark:hover:bg-ak-red-hover text-white text-xs font-black flex items-center gap-2 shadow-lg shadow-red-500/20 cursor-pointer transition-all"
+            className="px-5 py-2.5 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover dark:bg-ak-red-solid dark:hover:bg-ak-red-hover text-white text-xs font-extrabold flex items-center gap-2 shadow-[var(--ak-shadow-card)] cursor-pointer transition-all"
           >
             <Plus className="w-4 h-4" />
             <span>+ Create Diet Plan</span>
@@ -486,11 +486,11 @@ export default function DietPlans() {
       {/* Metrics Row */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
-          <span className="text-[11px] font-bold text-slate-500 dark:text-ak-muted uppercase tracking-wider block">
+          <span className="text-[11px] font-bold text-slate-500 dark:text-ak-muted block">
             Active Diet Plans
           </span>
           <div className="flex items-center justify-between mt-2">
-            <span className="text-2xl font-black text-slate-900 dark:text-white">
+            <span className="text-2xl font-extrabold text-slate-900 dark:text-white">
               {plans.filter((p) => p.status === 'active').length}
             </span>
             <Utensils className="w-5 h-5 text-emerald-500" />
@@ -498,11 +498,11 @@ export default function DietPlans() {
         </div>
 
         <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
-          <span className="text-[11px] font-bold text-slate-500 dark:text-ak-muted uppercase tracking-wider block">
+          <span className="text-[11px] font-bold text-slate-500 dark:text-ak-muted block">
             Avg Daily Calories
           </span>
           <div className="flex items-center justify-between mt-2">
-            <span className="text-2xl font-black text-slate-900 dark:text-white">
+            <span className="text-2xl font-extrabold text-slate-900 dark:text-white">
               {plans.length > 0
                 ? Math.round(plans.reduce((acc, p) => acc + (p.target_calories || 0), 0) / plans.length)
                 : 2100}{' '}
@@ -513,17 +513,17 @@ export default function DietPlans() {
         </div>
 
         <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
-          <span className="text-[11px] font-bold text-slate-500 dark:text-ak-muted uppercase tracking-wider block">
+          <span className="text-[11px] font-bold text-slate-500 dark:text-ak-muted block">
             Indian Foods Library
           </span>
           <div className="flex items-center justify-between mt-2">
-            <span className="text-2xl font-black text-slate-900 dark:text-white">{foods.length}</span>
+            <span className="text-2xl font-extrabold text-slate-900 dark:text-white">{foods.length}</span>
             <Apple className="w-5 h-5 text-rose-500" />
           </div>
         </div>
 
         <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
-          <span className="text-[11px] font-bold text-slate-500 dark:text-ak-muted uppercase tracking-wider block">
+          <span className="text-[11px] font-bold text-slate-500 dark:text-ak-muted block">
             Dietary Split
           </span>
           <div className="flex items-center justify-between mt-2">
@@ -590,7 +590,7 @@ export default function DietPlans() {
           <p className="text-xs font-medium">Loading diet & nutrition plans...</p>
         </div>
       ) : filteredPlans.length === 0 ? (
-        <div className="p-12 text-center rounded-3xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line space-y-3">
+        <div className="p-12 text-center rounded-[1.25rem] bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line space-y-3">
           <Utensils className="w-10 h-10 text-slate-400 mx-auto opacity-40" />
           <h3 className="text-base font-bold text-slate-800 dark:text-slate-200">No Diet Plans Found</h3>
           <p className="text-xs text-slate-400 max-w-md mx-auto">
@@ -613,14 +613,14 @@ export default function DietPlans() {
             return (
               <div
                 key={plan.id}
-                className="rounded-3xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line p-5 shadow-sm hover:border-emerald-500/40 transition-all flex flex-col justify-between"
+                className="rounded-[1.25rem] bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line p-5 shadow-sm hover:border-emerald-500/40 transition-all flex flex-col justify-between"
               >
                 <div className="space-y-4">
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <span
-                          className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${
+                          className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
                             plan.status === 'active'
                               ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
                               : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
@@ -629,7 +629,7 @@ export default function DietPlans() {
                           {plan.status}
                         </span>
 
-                        <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
                           v{plan.version}
                         </span>
 
@@ -646,7 +646,7 @@ export default function DietPlans() {
                         </span>
                       </div>
 
-                      <h3 className="text-base font-black text-slate-900 dark:text-white mt-2 leading-snug">
+                      <h3 className="text-base font-extrabold text-slate-900 dark:text-white mt-2 leading-snug">
                         {plan.title}
                       </h3>
                       <p className="text-[11px] font-medium text-slate-500 dark:text-ak-muted capitalize">
@@ -694,29 +694,29 @@ export default function DietPlans() {
                   {/* Macros Target Cards */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-center">
                     <div className="p-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line">
-                      <span className="text-[9px] uppercase text-slate-400 block font-semibold">Calories</span>
-                      <span className="text-xs font-black text-amber-500 mt-0.5 block font-mono">
+                      <span className="text-[9px] text-slate-400 block font-semibold">Calories</span>
+                      <span className="text-xs font-extrabold text-amber-500 mt-0.5 block tabular-nums">
                         {plan.target_calories}
                       </span>
                     </div>
 
                     <div className="p-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line">
-                      <span className="text-[9px] uppercase text-slate-400 block font-semibold">Protein</span>
-                      <span className="text-xs font-black text-emerald-500 mt-0.5 block font-mono">
+                      <span className="text-[9px] text-slate-400 block font-semibold">Protein</span>
+                      <span className="text-xs font-extrabold text-emerald-500 mt-0.5 block tabular-nums">
                         {plan.target_protein_g}g
                       </span>
                     </div>
 
                     <div className="p-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line">
-                      <span className="text-[9px] uppercase text-slate-400 block font-semibold">Carbs</span>
-                      <span className="text-xs font-black text-blue-500 mt-0.5 block font-mono">
+                      <span className="text-[9px] text-slate-400 block font-semibold">Carbs</span>
+                      <span className="text-xs font-extrabold text-blue-500 mt-0.5 block tabular-nums">
                         {plan.target_carbs_g}g
                       </span>
                     </div>
 
                     <div className="p-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line">
-                      <span className="text-[9px] uppercase text-slate-400 block font-semibold">Fats</span>
-                      <span className="text-xs font-black text-rose-500 mt-0.5 block font-mono">
+                      <span className="text-[9px] text-slate-400 block font-semibold">Fats</span>
+                      <span className="text-xs font-extrabold text-rose-500 mt-0.5 block tabular-nums">
                         {plan.target_fat_g}g
                       </span>
                     </div>
@@ -769,14 +769,14 @@ export default function DietPlans() {
       {/* FAST DIET PLAN BUILDER MODAL */}
       {builderOpen && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-3xl w-full max-w-4xl max-h-[92vh] overflow-y-auto shadow-2xl p-6 md:p-8 space-y-6">
+          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-[1.25rem] w-full max-w-4xl max-h-[92vh] overflow-y-auto shadow-[var(--ak-shadow-card)] p-6 md:p-8 space-y-6">
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-ak-line pb-4">
               <div className="flex items-center gap-2.5">
                 <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-500">
                   <Utensils className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-black text-slate-900 dark:text-white">
+                  <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
                     {editingPlanId ? 'Edit Diet & Nutrition Plan' : 'Build Personalized Diet Plan'}
                   </h2>
                   <p className="text-xs text-slate-400">
@@ -800,7 +800,7 @@ export default function DietPlans() {
               </div>
               <button
                 onClick={() => setTemplatesOpen(true)}
-                className="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-bold hover:bg-amber-400 cursor-pointer shrink-0"
+                className="px-3 py-1.5 rounded-xl bg-ak-surface border border-ak-line text-ak-ink font-bold hover:bg-ak-sunken cursor-pointer shrink-0"
               >
                 Load From Template
               </button>
@@ -902,7 +902,7 @@ export default function DietPlans() {
             {/* LIVE AUTO-CALCULATED MACRO METERS */}
             <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-black uppercase text-emerald-800 dark:text-emerald-300 tracking-wider">
+                <span className="text-xs font-extrabold text-emerald-800 dark:text-emerald-300">
                   Calculated Daily Totals From Foods Below
                 </span>
                 <span className="text-xs text-slate-500 font-medium">Auto-sums as you add foods</span>
@@ -910,20 +910,20 @@ export default function DietPlans() {
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
                 <div className="p-2.5 rounded-xl bg-white dark:bg-ak-chalk">
-                  <span className="text-[10px] uppercase text-slate-400 block font-bold">Calories</span>
-                  <span className="text-sm font-black text-amber-500 font-mono">{macroTotals.calories} kcal</span>
+                  <span className="text-[10px] text-slate-400 block font-bold">Calories</span>
+                  <span className="text-sm font-extrabold text-amber-500 tabular-nums">{macroTotals.calories} kcal</span>
                 </div>
                 <div className="p-2.5 rounded-xl bg-white dark:bg-ak-chalk">
-                  <span className="text-[10px] uppercase text-slate-400 block font-bold">Protein</span>
-                  <span className="text-sm font-black text-emerald-500 font-mono">{macroTotals.protein} g</span>
+                  <span className="text-[10px] text-slate-400 block font-bold">Protein</span>
+                  <span className="text-sm font-extrabold text-emerald-500 tabular-nums">{macroTotals.protein} g</span>
                 </div>
                 <div className="p-2.5 rounded-xl bg-white dark:bg-ak-chalk">
-                  <span className="text-[10px] uppercase text-slate-400 block font-bold">Carbs</span>
-                  <span className="text-sm font-black text-blue-500 font-mono">{macroTotals.carbs} g</span>
+                  <span className="text-[10px] text-slate-400 block font-bold">Carbs</span>
+                  <span className="text-sm font-extrabold text-blue-500 tabular-nums">{macroTotals.carbs} g</span>
                 </div>
                 <div className="p-2.5 rounded-xl bg-white dark:bg-ak-chalk">
-                  <span className="text-[10px] uppercase text-slate-400 block font-bold">Fats</span>
-                  <span className="text-sm font-black text-rose-500 font-mono">{macroTotals.fat} g</span>
+                  <span className="text-[10px] text-slate-400 block font-bold">Fats</span>
+                  <span className="text-sm font-extrabold text-rose-500 tabular-nums">{macroTotals.fat} g</span>
                 </div>
               </div>
             </div>
@@ -981,7 +981,7 @@ export default function DietPlans() {
                               setMealSlots(updated);
                             }}
                             placeholder="01:30 PM"
-                            className="w-18 bg-transparent text-xs font-mono font-semibold text-slate-800 dark:text-slate-200 text-center focus:outline-none"
+                            className="w-18 bg-transparent text-xs tabular-nums font-semibold text-slate-800 dark:text-slate-200 text-center focus:outline-none"
                           />
                         </div>
                       </div>
@@ -1034,7 +1034,7 @@ export default function DietPlans() {
 
                               <div className="flex items-center gap-2 w-full sm:w-auto">
                                 <div className="flex items-center gap-1.5 flex-1 sm:w-44 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
-                                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider shrink-0">Qty:</span>
+                                  <span className="text-[10px] font-bold text-slate-400 shrink-0">Qty:</span>
                                   <input
                                     type="text"
                                     value={it.quantity}
@@ -1059,7 +1059,7 @@ export default function DietPlans() {
                               {/* Calories Card */}
                               <div className="flex flex-col gap-1 p-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-200/80 dark:border-ak-line">
                                 <div className="flex items-center justify-between">
-                                  <span className="text-[10px] font-bold text-amber-500 uppercase tracking-wider flex items-center gap-1">
+                                  <span className="text-[10px] font-bold text-amber-500 flex items-center gap-1">
                                     <span>🔥</span>
                                     <span>Calories</span>
                                   </span>
@@ -1070,14 +1070,14 @@ export default function DietPlans() {
                                   value={it.calories || ''}
                                   onChange={(e) => updateMealItem(sIdx, iIdx, 'calories', Number(e.target.value))}
                                   placeholder="0"
-                                  className="w-full px-2 py-1 rounded-lg bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs font-black text-slate-900 dark:text-white [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none focus:outline-none focus:border-amber-500"
+                                  className="w-full px-2 py-1 rounded-lg bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs font-extrabold text-slate-900 dark:text-white [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none focus:outline-none focus:border-amber-500"
                                 />
                               </div>
 
                               {/* Protein Card */}
                               <div className="flex flex-col gap-1 p-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-200/80 dark:border-ak-line">
                                 <div className="flex items-center justify-between">
-                                  <span className="text-[10px] font-bold text-emerald-500 uppercase tracking-wider flex items-center gap-1">
+                                  <span className="text-[10px] font-bold text-emerald-500 flex items-center gap-1">
                                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block"></span>
                                     <span>Protein</span>
                                   </span>
@@ -1088,14 +1088,14 @@ export default function DietPlans() {
                                   value={it.protein || ''}
                                   onChange={(e) => updateMealItem(sIdx, iIdx, 'protein', Number(e.target.value))}
                                   placeholder="0"
-                                  className="w-full px-2 py-1 rounded-lg bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs font-black text-emerald-600 dark:text-emerald-400 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none focus:outline-none focus:border-emerald-500"
+                                  className="w-full px-2 py-1 rounded-lg bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs font-extrabold text-emerald-600 dark:text-emerald-400 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none focus:outline-none focus:border-emerald-500"
                                 />
                               </div>
 
                               {/* Carbs Card */}
                               <div className="flex flex-col gap-1 p-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-200/80 dark:border-ak-line">
                                 <div className="flex items-center justify-between">
-                                  <span className="text-[10px] font-bold text-sky-500 uppercase tracking-wider flex items-center gap-1">
+                                  <span className="text-[10px] font-bold text-sky-500 flex items-center gap-1">
                                     <span className="w-1.5 h-1.5 rounded-full bg-sky-500 inline-block"></span>
                                     <span>Carbs</span>
                                   </span>
@@ -1106,14 +1106,14 @@ export default function DietPlans() {
                                   value={it.carbs || ''}
                                   onChange={(e) => updateMealItem(sIdx, iIdx, 'carbs', Number(e.target.value))}
                                   placeholder="0"
-                                  className="w-full px-2 py-1 rounded-lg bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs font-black text-sky-600 dark:text-sky-400 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none focus:outline-none focus:border-sky-500"
+                                  className="w-full px-2 py-1 rounded-lg bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs font-extrabold text-sky-600 dark:text-sky-400 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none focus:outline-none focus:border-sky-500"
                                 />
                               </div>
 
                               {/* Fats Card */}
                               <div className="flex flex-col gap-1 p-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-200/80 dark:border-ak-line">
                                 <div className="flex items-center justify-between">
-                                  <span className="text-[10px] font-bold text-rose-500 uppercase tracking-wider flex items-center gap-1">
+                                  <span className="text-[10px] font-bold text-rose-500 flex items-center gap-1">
                                     <span className="w-1.5 h-1.5 rounded-full bg-rose-500 inline-block"></span>
                                     <span>Fats</span>
                                   </span>
@@ -1124,7 +1124,7 @@ export default function DietPlans() {
                                   value={it.fat || ''}
                                   onChange={(e) => updateMealItem(sIdx, iIdx, 'fat', Number(e.target.value))}
                                   placeholder="0"
-                                  className="w-full px-2 py-1 rounded-lg bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs font-black text-rose-600 dark:text-rose-400 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none focus:outline-none focus:border-rose-500"
+                                  className="w-full px-2 py-1 rounded-lg bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs font-extrabold text-rose-600 dark:text-rose-400 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none focus:outline-none focus:border-rose-500"
                                 />
                               </div>
                             </div>
@@ -1174,7 +1174,7 @@ export default function DietPlans() {
                 type="button"
                 onClick={() => handleSavePlan(false)}
                 disabled={savingPlan}
-                className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-lg shadow-emerald-600/20 cursor-pointer flex items-center gap-2"
+                className="px-6 py-2.5 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-extrabold shadow-[var(--ak-shadow-card)] cursor-pointer flex items-center gap-2"
               >
                 {savingPlan ? 'Publishing...' : 'Publish Active Diet Plan'}
               </button>
@@ -1186,14 +1186,14 @@ export default function DietPlans() {
       {/* INDIAN FOOD DATABASE MODAL */}
       {foodDbOpen && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-3xl w-full max-w-4xl max-h-[92vh] overflow-y-auto shadow-2xl p-6 md:p-8 space-y-6">
+          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-[1.25rem] w-full max-w-4xl max-h-[92vh] overflow-y-auto shadow-[var(--ak-shadow-card)] p-6 md:p-8 space-y-6">
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-ak-line pb-4">
               <div className="flex items-center gap-2.5">
                 <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-500">
                   <Salad className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-black text-slate-900 dark:text-white">Indian Food & Nutrition Database</h2>
+                  <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">Indian Food & Nutrition Database</h2>
                   <p className="text-xs text-slate-400">
                     Pre-calibrated calories, protein, carbs and fats for Indian diet staples
                   </p>
@@ -1212,7 +1212,7 @@ export default function DietPlans() {
               onSubmit={handleCreateCustomFood}
               className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line space-y-3"
             >
-              <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider flex items-center gap-1.5">
+              <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                 <Plus className="w-3.5 h-3.5 text-emerald-500" />
                 <span>Add Custom Food to Database</span>
               </h4>
@@ -1259,7 +1259,7 @@ export default function DietPlans() {
                 <button
                   type="submit"
                   disabled={creatingFood}
-                  className="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 cursor-pointer"
+                  className="px-3 py-2 rounded-xl bg-ak-red-solid text-white text-xs font-bold hover:bg-ak-red-hover cursor-pointer"
                 >
                   {creatingFood ? 'Adding...' : '+ Add'}
                 </button>
@@ -1310,12 +1310,12 @@ export default function DietPlans() {
                   >
                     <div className="flex items-start justify-between gap-1">
                       <div>
-                        <h4 className="text-xs font-black text-slate-900 dark:text-white leading-tight">{f.name}</h4>
+                        <h4 className="text-xs font-extrabold text-slate-900 dark:text-white leading-tight">{f.name}</h4>
                         {(f.name_mr || f.name_hi) && (
                           <span className="text-[10px] text-slate-400 block">{f.name_mr || f.name_hi}</span>
                         )}
                       </div>
-                      <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-500 shrink-0">
+                      <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-500 shrink-0">
                         {f.serving_size || '100g'}
                       </span>
                     </div>
@@ -1338,14 +1338,14 @@ export default function DietPlans() {
       {/* DIET TEMPLATES MODAL */}
       {templatesOpen && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-3xl w-full max-w-3xl max-h-[92vh] overflow-y-auto shadow-2xl p-6 md:p-8 space-y-6">
+          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-[1.25rem] w-full max-w-3xl max-h-[92vh] overflow-y-auto shadow-[var(--ak-shadow-card)] p-6 md:p-8 space-y-6">
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-ak-line pb-4">
               <div className="flex items-center gap-2.5">
                 <div className="p-2 rounded-xl bg-amber-500/10 text-amber-500">
                   <Sparkles className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-black text-slate-900 dark:text-white">Ready-Made Diet Templates</h2>
+                  <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">Ready-Made Diet Templates</h2>
                   <p className="text-xs text-slate-400">
                     Scientifically calculated calorie & macro routines for Indian gym members
                   </p>
@@ -1367,13 +1367,13 @@ export default function DietPlans() {
                 >
                   <div className="space-y-1.5 flex-1">
                     <div className="flex items-center gap-2">
-                      <h4 className="text-sm font-black text-slate-900 dark:text-white">{tmpl.title}</h4>
+                      <h4 className="text-sm font-extrabold text-slate-900 dark:text-white">{tmpl.title}</h4>
                       <span className="text-[10px] font-bold capitalize px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-500">
                         {tmpl.dietary_preference}
                       </span>
                     </div>
                     <p className="text-xs text-slate-500 dark:text-slate-400">{tmpl.description}</p>
-                    <div className="flex items-center gap-3 text-xs font-mono pt-1 text-slate-600 dark:text-slate-300">
+                    <div className="flex items-center gap-3 text-xs tabular-nums pt-1 text-slate-600 dark:text-slate-300">
                       <span>{tmpl.target_calories} kcal</span>
                       <span>•</span>
                       <span>Protein: {tmpl.target_protein_g}g</span>
@@ -1389,7 +1389,7 @@ export default function DietPlans() {
                       setTemplatesOpen(false);
                       openNewPlanBuilder(tmpl);
                     }}
-                    className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0 cursor-pointer flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold shrink-0 cursor-pointer flex items-center gap-1.5"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Use Template</span>
@@ -1404,18 +1404,18 @@ export default function DietPlans() {
       {/* VIEW PLAN MEALS BREAKDOWN MODAL */}
       {viewPlan && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
-          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-3xl w-full max-w-3xl max-h-[92vh] overflow-y-auto shadow-2xl p-6 md:p-8 space-y-6">
+          <div className="bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line rounded-[1.25rem] w-full max-w-3xl max-h-[92vh] overflow-y-auto shadow-[var(--ak-shadow-card)] p-6 md:p-8 space-y-6">
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-ak-line pb-4">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500">
                     {viewPlan.status} • v{viewPlan.version}
                   </span>
                   <span className="text-xs text-slate-400">
                     For {viewPlan.member?.first_name} {viewPlan.member?.last_name}
                   </span>
                 </div>
-                <h2 className="text-xl font-black text-slate-900 dark:text-white mt-1">{viewPlan.title}</h2>
+                <h2 className="text-xl font-extrabold text-slate-900 dark:text-white mt-1">{viewPlan.title}</h2>
               </div>
               <button
                 onClick={() => setViewPlan(null)}
@@ -1428,20 +1428,20 @@ export default function DietPlans() {
             {/* Daily Macro Targets */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
               <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20">
-                <span className="text-[10px] font-bold uppercase text-amber-600 block">Daily Energy</span>
-                <span className="text-lg font-black text-amber-600 font-mono">{viewPlan.target_calories} kcal</span>
+                <span className="text-[10px] font-bold text-amber-600 block">Daily Energy</span>
+                <span className="text-lg font-extrabold text-amber-600 tabular-nums">{viewPlan.target_calories} kcal</span>
               </div>
               <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
-                <span className="text-[10px] font-bold uppercase text-emerald-600 block">Protein</span>
-                <span className="text-lg font-black text-emerald-600 font-mono">{viewPlan.target_protein_g}g</span>
+                <span className="text-[10px] font-bold text-emerald-600 block">Protein</span>
+                <span className="text-lg font-extrabold text-emerald-600 tabular-nums">{viewPlan.target_protein_g}g</span>
               </div>
               <div className="p-3 rounded-2xl bg-blue-500/10 border border-blue-500/20">
-                <span className="text-[10px] font-bold uppercase text-blue-600 block">Carbs</span>
-                <span className="text-lg font-black text-blue-600 font-mono">{viewPlan.target_carbs_g}g</span>
+                <span className="text-[10px] font-bold text-blue-600 block">Carbs</span>
+                <span className="text-lg font-extrabold text-blue-600 tabular-nums">{viewPlan.target_carbs_g}g</span>
               </div>
               <div className="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/20">
-                <span className="text-[10px] font-bold uppercase text-rose-600 block">Fats</span>
-                <span className="text-lg font-black text-rose-600 font-mono">{viewPlan.target_fat_g}g</span>
+                <span className="text-[10px] font-bold text-rose-600 block">Fats</span>
+                <span className="text-lg font-extrabold text-rose-600 tabular-nums">{viewPlan.target_fat_g}g</span>
               </div>
             </div>
 
@@ -1453,10 +1453,10 @@ export default function DietPlans() {
                   className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line space-y-2"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-black uppercase text-slate-800 dark:text-slate-200">
+                    <span className="text-xs font-extrabold text-slate-800 dark:text-slate-200">
                       {slot.slot_name}
                     </span>
-                    <span className="text-[11px] font-mono text-slate-400">{slot.time_hint}</span>
+                    <span className="text-[11px] tabular-nums text-slate-400">{slot.time_hint}</span>
                   </div>
 
                   <div className="space-y-1.5 pt-1">
@@ -1469,7 +1469,7 @@ export default function DietPlans() {
                           <span className="font-bold text-slate-900 dark:text-white block">{it.food_name}</span>
                           <span className="text-[10px] text-slate-400">Portion: {it.quantity}</span>
                         </div>
-                        <div className="text-right font-mono">
+                        <div className="text-right tabular-nums">
                           <span className="font-bold text-amber-500 block">{it.calories} cals</span>
                           <span className="text-[10px] text-slate-400">
                             P:{it.protein}g • C:{it.carbs}g • F:{it.fat}g
