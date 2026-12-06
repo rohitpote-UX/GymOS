@@ -487,7 +487,7 @@ export default function TrainerPortal() {
                             setCompleteModalSession(sess);
                             setCompletionNotes('');
                           }}
-                          className="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-[11px] font-bold transition-colors cursor-pointer"
+                          className="px-3 py-1 rounded-lg bg-ak-surface border border-ak-line hover:bg-ak-sunken text-ak-ink text-[11px] font-bold transition-colors cursor-pointer"
                         >
                           Mark Complete
                         </button>
@@ -631,7 +631,7 @@ export default function TrainerPortal() {
                 <button
                   type="submit"
                   disabled={completing}
-                  className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   {completing ? 'Signing off...' : 'Confirm Completion'}
                 </button>
@@ -732,7 +732,7 @@ export default function TrainerPortal() {
                 <button
                   type="submit"
                   disabled={isAssigningWorkout}
-                  className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   {isAssigningWorkout ? 'Assigning...' : 'Save & Publish Plan'}
                 </button>
@@ -838,7 +838,7 @@ export default function TrainerPortal() {
                 <button
                   type="submit"
                   disabled={isLoggingProgress}
-                  className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   {isLoggingProgress ? 'Saving...' : 'Save Measurements'}
                 </button>
@@ -948,7 +948,7 @@ export default function TrainerPortal() {
                 <button
                   type="submit"
                   disabled={isAssigningDiet}
-                  className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   {isAssigningDiet ? 'Assigning...' : 'Assign Diet Plan'}
                 </button>

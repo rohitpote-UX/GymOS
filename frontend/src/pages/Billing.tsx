@@ -185,7 +185,7 @@ export const Billing: React.FC = () => {
           <button
             onClick={() => setInterval('month')}
             className={`px-4 min-h-[44px] py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-              interval === 'month' ? 'bg-emerald-500 text-slate-950 shadow-sm' : 'text-slate-600 dark:text-slate-400'
+              interval === 'month' ? 'bg-ak-ink text-ak-chalk shadow-sm' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             {t('billing.monthly_billing', 'Monthly Billing')}
@@ -193,7 +193,7 @@ export const Billing: React.FC = () => {
           <button
             onClick={() => setInterval('year')}
             className={`px-4 min-h-[44px] py-2 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
-              interval === 'year' ? 'bg-emerald-500 text-slate-950 shadow-sm' : 'text-slate-600 dark:text-slate-400'
+              interval === 'year' ? 'bg-ak-ink text-ak-chalk shadow-sm' : 'text-slate-600 dark:text-slate-400'
             }`}
           >
             <span>{t('billing.annual_save', 'Annual (Save 17%)')}</span>
@@ -218,7 +218,7 @@ export const Billing: React.FC = () => {
               }`}
             >
               {isCurrent && (
-                <span className="absolute -top-3 left-6 px-3 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[10px] font-extrabold">
+                <span className="absolute -top-3 left-6 px-3 py-0.5 rounded-full bg-ak-green-tint text-ak-green border border-ak-green/30 text-[10px] font-extrabold">
                   Active Plan
                 </span>
               )}
@@ -254,7 +254,7 @@ export const Billing: React.FC = () => {
                   className={`w-full min-h-[44px] py-2.5 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 ${
                     isCurrent
                       ? 'bg-slate-100 dark:bg-slate-800 text-emerald-700 dark:text-emerald-400 hover:bg-slate-200 dark:hover:bg-slate-700 border border-emerald-500/30'
-                      : 'bg-emerald-500 text-slate-950 hover:bg-emerald-400 shadow-[var(--ak-shadow-card)]'
+                      : 'bg-ak-red-solid text-white hover:bg-ak-red-hover shadow-[var(--ak-shadow-card)]'
                   }`}
                 >
                   {processingPlanId === p.id

@@ -29,7 +29,7 @@ export const PlanExpired: React.FC = () => {
         <div className="flex flex-col sm:flex-row gap-3 justify-center pt-2">
           <Link
             to="/billing"
-            className="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 transition-colors shadow-[var(--ak-shadow-card)]"
+            className="px-6 py-2.5 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white font-bold text-xs flex items-center justify-center gap-2 transition-colors shadow-[var(--ak-shadow-card)]"
           >
             <CreditCard className="w-4 h-4" />
             <span>Renew Plan via Razorpay</span>
