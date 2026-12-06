@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useEffect } from 'react';
-import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Link, Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import ErrorBoundary from './components/ErrorBoundary';
 import PageSkeleton from './components/PageSkeleton';
 import UpdateBanner from './components/UpdateBanner';
@@ -36,6 +36,8 @@ const Expenses = lazy(() => import('./pages/Expenses'));
 const Inventory = lazy(() => import('./pages/Inventory'));
 const Leads = lazy(() => import('./pages/Leads'));
 const MemberPortal = lazy(loadMemberPortal);
+const MemberLogin = lazy(() => import('./pages/member/MemberLogin'));
+const MemberAccess = lazy(() => import('./pages/member/MemberAccess'));
 const Members = lazy(loadMembers);
 const MembershipPlans = lazy(() => import('./pages/MembershipPlans'));
 const Payments = lazy(loadPayments);
@@ -152,6 +154,8 @@ const AppRoutes: React.FC = () => {
         <Route path="/check-in/:token" element={<SelfCheckIn />} />
         <Route path="/self-check-in/:token" element={<SelfCheckIn />} />
         <Route path="/r/:payment" element={<ReceiptPublic />} />
+        <Route path="/m/login" element={<MemberLogin />} />
+        <Route path="/m/:token" element={<MemberAccess />} />
         {import.meta.env.DEV && DevKit && <Route path="/dev/kit" element={<DevKit />} />}
       </Route>
 
@@ -172,12 +176,25 @@ const AppRoutes: React.FC = () => {
           </Route>
         </Route>
       ) : user.role === 'member' ? (
-        <Route element={<LazyLayoutShell />}>
-          <Route element={<OutletSuspense />}>
-            <Route path="/portal" element={<MemberPortal />} />
-            <Route path="/support" element={<SupportTickets />} />
-            <Route path="*" element={<Navigate to="/portal" replace />} />
-          </Route>
+        <Route element={<OutletSuspense />}>
+          <Route path="/portal" element={<MemberPortal />} />
+          <Route
+            path="/support"
+            element={
+              <div className="min-h-screen bg-ak-bg text-ak-ink">
+                <div className="max-w-4xl mx-auto px-4 pt-3">
+                  <Link
+                    to="/portal"
+                    className="inline-flex items-center gap-1.5 ak-small font-semibold text-ak-ink-2 hover:text-ak-ink"
+                  >
+                    ← Back
+                  </Link>
+                </div>
+                <SupportTickets />
+              </div>
+            }
+          />
+          <Route path="*" element={<Navigate to="/portal" replace />} />
         </Route>
       ) : user.role === 'trainer' ? (
         <Route element={<LazyLayoutShell />}>

@@ -27,10 +27,13 @@ class User extends Authenticatable
     protected $fillable = [
         'gym_id',
         'primary_branch_id',
+        'member_id',
         'name',
         'email',
         'phone',
         'password',
+        'pin_hash',
+        'must_set_pin',
         'role',
         'language',
         'permissions',
@@ -47,6 +50,7 @@ class User extends Authenticatable
 
     protected $hidden = [
         'password',
+        'pin_hash',
         'remember_token',
     ];
 
@@ -55,6 +59,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'must_set_pin' => 'boolean',
             'is_active' => 'boolean',
             'permissions' => 'array',
             'base_salary' => 'decimal:2',
@@ -72,6 +77,11 @@ class User extends Authenticatable
     public function primaryBranch(): BelongsTo
     {
         return $this->belongsTo(Branch::class, 'primary_branch_id');
+    }
+
+    public function member(): BelongsTo
+    {
+        return $this->belongsTo(Member::class);
     }
 
     public function branches(): BelongsToMany

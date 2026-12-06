@@ -13,6 +13,7 @@ use App\Support\CurrentGym;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
@@ -146,17 +147,46 @@ class AuthController extends Controller
 
         $login = trim($request->input('login'));
         $phoneDigits = preg_replace('/\D/', '', $login);
+        $last10 = strlen($phoneDigits) >= 10 ? substr($phoneDigits, -10) : null;
+        $rateKey = 'staff-login:' . hash('sha256', strtolower($login));
+
+        if (RateLimiter::tooManyAttempts($rateKey, 10)) {
+            return response()->json([
+                'message' => 'Too many login attempts. Please wait 15 minutes.',
+            ], 429);
+        }
+
+        $candidates = User::where('role', '!=', User::ROLE_MEMBER)
+            ->where(function ($q) use ($login, $last10) {
+                $q->whereRaw('LOWER(email) = ?', [strtolower($login)]);
+                if ($last10 !== null) {
+                    $q->orWhere('phone', $last10)
+                      ->orWhere('phone', 'like', "%{$last10}");
+                }
+            })
+            ->get()
+            ->filter(function (User $candidate) use ($login, $last10) {
+                if (strtolower((string) $candidate->email) === strtolower($login)) {
+                    return true;
+                }
+                if ($last10 !== null) {
+                    $cDigits = preg_replace('/\D/', '', (string) $candidate->phone);
+                    return strlen($cDigits) >= 10 && substr($cDigits, -10) === $last10;
+                }
+                return false;
+            });
 
         /** @var User|null $user */
-        $user = User::where('email', strtolower($login))
-            ->when(strlen($phoneDigits) >= 10, fn ($q) => $q->orWhere('phone', substr($phoneDigits, -10)))
-            ->first();
+        $user = $candidates->first(fn (User $candidate) => Hash::check($request->input('password'), (string) $candidate->password));
 
-        if (!$user || !Hash::check($request->input('password'), $user->password)) {
+        if (!$user) {
+            RateLimiter::hit($rateKey, 15 * 60);
             throw ValidationException::withMessages([
                 'login' => [__('messages.auth_invalid_credentials')],
             ]);
         }
+
+        RateLimiter::clear($rateKey);
 
         // Check gym block reasons (allow expired gyms so owners can renew)
         $blockReason = $user->isSuperAdmin() ? null : EnsureGymAccess::blockReason($user);

@@ -1,9 +1,12 @@
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Camera, Clock, Loader2, MoreVertical, PauseCircle, PlayCircle, RotateCcw, X, XCircle } from 'lucide-react';
-import { Button, Card, IconButton, PageHeader, SkeletonCard, StatusPill, Tabs, type TabItem } from '../../components/ui';
+import { Camera, Clock, Copy, Loader2, MoreVertical, PauseCircle, PlayCircle, RotateCcw, Send, Smartphone, X, XCircle } from 'lucide-react';
+import api, { errorMessage } from '../../api/client';
+import { Button, Card, ChoiceChips, Field, IconButton, PageHeader, Sheet, SkeletonCard, StatusPill, Tabs, type TabItem } from '../../components/ui';
+import { toast } from '../../components/feedback/feedbackStore';
 import { money, phoneDisplay } from '../../lib/formatters';
+import { openWhatsApp } from '../../lib/whatsapp';
 import { getMemberInitials, resolveMemberStatus } from './memberStatus';
 import type { MemberDetail, ProfileTabKey } from './types';
 import AttendanceTab from './profile/AttendanceTab';
@@ -42,6 +45,11 @@ export default function MemberProfile({
   const lang = i18n.language;
   const fileRef = useRef<HTMLInputElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [accessOpen, setAccessOpen] = useState(false);
+  const [accessPhone, setAccessPhone] = useState('');
+  const [accessLang, setAccessLang] = useState<'en' | 'hi' | 'mr'>('en');
+  const [accessLoading, setAccessLoading] = useState(false);
+  const [accessResult, setAccessResult] = useState<{ url: string; message: string } | null>(null);
 
   if (loading && !member) {
     return (
@@ -170,7 +178,7 @@ export default function MemberProfile({
           </div>
         )}
 
-        {(canRecordPayments || (canFreeze && activePlan)) && (
+        {(canRecordPayments || (canFreeze && activePlan) || canManage) && (
           <div className="flex items-center gap-2 flex-wrap">
             {canRecordPayments && (
               <Button
@@ -190,6 +198,21 @@ export default function MemberProfile({
                 onClick={() => navigate(`/counter?member_id=${member.id}`)}
               >
                 {t('members.take_fee')}
+              </Button>
+            )}
+            {canManage && (
+              <Button
+                variant="secondary"
+                size="lg"
+                icon={<Smartphone className="w-4 h-4" />}
+                onClick={() => {
+                  setAccessPhone(member.phone || '');
+                  setAccessLang(lang === 'hi' || lang === 'mr' ? lang : 'en');
+                  setAccessResult(null);
+                  setAccessOpen(true);
+                }}
+              >
+                {t('member_app.send_app_access', 'Send app access')}
               </Button>
             )}
             {canFreeze && activePlan && (isActivePass || isFrozenPass) && (
@@ -255,6 +278,86 @@ export default function MemberProfile({
       {activeTab === 'payments' && <PaymentsTab member={member} />}
       {activeTab === 'attendance' && <AttendanceTab member={member} />}
       {activeTab === 'fitness' && <FitnessTab member={member} />}
+
+      <Sheet
+        open={accessOpen}
+        onClose={() => setAccessOpen(false)}
+        title={t('member_app.send_app_access', 'Send app access')}
+        subtitle={fullName}
+      >
+        <div className="space-y-4">
+          <Field
+            label={t('auth.enter_mobile', 'Mobile Number')}
+            type="tel"
+            inputMode="numeric"
+            value={accessPhone}
+            onChange={(e) => setAccessPhone(e.target.value)}
+            placeholder="9820011223"
+          />
+          <div className="space-y-1.5">
+            <span className="ak-small font-semibold text-ak-ink-2 block">Language</span>
+            <ChoiceChips
+              value={accessLang}
+              onChange={(v) => setAccessLang(v)}
+              options={[
+                { value: 'en', label: 'English' },
+                { value: 'hi', label: 'हिंदी' },
+                { value: 'mr', label: 'मराठी' },
+              ]}
+            />
+          </div>
+
+          <Button
+            fullWidth
+            size="lg"
+            loading={accessLoading}
+            icon={<Send className="w-4 h-4" />}
+            onClick={async () => {
+              setAccessLoading(true);
+              try {
+                const { data } = await api.post<{ url: string; message: string }>(
+                  `/members/${member.id}/app-access`,
+                  { phone: accessPhone.trim(), language: accessLang }
+                );
+                setAccessResult(data);
+                openWhatsApp(accessPhone.trim() || member.phone, data.message);
+                toast.success(t('member_app.access_link_ready', 'App login link ready (valid 48 hours)'));
+              } catch (err) {
+                toast.error(errorMessage(err));
+              } finally {
+                setAccessLoading(false);
+              }
+            }}
+          >
+            {t('member_app.send_on_whatsapp', 'Send on WhatsApp')}
+          </Button>
+
+          {accessResult && (
+            <div className="p-3 rounded-xl bg-ak-sunken border border-ak-line space-y-2">
+              <p className="ak-small font-semibold text-ak-ink">
+                {t('member_app.access_link_ready', 'App login link ready (valid 48 hours)')}
+              </p>
+              <p className="ak-small font-mono text-ak-ink-2 break-all">{accessResult.url}</p>
+              <Button
+                variant="secondary"
+                size="sm"
+                fullWidth
+                icon={<Copy className="w-4 h-4" />}
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(accessResult.url);
+                    toast.success(t('common.copied', 'Copied'));
+                  } catch {
+                    toast.error('Copy failed');
+                  }
+                }}
+              >
+                {t('member_app.copy_link', 'Copy link')}
+              </Button>
+            </div>
+          )}
+        </div>
+      </Sheet>
     </div>
   );
 }

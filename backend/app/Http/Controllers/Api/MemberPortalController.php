@@ -6,9 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Models\ActionItem;
 use App\Models\AttendanceLog;
 use App\Models\AuditLog;
+use App\Models\Branch;
 use App\Models\Exercise;
 use App\Models\ExerciseCategory;
 use App\Models\Invoice;
+use App\Models\Lead;
 use App\Models\Member;
 use App\Models\MemberDietPlan;
 use App\Models\MemberFitnessGoal;
@@ -22,6 +24,9 @@ use App\Models\MembershipPlan;
 use App\Models\Payment;
 use App\Models\PosOrder;
 use App\Models\PtSession;
+use App\Models\SupportTicket;
+use App\Models\SupportTicketMessage;
+use App\Models\User;
 use App\Services\ExerciseVideoResolverService;
 use App\Services\FinanceService;
 use App\Support\CheckInDesk;
@@ -29,6 +34,8 @@ use App\Support\CurrentGym;
 use App\Support\MemberPassToken;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 
 class MemberPortalController extends Controller
@@ -49,6 +56,13 @@ class MemberPortalController extends Controller
 
         // Members may only view their own linked profile (never via member_id)
         if ($user->role === 'member') {
+            if ($user->member_id) {
+                $linked = Member::where('gym_id', $user->gym_id)->find($user->member_id);
+                if ($linked) {
+                    return $linked;
+                }
+            }
+
             $phone = trim((string) $user->phone);
             $email = trim((string) $user->email);
 
@@ -98,6 +112,382 @@ class MemberPortalController extends Controller
             'code' => 'forbidden',
             'message' => 'You do not have permission to access the member portal.',
         ], 403));
+    }
+
+    /**
+     * Single-request bootstrap payload for the Member App Today view (<= 12 queries).
+     */
+    public function bootstrap(Request $request)
+    {
+        $member = $this->resolveMember($request);
+        $gym = CurrentGym::get();
+        $today = Carbon::today();
+        $todayStr = $today->toDateString();
+        $dayOfWeekName = $today->format('l');
+        $dayIndex = $today->dayOfWeekIso - 1;
+
+        $activeSub = MemberMembership::query()
+            ->leftJoin('membership_plans', 'membership_plans.id', '=', 'member_memberships.membership_plan_id')
+            ->select('member_memberships.*', 'membership_plans.name as joined_plan_name')
+            ->where('member_memberships.gym_id', $member->gym_id)
+            ->where('member_memberships.member_id', $member->id)
+            ->where('member_memberships.status', 'active')
+            ->whereDate('member_memberships.start_date', '<=', $todayStr)
+            ->whereDate('member_memberships.end_date', '>=', $todayStr)
+            ->latest('member_memberships.end_date')
+            ->first();
+
+        $daysLeft = $activeSub ? (int) $activeSub->daysLeft($today) : 0;
+        $validToday = (bool) ($activeSub && $activeSub->isValidOn($today));
+
+        $dueRow = DB::selectOne(
+            "SELECT
+                (SELECT COALESCE(SUM(balance_due), 0) FROM invoices WHERE gym_id = ? AND member_id = ? AND status != 'cancelled' AND deleted_at IS NULL AND balance_due > 0) AS membership_due,
+                (SELECT COALESCE(SUM(balance_due), 0) FROM pos_orders WHERE gym_id = ? AND member_id = ? AND status NOT IN ('cancelled', 'refunded') AND balance_due > 0) AS store_due,
+                (SELECT name FROM branches WHERE gym_id = ? AND id = ? LIMIT 1) AS branch_name,
+                (SELECT target_value FROM member_fitness_goals WHERE member_id = ? AND category = 'weekly_visits' ORDER BY id DESC LIMIT 1) AS week_target",
+            [$member->gym_id, $member->id, $member->gym_id, $member->id, $member->gym_id, $member->primary_branch_id ?? 0, $member->id]
+        );
+        $membershipDue = round(max(0.0, (float) ($dueRow->membership_due ?? 0)), 2);
+        $storeDue = round(max(0.0, (float) ($dueRow->store_due ?? 0)), 2);
+        $dueTotal = round($membershipDue + $storeDue, 2);
+
+        $activeWorkoutPlan = MemberWorkoutPlan::query()
+            ->leftJoin('users as trainers', 'trainers.id', '=', 'member_workout_plans.trainer_id')
+            ->select(
+                'member_workout_plans.*',
+                'trainers.id as trainer_row_id',
+                'trainers.name as trainer_name',
+                'trainers.phone as trainer_phone',
+                'trainers.avatar_url as trainer_avatar_url',
+                'trainers.specialization as trainer_specialization'
+            )
+            ->where('member_workout_plans.member_id', $member->id)
+            ->where('member_workout_plans.status', 'active')
+            ->latest('member_workout_plans.id')
+            ->first();
+
+        $trainerInfo = ($activeWorkoutPlan && $activeWorkoutPlan->trainer_row_id) ? [
+            'id' => (int) $activeWorkoutPlan->trainer_row_id,
+            'name' => $activeWorkoutPlan->trainer_name,
+            'phone' => $activeWorkoutPlan->trainer_phone,
+            'avatar_url' => $activeWorkoutPlan->trainer_avatar_url,
+            'specialization' => $activeWorkoutPlan->trainer_specialization ?: 'Personal Trainer',
+        ] : null;
+
+        $todayWorkout = null;
+        if ($activeWorkoutPlan) {
+            $scheduleDays = $activeWorkoutPlan->schedule ?: $activeWorkoutPlan->exercises ?: [];
+            $matchedDay = null;
+            $matchedKey = null;
+            foreach ($scheduleDays as $idx => $dayItem) {
+                $dayName = is_string($idx)
+                    ? $idx
+                    : (is_array($dayItem) ? ($dayItem['day_name'] ?? $dayItem['day'] ?? '') : '');
+                if (($dayName !== '' && stripos($dayName, $dayOfWeekName) !== false) || $idx === $dayIndex) {
+                    $matchedDay = $dayItem;
+                    $matchedKey = $idx;
+                    break;
+                }
+            }
+            if ($matchedDay === null && count($scheduleDays) > 0) {
+                $matchedKey = array_key_first($scheduleDays);
+                $matchedDay = $scheduleDays[$matchedKey];
+            }
+
+            $todaySession = MemberWorkoutSession::where('member_id', $member->id)
+                ->where('workout_plan_id', $activeWorkoutPlan->id)
+                ->whereDate('session_date', $todayStr)
+                ->first();
+
+            $matchedArray = is_array($matchedDay) ? $matchedDay : [];
+            $rawExercises = $matchedArray['exercises']
+                ?? $matchedArray['items']
+                ?? (array_is_list($matchedArray) ? $matchedArray : []);
+            $resolvedExercises = !empty($rawExercises)
+                ? app(ExerciseVideoResolverService::class)->resolveBulkForWorkout($rawExercises, $member->gym_id)
+                : [];
+
+            $resolvedDayName = is_string($matchedKey)
+                ? $matchedKey
+                : ($matchedArray['day_name'] ?? $matchedArray['day'] ?? "Today's Routine");
+
+            $todayWorkout = [
+                'plan_id' => $activeWorkoutPlan->id,
+                'plan_title' => $activeWorkoutPlan->title,
+                'goal' => $activeWorkoutPlan->goal,
+                'difficulty' => $activeWorkoutPlan->difficulty,
+                'trainer' => $trainerInfo,
+                'day_name' => $resolvedDayName,
+                'is_rest_day' => !empty($matchedArray['is_rest_day']),
+                'exercises' => $resolvedExercises,
+                'coach_notes' => $activeWorkoutPlan->notes,
+                'session' => $todaySession,
+                'status' => $todaySession ? $todaySession->status : 'not_started',
+            ];
+        }
+
+        $activeDietPlan = MemberDietPlan::where('member_id', $member->id)
+            ->where('status', 'active')
+            ->latest('id')
+            ->first();
+
+        $todayDiet = null;
+        if ($activeDietPlan) {
+            $mealLogs = MemberMealLog::where('member_id', $member->id)
+                ->where('diet_plan_id', $activeDietPlan->id)
+                ->whereDate('log_date', $todayStr)
+                ->get()
+                ->keyBy('meal_slot');
+
+            $allMeals = $activeDietPlan->meals ?: [];
+            $completedCount = 0;
+            $formattedMeals = [];
+            foreach ($allMeals as $m) {
+                $slotKey = strtolower(str_replace(' ', '_', $m['slot'] ?? 'meal'));
+                $isDone = isset($mealLogs[$slotKey]) && $mealLogs[$slotKey]->is_completed;
+                if ($isDone) {
+                    $completedCount++;
+                }
+                $formattedMeals[] = [
+                    'slot' => $slotKey,
+                    'slot_title' => $m['slot_title'] ?? ucfirst(str_replace('_', ' ', $slotKey)),
+                    'time' => $m['time'] ?? 'Flexible',
+                    'items' => $m['items'] ?? [],
+                    'is_completed' => $isDone,
+                    'completed_at' => $isDone ? $mealLogs[$slotKey]->completed_at : null,
+                ];
+            }
+
+            $totalCount = count($allMeals);
+            $todayDiet = [
+                'plan_id' => $activeDietPlan->id,
+                'title' => $activeDietPlan->title,
+                'goal' => $activeDietPlan->goal,
+                'dietary_preference' => $activeDietPlan->dietary_preference,
+                'target_calories' => $activeDietPlan->target_calories,
+                'target_protein_g' => $activeDietPlan->target_protein_g,
+                'target_carbs_g' => $activeDietPlan->target_carbs_g,
+                'target_fat_g' => $activeDietPlan->target_fat_g,
+                'meals' => $formattedMeals,
+                'completed_meals_count' => $completedCount,
+                'total_meals_count' => $totalCount,
+                'completion_percent' => $totalCount > 0 ? round(($completedCount / $totalCount) * 100) : 0,
+            ];
+        }
+
+        $waterTarget = $activeDietPlan?->water_target_ml ?: 2500;
+        $waterLog = MemberWaterLog::where('gym_id', $member->gym_id)
+            ->where('member_id', $member->id)
+            ->whereDate('log_date', $todayStr)
+            ->first();
+        $consumedMl = (int) ($waterLog?->consumed_ml ?? 0);
+        $targetMl = (int) ($waterLog?->target_ml ?? $waterTarget);
+
+        // Single query for recent visits: week visits, month visits, and gentle streak (up to 2 rest days allowed)
+        $visitDates = AttendanceLog::where('member_id', $member->id)
+            ->whereNull('user_id')
+            ->where('check_in_at', '>=', now()->startOfWeek()->subWeeks(7))
+            ->pluck('check_in_at')
+            ->map(fn ($dt) => Carbon::parse($dt)->toDateString())
+            ->unique()
+            ->sortDesc()
+            ->values();
+
+        $weekStart = $today->copy()->startOfWeek()->toDateString();
+        $monthStart = $today->copy()->startOfMonth()->toDateString();
+        $weekVisits = $visitDates->filter(fn ($d) => $d >= $weekStart && $d <= $todayStr)->count();
+        $monthVisits = $visitDates->filter(fn ($d) => $d >= $monthStart && $d <= $todayStr)->count();
+
+        $weekTarget = max(2, min(6, (int) ($dueRow->week_target ?? 4)));
+
+        // Gentle streak: consecutive days allowing up to 2 rest days in a row
+        $streak = 0;
+        if ($visitDates->isNotEmpty()) {
+            $cursor = $today->copy();
+            $restRun = 0;
+            $visitSet = $visitDates->flip();
+            while ($cursor->gte($today->copy()->subDays(56))) {
+                $dStr = $cursor->toDateString();
+                if ($visitSet->has($dStr)) {
+                    $streak++;
+                    $restRun = 0;
+                } else {
+                    $restRun++;
+                    if ($restRun > 2) {
+                        break;
+                    }
+                }
+                $cursor->subDay();
+            }
+        }
+
+        $settings = $gym?->settings ?? [];
+        $branchName = $dueRow->branch_name ?? null;
+
+        return response()->json([
+            'profile' => [
+                'id' => $member->id,
+                'name' => $member->full_name,
+                'first_name' => $member->first_name,
+                'photo_url' => CheckInDesk::photoUrl($member),
+                'member_code' => $member->member_code,
+                'status' => $member->status,
+                'plan' => $activeSub?->joined_plan_name,
+                'end_date' => $activeSub?->end_date?->toDateString(),
+                'days_left' => $daysLeft,
+                'valid_today' => $validToday,
+                'due' => $dueTotal,
+                'due_breakdown' => [
+                    'membership' => $membershipDue,
+                    'store' => $storeDue,
+                    'total' => $dueTotal,
+                ],
+                'app_consent_at' => $member->app_consent_at?->toIso8601String(),
+                'branch_name' => $branchName,
+                'gym_name' => $gym?->name,
+                'gym_phone' => $gym?->phone,
+                'upi_id' => $settings['upi_id'] ?? null,
+                'upi_payee_name' => $settings['upi_payee_name'] ?? $gym?->name,
+                'receipt_footer' => $settings['receipt_footer'] ?? null,
+            ],
+            'today' => [
+                'today_date' => $todayStr,
+                'day_of_week' => $dayOfWeekName,
+                'today_workout' => $todayWorkout,
+                'today_diet' => $todayDiet,
+                'water' => [
+                    'target_ml' => $targetMl,
+                    'consumed_ml' => $consumedMl,
+                    'percent' => min(100, (int) round(($consumedMl / max(1, $targetMl)) * 100)),
+                ],
+                'trainer' => $trainerInfo,
+                'attendance_summary' => [
+                    'month_visits' => $monthVisits,
+                    'streak_days' => $streak,
+                ],
+            ],
+            'streak' => $streak,
+            'week_visits' => $weekVisits,
+            'week_target' => $weekTarget,
+        ]);
+    }
+
+    /**
+     * Record first-time app privacy consent for the resolved member.
+     */
+    public function consent(Request $request)
+    {
+        $member = $this->resolveMember($request);
+        if (!$member->app_consent_at) {
+            $member->app_consent_at = now();
+            $member->save();
+        }
+
+        return response()->json([
+            'app_consent_at' => $member->app_consent_at->toIso8601String(),
+        ]);
+    }
+
+    /**
+     * Member invites a friend: saves a referral lead in the gym (throttled 10/day per member).
+     */
+    public function inviteFriend(Request $request)
+    {
+        $member = $this->resolveMember($request);
+
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:100'],
+            'phone' => ['required', 'string', 'max:20'],
+        ]);
+
+        $digits = preg_replace('/\D/', '', $validated['phone']);
+        if (strlen($digits) < 10) {
+            return response()->json([
+                'message' => 'Enter a valid 10-digit mobile number.',
+            ], 422);
+        }
+        $last10 = substr($digits, -10);
+
+        $rateKey = "member-invite:{$member->id}";
+        if (RateLimiter::tooManyAttempts($rateKey, 10)) {
+            return response()->json([
+                'message' => 'Daily invite limit reached. Try again tomorrow.',
+            ], 429);
+        }
+
+        $existingLead = Lead::where('gym_id', $member->gym_id)
+            ->where(function ($q) use ($last10) {
+                $q->where('phone', $last10)
+                  ->orWhere('phone', 'like', "%{$last10}");
+            })
+            ->get()
+            ->first(function (Lead $l) use ($last10) {
+                $lDigits = preg_replace('/\D/', '', (string) $l->phone);
+                return strlen($lDigits) >= 10 && substr($lDigits, -10) === $last10;
+            });
+
+        $lead = $existingLead ?: Lead::create([
+            'gym_id' => $member->gym_id,
+            'branch_id' => $member->primary_branch_id,
+            'name' => trim($validated['name']),
+            'phone' => $last10,
+            'source' => 'referral',
+            'status' => 'new',
+            'notes' => "Referred by {$member->full_name} ({$member->member_code})",
+        ]);
+
+        RateLimiter::hit($rateKey, 24 * 60 * 60);
+
+        return response()->json([
+            'lead' => $lead,
+            'reused' => (bool) $existingLead,
+        ], $existingLead ? 200 : 201);
+    }
+
+    /**
+     * Member requests data download or deletion via an internal gym support ticket.
+     */
+    public function dataRequest(Request $request)
+    {
+        $member = $this->resolveMember($request);
+
+        $validated = $request->validate([
+            'type' => ['required', 'in:download,delete'],
+        ]);
+
+        $subject = $validated['type'] === 'delete'
+            ? 'Data delete request'
+            : 'Data download request';
+
+        $count = SupportTicket::where('gym_id', $member->gym_id)->count();
+        $ticketNumber = 'TKT-' . date('Y') . '-' . str_pad((string) ($count + 1), 5, '0', STR_PAD_LEFT);
+
+        $ticket = SupportTicket::create([
+            'gym_id' => $member->gym_id,
+            'branch_id' => $member->primary_branch_id,
+            'ticket_number' => $ticketNumber,
+            'scope' => 'gym_member',
+            'member_id' => $member->id,
+            'category' => 'general',
+            'priority' => 'medium',
+            'subject' => $subject,
+            'description' => "Member {$member->full_name} ({$member->member_code}) requested: {$subject}.",
+            'status' => 'open',
+            'created_by_user_id' => $request->user()->id,
+        ]);
+
+        SupportTicketMessage::create([
+            'support_ticket_id' => $ticket->id,
+            'sender_user_id' => $request->user()->id,
+            'message' => $ticket->description,
+            'is_internal_note' => false,
+        ]);
+
+        return response()->json([
+            'message' => 'Your gym will contact you.',
+            'ticket_number' => $ticketNumber,
+        ], 201);
     }
 
     /**
