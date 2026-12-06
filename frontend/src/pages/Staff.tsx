@@ -116,7 +116,7 @@ export const Staff: React.FC = () => {
             resetForm();
             setModalOpen(true);
           }}
-          className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition-colors shadow-[var(--ak-shadow-card)] cursor-pointer self-start sm:self-auto shrink-0"
+          className="px-4 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold flex items-center gap-1.5 transition-colors shadow-[var(--ak-shadow-card)] cursor-pointer self-start sm:self-auto shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>{t('staff.add_staff', 'Add Staff Member')}</span>
@@ -301,7 +301,7 @@ export const Staff: React.FC = () => {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold disabled:opacity-50"
+                  className="px-5 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold disabled:opacity-50"
                 >
                   {saving ? 'Creating...' : 'Add Staff Member'}
                 </button>

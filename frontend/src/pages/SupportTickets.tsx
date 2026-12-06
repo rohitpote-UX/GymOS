@@ -235,7 +235,7 @@ export default function SupportTickets() {
           </button>
           <button
             onClick={() => setCreateModalOpen(true)}
-            className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition-colors shadow-[var(--ak-shadow-card)] cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold flex items-center gap-1.5 transition-colors shadow-[var(--ak-shadow-card)] cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>{t('support.new_ticket', 'Open New Ticket')}</span>
@@ -256,7 +256,7 @@ export default function SupportTickets() {
           onClick={() => setActiveScope('gym_member')}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
             activeScope === 'gym_member'
-              ? 'bg-emerald-500 text-slate-950 shadow-[var(--ak-shadow-card)]'
+              ? 'bg-ak-ink text-ak-chalk shadow-[var(--ak-shadow-card)]'
               : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'
           }`}
         >
@@ -271,7 +271,7 @@ export default function SupportTickets() {
           onClick={() => setActiveScope('saas_platform')}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
             activeScope === 'saas_platform'
-              ? 'bg-emerald-500 text-slate-950 shadow-[var(--ak-shadow-card)]'
+              ? 'bg-ak-ink text-ak-chalk shadow-[var(--ak-shadow-card)]'
               : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'
           }`}
         >
@@ -494,7 +494,7 @@ export default function SupportTickets() {
                 <button
                   type="submit"
                   disabled={sendingReply || !replyText.trim()}
-                  className="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   <Send className="w-3.5 h-3.5" />
                 </button>
@@ -619,7 +619,7 @@ export default function SupportTickets() {
                 <button
                   type="submit"
                   disabled={isSubmitting || !newSubject || !newDescription}
-                  className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   {isSubmitting ? 'Creating...' : 'Submit Ticket'}
                 </button>
