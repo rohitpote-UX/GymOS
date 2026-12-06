@@ -803,7 +803,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
       case 'active':
         return (
           <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span className="w-1.5 h-1.5 rounded-full bg-ak-green animate-pulse"></span>
             Active
           </span>
         );
@@ -2986,7 +2986,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                   ) : (
                     <button
                       onClick={() => handleActivate(selectedGymForDetails)}
-                      className="px-4 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 hover:bg-emerald-500 hover:text-white text-xs font-bold transition-colors cursor-pointer"
+                      className="px-4 py-2 rounded-xl bg-ak-green-tint border border-ak-green/30 text-ak-green hover:bg-ak-surface text-xs font-bold transition-colors cursor-pointer"
                     >
                       Activate Gym
                     </button>

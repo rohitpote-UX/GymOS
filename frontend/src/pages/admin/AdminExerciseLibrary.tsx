@@ -283,7 +283,7 @@ export const AdminExerciseLibrary: React.FC = () => {
         <div
           className={`fixed bottom-5 right-5 z-50 flex items-center gap-3 px-4 py-3 rounded-xl shadow-[var(--ak-shadow-float)] text-sm font-semibold transition-all ${
             toastMessage.type === 'success'
-              ? 'bg-emerald-600 text-white'
+              ? 'bg-ak-surface border border-ak-green/30 text-ak-green'
               : 'bg-gym-red text-white'
           }`}
         >
