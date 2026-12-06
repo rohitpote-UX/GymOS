@@ -33,6 +33,7 @@ use App\Http\Controllers\Api\TodayController;
 use App\Http\Controllers\Api\PaymentController;
 use App\Http\Controllers\Api\PendingPaymentController;
 use App\Http\Controllers\Api\ReceiptController;
+use App\Http\Controllers\Api\ReminderController;
 use App\Http\Controllers\Api\PosController;
 use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\ProfitabilityController;
@@ -208,6 +209,7 @@ Route::middleware(['auth:sanctum', 'gym', 'branch'])->group(function () {
             Route::post('/action-center', [ActionCenterController::class, 'store']);
             Route::post('/action-center/{id}/assign', [ActionCenterController::class, 'assign']);
             Route::post('/action-center/{id}/resolve', [ActionCenterController::class, 'resolve']);
+            Route::post('/action-center/{id}/outcome', [ActionCenterController::class, 'quickOutcome']);
         });
 
         // Global Search API (per-section filtering enforced in controller)
@@ -235,6 +237,8 @@ Route::middleware(['auth:sanctum', 'gym', 'branch'])->group(function () {
         Route::post('/members/{id}/photo', [MemberController::class, 'updatePhoto'])
             ->middleware('permission:members.manage');
         Route::post('/members/{id}/app-access', [MemberAccessController::class, 'sendAccess'])
+            ->middleware('permission:members.manage');
+        Route::put('/members/{id}/do-not-message', [ReminderController::class, 'updateDoNotMessage'])
             ->middleware('permission:members.manage');
 
         // Module 2: Membership Plans & Subscriptions Lifecycle (Core)
@@ -511,14 +515,28 @@ Route::middleware(['auth:sanctum', 'gym', 'branch'])->group(function () {
             });
         });
 
-        // Module: WhatsApp Business Automation
+        // Module: WhatsApp Business Automation & Reminder Run
         Route::middleware('module:whatsapp')->group(function () {
             Route::middleware('permission:whatsapp.view')->group(function () {
                 Route::get('/whatsapp/templates', [WhatsAppController::class, 'templates']);
                 Route::get('/whatsapp/logs', [WhatsAppController::class, 'logs']);
+                Route::get('/reminders/rules', [ReminderController::class, 'rules']);
+                Route::get('/reminders/history', [ReminderController::class, 'history']);
+                Route::get('/reminders/stats', [ReminderController::class, 'stats']);
             });
-            Route::post('/whatsapp/send', [WhatsAppController::class, 'send'])->middleware('permission:whatsapp.send');
-            Route::put('/whatsapp/templates/{id}', [WhatsAppController::class, 'updateTemplate'])->middleware('permission:whatsapp.manage');
+            Route::middleware('permission:whatsapp.send')->group(function () {
+                Route::post('/whatsapp/send', [WhatsAppController::class, 'send']);
+                Route::get('/reminders/run', [ReminderController::class, 'run']);
+                Route::post('/reminders/open', [ReminderController::class, 'open']);
+                Route::post('/reminders/{id}/result', [ReminderController::class, 'result']);
+            });
+            Route::middleware('permission:whatsapp.manage')->group(function () {
+                Route::put('/whatsapp/templates/{id}', [WhatsAppController::class, 'updateTemplate']);
+                Route::put('/reminders/rules', [ReminderController::class, 'updateRules']);
+                Route::post('/reminders/templates/{id}/reset', [ReminderController::class, 'resetTemplate']);
+                Route::get('/reminders/api-settings', [ReminderController::class, 'getApiSettings']);
+                Route::put('/reminders/api-settings', [ReminderController::class, 'updateApiSettings']);
+            });
         });
 
         // Module: AI Gym Business Advisor

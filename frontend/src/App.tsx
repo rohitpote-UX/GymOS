@@ -227,6 +227,7 @@ const AppRoutes: React.FC = () => {
             <Route path="/action-center" element={<ActionCenter />} />
             <Route path="/ai-advisor" element={<AiAdvisor />} />
             <Route path="/whatsapp" element={<WhatsAppAutomation />} />
+            <Route path="/reminders" element={<WhatsAppAutomation />} />
             <Route path="/support" element={<SupportTickets />} />
 
             {/* Portals (cross-accessible to owners & managers for testing/preview) */}

@@ -44,3 +44,10 @@ Schedule::command('gym:build-worklist')
     ->timezone('Asia/Kolkata')
     ->withoutOverlapping()
     ->onOneServer();
+
+// 6. Queue automated WhatsApp reminders (or warm daily run counts)
+Schedule::command('gym:queue-reminders')
+    ->dailyAt('08:45')
+    ->timezone('Asia/Kolkata')
+    ->withoutOverlapping()
+    ->onOneServer();

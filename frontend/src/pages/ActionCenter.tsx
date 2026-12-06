@@ -17,6 +17,7 @@ import {
   Sparkles,
   Tag,
   TrendingDown,
+  TrendingUp,
   User,
   UserCheck,
   UserMinus,
@@ -26,7 +27,9 @@ import {
 import api, { errorMessage } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { useTranslation } from 'react-i18next';
-import { formatNumber, formatDate } from '../lib/formatters';
+import { formatNumber, formatDate, money } from '../lib/formatters';
+import { toast } from '../components/feedback/feedbackStore';
+import { Button, Card, ChoiceChips, StatusPill, type StatusKind } from '../components/ui';
 
 interface ActionItem {
   id: number;
@@ -72,16 +75,19 @@ interface StaffMember {
 }
 
 export default function ActionCenter() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [searchParams] = useSearchParams();
   const { user, activeBranch } = useAuth();
   const [items, setItems] = useState<ActionItem[]>([]);
   const [radar, setRadar] = useState<TriageRadar | null>(null);
+  const [attributedRevenue7d, setAttributedRevenue7d] = useState(0);
+  const [outcomeLoadingId, setOutcomeLoadingId] = useState<number | null>(null);
   const [staffList, setStaffList] = useState<StaffMember[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState<string>(searchParams.get('status') || 'all');
   const [severityFilter, setSeverityFilter] = useState<string>(searchParams.get('severity') || 'all');
+  const [categoryFilter, setCategoryFilter] = useState<'all' | 'fees' | 'expiring' | 'absent' | 'leads'>('all');
   const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || searchParams.get('search') || '');
 
   // Modals state
@@ -107,10 +113,12 @@ export default function ActionCenter() {
       const params: Record<string, string> = {};
       if (statusFilter !== 'all') params.status = statusFilter;
       if (severityFilter !== 'all') params.severity = severityFilter;
+      if (categoryFilter !== 'all') params.category = categoryFilter;
 
       const res = await api.get('/action-center', { params });
       setItems(res.data.items?.data || res.data.items || []);
       setRadar(res.data.radar || null);
+      setAttributedRevenue7d(Number(res.data.attributed_revenue_7d || 0));
     } catch (err) {
       setError(errorMessage(err));
     } finally {
@@ -130,7 +138,20 @@ export default function ActionCenter() {
   useEffect(() => {
     fetchActionCenterData();
     fetchStaff();
-  }, [statusFilter, severityFilter]);
+  }, [statusFilter, severityFilter, categoryFilter]);
+
+  const handleQuickOutcome = async (itemId: number, outcome: 'done' | 'later' | 'wrong_number') => {
+    try {
+      setOutcomeLoadingId(itemId);
+      await api.post(`/action-center/${itemId}/outcome`, { outcome });
+      toast.success(t('common.saved', 'Saved'));
+      fetchActionCenterData();
+    } catch (err) {
+      toast.error(errorMessage(err));
+    } finally {
+      setOutcomeLoadingId(null);
+    }
+  };
 
   const handleAssignSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -245,6 +266,21 @@ export default function ActionCenter() {
           <span>{error}</span>
         </div>
       )}
+
+      {/* Honest 7-day reminder attribution */}
+      <Card variant="surface" padding="sm" className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="w-9 h-9 rounded-xl bg-ak-green-tint text-ak-green flex items-center justify-center shrink-0">
+            <TrendingUp className="w-4 h-4" />
+          </div>
+          <span className="ak-small text-ak-ink-2">
+            {t('reminders.attributed_7d_label', '₹ received within 7 days of a reminder, this month')}
+          </span>
+        </div>
+        <span className="ak-h2 tabular-nums text-ak-ink shrink-0">
+          {money(attributedRevenue7d, i18n.language)}
+        </span>
+      </Card>
 
       {/* Operational Triage Radar Grid */}
       {radar && (
@@ -411,309 +447,158 @@ export default function ActionCenter() {
         </div>
       )}
 
-      {/* Control Bar: Search & Filters */}
-      <div className="bg-ak-sunken dark:bg-ak-surface border border-ak-line dark:border-ak-line p-4 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="relative w-full sm:w-80">
-          <Search className="w-4 h-4 text-ak-muted dark:text-ak-muted absolute left-3 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder={t('actionCenter.search_placeholder', 'Search action items or assignees...')}
-            className="w-full pl-9 pr-3 py-2 bg-white dark:bg-ak-surface border border-ak-line dark:border-ak-line rounded-xl text-xs text-ak-ink dark:text-white placeholder-ak-muted dark:placeholder-ak-muted focus:outline-none focus:border-ak-red dark:focus:border-ak-red"
+      {/* Control Bar: Category Chips, Status & Search */}
+      <Card variant="surface" padding="md" className="space-y-3">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <ChoiceChips
+            value={categoryFilter}
+            onChange={(v) => setCategoryFilter(v)}
+            options={[
+              { value: 'all', label: t('actionCenter.filter_all', 'All') },
+              { value: 'fees', label: t('actionCenter.filter_fees', 'Fees') },
+              { value: 'expiring', label: t('actionCenter.filter_expiring', 'Plans ending') },
+              { value: 'absent', label: t('actionCenter.filter_absent', 'Absent') },
+              { value: 'leads', label: t('actionCenter.filter_leads', 'Leads') },
+            ]}
+          />
+
+          <div className="relative w-full sm:w-72">
+            <Search className="w-4 h-4 text-ak-muted absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={t('actionCenter.search_placeholder', 'Search action items or assignees...')}
+              className="w-full min-h-[44px] pl-9 pr-3 py-2 bg-ak-sunken border border-ak-line rounded-xl text-sm text-ak-ink placeholder:text-ak-muted focus:outline-none focus:border-ak-red"
+            />
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 flex-wrap">
+          <ChoiceChips
+            value={statusFilter}
+            onChange={(v) => setStatusFilter(v)}
+            options={[
+              { value: 'all', label: t('actionCenter.status_all', 'All') },
+              { value: 'pending', label: t('actionCenter.status_pending', 'Pending') },
+              { value: 'in_progress', label: t('actionCenter.status_in_progress', 'In Progress') },
+              { value: 'resolved', label: t('actionCenter.status_resolved', 'Resolved') },
+            ]}
+          />
+          <ChoiceChips
+            value={severityFilter}
+            onChange={(v) => setSeverityFilter(v)}
+            options={[
+              { value: 'all', label: t('actionCenter.severity_all', 'All') },
+              { value: 'critical', label: t('actionCenter.severity_critical', 'Critical') },
+              { value: 'warning', label: t('actionCenter.severity_warning', 'Warning') },
+              { value: 'info', label: t('actionCenter.severity_info', 'Info') },
+            ]}
           />
         </div>
-
-        <div className="flex items-center gap-3 w-full sm:w-auto overflow-x-auto pb-1 sm:pb-0 no-scrollbar">
-          {/* Status Filter */}
-          <div className="flex items-center gap-1 bg-white dark:bg-neutral-900 p-1 rounded-xl border border-ak-line dark:border-ak-line text-xs shrink-0 whitespace-nowrap">
-            {[
-              { id: 'all', label: t('actionCenter.status_all', 'All') },
-              { id: 'pending', label: t('actionCenter.status_pending', 'Pending') },
-              { id: 'in_progress', label: t('actionCenter.status_in_progress', 'In Progress') },
-              { id: 'resolved', label: t('actionCenter.status_resolved', 'Resolved') },
-            ].map((st) => (
-              <button
-                key={st.id}
-                onClick={() => setStatusFilter(st.id)}
-                className={`px-3 py-1 rounded-lg capitalize font-medium transition-colors cursor-pointer ${
-                  statusFilter === st.id
-                    ? 'bg-ak-red-solid dark:bg-ak-red-solid text-white font-bold shadow-sm'
-                    : 'text-ak-muted dark:text-ak-muted hover:text-ak-ink dark:hover:text-white'
-                }`}
-              >
-                {st.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Severity Filter */}
-          <div className="flex items-center gap-1 bg-white dark:bg-neutral-900 p-1 rounded-xl border border-ak-line dark:border-ak-line text-xs shrink-0 whitespace-nowrap">
-            {[
-              { id: 'all', label: t('actionCenter.severity_all', 'All') },
-              { id: 'critical', label: t('actionCenter.severity_critical', 'Critical') },
-              { id: 'warning', label: t('actionCenter.severity_warning', 'Warning') },
-              { id: 'info', label: t('actionCenter.severity_info', 'Info') },
-            ].map((sev) => (
-              <button
-                key={sev.id}
-                onClick={() => setSeverityFilter(sev.id)}
-                className={`px-2.5 py-1 rounded-lg capitalize font-medium transition-colors cursor-pointer ${
-                  severityFilter === sev.id
-                    ? 'bg-neutral-100 dark:bg-neutral-800 text-slate-900 dark:text-white font-bold'
-                    : 'text-ak-muted dark:text-ak-muted hover:text-ak-ink dark:hover:text-white'
-                }`}
-              >
-                {sev.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
+      </Card>
 
       {/* Action Items List */}
-      <div className="bg-ak-sunken dark:bg-ak-surface border border-ak-line dark:border-ak-line rounded-2xl overflow-hidden shadow-sm">
+      <Card variant="surface" padding="none" className="overflow-hidden divide-y divide-ak-line">
         {loading ? (
-          <div className="p-12 text-center text-slate-500 dark:text-slate-400 text-xs flex flex-col items-center gap-2">
-            <RefreshCw className="w-5 h-5 animate-spin text-emerald-600 dark:text-emerald-400" />
+          <div className="p-10 text-center ak-small text-ak-muted flex flex-col items-center gap-2">
+            <RefreshCw className="w-5 h-5 animate-spin text-ak-red" />
             <span>{t('actionCenter.scanning_registers', 'Scanning operational registers...')}</span>
           </div>
         ) : filteredItems.length === 0 ? (
-          <div className="p-12 text-center text-slate-500 dark:text-slate-400 text-xs flex flex-col items-center gap-2">
-            <CheckCircle2 className="w-8 h-8 text-emerald-600 dark:text-emerald-400" />
-            <span className="font-semibold text-slate-800 dark:text-slate-200 text-sm">{t('actionCenter.all_in_order', 'All operations in order')}</span>
-            <span className="text-slate-500 dark:text-slate-400">{t('actionCenter.no_items_match', 'No pending operational triage items match current criteria.')}</span>
+          <div className="p-10 text-center ak-small text-ak-muted flex flex-col items-center gap-2">
+            <CheckCircle2 className="w-8 h-8 text-ak-green" />
+            <span className="ak-body font-semibold text-ak-ink">
+              {t('actionCenter.all_in_order', 'All operations in order')}
+            </span>
+            <span>{t('actionCenter.no_items_match', 'No pending operational triage items match current criteria.')}</span>
           </div>
         ) : (
-          <>
-            {/* Mobile Cards View (< md) */}
-            <div className="md:hidden divide-y divide-slate-200 dark:divide-slate-800/70">
-              {filteredItems.map((item) => (
-                <div key={item.id} className="p-4 hover:bg-slate-100/80 dark:hover:bg-slate-800/30 transition-colors space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <span
-                        className={`w-2 h-2 rounded-full ${
-                          item.severity === 'critical'
-                            ? 'bg-rose-500 animate-pulse'
-                            : item.severity === 'warning'
-                            ? 'bg-amber-400'
-                            : 'bg-sky-400'
-                        }`}
-                      />
-                      <span
-                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                          item.severity === 'critical'
-                            ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20'
-                            : item.severity === 'warning'
-                            ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20'
-                            : 'bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20'
-                        }`}
-                      >
-                        {item.severity}
-                      </span>
-                      <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-[10px]">
-                        {item.type}
-                      </span>
+          filteredItems.map((item) => {
+            const sevStatus: StatusKind =
+              item.severity === 'critical' ? 'expired' : item.severity === 'warning' ? 'ending' : 'new';
+            const stateStatus: StatusKind =
+              item.status === 'resolved' ? 'paid' : item.status === 'in_progress' ? 'due' : 'frozen';
+
+            return (
+              <div key={item.id} className="p-4 hover:bg-ak-sunken transition-colors space-y-3">
+                <div className="flex items-start justify-between gap-3 flex-wrap">
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <StatusPill status={sevStatus} dot label={item.severity} />
+                      <StatusPill status={stateStatus} label={item.status.replace('_', ' ')} />
+                      {item.due_date && (
+                        <span className="ak-tiny text-ak-muted tabular-nums">{item.due_date}</span>
+                      )}
                     </div>
-
-                    <span
-                      className={`text-[10px] capitalize px-2 py-0.5 rounded ${
-                        item.status === 'resolved'
-                          ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 font-bold'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
-                      }`}
-                    >
-                      {item.status.replace('_', ' ')}
-                    </span>
-                  </div>
-
-                  <div>
-                    <h4 className="font-bold text-sm text-slate-900 dark:text-white">{item.title}</h4>
-                    {item.description && (
-                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{item.description}</p>
-                    )}
+                    <h4 className="ak-body font-semibold text-ak-ink">{item.title}</h4>
+                    {item.description && <p className="ak-small text-ak-ink-2">{item.description}</p>}
                     {item.resolution_notes && (
-                      <div className="text-[11px] text-emerald-700 dark:text-emerald-400/90 italic mt-2 bg-emerald-50 dark:bg-emerald-950/20 p-2 rounded border border-emerald-200 dark:border-emerald-900/30">
-                        Resolution: {item.resolution_notes}
-                      </div>
+                      <p className="ak-small text-ak-green">{item.resolution_notes}</p>
                     )}
+                    <p className="ak-tiny text-ak-muted">
+                      {item.assignee ? item.assignee.name : t('actionCenter.unassigned', 'Unassigned')}
+                    </p>
                   </div>
 
-                  <div className="flex items-center justify-between text-xs pt-2 border-t border-slate-200 dark:border-slate-800/60">
-                    <div className="text-[11px] text-slate-500 dark:text-slate-400">
-                      {item.assignee ? (
-                        <span className="text-slate-700 dark:text-slate-300 font-medium">Assigned: {item.assignee.name}</span>
-                      ) : (
-                        <span className="text-slate-500 dark:text-slate-400 italic">Unassigned</span>
-                      )}
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      {item.status !== 'resolved' && (
-                        <>
-                          <button
-                            onClick={() => {
-                              setAssignModalItem(item);
-                              setSelectedStaffId(item.assignee?.id || '');
-                            }}
-                            className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-semibold border border-slate-300 dark:border-slate-700 cursor-pointer min-h-[36px]"
-                          >
-                            {t('actionCenter.btn_assign', 'Assign')}
-                          </button>
-                          <button
-                            onClick={() => {
-                              setResolveModalItem(item);
-                              setResolutionNotes('');
-                            }}
-                            className="px-3 py-1.5 rounded-xl bg-ak-surface border border-ak-line hover:bg-ak-sunken text-ak-ink text-xs font-bold cursor-pointer min-h-[36px]"
-                          >
-                            {t('actionCenter.btn_resolve', 'Resolve')}
-                          </button>
-                        </>
-                      )}
-                      {item.status === 'resolved' && (
-                        <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1 font-semibold text-xs">
-                          <CheckCircle2 className="w-4 h-4" /> {t('actionCenter.btn_resolved', 'Resolved')}
-                        </span>
-                      )}
-                    </div>
+                  <div className="flex items-center gap-1.5 flex-wrap shrink-0">
+                    {item.status !== 'resolved' ? (
+                      <>
+                        <Button
+                          size="sm"
+                          variant="primary"
+                          loading={outcomeLoadingId === item.id}
+                          onClick={() => handleQuickOutcome(item.id, 'done')}
+                        >
+                          {t('actionCenter.quick_done', 'Done')}
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          disabled={outcomeLoadingId === item.id}
+                          onClick={() => handleQuickOutcome(item.id, 'later')}
+                        >
+                          {t('actionCenter.quick_later', 'Later')}
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          disabled={outcomeLoadingId === item.id}
+                          onClick={() => handleQuickOutcome(item.id, 'wrong_number')}
+                        >
+                          {t('actionCenter.quick_wrong_number', 'Wrong number')}
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => {
+                            setAssignModalItem(item);
+                            setSelectedStaffId(item.assignee?.id || '');
+                          }}
+                        >
+                          {t('actionCenter.btn_assign', 'Assign')}
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="ghost"
+                          onClick={() => {
+                            setResolveModalItem(item);
+                            setResolutionNotes('');
+                          }}
+                        >
+                          {t('actionCenter.btn_resolve', 'Resolve')}
+                        </Button>
+                      </>
+                    ) : (
+                      <StatusPill status="paid" label={t('actionCenter.btn_resolved', 'Resolved')} />
+                    )}
                   </div>
                 </div>
-              ))}
-            </div>
-
-            {/* Desktop Table View (>= md) */}
-            <div className="hidden md:block overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead className="bg-slate-100/80 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 text-[10px] border-b border-slate-200 dark:border-slate-800">
-                  <tr>
-                    <th className="py-3 px-4">{t('actionCenter.col_severity_status', 'Severity & Status')}</th>
-                    <th className="py-3 px-4">{t('actionCenter.col_action_context', 'Action Item & Context')}</th>
-                    <th className="py-3 px-4">{t('actionCenter.col_category', 'Category')}</th>
-                    <th className="py-3 px-4">{t('actionCenter.col_assigned_staff', 'Assigned Staff')}</th>
-                    <th className="py-3 px-4">{t('actionCenter.col_due_date', 'Due Date')}</th>
-                    <th className="py-3 px-4 text-right">{t('actionCenter.col_actions', 'Actions')}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60 text-slate-700 dark:text-slate-300">
-                  {filteredItems.map((item) => (
-                    <tr key={item.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/30 transition-colors">
-                      {/* Severity & Status */}
-                      <td className="py-3.5 px-4">
-                        <div className="flex items-center gap-2">
-                          <span
-                            className={`w-2 h-2 rounded-full ${
-                              item.severity === 'critical'
-                                ? 'bg-rose-500 animate-pulse'
-                                : item.severity === 'warning'
-                                ? 'bg-amber-400'
-                                : 'bg-sky-400'
-                            }`}
-                          />
-                          <span
-                            className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                              item.severity === 'critical'
-                                ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20'
-                                : item.severity === 'warning'
-                                ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20'
-                                : 'bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20'
-                            }`}
-                          >
-                            {item.severity}
-                          </span>
-                          <span
-                            className={`text-[10px] capitalize px-1.5 py-0.5 rounded ${
-                              item.status === 'resolved'
-                                ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
-                                : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
-                            }`}
-                          >
-                            {item.status.replace('_', ' ')}
-                          </span>
-                        </div>
-                      </td>
-
-                      {/* Action Item & Context */}
-                      <td className="py-3.5 px-4 max-w-xs">
-                        <div className="font-semibold text-slate-900 dark:text-white truncate">{item.title}</div>
-                        {item.description && (
-                          <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">{item.description}</div>
-                        )}
-                        {item.resolution_notes && (
-                          <div className="text-[11px] text-emerald-700 dark:text-emerald-400/90 italic mt-1 bg-emerald-50 dark:bg-emerald-950/20 p-1.5 rounded border border-emerald-200 dark:border-emerald-900/30">
-                            Resolution: {item.resolution_notes}
-                          </div>
-                        )}
-                      </td>
-
-                      {/* Category */}
-                      <td className="py-3.5 px-4">
-                        <span className="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono text-[10px]">
-                          {item.type}
-                        </span>
-                      </td>
-
-                      {/* Assigned Staff */}
-                      <td className="py-3.5 px-4">
-                        {item.assignee ? (
-                          <div className="flex items-center gap-1.5">
-                            <User className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
-                            <span className="font-medium text-slate-800 dark:text-slate-200">{item.assignee.name}</span>
-                            <span className="text-[10px] text-slate-500 dark:text-slate-400 capitalize">({item.assignee.role})</span>
-                          </div>
-                        ) : (
-                          <span className="text-slate-500 dark:text-slate-400 italic">{t('actionCenter.unassigned', 'Unassigned')}</span>
-                        )}
-                      </td>
-
-                      {/* Due Date */}
-                      <td className="py-3.5 px-4">
-                        <span className="text-slate-500 dark:text-slate-400 tabular-nums text-[11px]">
-                          {item.due_date || new Date(item.created_at).toLocaleDateString()}
-                        </span>
-                      </td>
-
-                      {/* Actions */}
-                      <td className="py-3.5 px-4 text-right">
-                        <div className="flex items-center justify-end gap-1.5">
-                          {item.status !== 'resolved' && (
-                            <>
-                              <button
-                                onClick={() => {
-                                  setAssignModalItem(item);
-                                  setSelectedStaffId(item.assignee?.id || '');
-                                }}
-                                className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-[11px] font-semibold border border-slate-300 dark:border-slate-700 cursor-pointer"
-                              >
-                                {t('actionCenter.btn_assign', 'Assign')}
-                              </button>
-                              <button
-                                onClick={() => {
-                                  setResolveModalItem(item);
-                                  setResolutionNotes('');
-                                }}
-                                className="px-2.5 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 text-[11px] font-bold cursor-pointer"
-                              >
-                                {t('actionCenter.btn_resolve', 'Resolve')}
-                              </button>
-                            </>
-                          )}
-                          {item.status === 'resolved' && (
-                            <span className="text-emerald-600 dark:text-emerald-400 flex items-center gap-1 font-semibold text-[11px]">
-                              <CheckCircle2 className="w-3.5 h-3.5" /> {t('actionCenter.btn_resolved', 'Resolved')}
-                            </span>
-                          )}
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </>
+              </div>
+            );
+          })
         )}
-      </div>
+      </Card>
 
       {/* Assign Modal */}
       {assignModalItem && (

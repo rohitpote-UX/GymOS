@@ -12,6 +12,7 @@ use App\Models\ProductBatch;
 use App\Models\PtSession;
 use App\Models\SupportTicket;
 use App\Models\User;
+use App\Services\ReminderService;
 use App\Support\CurrentBranch;
 use App\Support\CurrentGym;
 use Carbon\Carbon;
@@ -20,6 +21,8 @@ use Illuminate\Support\Facades\DB;
 
 class ActionCenterController extends Controller
 {
+    public function __construct(protected ReminderService $reminders) {}
+
     /**
      * Get aggregated active triage stream and assigned action items.
      */
@@ -45,6 +48,19 @@ class ActionCenterController extends Controller
 
         if ($request->filled('severity')) {
             $dbItemsQuery->where('severity', $request->query('severity'));
+        }
+
+        if ($request->filled('category')) {
+            $cat = $request->query('category');
+            $typeMap = [
+                'fees' => ['dues_overdue', 'overdue_payment'],
+                'expiring' => ['expiring_membership', 'expired_membership'],
+                'absent' => ['absent_member'],
+                'leads' => ['lead_followup', 'uncontacted_lead'],
+            ];
+            if (isset($typeMap[$cat])) {
+                $dbItemsQuery->whereIn('type', $typeMap[$cat]);
+            }
         }
 
         $items = $dbItemsQuery->latest('id')->paginate(30);
@@ -126,6 +142,7 @@ class ActionCenterController extends Controller
 
         return response()->json([
             'items' => $items,
+            'attributed_revenue_7d' => $this->reminders->attributedRevenue7d($gymId, $branchId ? (int) $branchId : null),
             'radar' => [
                 'expiring_memberships' => $expiringCount,
                 'overdue_payments' => $overdueMembersCount,
@@ -223,6 +240,100 @@ class ActionCenterController extends Controller
 
         return response()->json([
             'message' => 'Action item marked as resolved',
+            'item' => $item->fresh(['assignee', 'resolver', 'branch']),
+        ]);
+    }
+
+    /**
+     * One-tap outcome on an Action Center item (Done | Later +1d | Wrong number).
+     */
+    public function quickOutcome(Request $request, $id)
+    {
+        $gymId = CurrentGym::require();
+        $item = ActionItem::where('gym_id', $gymId)->findOrFail($id);
+
+        $validated = $request->validate([
+            'outcome' => ['required', 'string', 'in:done,later,wrong_number'],
+            'notes' => ['nullable', 'string', 'max:500'],
+        ]);
+
+        $outcome = $validated['outcome'];
+        $now = now();
+
+        if ($outcome === 'later') {
+            $nextDue = ($item->due_date ? $item->due_date->copy() : now('Asia/Kolkata'))->addDay()->toDateString();
+            $item->update([
+                'due_date' => $nextDue,
+                'resolution_notes' => $validated['notes'] ?? 'Deferred to tomorrow',
+            ]);
+        } elseif ($outcome === 'wrong_number') {
+            $item->update([
+                'status' => 'resolved',
+                'resolution_notes' => $validated['notes'] ?? 'Wrong phone number',
+                'resolved_at' => $now,
+                'resolved_by_user_id' => $request->user()->id,
+            ]);
+        } else {
+            $item->update([
+                'status' => 'resolved',
+                'resolution_notes' => $validated['notes'] ?? 'Marked done from Do list',
+                'resolved_at' => $now,
+                'resolved_by_user_id' => $request->user()->id,
+            ]);
+        }
+
+        // Record corresponding reminder_sends row for reminder-related items
+        $reminderMap = [
+            'dues_overdue' => 'due_after',
+            'overdue_payment' => 'due_after',
+            'expiring_membership' => 'plan_ending',
+            'expired_membership' => 'plan_ended',
+            'absent_member' => 'absent',
+            'birthday_today' => 'birthday',
+        ];
+        $memberId = $item->reference_type === 'member'
+            ? (int) $item->reference_id
+            : (int) ($item->metadata['member_id'] ?? 0);
+
+        if ($memberId > 0 && isset($reminderMap[$item->type])) {
+            $member = Member::where('gym_id', $gymId)->find($memberId);
+            if ($member && empty($member->do_not_message) && !empty($member->phone)) {
+                $status = match ($outcome) {
+                    'done' => 'confirmed',
+                    'later' => 'later',
+                    'wrong_number' => 'wrong_number',
+                };
+                DB::table('reminder_sends')->insert([
+                    'gym_id' => $gymId,
+                    'branch_id' => $item->branch_id,
+                    'member_id' => $member->id,
+                    'rule_key' => $reminderMap[$item->type],
+                    'phone' => $member->phone,
+                    'language' => $member->language_preference ?: 'en',
+                    'message' => $item->title,
+                    'channel' => 'wa_link',
+                    'status' => $status,
+                    'action_item_id' => $item->id,
+                    'sent_by_user_id' => $request->user()?->id,
+                    'opened_at' => $now,
+                    'confirmed_at' => $outcome === 'done' ? $now : null,
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ]);
+            }
+            if ($outcome === 'wrong_number' && $item->type !== 'fix_phone_number') {
+                $this->reminders->createFixPhoneActionItem(
+                    $gymId,
+                    $item->branch_id,
+                    $memberId,
+                    $member ? $member->full_name : $item->title,
+                    $member?->phone
+                );
+            }
+        }
+
+        return response()->json([
+            'message' => 'Action outcome recorded',
             'item' => $item->fresh(['assignee', 'resolver', 'branch']),
         ]);
     }

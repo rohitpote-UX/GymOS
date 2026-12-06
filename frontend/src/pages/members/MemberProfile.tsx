@@ -50,6 +50,8 @@ export default function MemberProfile({
   const [accessLang, setAccessLang] = useState<'en' | 'hi' | 'mr'>('en');
   const [accessLoading, setAccessLoading] = useState(false);
   const [accessResult, setAccessResult] = useState<{ url: string; message: string } | null>(null);
+  const [dnmOverride, setDnmOverride] = useState<boolean | null>(null);
+  const [dnmSaving, setDnmSaving] = useState(false);
 
   if (loading && !member) {
     return (
@@ -273,6 +275,40 @@ export default function MemberProfile({
       </Card>
 
       <Tabs items={tabItems} value={activeTab} onChange={setActiveTab} fullWidth />
+
+      {canManage && (() => {
+        const rawDnm = Boolean((member as unknown as { do_not_message?: boolean }).do_not_message);
+        const doNotMsg = dnmOverride ?? rawDnm;
+        return (
+          <Card variant="surface" padding="sm">
+            <label className="flex items-center justify-between gap-3 cursor-pointer min-h-[44px] px-1">
+              <span className="ak-small font-semibold text-ak-ink">
+                {t('members.do_not_message', 'Do not send reminders to this person')}
+              </span>
+              <input
+                type="checkbox"
+                checked={doNotMsg}
+                disabled={dnmSaving}
+                onChange={async (e) => {
+                  const next = e.target.checked;
+                  setDnmOverride(next);
+                  setDnmSaving(true);
+                  try {
+                    await api.put(`/members/${member.id}/do-not-message`, { do_not_message: next });
+                    toast.success(t('common.saved', 'Saved'));
+                  } catch (err) {
+                    setDnmOverride(!next);
+                    toast.error(errorMessage(err));
+                  } finally {
+                    setDnmSaving(false);
+                  }
+                }}
+                className="w-5 h-5 accent-ak-red cursor-pointer"
+              />
+            </label>
+          </Card>
+        );
+      })()}
 
       {activeTab === 'overview' && <OverviewTab member={member} onSendWhatsApp={onSendWhatsApp} />}
       {activeTab === 'payments' && <PaymentsTab member={member} />}
