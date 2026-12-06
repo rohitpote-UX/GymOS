@@ -697,7 +697,7 @@ export const Settings: React.FC = () => {
                             type="button"
                             onClick={() => handleToggleModule(mod.key)}
                             className={`w-9 h-5 rounded-full transition-colors flex items-center px-1 cursor-pointer ${
-                              isActive ? 'bg-emerald-500 justify-end' : 'bg-slate-100 dark:bg-slate-800 justify-start'
+                              isActive ? 'bg-ak-green justify-end' : 'bg-slate-100 dark:bg-slate-800 justify-start'
                             }`}
                           >
                             <div className="w-3.5 h-3.5 rounded-full bg-white shadow-sm" />
@@ -837,7 +837,7 @@ export const Settings: React.FC = () => {
                 </span>
                 <span
                   className={`w-10 h-6 rounded-full transition-colors flex items-center px-1 shrink-0 ${
-                    opEnabled ? 'bg-emerald-500 justify-end' : 'bg-slate-300 dark:bg-slate-700 justify-start'
+                    opEnabled ? 'bg-ak-green justify-end' : 'bg-slate-300 dark:bg-slate-700 justify-start'
                   }`}
                 >
                   <span className="w-4 h-4 rounded-full bg-white shadow-sm" />

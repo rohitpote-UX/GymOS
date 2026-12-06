@@ -437,7 +437,7 @@ export default function VisitorPasses() {
                   <select
                     value={walkInForm.branch_id}
                     onChange={(e) => setWalkInForm({ ...walkInForm, branch_id: Number(e.target.value) })}
-                    className="w-full px-3 py-2 bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-[#333] rounded-xl text-xs text-slate-900 dark:text-white"
+                    className="w-full px-3 py-2 bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line rounded-xl text-xs text-slate-900 dark:text-white"
                   >
                     {branches.map((b) => (
                       <option key={b.id} value={b.id}>
@@ -457,7 +457,7 @@ export default function VisitorPasses() {
                     value={walkInForm.full_name}
                     onChange={(e) => setWalkInForm({ ...walkInForm, full_name: e.target.value })}
                     placeholder="e.g. Sameer Patel"
-                    className="w-full px-3 py-2 bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-[#333] rounded-xl text-xs text-slate-900 dark:text-white"
+                    className="w-full px-3 py-2 bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line rounded-xl text-xs text-slate-900 dark:text-white"
                   />
                 </div>
                 <div>
@@ -468,7 +468,7 @@ export default function VisitorPasses() {
                     value={walkInForm.phone}
                     onChange={(e) => setWalkInForm({ ...walkInForm, phone: e.target.value })}
                     placeholder="e.g. 98220 99881"
-                    className="w-full px-3 py-2 bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-[#333] rounded-xl text-xs text-slate-900 dark:text-white"
+                    className="w-full px-3 py-2 bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line rounded-xl text-xs text-slate-900 dark:text-white"
                   />
                 </div>
               </div>
@@ -481,7 +481,7 @@ export default function VisitorPasses() {
                     value={walkInForm.email}
                     onChange={(e) => setWalkInForm({ ...walkInForm, email: e.target.value })}
                     placeholder="visitor@gmail.com"
-                    className="w-full px-3 py-2 bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-[#333] rounded-xl text-xs text-slate-900 dark:text-white"
+                    className="w-full px-3 py-2 bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line rounded-xl text-xs text-slate-900 dark:text-white"
                   />
                 </div>
                 <div>
@@ -489,7 +489,7 @@ export default function VisitorPasses() {
                   <select
                     value={walkInForm.gender}
                     onChange={(e) => setWalkInForm({ ...walkInForm, gender: e.target.value })}
-                    className="w-full px-3 py-2 bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-[#333] rounded-xl text-xs text-slate-900 dark:text-white"
+                    className="w-full px-3 py-2 bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line rounded-xl text-xs text-slate-900 dark:text-white"
                   >
                     <option value="male">Male</option>
                     <option value="female">Female</option>
@@ -509,7 +509,7 @@ export default function VisitorPasses() {
                       className={`py-2 px-3 rounded-xl border text-xs font-bold transition cursor-pointer ${
                         walkInForm.payment_method === m
                           ? 'bg-ak-red-solid text-white border-red-500'
-                          : 'bg-slate-100 dark:bg-ak-surface border-slate-200 dark:border-[#333] text-slate-600 dark:text-slate-300'
+                          : 'bg-slate-100 dark:bg-ak-surface border-slate-200 dark:border-ak-line text-slate-600 dark:text-slate-300'
                       }`}
                     >
                       {m.replace('_', ' ')}
@@ -525,7 +525,7 @@ export default function VisitorPasses() {
                   value={walkInForm.notes}
                   onChange={(e) => setWalkInForm({ ...walkInForm, notes: e.target.value })}
                   placeholder="e.g. Friend of member ICF-0012"
-                  className="w-full px-3 py-2 bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-[#333] rounded-xl text-xs text-slate-900 dark:text-white"
+                  className="w-full px-3 py-2 bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line rounded-xl text-xs text-slate-900 dark:text-white"
                 />
               </div>
 

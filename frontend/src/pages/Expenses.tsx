@@ -182,7 +182,7 @@ export default function Expenses() {
             setError(null);
             setModalOpen(true);
           }}
-          className="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold px-4 py-2 rounded-xl text-xs flex items-center gap-2 shadow-[var(--ak-shadow-card)] cursor-pointer transition-colors"
+          className="bg-ak-red-solid hover:bg-ak-red-hover text-white font-semibold px-4 py-2 rounded-xl text-xs flex items-center gap-2 shadow-[var(--ak-shadow-card)] cursor-pointer transition-colors"
         >
           <Plus className="w-4 h-4" />
           Add Expense
@@ -588,7 +588,7 @@ export default function Expenses() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 text-slate-950 font-semibold px-5 py-2 rounded-xl shadow-[var(--ak-shadow-card)] cursor-pointer transition-colors"
+                  className="bg-ak-red-solid hover:bg-ak-red-hover disabled:opacity-50 text-white font-semibold px-5 py-2 rounded-xl shadow-[var(--ak-shadow-card)] cursor-pointer transition-colors"
                 >
                   {saving ? 'Saving...' : 'Save Expense'}
                 </button>

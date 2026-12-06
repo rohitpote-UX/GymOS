@@ -560,7 +560,7 @@ export default function SelfCheckIn() {
           /* ----------------------------------------------------------- */
           /* VISITOR PASS ISSUED & ATTENDANCE RECORDED CELEBRATION CARD  */
           /* ----------------------------------------------------------- */
-          <div className="bg-linear-to-b from-white to-slate-50 dark:from-slate-900 dark:to-slate-950 border border-emerald-500/40 rounded-[1.25rem] p-6 text-center shadow-[var(--ak-shadow-card)] animate-in zoom-in-95 duration-200 space-y-5">
+          <div className="bg-ak-surface border border-emerald-500/40 rounded-[1.25rem] p-6 text-center shadow-[var(--ak-shadow-card)] animate-in zoom-in-95 duration-200 space-y-5">
             <div className="w-16 h-16 rounded-full bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center mx-auto text-emerald-600 dark:text-emerald-400 shadow-[var(--ak-shadow-card)]">
               <CheckCircle2 className="w-10 h-10" />
             </div>
@@ -625,7 +625,7 @@ export default function SelfCheckIn() {
           /* ----------------------------------------------------------- */
           /* EXISTING MEMBER CHECK-IN SUCCESS CELEBRATION                */
           /* ----------------------------------------------------------- */
-          <div className="bg-linear-to-b from-white to-slate-50 dark:from-slate-900 dark:to-slate-950 border border-emerald-500/40 rounded-[1.25rem] p-6 text-center shadow-[var(--ak-shadow-card)] animate-in zoom-in-95 duration-200 space-y-5">
+          <div className="bg-ak-surface border border-emerald-500/40 rounded-[1.25rem] p-6 text-center shadow-[var(--ak-shadow-card)] animate-in zoom-in-95 duration-200 space-y-5">
             <div className="w-20 h-20 rounded-full bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center mx-auto text-emerald-600 dark:text-emerald-400 shadow-[var(--ak-shadow-card)]">
               <CheckCircle2 className="w-12 h-12" />
             </div>
@@ -726,7 +726,7 @@ export default function SelfCheckIn() {
                 }}
                 className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                   activeMode === 'member'
-                    ? 'bg-linear-to-br from-red-600 to-ak-red-solid text-white border-red-500 shadow-[var(--ak-shadow-card)] ring-2 ring-red-400'
+                    ? 'bg-ak-red-solid text-white border-ak-red-solid shadow-[var(--ak-shadow-card)]'
                     : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-200/60 dark:hover:bg-slate-800/60'
                 }`}
               >
@@ -752,7 +752,7 @@ export default function SelfCheckIn() {
                 }}
                 className={`p-4 rounded-2xl border text-left transition-all cursor-pointer flex flex-col justify-between ${
                   activeMode === 'visitor'
-                    ? 'bg-linear-to-br from-red-600 to-ak-red-solid text-white border-red-500 shadow-[var(--ak-shadow-card)] ring-2 ring-red-400'
+                    ? 'bg-ak-red-solid text-white border-ak-red-solid shadow-[var(--ak-shadow-card)]'
                     : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-slate-200/60 dark:hover:bg-slate-800/60'
                 }`}
               >
@@ -980,7 +980,7 @@ export default function SelfCheckIn() {
             {activeMode === 'visitor' && (
               <div className="bg-white/95 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-[1.25rem] p-5 shadow-[var(--ak-shadow-card)] space-y-4">
                 {/* Dynamic Price Display Card */}
-                <div className="p-4 rounded-2xl bg-linear-to-r from-slate-50 via-white to-slate-50 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
+                <div className="p-4 rounded-2xl bg-ak-sunken border border-ak-line space-y-2">
                   <div className="flex items-center justify-between">
                     <div>
                       <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 block">
