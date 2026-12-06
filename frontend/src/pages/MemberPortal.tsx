@@ -764,7 +764,7 @@ export default function MemberPortal() {
       {/* ------------------------------------------------------------- */}
       {/* 1. PERSONALIZED HERO GREETING & STATUS BANNER                 */}
       {/* ------------------------------------------------------------- */}
-      <div className="p-4 sm:p-6 md:p-8 rounded-[1.25rem] bg-linear-to-r from-red-600 via-rose-600 to-orange-500 text-white shadow-[var(--ak-shadow-card)] relative overflow-hidden">
+      <div className="p-4 sm:p-6 md:p-8 rounded-[1.25rem] bg-ak-red-solid text-white shadow-[var(--ak-shadow-card)] relative overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -1272,7 +1272,7 @@ export default function MemberPortal() {
                 {/* Animated Water Bar */}
                 <div className="w-full bg-slate-200 dark:bg-ak-sunken h-3.5 rounded-full overflow-hidden p-0.5">
                   <div
-                    className="bg-linear-to-r from-cyan-500 to-blue-500 h-full rounded-full transition-all duration-500 shadow-sm"
+                    className="bg-ak-info h-full rounded-full transition-all duration-500 shadow-sm"
                     style={{ width: `${Math.min(100, waterData.percent)}%` }}
                   />
                 </div>
@@ -1282,7 +1282,7 @@ export default function MemberPortal() {
               <div className="space-y-2 pt-2">
                 <button
                   onClick={() => handleIncrementWater(250, 'add')}
-                  className="w-full py-2.5 rounded-2xl bg-cyan-500 hover:bg-cyan-600 text-white text-xs font-extrabold shadow-[var(--ak-shadow-card)] flex items-center justify-center gap-2 transition-all cursor-pointer transform active:scale-95"
+                  className="w-full py-2.5 rounded-2xl bg-ak-surface border border-ak-line hover:bg-ak-sunken text-ak-ink text-xs font-extrabold shadow-[var(--ak-shadow-card)] flex items-center justify-center gap-2 transition-all cursor-pointer transform active:scale-95"
                 >
                   <Plus className="w-4 h-4" />
                   <span>{t('fitness_dashboard.add_water_250', '+250 ml (One Tap)')}</span>
@@ -1374,7 +1374,7 @@ export default function MemberPortal() {
                   </div>
                   <div className="w-full bg-slate-200 dark:bg-ak-sunken h-2.5 rounded-full overflow-hidden">
                     <div
-                      className="bg-emerald-500 h-full rounded-full transition-all duration-500"
+                      className="bg-ak-green h-full rounded-full transition-all duration-500"
                       style={{ width: `${Math.min(100, Math.max(5, goalProgressPercent))}%` }}
                     />
                   </div>
@@ -1833,7 +1833,7 @@ export default function MemberPortal() {
       {/* ------------------------------------------------------------- */}
       {activeTab === 'pass' && (
         <div className="space-y-6">
-          <div className="relative overflow-hidden rounded-[1.25rem] bg-linear-to-br from-slate-900 via-slate-900 to-red-950 border border-slate-700/80 p-6 md:p-8 shadow-[var(--ak-shadow-card)] text-white">
+          <div className="relative overflow-hidden rounded-[1.25rem] bg-slate-900 border border-slate-700/80 p-6 md:p-8 shadow-[var(--ak-shadow-card)] text-white">
             <div className="absolute top-0 right-0 w-64 h-64 bg-red-500/10 rounded-full blur-3xl pointer-events-none" />
 
             <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -1946,7 +1946,7 @@ export default function MemberPortal() {
 
           {/* Outstanding Balance Hero Card */}
           {portalBalance > 0 ? (
-            <div className="p-6 rounded-[1.25rem] bg-linear-to-r from-red-600 via-rose-600 to-orange-600 text-white shadow-[var(--ak-shadow-card)] flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+            <div className="p-6 rounded-[1.25rem] bg-ak-red-solid text-white shadow-[var(--ak-shadow-card)] flex flex-col sm:flex-row sm:items-center justify-between gap-5">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
                   <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-white/20 text-white backdrop-blur-xs">
