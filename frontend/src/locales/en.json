@@ -167,7 +167,8 @@
     "bottom_attendance": "Attendance",
     "bottom_quick": "Quick +",
     "bottom_members": "Members",
-    "bottom_fees": "Fees"
+    "bottom_fees": "Fees",
+    "profitability": "Shop profit"
   },
   "auth": {
     "login_title": "Sign in to Gym Business OS",

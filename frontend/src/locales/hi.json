@@ -167,7 +167,8 @@
     "bottom_attendance": "हाजिरी",
     "bottom_quick": "क्विक +",
     "bottom_members": "सदस्य",
-    "bottom_fees": "फीस"
+    "bottom_fees": "फीस",
+    "profitability": "दुकान का मुनाफा"
   },
   "auth": {
     "login_title": "जिम बिज़नेस ओएस में साइन इन करें",

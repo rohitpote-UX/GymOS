@@ -167,7 +167,8 @@
     "bottom_attendance": "हजेरी",
     "bottom_quick": "जलद +",
     "bottom_members": "सदस्य",
-    "bottom_fees": "शुल्क"
+    "bottom_fees": "शुल्क",
+    "profitability": "दुकानाचा नफा"
   },
   "auth": {
     "login_title": "जिम बिझनेस ओएस मध्ये लॉग इन करा",
