@@ -66,7 +66,6 @@ export function WorkCard({ item, onDone }: WorkCardProps) {
   const { t, i18n } = useTranslation();
   const reason = buildReason(item, i18n.language, t);
   const digits = (item.phone || '').replace(/\D/g, '');
-  const waPhone = digits.length === 10 ? `91${digits}` : digits;
 
   const isStock = item.subject_kind === 'stock' || item.type === 'low_stock' || item.type === 'expiring_product';
   const isLead = item.subject_kind === 'lead' || item.type === 'lead_followup' || item.type === 'uncontacted_lead';
@@ -115,14 +114,16 @@ export function WorkCard({ item, onDone }: WorkCardProps) {
       );
     }
 
-    if (item.action === 'remind' && waPhone) {
-      const text = encodeURIComponent(t('today.birthday_msg', { name: item.member_name }));
+    if (item.action === 'remind') {
+      const to = item.member_id
+        ? `/whatsapp?member_id=${item.member_id}&rule_key=${encodeURIComponent(item.type)}`
+        : '/whatsapp';
       return (
-        <a href={`https://wa.me/${waPhone}?text=${text}`} target="_blank" rel="noreferrer">
+        <Link to={to}>
           <Button variant="secondary" size="sm" icon={<MessageCircle className="w-4 h-4" />}>
             {t('today.act_remind')}
           </Button>
-        </a>
+        </Link>
       );
     }
 

@@ -13,10 +13,14 @@ export function cleanPhone(phone: string): string {
   return digits;
 }
 
-export function openWhatsApp(phone: string, message: string): void {
+export function buildWaUrl(phone: string, message: string): string {
   const formattedPhone = cleanPhone(phone);
   const encodedText = encodeURIComponent(message);
-  const url = `https://wa.me/${formattedPhone}?text=${encodedText}`;
+  return `https://wa.me/${formattedPhone}?text=${encodedText}`;
+}
+
+export function openWhatsApp(phone: string, message: string): void {
+  const url = buildWaUrl(phone, message);
   window.open(url, '_blank', 'noopener,noreferrer');
 }
 
