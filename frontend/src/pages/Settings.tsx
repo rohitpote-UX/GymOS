@@ -335,12 +335,12 @@ export const Settings: React.FC = () => {
                 onClick={() => setLanguage(lang.code as SupportedLanguage)}
                 className={`px-4 py-2.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer flex items-center gap-2 ${
                   isSelected
-                    ? 'bg-emerald-500 text-slate-950 border-emerald-400 shadow-[var(--ak-shadow-card)]'
+                    ? 'bg-ak-ink text-ak-chalk border-ak-line shadow-[var(--ak-shadow-card)]'
                     : 'bg-slate-50 dark:bg-ak-surface text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:border-slate-600 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 <span>{lang.nativeName}</span>
-                <span className={`text-[10px] ${isSelected ? 'text-slate-900 font-bold' : 'text-slate-500 dark:text-slate-400'}`}>
+                <span className={`text-[10px] ${isSelected ? 'text-ak-chalk/80 font-bold' : 'text-slate-500 dark:text-slate-400'}`}>
                   ({lang.label})
                 </span>
               </button>
@@ -905,7 +905,7 @@ export const Settings: React.FC = () => {
               type="button"
               onClick={handleSaveOnlinePayments}
               disabled={opSaving || opTesting}
-              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
             >
               <Save className="w-4 h-4" />
               <span>

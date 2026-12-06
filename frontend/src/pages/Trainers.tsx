@@ -238,7 +238,7 @@ export default function Trainers() {
               setError(null);
               setScheduleModalOpen(true);
             }}
-            className="bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-semibold px-4 py-2 rounded-xl text-xs flex items-center gap-2 shadow-[var(--ak-shadow-card)] cursor-pointer transition-colors"
+            className="bg-ak-red-solid hover:bg-ak-red-hover text-white font-semibold px-4 py-2 rounded-xl text-xs flex items-center gap-2 shadow-[var(--ak-shadow-card)] cursor-pointer transition-colors"
           >
             <Plus className="w-4 h-4" />
             {t('trainers.log_session', 'Schedule PT Session')}
@@ -321,7 +321,7 @@ export default function Trainers() {
             >
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-2xl bg-emerald-500 flex items-center justify-center font-bold text-white text-base">
+                  <div className="w-12 h-12 rounded-2xl bg-ak-sunken border border-ak-line flex items-center justify-center font-bold text-ak-ink text-base">
                     {t.name.substring(0, 2).toUpperCase()}
                   </div>
                   <div>
@@ -426,7 +426,7 @@ export default function Trainers() {
                                 setError(null);
                                 setCompleteModalSession(sess);
                               }}
-                              className="px-2.5 py-1 bg-emerald-500/20 hover:bg-emerald-500 text-emerald-600 dark:text-emerald-400 hover:text-slate-950 font-bold rounded-lg transition-colors cursor-pointer text-[10px]"
+                              className="px-2.5 py-1 bg-ak-surface border border-ak-line text-ak-ink hover:bg-ak-sunken font-bold rounded-lg transition-colors cursor-pointer text-[10px]"
                             >
                               Mark Completed
                             </button>
@@ -532,7 +532,7 @@ export default function Trainers() {
                             <div className="flex items-center justify-end gap-1.5">
                               <button
                                 onClick={() => handleReviewLeave(l.id, 'approved')}
-                                className="px-2.5 py-1 bg-emerald-500/20 hover:bg-emerald-500 text-emerald-600 dark:text-emerald-400 hover:text-slate-950 font-bold rounded-lg transition-colors cursor-pointer text-[10px]"
+                                className="px-2.5 py-1 bg-ak-surface border border-ak-line text-ak-ink hover:bg-ak-sunken font-bold rounded-lg transition-colors cursor-pointer text-[10px]"
                               >
                                 Approve
                               </button>
@@ -637,7 +637,7 @@ export default function Trainers() {
 
               <div className="flex justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
                 <button type="button" onClick={() => setScheduleModalOpen(false)} className="px-4 py-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium cursor-pointer">Cancel</button>
-                <button type="submit" disabled={saving} className="bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 text-slate-950 font-bold px-5 py-2 rounded-xl cursor-pointer">
+                <button type="submit" disabled={saving} className="bg-ak-red-solid hover:bg-ak-red-hover disabled:opacity-50 text-white font-bold px-5 py-2 rounded-xl cursor-pointer">
                   {saving ? 'Scheduling...' : 'Confirm Schedule'}
                 </button>
               </div>
@@ -683,7 +683,7 @@ export default function Trainers() {
 
               <div className="flex justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
                 <button type="button" onClick={() => setCompleteModalSession(null)} className="px-4 py-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium cursor-pointer">Cancel</button>
-                <button type="submit" disabled={saving} className="bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 text-slate-950 font-bold px-5 py-2 rounded-xl cursor-pointer">
+                <button type="submit" disabled={saving} className="bg-ak-red-solid hover:bg-ak-red-hover disabled:opacity-50 text-white font-bold px-5 py-2 rounded-xl cursor-pointer">
                   {saving ? 'Completing...' : 'Mark Completed & Log Payout'}
                 </button>
               </div>
@@ -756,7 +756,7 @@ export default function Trainers() {
 
               <div className="flex justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
                 <button type="button" onClick={() => setLeaveModalOpen(false)} className="px-4 py-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium cursor-pointer">Cancel</button>
-                <button type="submit" disabled={saving} className="bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-slate-950 font-bold px-5 py-2 rounded-xl cursor-pointer">
+                <button type="submit" disabled={saving} className="bg-ak-red-solid hover:bg-ak-red-hover disabled:opacity-50 text-white font-bold px-5 py-2 rounded-xl cursor-pointer">
                   {saving ? 'Submitting...' : 'Submit Request'}
                 </button>
               </div>

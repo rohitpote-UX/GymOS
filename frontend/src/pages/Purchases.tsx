@@ -348,7 +348,7 @@ export const Purchases: React.FC = () => {
 
           <button
             onClick={() => setShowNewInvoiceModal(true)}
-            className="flex items-center gap-1.5 px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-bold rounded-lg shadow-[var(--ak-shadow-card)] cursor-pointer"
+            className="flex items-center gap-1.5 px-4 py-2 bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold rounded-lg shadow-[var(--ak-shadow-card)] cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             {t('inventory.add_stock', 'Record Stock Purchase')}
@@ -361,7 +361,7 @@ export const Purchases: React.FC = () => {
         <button
           onClick={() => setActiveTab('invoices')}
           className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-            activeTab === 'invoices' ? 'bg-emerald-500 text-slate-950' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+            activeTab === 'invoices' ? 'bg-ak-ink text-ak-chalk' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
           Purchase Invoices & Goods Inward
@@ -369,7 +369,7 @@ export const Purchases: React.FC = () => {
         <button
           onClick={() => setActiveTab('suppliers')}
           className={`px-4 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-            activeTab === 'suppliers' ? 'bg-emerald-500 text-slate-950' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+            activeTab === 'suppliers' ? 'bg-ak-ink text-ak-chalk' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
           Suppliers Directory & Dues
@@ -682,7 +682,7 @@ export const Purchases: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold rounded-lg cursor-pointer"
+                  className="px-4 py-2 bg-ak-red-solid hover:bg-ak-red-hover text-white font-bold rounded-lg cursor-pointer"
                 >
                   Save Supplier
                 </button>
@@ -761,7 +761,7 @@ export const Purchases: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold rounded-lg cursor-pointer"
+                  className="px-4 py-2 bg-ak-red-solid hover:bg-ak-red-hover text-white font-bold rounded-lg cursor-pointer"
                 >
                   Record Payment
                 </button>
@@ -965,7 +965,7 @@ export const Purchases: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold rounded-lg cursor-pointer"
+                  className="px-4 py-2 bg-ak-red-solid hover:bg-ak-red-hover text-white font-bold rounded-lg cursor-pointer"
                 >
                   Confirm Purchase & Update WAC Stock
                 </button>
@@ -1004,7 +1004,7 @@ export const Purchases: React.FC = () => {
                   });
                   setShowPaymentModal(true);
                 }}
-                className="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold rounded-lg cursor-pointer"
+                className="px-3 py-1.5 bg-ak-red-solid hover:bg-ak-red-hover text-white font-bold rounded-lg cursor-pointer"
               >
                 Record Payment
               </button>

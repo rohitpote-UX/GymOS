@@ -693,7 +693,7 @@ export default function MemberPortal() {
         >
           <span>{d}</span>
           {isAttended && (
-            <span className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 text-slate-950 text-[8px] flex items-center justify-center font-extrabold">
+            <span className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-ak-green text-white text-[8px] flex items-center justify-center font-extrabold">
               ✓
             </span>
           )}
@@ -788,7 +788,7 @@ export default function MemberPortal() {
                 </span>
                 <span
                   className={`text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${
-                    !isExpired ? 'bg-emerald-400 text-slate-950' : 'bg-white text-red-600'
+                    !isExpired ? 'bg-ak-green-tint text-ak-green' : 'bg-white text-red-600'
                   }`}
                 >
                   {!isExpired
@@ -987,7 +987,7 @@ export default function MemberPortal() {
                       }
                       setWorkoutTrackerOpen(true);
                     }}
-                    className="px-3.5 py-2 rounded-2xl bg-slate-200 dark:bg-[#222] text-slate-800 dark:text-slate-200 text-xs font-bold hover:bg-slate-300 dark:hover:bg-[#333] cursor-pointer"
+                    className="px-3.5 py-2 rounded-2xl bg-ak-surface border border-ak-line text-ak-ink text-xs font-bold hover:bg-ak-sunken cursor-pointer"
                   >
                     View Logs
                   </button>
@@ -1190,7 +1190,7 @@ export default function MemberPortal() {
                         <div
                           className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition-colors ${
                             slot.is_completed
-                              ? 'bg-emerald-500 text-slate-950 font-extrabold'
+                              ? 'bg-ak-green text-white font-extrabold'
                               : 'border-2 border-slate-400 text-transparent'
                           }`}
                         >
@@ -1227,7 +1227,7 @@ export default function MemberPortal() {
                       <span
                         className={`text-[9px] font-extrabold px-2 py-0.5 rounded-full shrink-0 ${
                           slot.is_completed
-                            ? 'bg-emerald-500 text-slate-950'
+                            ? 'bg-ak-green-tint text-ak-green'
                             : 'bg-slate-200 dark:bg-ak-sunken text-slate-500'
                         }`}
                       >
@@ -1396,7 +1396,7 @@ export default function MemberPortal() {
 
               <button
                 onClick={() => setActiveTab('progress')}
-                className="w-full py-2 rounded-xl bg-slate-200 dark:bg-[#222] hover:bg-slate-300 dark:hover:bg-ak-sunken text-xs font-bold text-slate-700 dark:text-slate-300 transition-colors cursor-pointer text-center"
+                className="w-full py-2 rounded-xl bg-ak-sunken hover:bg-ak-line/60 text-xs font-bold text-ak-ink-2 transition-colors cursor-pointer text-center"
               >
                 View Full Measurement History →
               </button>
@@ -1455,7 +1455,7 @@ export default function MemberPortal() {
 
               <button
                 onClick={() => setActiveTab('attendance')}
-                className="w-full py-2 rounded-xl bg-slate-200 dark:bg-[#222] hover:bg-slate-300 dark:hover:bg-ak-sunken text-xs font-bold text-slate-700 dark:text-slate-300 transition-colors cursor-pointer text-center"
+                className="w-full py-2 rounded-xl bg-ak-sunken hover:bg-ak-line/60 text-xs font-bold text-ak-ink-2 transition-colors cursor-pointer text-center"
               >
                 View Full Attendance Log →
               </button>
@@ -1497,7 +1497,7 @@ export default function MemberPortal() {
                   href={assignedTrainer.whatsapp_url}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-[var(--ak-shadow-card)] flex items-center gap-1.5 transition-all"
+                  className="px-4 py-2.5 rounded-2xl bg-ak-surface border border-ak-line hover:bg-ak-sunken text-ak-ink text-xs font-extrabold shadow-[var(--ak-shadow-card)] flex items-center gap-1.5 transition-all"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>{t('fitness_dashboard.chat_whatsapp', 'WhatsApp Chat')}</span>
@@ -1590,7 +1590,7 @@ export default function MemberPortal() {
                     key={sIdx}
                     className="p-5 rounded-2xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line space-y-3"
                   >
-                    <div className="flex items-center justify-between border-b border-slate-100 dark:border-[#222] pb-3">
+                    <div className="flex items-center justify-between border-b border-ak-line pb-3">
                       <div className="flex items-center gap-2">
                         <span className="p-2 rounded-xl bg-emerald-500/10 text-emerald-500 font-extrabold text-xs">
                           {sIdx + 1}
@@ -1609,8 +1609,8 @@ export default function MemberPortal() {
                         onClick={() => handleToggleMeal(slot.slot, slot.is_completed)}
                         className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
                           slot.is_completed
-                            ? 'bg-emerald-500 text-slate-950 font-extrabold'
-                            : 'bg-slate-100 dark:bg-ak-surface text-slate-600 dark:text-slate-300 hover:border-emerald-500'
+                            ? 'bg-ak-green-tint text-ak-green font-extrabold'
+                            : 'bg-slate-100 dark:bg-ak-surface text-slate-600 dark:text-slate-300'
                         }`}
                       >
                         {slot.is_completed ? <Check className="w-3.5 h-3.5" /> : null}
@@ -1844,7 +1844,7 @@ export default function MemberPortal() {
                   </span>
                   <span
                     className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                      !isExpired ? 'bg-emerald-500 text-slate-950 font-extrabold' : 'bg-rose-500 text-white'
+                      !isExpired ? 'bg-ak-green-tint text-ak-green font-extrabold' : 'bg-ak-danger-tint text-ak-danger'
                     }`}
                   >
                     {!isExpired ? 'Active Member' : 'Expired'}
@@ -2348,7 +2348,7 @@ export default function MemberPortal() {
                 type="button"
                 onClick={handleCompleteWorkout}
                 disabled={completingWorkout}
-                className="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-[var(--ak-shadow-card)] cursor-pointer flex items-center justify-center gap-2 transition-all transform active:scale-95"
+                className="w-full py-3 rounded-2xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-extrabold shadow-[var(--ak-shadow-card)] cursor-pointer flex items-center justify-center gap-2 transition-all transform active:scale-95"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 <span>{completingWorkout ? 'Completing...' : 'Mark Workout Complete Today!'}</span>
