@@ -53,6 +53,8 @@ const VisitorPasses = lazy(() => import('./pages/VisitorPasses'));
 const WhatsAppAutomation = lazy(() => import('./pages/WhatsAppAutomation'));
 const WorkoutPlans = lazy(loadWorkoutPlans);
 const SelfCheckIn = lazy(() => import('./pages/SelfCheckIn'));
+const CounterPage = lazy(() => import('./features/counter/CounterPage'));
+const ReceiptPublic = lazy(() => import('./pages/ReceiptPublic'));
 const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
 const DevKit = import.meta.env.DEV ? lazy(() => import('./pages/dev/Kit')) : null;
 
@@ -148,6 +150,7 @@ const AppRoutes: React.FC = () => {
         <Route path="/checkin/:token" element={<SelfCheckIn />} />
         <Route path="/check-in/:token" element={<SelfCheckIn />} />
         <Route path="/self-check-in/:token" element={<SelfCheckIn />} />
+        <Route path="/r/:payment" element={<ReceiptPublic />} />
         {import.meta.env.DEV && DevKit && <Route path="/dev/kit" element={<DevKit />} />}
       </Route>
 
@@ -192,7 +195,11 @@ const AppRoutes: React.FC = () => {
         </Route>
       ) : (
         /* Regular Staff & Owner Dashboard Routes */
-        <Route element={<LazyLayoutShell />}>
+        <>
+          <Route element={<OutletSuspense />}>
+            <Route path="/counter" element={<CounterPage />} />
+          </Route>
+          <Route element={<LazyLayoutShell />}>
           <Route element={<OutletSuspense />}>
             {/* Core BI & Action Center */}
             <Route index element={<StaffIndexRoute />} />
@@ -248,6 +255,7 @@ const AppRoutes: React.FC = () => {
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Route>
+        </>
       )}
     </Routes>
   );
