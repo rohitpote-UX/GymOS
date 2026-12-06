@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { QRCodeSVG } from 'qrcode.react';
 import {
   Building,
   Check,
@@ -12,6 +13,7 @@ import {
   Layers,
   Lock,
   Palette,
+  QrCode,
   RefreshCw,
   Save,
   Settings as SettingsIcon,
@@ -20,6 +22,7 @@ import {
   Upload,
 } from 'lucide-react';
 import api, { errorMessage } from '../api/client';
+import { upiLink } from '../lib/upi';
 import { useAuth } from '../context/AuthContext';
 import { LanguageSwitcher } from '../components/LanguageSwitcher';
 import { ThemeSwitcher } from '../components/ThemeSwitcher';
@@ -44,6 +47,10 @@ export const Settings: React.FC = () => {
   const [taxRate, setTaxRate] = useState('');
   const [gstInclusive, setGstInclusive] = useState(true);
   const [sacCode, setSacCode] = useState('');
+  const [upiId, setUpiId] = useState('');
+  const [upiPayeeName, setUpiPayeeName] = useState('');
+  const [receiptFooter, setReceiptFooter] = useState('');
+  const [receiptLanguage, setReceiptLanguage] = useState<'member' | 'en' | 'hi' | 'mr'>('member');
   const [tagline, setTagline] = useState('');
   const [primaryColor, setPrimaryColor] = useState('#0f172a');
   const [accentColor, setAccentColor] = useState('#10b981');
@@ -137,6 +144,15 @@ export const Settings: React.FC = () => {
       setTaxRate(savedRate !== undefined && savedRate !== null && savedRate !== '' ? String(savedRate) : '');
       setGstInclusive(settings?.gst_inclusive !== undefined ? Boolean(settings.gst_inclusive) : true);
       setSacCode((settings?.sac_code as string) || '');
+      setUpiId((settings?.upi_id as string) || '');
+      setUpiPayeeName((settings?.upi_payee_name as string) || '');
+      setReceiptFooter((settings?.receipt_footer as string) || '');
+      const savedReceiptLang = settings?.receipt_language;
+      setReceiptLanguage(
+        savedReceiptLang === 'en' || savedReceiptLang === 'hi' || savedReceiptLang === 'mr'
+          ? savedReceiptLang
+          : 'member'
+      );
       setTagline((branding?.tagline as string) || '');
       setPrimaryColor((branding?.primary_color as string) || '#0f172a');
       setAccentColor((branding?.accent_color as string) || '#10b981');
@@ -257,6 +273,10 @@ export const Settings: React.FC = () => {
           tax_rate: gstEnabled && taxRate !== '' ? parseFloat(taxRate) : null,
           gst_inclusive: gstInclusive,
           sac_code: sacCode.trim() || null,
+          upi_id: upiId.trim() || null,
+          upi_payee_name: upiPayeeName.trim() || null,
+          receipt_footer: receiptFooter.trim() || null,
+          receipt_language: receiptLanguage,
         },
         branding: {
           tagline,
@@ -509,6 +529,108 @@ export const Settings: React.FC = () => {
             </div>
           )}
         </div>
+
+        {/* UPI and Receipts (Owner only) */}
+        {user?.role === 'gym_owner' && (
+          <div className="bg-ak-surface border border-ak-line rounded-2xl p-5 space-y-4">
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h3 className="text-sm font-bold text-ak-ink flex items-center gap-2">
+                  <QrCode className="w-4 h-4 text-ak-red shrink-0" />
+                  <span>{t('settings.upi_receipts_title')}</span>
+                </h3>
+                <p className="text-xs text-ak-muted mt-1">
+                  {t('settings.upi_receipts_subtitle')}
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
+              <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-medium text-ak-ink-2 mb-1">
+                    {t('settings.upi_id')}
+                  </label>
+                  <input
+                    type="text"
+                    value={upiId}
+                    onChange={(e) => setUpiId(e.target.value)}
+                    placeholder="mygym@okaxis"
+                    className="min-h-[44px] w-full bg-ak-sunken border border-ak-line rounded-xl px-3 py-2 text-xs text-ak-ink font-mono focus:outline-none focus:border-ak-red"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-ak-ink-2 mb-1">
+                    {t('settings.upi_payee_name')}
+                  </label>
+                  <input
+                    type="text"
+                    maxLength={50}
+                    value={upiPayeeName}
+                    onChange={(e) => setUpiPayeeName(e.target.value)}
+                    placeholder={name || 'Gym Name'}
+                    className="min-h-[44px] w-full bg-ak-sunken border border-ak-line rounded-xl px-3 py-2 text-xs text-ak-ink focus:outline-none focus:border-ak-red"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-ak-ink-2 mb-1">
+                    {t('settings.receipt_footer')}
+                  </label>
+                  <input
+                    type="text"
+                    maxLength={120}
+                    value={receiptFooter}
+                    onChange={(e) => setReceiptFooter(e.target.value)}
+                    placeholder={t('settings.receipt_footer_placeholder')}
+                    className="min-h-[44px] w-full bg-ak-sunken border border-ak-line rounded-xl px-3 py-2 text-xs text-ak-ink focus:outline-none focus:border-ak-red"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-ak-ink-2 mb-1">
+                    {t('settings.receipt_language')}
+                  </label>
+                  <select
+                    value={receiptLanguage}
+                    onChange={(e) => setReceiptLanguage(e.target.value as 'member' | 'en' | 'hi' | 'mr')}
+                    className="min-h-[44px] w-full bg-ak-sunken border border-ak-line rounded-xl px-3 py-2 text-xs text-ak-ink focus:outline-none focus:border-ak-red"
+                  >
+                    <option value="member">{t('settings.receipt_lang_member')}</option>
+                    <option value="en">English</option>
+                    <option value="hi">हिन्दी</option>
+                    <option value="mr">मराठी</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="flex flex-col items-center justify-center p-3.5 rounded-xl bg-ak-sunken border border-ak-line text-center gap-2">
+                <span className="text-xs font-semibold text-ak-muted tabular-nums">
+                  {t('settings.upi_qr_preview')}
+                </span>
+                {/^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z][a-zA-Z0-9]{1,64}$/.test(upiId.trim()) ? (
+                  <div className="p-2.5 bg-white rounded-xl border border-ak-line">
+                    <QRCodeSVG
+                      value={upiLink({
+                        pa: upiId.trim(),
+                        pn: upiPayeeName.trim() || name || 'Gym',
+                        am: 1,
+                        tn: 'Test Rs 1',
+                      })}
+                      size={112}
+                      level="H"
+                    />
+                  </div>
+                ) : (
+                  <p className="text-xs text-ak-muted py-6 max-w-[160px]">
+                    {t('settings.upi_preview_empty')}
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Appearance & Global Brand Theme (Red & White / Red & Black) */}
         <div className="bg-ak-sunken dark:bg-ak-surface border border-ak-line dark:border-ak-line rounded-2xl p-5 space-y-4 shadow-sm">
