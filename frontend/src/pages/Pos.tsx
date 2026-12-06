@@ -407,7 +407,7 @@ export const Pos: React.FC = () => {
             onClick={() => setActiveTab('terminal')}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
               activeTab === 'terminal'
-                ? 'bg-emerald-500 text-slate-950 shadow-[var(--ak-shadow-card)]'
+                ? 'bg-ak-ink text-ak-chalk shadow-[var(--ak-shadow-card)]'
                 : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
@@ -417,7 +417,7 @@ export const Pos: React.FC = () => {
             onClick={() => setActiveTab('orders')}
             className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
               activeTab === 'orders'
-                ? 'bg-emerald-500 text-slate-950 shadow-[var(--ak-shadow-card)]'
+                ? 'bg-ak-ink text-ak-chalk shadow-[var(--ak-shadow-card)]'
                 : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
@@ -448,7 +448,7 @@ export const Pos: React.FC = () => {
               onClick={() => setMobilePosView('catalog')}
               className={`flex-1 py-2 font-bold rounded-lg transition-colors cursor-pointer text-center ${
                 mobilePosView === 'catalog'
-                  ? 'bg-emerald-500 text-slate-950'
+                  ? 'bg-ak-ink text-ak-chalk'
                   : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -458,7 +458,7 @@ export const Pos: React.FC = () => {
               onClick={() => setMobilePosView('cart')}
               className={`flex-1 py-2 font-bold rounded-lg transition-colors cursor-pointer text-center flex items-center justify-center gap-1.5 ${
                 mobilePosView === 'cart'
-                  ? 'bg-emerald-500 text-slate-950'
+                  ? 'bg-ak-ink text-ak-chalk'
                   : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -483,7 +483,7 @@ export const Pos: React.FC = () => {
                 />
                 <button
                   type="submit"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold text-xs rounded-lg cursor-pointer min-h-[32px]"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-ak-surface border border-ak-line text-ak-ink hover:bg-ak-sunken font-bold text-xs rounded-lg cursor-pointer min-h-[32px]"
                 >
                   Scan Add
                 </button>
@@ -509,7 +509,7 @@ export const Pos: React.FC = () => {
                     onClick={() => setSelectedCategory(cat.key)}
                     className={`px-3 py-1 rounded-lg text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${
                       selectedCategory === cat.key
-                        ? 'bg-emerald-500 text-slate-950 font-bold'
+                        ? 'bg-ak-ink text-ak-chalk font-bold'
                         : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                     }`}
                   >
@@ -693,7 +693,7 @@ export const Pos: React.FC = () => {
                     type="button"
                     onClick={() => setCustomerType('walk_in')}
                     className={`px-2.5 py-1 rounded text-[11px] font-semibold cursor-pointer transition-colors ${
-                      customerType === 'walk_in' ? 'bg-emerald-500 text-slate-950' : 'text-slate-500 dark:text-slate-400'
+                      customerType === 'walk_in' ? 'bg-ak-ink text-ak-chalk' : 'text-slate-500 dark:text-slate-400'
                     }`}
                   >
                     Walk-in
@@ -702,7 +702,7 @@ export const Pos: React.FC = () => {
                     type="button"
                     onClick={() => setCustomerType('member')}
                     className={`px-2.5 py-1 rounded text-[11px] font-semibold cursor-pointer transition-colors ${
-                      customerType === 'member' ? 'bg-emerald-500 text-slate-950' : 'text-slate-500 dark:text-slate-400'
+                      customerType === 'member' ? 'bg-ak-ink text-ak-chalk' : 'text-slate-500 dark:text-slate-400'
                     }`}
                   >
                     Gym Member
@@ -787,7 +787,7 @@ export const Pos: React.FC = () => {
                       onClick={() => setPaymentMethod(mode)}
                       className={`py-1.5 rounded-lg font-semibold text-[10px] border transition-colors cursor-pointer ${
                         paymentMethod === mode
-                          ? 'bg-emerald-500 text-slate-950 border-emerald-400 font-bold'
+                          ? 'bg-ak-ink text-ak-chalk border-ak-line font-bold'
                           : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
@@ -841,13 +841,13 @@ export const Pos: React.FC = () => {
           <div className="lg:hidden fixed bottom-24 left-4 right-4 z-30">
             <button
               onClick={() => setMobilePosView('cart')}
-              className="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold py-3 px-4 rounded-2xl shadow-[var(--ak-shadow-card)] flex items-center justify-between text-xs cursor-pointer border border-emerald-400 min-h-[48px]"
+              className="w-full bg-ak-red-solid hover:bg-ak-red-hover text-white font-extrabold py-3 px-4 rounded-2xl shadow-[var(--ak-shadow-card)] flex items-center justify-between text-xs cursor-pointer min-h-[48px]"
             >
               <span className="flex items-center gap-2">
                 <ShoppingCart className="w-4 h-4" />
                 <span>{cart.reduce((a, c) => a + c.quantity, 0)} in Cart</span>
               </span>
-              <span className="bg-slate-50 dark:bg-slate-950 text-emerald-600 dark:text-emerald-400 px-3 py-1 rounded-xl text-xs font-bold">
+              <span className="bg-white/20 text-white px-3 py-1 rounded-xl text-xs font-bold">
                 Checkout →
               </span>
             </button>
@@ -1095,7 +1095,7 @@ export const Pos: React.FC = () => {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg flex items-center gap-1.5 cursor-pointer"
+                className="px-4 py-2 bg-ak-red-solid hover:bg-ak-red-hover text-white font-bold rounded-lg flex items-center gap-1.5 cursor-pointer"
               >
                 <Printer className="w-4 h-4" /> Print Receipt
               </button>

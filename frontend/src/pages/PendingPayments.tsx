@@ -1049,7 +1049,7 @@ export default function PendingPayments() {
                 type="button"
                 onClick={handleSendReminder}
                 disabled={sendingReminder}
-                className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-colors shadow-[var(--ak-shadow-card)]"
+                className="px-5 py-2.5 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover disabled:opacity-50 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-colors shadow-[var(--ak-shadow-card)]"
               >
                 {sendingReminder ? (
                   <>

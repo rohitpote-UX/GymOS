@@ -237,7 +237,7 @@ export default function Payments() {
             resetForm();
             setCollectModalOpen(true);
           }}
-          className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition-colors shadow-[var(--ak-shadow-card)] cursor-pointer self-start sm:self-auto"
+          className="px-4 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold flex items-center gap-1.5 transition-colors shadow-[var(--ak-shadow-card)] cursor-pointer self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>Collect Fee Payment</span>
@@ -462,7 +462,7 @@ export default function Payments() {
                 resetForm();
                 setCollectModalOpen(true);
               }}
-              className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 shadow-[var(--ak-shadow-card)] cursor-pointer mt-2"
+              className="px-4 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold flex items-center gap-1.5 shadow-[var(--ak-shadow-card)] cursor-pointer mt-2"
             >
               <Plus className="w-4 h-4" />
               <span>{t('members.collect_due', 'Collect Fee Payment')}</span>
@@ -587,7 +587,7 @@ export default function Payments() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold cursor-pointer transition-colors"
+                  className="px-5 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white font-bold cursor-pointer transition-colors"
                 >
                   {saving ? 'Recording...' : 'Collect Payment'}
                 </button>
