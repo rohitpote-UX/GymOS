@@ -123,7 +123,14 @@
     "in_days": "{{count}} दिन में",
     "days_ago": "{{count}} दिन पहले",
     "language": "भाषा",
-    "saved": "सेव किया गया"
+    "saved": "सेव किया गया",
+    "invalid_amount": "सही रकम डालें",
+    "due_date": "देय तारीख",
+    "invoices": "बिल",
+    "more": "और",
+    "next": "आगे",
+    "no_data": "कोई जानकारी नहीं मिली",
+    "history": "पिछला हिसाब"
   },
   "nav": {
     "group_overview": "अवलोकन",
@@ -160,7 +167,8 @@
     "bottom_attendance": "हाजिरी",
     "bottom_quick": "क्विक +",
     "bottom_members": "सदस्य",
-    "bottom_fees": "फीस"
+    "bottom_fees": "फीस",
+    "profitability": "दुकान का मुनाफा"
   },
   "auth": {
     "login_title": "जिम बिज़नेस ओएस में साइन इन करें",
@@ -561,7 +569,8 @@
     "recent_transactions": "वित्तीय लेन-देन",
     "export_financials": "वित्तीय रिपोर्ट डाउनलोड करें",
     "empty_payments": "अभी तक कोई फीस वसूली दर्ज नहीं की गई है",
-    "empty_payments_desc": "सदस्यों से सदस्यता फीस, प्लान नवीनीकरण या बकाया राशि जमा करें।"
+    "empty_payments_desc": "सदस्यों से सदस्यता फीस, प्लान नवीनीकरण या बकाया राशि जमा करें।",
+    "difference": "फर्क"
   },
   "action_center": {
     "title": "एक्शन सेंटर",
@@ -1068,7 +1077,8 @@
     "refund_reason": "रिफंड का कारण *",
     "amount_to_collect": "मिली हुई राशि (₹)",
     "discount": "छूट (₹)",
-    "no_plan_option": "कोई प्लान नहीं (सिर्फ बाकी फीस जमा)"
+    "no_plan_option": "कोई प्लान नहीं (सिर्फ बाकी फीस जमा)",
+    "refund": "रिफंड करें"
   },
   "super_admin": {
     "platform_title": "सुपर एडमिन कंट्रोल प्लेन",
@@ -1478,7 +1488,9 @@
     "undo_reason_default": "काउंटर पर गलत एंट्री",
     "undone_ok": "एंट्री रद्द की गई",
     "dup_title": "इस सदस्य के लिए अभी-अभी बिक्री हुई थी।",
-    "open_it": "उसे खोलें"
+    "open_it": "उसे खोलें",
+    "paid_label": "जमा",
+    "total_label": "कुल बिल"
   },
   "receipt": {
     "title": "भुगतान रसीद",
@@ -1646,5 +1658,106 @@
     "access_token": "एक्सेस टोकन",
     "token_saved_hint": "टोकन सुरक्षित सेव है (बदलने के लिए ही भरें)",
     "send_test": "टेस्ट मैसेज भेजें"
+  },
+  "money": {
+    "title": "पैसा",
+    "came_in": "आया",
+    "went_out": "गया",
+    "in_drawer": "दराज में",
+    "take_fee": "फीस लें",
+    "udhar": "उधार",
+    "expense": "खर्च",
+    "close_day": "दिन बंद करें",
+    "done_check": "हो गया ✓",
+    "people_count": "{{count}} लोग",
+    "today_entries": "आज",
+    "all_payments": "सभी भुगतान",
+    "bills_to_confirm": "{{count}} बिल कन्फर्म करने हैं",
+    "confirm_bill": "कन्फर्म करें",
+    "skip_bill": "छोड़ें",
+    "refund_or_void": "रिफंड / रद्द",
+    "void_receipt": "गलत एंट्री रद्द करें",
+    "refund_reason": "कारण",
+    "nothing_today": "आज अभी कोई एंट्री नहीं",
+    "add_expense": "खर्च जोड़ें",
+    "card": "कार्ड",
+    "cash_hand": "नकद",
+    "closed_today": "आज का हिसाब बंद हो गया",
+    "udhar_due": "लेना बाकी",
+    "upi_bank": "UPI"
+  },
+  "udhar": {
+    "title": "वसूली बाकी",
+    "late": "देरी से",
+    "soon": "इस हफ्ते",
+    "all": "सभी",
+    "late_by_days": "{{days}} दिन देरी",
+    "due_in_days": "{{days}} दिन में देय",
+    "due_today": "आज देय",
+    "aging": "कितने दिन से",
+    "discounts": "छूट",
+    "remind": "याद दिलाएं",
+    "all_clear": "कोई बकाया बाकी नहीं"
+  },
+  "expenses": {
+    "title": "खर्च",
+    "this_month_total": "इस महीने का खर्च",
+    "add_expense": "खर्च जोड़ें",
+    "repeat_monthly": "हर महीने दोहराएं",
+    "bill_photo": "बिल की फोटो (वैकल्पिक)",
+    "cat_rent": "किराया",
+    "cat_salaries": "वेतन",
+    "cat_electricity": "बिजली बिल",
+    "cat_maintenance": "मरम्मत",
+    "cat_cleaning": "सफाई",
+    "cat_marketing": "प्रचार",
+    "cat_equipment": "मशीन/सामान",
+    "cat_other": "अन्य",
+    "confirm_delete": "यह खर्च हटाएं?",
+    "confirm_bill": "जाँचें",
+    "drafts_banner": "{{count}} हर महीने वाला खर्च पक्का करें"
+  },
+  "cash": {
+    "title": "दिन बंद करें",
+    "step_count": "नोट गिनें",
+    "step_check": "जाँचें",
+    "step_done": "पूरा",
+    "coins": "सिक्के",
+    "counted_total": "गिनी गई कुल रकम",
+    "type_total_instead": "सीधे कुल रकम लिखें",
+    "count_notes_instead": "नोट गिनती से जोड़ें",
+    "should_be": "होना चाहिए {{expected}}",
+    "you_counted": "आपने गिने {{actual}}",
+    "short_by": "कम हैं {{diff}}",
+    "extra_by": "ज़्यादा हैं {{diff}}",
+    "exact_match": "दराज से बिल्कुल सही",
+    "collected_by": "किसने जमा किया",
+    "reason_change": "खुल्ले दिए",
+    "reason_expense": "खर्च दर्ज नहीं था",
+    "reason_mistake": "गिनती में भूल",
+    "reason_other": "अन्य",
+    "confirm_close": "रजिस्टर बंद करें",
+    "send_to_owner": "ओनर को व्हाट्सएप भेजें",
+    "reopen_register": "बंद खाता फिर से संपादित करें"
+  },
+  "reports_home": {
+    "title": "रिपोर्ट्स",
+    "q_earned": "मैंने कितना कमाया?",
+    "q_unpaid": "किसने फीस नहीं भरी?",
+    "q_leaving": "कौन छोड़ने वाला है?",
+    "q_plans": "कौन सा प्लान बिकता है?",
+    "q_staff": "किस स्टाफ ने कितने जमा किए?",
+    "all_reports": "सभी रिपोर्ट्स",
+    "download_csv": "CSV डाउनलोड करें",
+    "last_month": "पिछला महीना",
+    "open_udhar": "उधार देखें",
+    "open_reminders": "रिमाइंडर भेजें"
+  },
+  "profit": {
+    "money_in": "आया पैसा",
+    "cost": "लागत",
+    "profit": "मुनाफा",
+    "loss": "नुकसान",
+    "shop_formula": "मुनाफा = दुकान की बिक्री − सामान की लागत"
   }
 }

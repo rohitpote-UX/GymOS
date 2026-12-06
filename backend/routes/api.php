@@ -379,6 +379,10 @@ Route::middleware(['auth:sanctum', 'gym', 'branch'])->group(function () {
                 Route::post('/invoices/{id}/cancel', [InvoiceController::class, 'cancel']);
             });
 
+            Route::middleware('permission:payments.view|cash.view')->group(function () {
+                Route::get('/money/today', [CashClosingController::class, 'moneyToday']);
+            });
+
             Route::middleware('permission:cash.view|cash.manage')->group(function () {
                 Route::get('/cash-closings/current', [CashClosingController::class, 'current']);
                 Route::get('/cash-closings/history', [CashClosingController::class, 'history']);
@@ -393,10 +397,13 @@ Route::middleware(['auth:sanctum', 'gym', 'branch'])->group(function () {
             Route::apiResource('expenses', ExpenseController::class)
                 ->only(['store', 'update', 'destroy'])
                 ->middleware('permission:expenses.manage');
+            Route::post('/expenses/{id}/confirm', [ExpenseController::class, 'confirmDraft'])
+                ->middleware('permission:expenses.manage');
 
             Route::get('/reports/attendance', [ReportController::class, 'attendance'])
                 ->middleware('permission:reports.attendance|reports.financial');
             Route::middleware('permission:reports.financial')->group(function () {
+                Route::get('/reports/questions', [ReportController::class, 'questions']);
                 Route::get('/reports/daily', [ReportController::class, 'daily']);
                 Route::get('/reports/monthly', [ReportController::class, 'monthly']);
                 Route::get('/reports/memberships', [ReportController::class, 'memberships']);

@@ -123,7 +123,14 @@
     "in_days": "In {{count}} days",
     "days_ago": "{{count}} days ago",
     "language": "Language",
-    "saved": "Saved"
+    "saved": "Saved",
+    "invalid_amount": "Enter a valid amount",
+    "due_date": "Due date",
+    "invoices": "bills",
+    "more": "More",
+    "next": "Next",
+    "no_data": "No records found",
+    "history": "History"
   },
   "nav": {
     "group_overview": "Overview",
@@ -160,7 +167,8 @@
     "bottom_attendance": "Attendance",
     "bottom_quick": "Quick +",
     "bottom_members": "Members",
-    "bottom_fees": "Fees"
+    "bottom_fees": "Fees",
+    "profitability": "Shop profit"
   },
   "auth": {
     "login_title": "Sign in to Gym Business OS",
@@ -561,7 +569,8 @@
     "recent_transactions": "Financial Transactions",
     "export_financials": "Export Financial Report",
     "empty_payments": "No fee collections recorded yet",
-    "empty_payments_desc": "Collect membership fees, package renewals, or pending dues from members."
+    "empty_payments_desc": "Collect membership fees, package renewals, or pending dues from members.",
+    "difference": "Difference"
   },
   "action_center": {
     "title": "Action Center",
@@ -1068,7 +1077,8 @@
     "refund_reason": "Reason / Notes *",
     "amount_to_collect": "Paid Amount (₹)",
     "discount": "Discount (₹)",
-    "no_plan_option": "No Plan (Partial Payment / Dues Clear)"
+    "no_plan_option": "No Plan (Partial Payment / Dues Clear)",
+    "refund": "Issue Refund"
   },
   "super_admin": {
     "platform_title": "Super Admin Control Plane",
@@ -1478,7 +1488,9 @@
     "undo_reason_default": "Wrong entry at counter",
     "undone_ok": "Entry reversed",
     "dup_title": "A sale for this member was just made.",
-    "open_it": "Open it"
+    "open_it": "Open it",
+    "paid_label": "Paid",
+    "total_label": "Bill amount"
   },
   "receipt": {
     "title": "Payment receipt",
@@ -1646,5 +1658,106 @@
     "access_token": "Permanent Access Token",
     "token_saved_hint": "Token saved securely (leave blank to keep)",
     "send_test": "Send Test Message"
+  },
+  "money": {
+    "title": "Money",
+    "came_in": "Came in",
+    "went_out": "Went out",
+    "in_drawer": "In drawer",
+    "take_fee": "Take fee",
+    "udhar": "Udhar",
+    "expense": "Expense",
+    "close_day": "Close day",
+    "done_check": "Done ✓",
+    "people_count": "{{count}} people",
+    "today_entries": "Today",
+    "all_payments": "All payments",
+    "bills_to_confirm": "{{count}} bills to confirm",
+    "confirm_bill": "Confirm",
+    "skip_bill": "Skip",
+    "refund_or_void": "Refund / Void",
+    "void_receipt": "Void (mistake)",
+    "refund_reason": "Reason",
+    "nothing_today": "No entries today yet",
+    "add_expense": "Add expense",
+    "card": "Card",
+    "cash_hand": "Cash",
+    "closed_today": "Today's cash closed",
+    "udhar_due": "To collect",
+    "upi_bank": "UPI"
+  },
+  "udhar": {
+    "title": "To collect",
+    "late": "Late",
+    "soon": "Due this week",
+    "all": "All",
+    "late_by_days": "Late by {{days}} days",
+    "due_in_days": "Due in {{days}} days",
+    "due_today": "Due today",
+    "aging": "Aging",
+    "discounts": "Discounts",
+    "remind": "Remind",
+    "all_clear": "Nothing pending to collect"
+  },
+  "expenses": {
+    "title": "Expenses",
+    "this_month_total": "Spent this month",
+    "add_expense": "Add expense",
+    "repeat_monthly": "Repeat every month",
+    "bill_photo": "Photo of bill (optional)",
+    "cat_rent": "Rent",
+    "cat_salaries": "Salary",
+    "cat_electricity": "Light bill",
+    "cat_maintenance": "Repair",
+    "cat_cleaning": "Cleaning",
+    "cat_marketing": "Marketing",
+    "cat_equipment": "Equipment",
+    "cat_other": "Other",
+    "confirm_delete": "Delete this expense?",
+    "confirm_bill": "Review",
+    "drafts_banner": "{{count}} recurring bill(s) to confirm"
+  },
+  "cash": {
+    "title": "Close day",
+    "step_count": "Count notes",
+    "step_check": "Check",
+    "step_done": "Done",
+    "coins": "Coins",
+    "counted_total": "Counted total",
+    "type_total_instead": "Type total instead",
+    "count_notes_instead": "Count notes instead",
+    "should_be": "Should be {{expected}}",
+    "you_counted": "You counted {{actual}}",
+    "short_by": "Short by {{diff}}",
+    "extra_by": "Extra by {{diff}}",
+    "exact_match": "Matches drawer",
+    "collected_by": "Collected by",
+    "reason_change": "Change given",
+    "reason_expense": "Expense not entered",
+    "reason_mistake": "Counting mistake",
+    "reason_other": "Other",
+    "confirm_close": "Close register",
+    "send_to_owner": "Send to owner on WhatsApp",
+    "reopen_register": "Reopen / Edit closing"
+  },
+  "reports_home": {
+    "title": "Reports",
+    "q_earned": "How much did I earn?",
+    "q_unpaid": "Who has not paid?",
+    "q_leaving": "Who is leaving?",
+    "q_plans": "Which plan sells?",
+    "q_staff": "Which staff collected?",
+    "all_reports": "All reports",
+    "download_csv": "Download CSV",
+    "last_month": "Last month",
+    "open_udhar": "Open Udhar",
+    "open_reminders": "Send reminders"
+  },
+  "profit": {
+    "money_in": "Money in",
+    "cost": "Cost",
+    "profit": "Profit",
+    "loss": "Loss",
+    "shop_formula": "Profit = shop sales − cost of items sold"
   }
 }

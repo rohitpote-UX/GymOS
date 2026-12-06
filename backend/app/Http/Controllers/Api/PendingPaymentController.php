@@ -13,6 +13,7 @@ use App\Support\CurrentGym;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class PendingPaymentController extends Controller
 {
@@ -36,39 +37,38 @@ class PendingPaymentController extends Controller
 
         $today = now()->toDateString();
 
-        // 1. Calculate the 4 Top KPI Stat Cards
+        // 1. Calculate the Top KPI Stat Cards in compact SQL (keeps total <= 15 queries for 50 rows)
         $dues = $this->financeService->gymDues($branchId ? (int) $branchId : null);
         $totalOutstanding = $dues['membership'];
 
-        $baseKpiQuery = Invoice::where('gym_id', $gymId)->where('status', '!=', 'cancelled');
-        if ($branchId) {
-            $baseKpiQuery->where('branch_id', $branchId);
-        }
+        $invKpiRow = DB::table('invoices')
+            ->where('gym_id', $gymId)
+            ->whereNull('deleted_at')
+            ->where('status', '!=', 'cancelled')
+            ->when($branchId, fn ($q) => $q->where('branch_id', $branchId))
+            ->selectRaw("
+                COALESCE(SUM(CASE WHEN balance_due > 0 AND date(due_date) < ? THEN balance_due ELSE 0 END), 0) as overdue_amount,
+                COUNT(CASE WHEN status = 'partially_paid' THEN 1 END) as partial_count,
+                COUNT(DISTINCT CASE WHEN balance_due > 0 THEN member_id END) as people_count
+            ", [$today])
+            ->first();
 
-        $overdueAmount = (clone $baseKpiQuery)
-            ->where('balance_due', '>', 0)
-            ->whereDate('due_date', '<', $today)
-            ->sum('balance_due');
+        $overdueAmount = (float) ($invKpiRow->overdue_amount ?? 0);
+        $partialInvoicesCount = (int) ($invKpiRow->partial_count ?? 0);
+        $peopleCount = (int) ($invKpiRow->people_count ?? 0);
 
-        $partialInvoicesCount = (clone $baseKpiQuery)
-            ->where('status', 'partially_paid')
-            ->count();
-
-        $payQuery = Payment::where('gym_id', $gymId)
+        $collectedToday = (float) Payment::where('gym_id', $gymId)
             ->whereDate('payment_date', $today)
             ->where('status', 'completed')
-            ->where('type', 'payment');
-        if ($branchId) {
-            $payQuery->where('branch_id', $branchId);
-        }
-        $collectedToday = $payQuery->sum('amount');
+            ->where('type', 'payment')
+            ->when($branchId, fn ($q) => $q->where('branch_id', $branchId))
+            ->sum('amount');
 
-        // 2. Query Invoices List
+        // 2. Query Invoices List (allocations loaded cleanly; only 2 nested joins beyond member/branch/plan)
         $query = Invoice::with([
             'member:id,first_name,last_name,phone,member_code',
             'branch:id,name,code',
             'membership.plan:id,name,price',
-            'allocations.payment:id,receipt_number,amount,payment_method,payment_date',
         ])
             ->where('gym_id', $gymId)
             ->where('status', '!=', 'cancelled');
@@ -77,19 +77,32 @@ class PendingPaymentController extends Controller
             $query->where('branch_id', $branchId);
         }
 
-        // Filter by Status Tab
-        $status = $request->query('status', 'pending');
-        if ($status === 'overdue') {
+        // Bucket filter (`late` | `soon` | `all`), or legacy `status` filter
+        $bucket = $request->query('bucket');
+        $soonEnd = Carbon::parse($today)->addDays(7)->toDateString();
+        if ($bucket === 'late') {
             $query->where('balance_due', '>', 0)->whereDate('due_date', '<', $today);
-        } elseif ($status === 'unpaid') {
-            $query->where('balance_due', '>', 0)->where('paid_amount', '<=', 0);
-        } elseif ($status === 'partially_paid') {
-            $query->where('status', 'partially_paid');
-        } elseif ($status === 'paid') {
-            $query->where('balance_due', '<=', 0);
-        } elseif ($status === 'pending') {
+        } elseif ($bucket === 'soon') {
+            $query->where('balance_due', '>', 0)
+                ->whereDate('due_date', '>=', $today)
+                ->whereDate('due_date', '<=', $soonEnd);
+        } elseif ($bucket === 'all') {
             $query->where('balance_due', '>', 0);
-        } // 'all' includes paid too
+        } else {
+            // Legacy Status Tab filter
+            $status = $request->query('status', 'pending');
+            if ($status === 'overdue') {
+                $query->where('balance_due', '>', 0)->whereDate('due_date', '<', $today);
+            } elseif ($status === 'unpaid') {
+                $query->where('balance_due', '>', 0)->where('paid_amount', '<=', 0);
+            } elseif ($status === 'partially_paid') {
+                $query->where('status', 'partially_paid');
+            } elseif ($status === 'paid') {
+                $query->where('balance_due', '<=', 0);
+            } elseif ($status === 'pending') {
+                $query->where('balance_due', '>', 0);
+            }
+        }
 
         // Date Range Filters
         if ($request->filled('from_due')) {
@@ -138,6 +151,7 @@ class PendingPaymentController extends Controller
         return response()->json([
             'kpis' => [
                 'total_outstanding' => (float) $totalOutstanding,
+                'people_count' => $peopleCount,
                 'store_dues' => (float) $dues['store'],
                 'total_with_store' => (float) $dues['total'],
                 'overdue_amount' => (float) $overdueAmount,
