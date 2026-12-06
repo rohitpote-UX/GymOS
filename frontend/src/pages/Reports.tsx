@@ -442,7 +442,7 @@ export default function Reports() {
                             href={`https://wa.me/91${row.member?.phone}?text=Hi%20${row.member?.first_name},%20your%20gym%20membership%20is%20expiring%20on%20${row.end_date}.%20Kindly%20renew%20to%20continue%20your%20workouts!`}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="px-2.5 py-1 bg-emerald-500/20 hover:bg-emerald-500 text-emerald-600 dark:text-emerald-400 hover:text-slate-950 font-bold rounded-lg transition-colors cursor-pointer text-[10px]"
+                            className="px-2.5 py-1 bg-ak-surface border border-ak-line hover:bg-ak-sunken text-ak-ink font-bold rounded-lg transition-colors cursor-pointer text-[10px]"
                           >
                             WhatsApp Reminder
                           </a>

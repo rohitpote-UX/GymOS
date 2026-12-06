@@ -225,7 +225,7 @@ export default function WhatsAppAutomation() {
           </button>
           <button
             onClick={() => setDispatchModalOpen(true)}
-            className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition-colors shadow-[var(--ak-shadow-card)] cursor-pointer"
+            className="px-4 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold flex items-center gap-1.5 transition-colors shadow-[var(--ak-shadow-card)] cursor-pointer"
           >
             <Send className="w-3.5 h-3.5" />
             <span>Send Test Notification</span>
@@ -253,7 +253,7 @@ export default function WhatsAppAutomation() {
           onClick={() => setActiveTab('logs')}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
             activeTab === 'logs'
-              ? 'bg-emerald-500 text-slate-950 shadow-[var(--ak-shadow-card)]'
+              ? 'bg-ak-ink text-ak-chalk shadow-[var(--ak-shadow-card)]'
               : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'
           }`}
         >
@@ -268,7 +268,7 @@ export default function WhatsAppAutomation() {
           onClick={() => setActiveTab('templates')}
           className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
             activeTab === 'templates'
-              ? 'bg-emerald-500 text-slate-950 shadow-[var(--ak-shadow-card)]'
+              ? 'bg-ak-ink text-ak-chalk shadow-[var(--ak-shadow-card)]'
               : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'
           }`}
         >
@@ -409,7 +409,7 @@ export default function WhatsAppAutomation() {
                 onClick={() => setTemplateLangFilter(btn.id as any)}
                 className={`px-3 py-1 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
                   templateLangFilter === btn.id
-                    ? 'bg-emerald-500 text-slate-950 font-bold'
+                    ? 'bg-ak-ink text-ak-chalk font-bold'
                     : 'bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800'
                 }`}
               >
@@ -540,7 +540,7 @@ export default function WhatsAppAutomation() {
                 <button
                   type="submit"
                   disabled={savingTemplate}
-                  className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   {savingTemplate ? 'Saving...' : 'Save Template'}
                 </button>
@@ -599,7 +599,7 @@ export default function WhatsAppAutomation() {
                       onClick={() => setDispatchLanguage(l.id as any)}
                       className={`py-1.5 rounded-lg text-xs font-semibold cursor-pointer border transition-colors ${
                         dispatchLanguage === l.id
-                          ? 'bg-emerald-500 text-slate-950 border-emerald-400'
+                          ? 'bg-ak-ink text-ak-chalk border-ak-ink'
                           : 'bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 border-slate-300 dark:border-slate-700 hover:text-slate-900 dark:hover:text-white'
                       }`}
                     >
@@ -672,7 +672,7 @@ export default function WhatsAppAutomation() {
                 <button
                   type="submit"
                   disabled={isSending || !recipientPhone || !recipientName}
-                  className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   {isSending ? 'Sending...' : 'Dispatch WhatsApp'}
                 </button>

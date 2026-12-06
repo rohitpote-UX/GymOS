@@ -566,7 +566,7 @@ export default function ActionCenter() {
                               setResolveModalItem(item);
                               setResolutionNotes('');
                             }}
-                            className="px-3 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold cursor-pointer min-h-[36px]"
+                            className="px-3 py-1.5 rounded-xl bg-ak-surface border border-ak-line hover:bg-ak-sunken text-ak-ink text-xs font-bold cursor-pointer min-h-[36px]"
                           >
                             {t('actionCenter.btn_resolve', 'Resolve')}
                           </button>
@@ -763,7 +763,7 @@ export default function ActionCenter() {
                 <button
                   type="submit"
                   disabled={isSubmitting || !selectedStaffId}
-                  className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   {isSubmitting ? t('actionCenter.assign_saving', 'Assigning...') : t('actionCenter.assign_btn_save', 'Save Assignment')}
                 </button>
@@ -817,7 +817,7 @@ export default function ActionCenter() {
                 <button
                   type="submit"
                   disabled={isSubmitting || !resolutionNotes}
-                  className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   {isSubmitting ? t('actionCenter.resolve_saving', 'Resolving...') : t('actionCenter.resolve_btn_confirm', 'Confirm Resolution')}
                 </button>
@@ -933,7 +933,7 @@ export default function ActionCenter() {
                 <button
                   type="submit"
                   disabled={isSubmitting || !newTitle}
-                  className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   {isSubmitting ? t('common.loading', 'Creating...') : t('actionCenter.create_btn_save', 'Create Task')}
                 </button>

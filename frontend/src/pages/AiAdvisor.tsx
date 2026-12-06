@@ -309,7 +309,7 @@ export default function AiAdvisor() {
               <div
                 className={`max-w-2xl rounded-2xl p-4 text-xs leading-relaxed space-y-2 ${
                   msg.sender === 'user'
-                    ? 'bg-emerald-500 text-slate-950 font-medium rounded-tr-xs shadow-[var(--ak-shadow-card)]'
+                    ? 'bg-ak-ink text-ak-chalk font-medium rounded-tr-xs shadow-[var(--ak-shadow-card)]'
                     : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 rounded-tl-xs shadow-[var(--ak-shadow-card)]'
                 }`}
               >
@@ -388,7 +388,7 @@ export default function AiAdvisor() {
             <button
               type="submit"
               disabled={isAsking || !inputQuestion.trim()}
-              className="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition-colors disabled:opacity-50 shadow-[var(--ak-shadow-card)] cursor-pointer"
+              className="px-4 py-2.5 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold flex items-center gap-1.5 transition-colors disabled:opacity-50 shadow-[var(--ak-shadow-card)] cursor-pointer"
             >
               <Send className="w-3.5 h-3.5" />
               <span>Ask</span>
