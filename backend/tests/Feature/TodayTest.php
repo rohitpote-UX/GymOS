@@ -35,6 +35,8 @@ class TodayTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        // Pin the clock to midday so "today" counts do not flip near midnight.
+        $this->travelTo(now()->setTime(12, 0));
         Cache::flush();
 
         $this->gym = Gym::create([
