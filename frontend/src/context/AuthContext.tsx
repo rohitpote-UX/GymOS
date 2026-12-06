@@ -74,6 +74,7 @@ interface AuthContextType {
   activeBranch: BranchInfo | null;
   setActiveBranchId: (branchId: number) => void;
   login: (loginId: string, password: string, remember?: boolean) => Promise<void>;
+  loginWithToken: (token: string, userData: UserInfo, remember?: boolean) => Promise<void>;
   registerGym: (data: Record<string, unknown>) => Promise<void>;
   logout: () => Promise<void>;
   setLanguage: (lang: 'en' | 'mr' | 'hi') => Promise<void>;
@@ -225,25 +226,33 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     refreshMe();
   }, [refreshMe]);
 
+  const applyAuthSession = useCallback(async (token: string, userData: UserInfo, remember: boolean) => {
+    tokenStore.set(token, remember);
+    persistUser(userData, remember);
+    setUser(userData);
+
+    if (userData.language && ['en', 'mr', 'hi'].includes(userData.language)) {
+      await setAppLanguage(userData.language);
+    }
+
+    if (userData.branches && userData.branches.length > 0) {
+      const primary = userData.branches.find((b) => b.is_primary) || userData.branches[0];
+      setActiveBranchId(primary.id);
+    }
+  }, [setActiveBranchId]);
+
   const login = async (loginId: string, password: string, remember = false) => {
     const { data } = await api.post<{ token: string; user: UserInfo }>('/login', {
       login: loginId,
       password,
       remember,
     });
-    tokenStore.set(data.token, remember);
-    persistUser(data.user, remember);
-    setUser(data.user);
-
-    if (data.user.language && ['en', 'mr', 'hi'].includes(data.user.language)) {
-      await setAppLanguage(data.user.language);
-    }
-
-    if (data.user.branches && data.user.branches.length > 0) {
-      const primary = data.user.branches.find((b) => b.is_primary) || data.user.branches[0];
-      setActiveBranchId(primary.id);
-    }
+    await applyAuthSession(data.token, data.user, remember);
   };
+
+  const loginWithToken = useCallback(async (token: string, userData: UserInfo, remember = true) => {
+    await applyAuthSession(token, userData, remember);
+  }, [applyAuthSession]);
 
   const registerGym = async (payload: Record<string, unknown>) => {
     const { data } = await api.post<{ token: string; user: UserInfo }>('/register', payload);
@@ -338,6 +347,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         activeBranch,
         setActiveBranchId,
         login,
+        loginWithToken,
         registerGym,
         logout,
         setLanguage,

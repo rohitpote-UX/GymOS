@@ -36,6 +36,8 @@ const Expenses = lazy(() => import('./pages/Expenses'));
 const Inventory = lazy(() => import('./pages/Inventory'));
 const Leads = lazy(() => import('./pages/Leads'));
 const MemberPortal = lazy(loadMemberPortal);
+const MemberLogin = lazy(() => import('./pages/member/MemberLogin'));
+const MemberAccess = lazy(() => import('./pages/member/MemberAccess'));
 const Members = lazy(loadMembers);
 const MembershipPlans = lazy(() => import('./pages/MembershipPlans'));
 const Payments = lazy(loadPayments);
@@ -152,6 +154,8 @@ const AppRoutes: React.FC = () => {
         <Route path="/check-in/:token" element={<SelfCheckIn />} />
         <Route path="/self-check-in/:token" element={<SelfCheckIn />} />
         <Route path="/r/:payment" element={<ReceiptPublic />} />
+        <Route path="/m/login" element={<MemberLogin />} />
+        <Route path="/m/:token" element={<MemberAccess />} />
         {import.meta.env.DEV && DevKit && <Route path="/dev/kit" element={<DevKit />} />}
       </Route>
 
