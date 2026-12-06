@@ -51,3 +51,10 @@ Schedule::command('gym:queue-reminders')
     ->timezone('Asia/Kolkata')
     ->withoutOverlapping()
     ->onOneServer();
+
+// 7. Create monthly recurring expense drafts for staff confirmation
+Schedule::command('gym:draft-recurring-expenses')
+    ->dailyAt('06:00')
+    ->timezone('Asia/Kolkata')
+    ->withoutOverlapping()
+    ->onOneServer();

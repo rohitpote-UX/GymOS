@@ -114,6 +114,7 @@ class CashSummaryService
         $expensesOut = $this->aggregateByMethod(
             Expense::where('gym_id', $gymId)
                 ->where('branch_id', $branchId)
+                ->where('is_draft', false)
                 ->whereDate('expense_date', $date)
                 ->selectRaw('payment_mode as method, SUM(amount) as total')
                 ->groupBy('payment_mode')

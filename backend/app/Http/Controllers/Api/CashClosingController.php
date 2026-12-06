@@ -6,7 +6,12 @@ use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\Branch;
 use App\Models\DailyCashClosing;
+use App\Models\Expense;
+use App\Models\Payment;
+use App\Models\PosOrder;
+use App\Models\VisitorPass;
 use App\Services\CashSummaryService;
+use App\Services\FinanceService;
 use App\Support\CurrentBranch;
 use App\Support\CurrentGym;
 use Illuminate\Http\Request;
@@ -70,6 +75,8 @@ class CashClosingController extends Controller
             'actual_cash_in_hand' => ['required', 'numeric', 'min:0'],
             'notes' => ['nullable', 'string'],
             'reopen_reason' => ['nullable', 'string', 'max:255'],
+            'denominations' => ['nullable', 'array'],
+            'denominations.*' => ['nullable', 'integer', 'min:0'],
         ]);
 
         $gymId = CurrentGym::require();
@@ -110,6 +117,9 @@ class CashClosingController extends Controller
             }
 
             $breakdown = $this->cashSummary->forDay($branchId, $date);
+            if (!empty($validated['denominations']) && is_array($validated['denominations'])) {
+                $breakdown['denominations'] = $validated['denominations'];
+            }
             $openingCash = round((float) $validated['opening_cash'], 2);
             $actualCash = round((float) $validated['actual_cash_in_hand'], 2);
             $cashCollected = $breakdown['in']['by_method']['cash'];
@@ -230,5 +240,168 @@ class CashClosingController extends Controller
             'breakdown' => $breakdown,
             'by_collector' => $breakdown['by_collector'],
         ];
+    }
+
+    /**
+     * Single-request payload for Money Home (/payments).
+     */
+    public function moneyToday(Request $request)
+    {
+        $gymId = CurrentGym::require();
+        $branchId = (int) ($request->query('branch_id') ?: CurrentBranch::id());
+        if (!$branchId) {
+            $branchId = (int) Branch::where('gym_id', $gymId)->orderByDesc('is_primary')->value('id');
+        } else {
+            Branch::where('gym_id', $gymId)->findOrFail($branchId);
+        }
+
+        $today = $request->query('date', now('Asia/Kolkata')->toDateString());
+        $summary = $this->cashSummary->forDay($branchId, $today);
+
+        $cashIn = (float) ($summary['in']['by_method']['cash'] ?? 0);
+        $cashOut = (float) ($summary['out']['by_method']['cash'] ?? 0);
+        $inDrawer = round($cashIn - $cashOut, 2);
+
+        $closedToday = DailyCashClosing::where('gym_id', $gymId)
+            ->where('branch_id', $branchId)
+            ->whereDate('closing_date', $today)
+            ->where('status', 'closed')
+            ->exists();
+
+        $dues = app(FinanceService::class)->gymDues($branchId);
+        $udharPeople = (int) DB::table('invoices')
+            ->where('gym_id', $gymId)
+            ->where('branch_id', $branchId)
+            ->whereNull('deleted_at')
+            ->where('status', '!=', 'cancelled')
+            ->where('balance_due', '>', 0)
+            ->distinct()
+            ->count('member_id');
+
+        $draftsCount = Expense::where('gym_id', $gymId)
+            ->where('branch_id', $branchId)
+            ->where('is_draft', true)
+            ->count();
+
+        // Today's money stream (payments, refunds, visitor passes, pos, expenses)
+        $entries = [];
+
+        $paymentRows = Payment::with('member:id,first_name,last_name,member_code')
+            ->where('gym_id', $gymId)
+            ->where('branch_id', $branchId)
+            ->whereDate('payment_date', $today)
+            ->where('status', 'completed')
+            ->orderByDesc('id')
+            ->get();
+
+        foreach ($paymentRows as $p) {
+            $isMinus = $p->type === 'refund';
+            $entries[] = [
+                'id' => "pay-{$p->id}",
+                'kind' => $isMinus ? 'refund' : 'payment',
+                'record_id' => $p->id,
+                'title' => $p->member ? $p->member->full_name : ($p->receipt_number ?: 'Member Fee'),
+                'subtitle' => $p->receipt_number ?: 'Payment',
+                'method' => $p->payment_method,
+                'amount' => $isMinus ? -abs((float) $p->amount) : (float) $p->amount,
+                'is_minus' => $isMinus,
+                'time' => $p->created_at?->toIso8601String(),
+                'can_void' => !$isMinus && $p->created_at && $p->created_at->diffInMinutes(now()) <= 10,
+                'collected_by_user_id' => $p->collected_by_user_id,
+                'member_id' => $p->member_id,
+                'receipt_number' => $p->receipt_number,
+            ];
+        }
+
+        $expenseRows = Expense::where('gym_id', $gymId)
+            ->where('branch_id', $branchId)
+            ->where('is_draft', false)
+            ->whereDate('expense_date', $today)
+            ->orderByDesc('id')
+            ->get();
+
+        foreach ($expenseRows as $e) {
+            $entries[] = [
+                'id' => "exp-{$e->id}",
+                'kind' => 'expense',
+                'record_id' => $e->id,
+                'title' => $e->title,
+                'subtitle' => $e->category,
+                'method' => $e->payment_mode,
+                'amount' => -abs((float) $e->amount),
+                'is_minus' => true,
+                'time' => $e->created_at?->toIso8601String(),
+            ];
+        }
+
+        $posRows = PosOrder::where('gym_id', $gymId)
+            ->where('branch_id', $branchId)
+            ->whereDate('order_date', $today)
+            ->where('status', '!=', 'cancelled')
+            ->where('paid_amount', '>', 0)
+            ->orderByDesc('id')
+            ->get();
+
+        foreach ($posRows as $o) {
+            $entries[] = [
+                'id' => "pos-{$o->id}",
+                'kind' => 'pos',
+                'record_id' => $o->id,
+                'title' => $o->invoice_number ?: "POS #{$o->id}",
+                'subtitle' => 'Shop sale',
+                'method' => $o->payment_method,
+                'amount' => (float) $o->paid_amount,
+                'is_minus' => false,
+                'time' => $o->created_at?->toIso8601String(),
+            ];
+        }
+
+        $passRows = VisitorPass::where('gym_id', $gymId)
+            ->where('branch_id', $branchId)
+            ->where('payment_status', 'paid')
+            ->where(function ($q) use ($today) {
+                $q->whereDate('check_in_at', $today)
+                    ->orWhere(fn ($q2) => $q2->whereNull('check_in_at')->whereDate('valid_on', $today));
+            })
+            ->orderByDesc('id')
+            ->get();
+
+        foreach ($passRows as $vp) {
+            $entries[] = [
+                'id' => "pass-{$vp->id}",
+                'kind' => 'visitor_pass',
+                'record_id' => $vp->id,
+                'title' => $vp->visitor_name ?: 'Visitor pass',
+                'subtitle' => 'Day pass',
+                'method' => $vp->payment_method,
+                'amount' => (float) $vp->total_amount,
+                'is_minus' => false,
+                'time' => $vp->created_at?->toIso8601String(),
+            ];
+        }
+
+        usort($entries, fn ($a, $b) => strcmp((string) ($b['time'] ?? ''), (string) ($a['time'] ?? '')));
+
+        return response()->json([
+            'date' => $today,
+            'branch_id' => $branchId,
+            'in' => (float) $summary['in']['total'],
+            'out' => (float) $summary['out']['total'],
+            'in_drawer' => $inDrawer,
+            'by_method' => [
+                'cash' => $cashIn,
+                'upi' => (float) ($summary['in']['by_method']['upi'] ?? 0),
+                'card' => (float) ($summary['in']['by_method']['card'] ?? 0),
+                'bank' => (float) ($summary['in']['by_method']['bank_transfer'] ?? 0),
+            ],
+            'by_collector' => $summary['by_collector'],
+            'udhar' => [
+                'amount' => (float) $dues['total'],
+                'people_count' => $udharPeople,
+            ],
+            'is_closed_today' => $closedToday,
+            'draft_expenses_count' => $draftsCount,
+            'entries' => array_slice($entries, 0, 50),
+        ]);
     }
 }

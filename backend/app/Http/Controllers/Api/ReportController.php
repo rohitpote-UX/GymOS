@@ -8,6 +8,7 @@ use App\Models\Branch;
 use App\Models\DailyCashClosing;
 use App\Models\DiscountAudit;
 use App\Models\Expense;
+use App\Models\Gym;
 use App\Models\Invoice;
 use App\Models\Lead;
 use App\Models\Member;
@@ -19,6 +20,7 @@ use App\Support\CurrentBranch;
 use App\Support\CurrentGym;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ReportController extends Controller
@@ -68,7 +70,7 @@ class ReportController extends Controller
         $totalCheckIns = $attQuery->count();
 
         // Expenses
-        $expenseQuery = Expense::whereDate('expense_date', $date);
+        $expenseQuery = Expense::where('is_draft', false)->whereDate('expense_date', $date);
         if ($branchId) {
             $expenseQuery->where('branch_id', $branchId);
         }
@@ -123,7 +125,7 @@ class ReportController extends Controller
         $netCollections = $collections - $refunds;
 
         // Expenses in month
-        $expenseQuery = Expense::whereBetween('expense_date', [$startOfMonth->toDateString(), $endOfMonth->toDateString()]);
+        $expenseQuery = Expense::where('is_draft', false)->whereBetween('expense_date', [$startOfMonth->toDateString(), $endOfMonth->toDateString()]);
         if ($branchId) {
             $expenseQuery->where('branch_id', $branchId);
         }
@@ -338,7 +340,7 @@ class ReportController extends Controller
         $to = $request->input('to', now()->toDateString());
         $branchId = $request->query('branch_id') ?: CurrentBranch::id();
 
-        $query = Expense::whereBetween('expense_date', [$from, $to]);
+        $query = Expense::where('is_draft', false)->whereBetween('expense_date', [$from, $to]);
         if ($branchId) {
             $query->where('branch_id', $branchId);
         }
@@ -402,6 +404,7 @@ class ReportController extends Controller
             $netCollections = $collections - $refunds;
 
             $expenses = (float) Expense::where('branch_id', $branch->id)
+                ->where('is_draft', false)
                 ->whereBetween('expense_date', [$from, $to])
                 ->sum('amount');
 
@@ -643,7 +646,7 @@ class ReportController extends Controller
             } elseif ($type === 'expenses') {
                 $cols = $columnHeaders['expenses'][$locale] ?? $columnHeaders['expenses']['en'];
                 fputcsv($handle, $cols);
-                Expense::with('branch')->chunk(200, function ($expenses) use ($handle) {
+                Expense::with('branch')->where('is_draft', false)->chunk(200, function ($expenses) use ($handle) {
                     foreach ($expenses as $e) {
                         fputcsv($handle, [
                             $e->title,
@@ -696,5 +699,232 @@ class ReportController extends Controller
 
             fclose($handle);
         }, 200, $headers);
+    }
+
+    /**
+     * Single-request payload answering the 5 everyday owner questions (<= 12 queries).
+     */
+    public function questions(Request $request)
+    {
+        $gymId = CurrentGym::require();
+        $gym = CurrentGym::get() ?? Gym::find($gymId);
+        $branchId = $request->query('branch_id') ?: CurrentBranch::id();
+
+        $monthParam = (string) $request->query('month', now('Asia/Kolkata')->format('Y-m'));
+        $monthStart = preg_match('/^\d{4}-\d{2}$/', $monthParam)
+            ? Carbon::createFromFormat('Y-m-d', "{$monthParam}-01")->startOfMonth()
+            : now('Asia/Kolkata')->startOfMonth();
+        $monthEnd = $monthStart->copy()->endOfMonth();
+        $prevStart = $monthStart->copy()->subMonthNoOverflow()->startOfMonth();
+        $prevEnd = $monthStart->copy()->subMonthNoOverflow()->endOfMonth();
+
+        $startStr = $monthStart->toDateString();
+        $endStr = $monthEnd->toDateString();
+        $prevStartStr = $prevStart->toDateString();
+        $prevEndStr = $prevEnd->toDateString();
+
+        // Q1: Cur & Prev month collections/refunds + current month expenses in 1 query
+        $expBranchSql = $branchId ? (' AND e.branch_id = ' . (int) $branchId) : '';
+        $paySummary = DB::table('payments')
+            ->where('gym_id', $gymId)
+            ->where('status', 'completed')
+            ->when($branchId, fn ($q) => $q->where('branch_id', $branchId))
+            ->whereBetween('payment_date', [$prevStartStr, $endStr])
+            ->selectRaw("
+                COALESCE(SUM(CASE WHEN date(payment_date) >= ? AND date(payment_date) <= ? AND type = 'payment' THEN amount ELSE 0 END), 0) as cur_in,
+                COALESCE(SUM(CASE WHEN date(payment_date) >= ? AND date(payment_date) <= ? AND type = 'refund' THEN amount ELSE 0 END), 0) as cur_out,
+                COALESCE(SUM(CASE WHEN date(payment_date) >= ? AND date(payment_date) <= ? AND type = 'payment' THEN amount ELSE 0 END), 0) as prev_in,
+                COALESCE(SUM(CASE WHEN date(payment_date) >= ? AND date(payment_date) <= ? AND type = 'refund' THEN amount ELSE 0 END), 0) as prev_out,
+                (SELECT COALESCE(SUM(e.amount), 0) FROM expenses e WHERE e.gym_id = " . (int) $gymId . " AND e.is_draft = 0{$expBranchSql} AND date(e.expense_date) >= ? AND date(e.expense_date) <= ?) as month_expenses
+            ", [$startStr, $endStr, $startStr, $endStr, $prevStartStr, $prevEndStr, $prevStartStr, $prevEndStr, $startStr, $endStr])
+            ->first();
+
+        $curIn = (float) ($paySummary->cur_in ?? 0);
+        $curRefunds = (float) ($paySummary->cur_out ?? 0);
+        $curNet = round($curIn - $curRefunds, 2);
+        $prevNet = round((float) ($paySummary->prev_in ?? 0) - (float) ($paySummary->prev_out ?? 0), 2);
+        $monthExpenses = (float) ($paySummary->month_expenses ?? 0);
+
+        // Q2: Daily trend bars (payments - refunds per day for selected month)
+        $dailyRows = DB::table('payments')
+            ->where('gym_id', $gymId)
+            ->where('status', 'completed')
+            ->when($branchId, fn ($q) => $q->where('branch_id', $branchId))
+            ->whereBetween('payment_date', [$startStr, $endStr])
+            ->selectRaw("date(payment_date) as day_date, COALESCE(SUM(CASE WHEN type = 'payment' THEN amount ELSE -amount END), 0) as net")
+            ->groupBy('day_date')
+            ->orderBy('day_date')
+            ->get();
+
+        $dailyTrend = $dailyRows->map(fn ($r) => [
+            'date' => $r->day_date,
+            'day' => Carbon::parse($r->day_date)->format('d'),
+            'amount' => round((float) $r->net, 2),
+        ])->values();
+
+        // Q4 & Q5: Unpaid / dues breakdown + top 10 debtors
+        $duesBreakdown = app(FinanceService::class)->gymDues($branchId ? (int) $branchId : null);
+        $topDebtors = DB::table('members as m')
+            ->leftJoin(
+                DB::raw("(SELECT member_id, SUM(balance_due) as inv_due FROM invoices WHERE gym_id = " . (int) $gymId . " AND deleted_at IS NULL AND status != 'cancelled' AND balance_due > 0" . ($branchId ? " AND branch_id = " . (int) $branchId : '') . " GROUP BY member_id) as inv"),
+                'inv.member_id',
+                '=',
+                'm.id'
+            )
+            ->leftJoin(
+                DB::raw("(SELECT member_id, SUM(balance_due) as pos_due FROM pos_orders WHERE gym_id = " . (int) $gymId . " AND status NOT IN ('cancelled','refunded') AND balance_due > 0" . ($branchId ? " AND branch_id = " . (int) $branchId : '') . " GROUP BY member_id) as pos"),
+                'pos.member_id',
+                '=',
+                'm.id'
+            )
+            ->where('m.gym_id', $gymId)
+            ->whereNull('m.deleted_at')
+            ->whereRaw('(COALESCE(inv.inv_due, 0) + COALESCE(pos.pos_due, 0)) > 0')
+            ->selectRaw("
+                m.id, m.member_code, m.phone, m.first_name, m.last_name,
+                COALESCE(inv.inv_due, 0) + COALESCE(pos.pos_due, 0) as outstanding_balance
+            ")
+            ->orderByDesc('outstanding_balance')
+            ->limit(10)
+            ->get()
+            ->map(fn ($r) => [
+                'id' => (int) $r->id,
+                'member_code' => $r->member_code,
+                'phone' => $r->phone,
+                'name' => trim("{$r->first_name} " . ($r->last_name ?? '')),
+                'outstanding_balance' => round((float) $r->outstanding_balance, 2),
+            ])
+            ->values();
+
+        // Q6: Leaving (expiring in next 7d + expired in last 30d without newer active pass)
+        $todayStr = now()->toDateString();
+        $plus7 = now()->addDays(7)->toDateString();
+        $minus30 = now()->subDays(30)->toDateString();
+
+        $allRecentSubs = DB::table('member_memberships as mm')
+            ->join('members as m', 'm.id', '=', 'mm.member_id')
+            ->leftJoin('membership_plans as p', 'p.id', '=', 'mm.membership_plan_id')
+            ->where('mm.gym_id', $gymId)
+            ->whereNull('m.deleted_at')
+            ->when($branchId, fn ($q) => $q->where('mm.branch_id', $branchId))
+            ->where('mm.status', '!=', 'cancelled')
+            ->where(function ($q) use ($todayStr, $plus7, $minus30) {
+                $q->whereBetween('mm.end_date', [$todayStr, $plus7])
+                    ->orWhereBetween('mm.end_date', [$minus30, now()->subDay()->toDateString()]);
+            })
+            ->whereNotExists(function ($subQ) use ($plus7) {
+                $subQ->select(DB::raw(1))
+                    ->from('member_memberships as mm2')
+                    ->whereColumn('mm2.gym_id', 'mm.gym_id')
+                    ->whereColumn('mm2.member_id', 'mm.member_id')
+                    ->where('mm2.status', 'active')
+                    ->whereDate('mm2.end_date', '>', $plus7);
+            })
+            ->select([
+                'mm.member_id', 'mm.end_date', 'mm.status',
+                'm.first_name', 'm.last_name', 'm.phone', 'm.member_code',
+                'p.name as plan_name',
+            ])
+            ->orderBy('mm.end_date')
+            ->get();
+
+        $ending7 = [];
+        $ended30 = [];
+        foreach ($allRecentSubs as $row) {
+            $d = substr((string) $row->end_date, 0, 10);
+            $entry = [
+                'member_id' => (int) $row->member_id,
+                'name' => trim("{$row->first_name} " . ($row->last_name ?? '')),
+                'phone' => $row->phone,
+                'member_code' => $row->member_code,
+                'plan_name' => $row->plan_name,
+                'end_date' => $d,
+            ];
+            if ($row->status === 'active' && $d >= $todayStr && $d <= $plus7) {
+                $ending7[$row->member_id] = $entry;
+            } elseif ($d < $todayStr && !isset($ending7[$row->member_id])) {
+                $ended30[$row->member_id] = $entry;
+            }
+        }
+
+        // Q7: Which plan sells this month
+        $plansSelling = DB::table('member_memberships as mm')
+            ->join('membership_plans as p', 'p.id', '=', 'mm.membership_plan_id')
+            ->where('mm.gym_id', $gymId)
+            ->where('mm.status', '!=', 'cancelled')
+            ->when($branchId, fn ($q) => $q->where('mm.branch_id', $branchId))
+            ->whereBetween('mm.start_date', [$startStr, $endStr])
+            ->selectRaw('p.id as plan_id, p.name as plan_name, COUNT(*) as count, COALESCE(SUM(mm.final_price), 0) as amount')
+            ->groupBy('p.id', 'p.name')
+            ->orderByDesc('count')
+            ->get()
+            ->map(fn ($r) => [
+                'plan_id' => (int) $r->plan_id,
+                'plan_name' => $r->plan_name,
+                'count' => (int) $r->count,
+                'amount' => round((float) $r->amount, 2),
+            ])
+            ->values();
+
+        // Q8: Staff collected (owner & branch manager only)
+        $user = $request->user();
+        $canSeeStaff = $user && in_array($user->role, ['gym_owner', 'branch_manager', 'super_admin'], true);
+        $staffCollected = null;
+        if ($canSeeStaff) {
+            $staffCollected = DB::table('payments as p')
+                ->leftJoin('users as u', 'u.id', '=', 'p.collected_by_user_id')
+                ->where('p.gym_id', $gymId)
+                ->where('p.status', 'completed')
+                ->where('p.type', 'payment')
+                ->when($branchId, fn ($q) => $q->where('p.branch_id', $branchId))
+                ->whereBetween('p.payment_date', [$startStr, $endStr])
+                ->selectRaw("
+                    p.collected_by_user_id as user_id,
+                    COALESCE(u.name, 'Desk') as name,
+                    COALESCE(SUM(CASE WHEN p.payment_method = 'cash' THEN p.amount ELSE 0 END), 0) as cash,
+                    COALESCE(SUM(CASE WHEN p.payment_method != 'cash' THEN p.amount ELSE 0 END), 0) as digital,
+                    COALESCE(SUM(p.amount), 0) as total
+                ")
+                ->groupBy('p.collected_by_user_id', 'u.name')
+                ->orderByDesc('total')
+                ->get()
+                ->map(fn ($r) => [
+                    'user_id' => $r->user_id ? (int) $r->user_id : null,
+                    'name' => $r->name,
+                    'cash' => round((float) $r->cash, 2),
+                    'digital' => round((float) $r->digital, 2),
+                    'total' => round((float) $r->total, 2),
+                ])
+                ->values();
+        }
+
+        $canSeeProfit = $user && ($user->role === 'gym_owner' || $user->role === 'super_admin' || $user->hasPermission('profitability.view'));
+
+        return response()->json([
+            'month' => $monthStart->format('Y-m'),
+            'gst_enabled' => (bool) ($gym?->settings['gst_enabled'] ?? false),
+            'earned' => [
+                'this_month' => $curNet,
+                'last_month' => $prevNet,
+                'collections' => round($curIn, 2),
+                'refunds' => round($curRefunds, 2),
+                'expenses' => round($monthExpenses, 2),
+                'net_profit' => $canSeeProfit ? round($curNet - $monthExpenses, 2) : null,
+                'daily_trend' => $dailyTrend,
+            ],
+            'unpaid' => [
+                'total_due' => (float) $duesBreakdown['total'],
+                'membership_due' => (float) $duesBreakdown['membership'],
+                'store_due' => (float) $duesBreakdown['store'],
+                'top_10' => $topDebtors,
+            ],
+            'leaving' => [
+                'ending_7_count' => count($ending7),
+                'ended_30_count' => count($ended30),
+                'items' => array_values(array_merge($ending7, $ended30)),
+            ],
+            'plans_selling' => $plansSelling,
+            'staff_collected' => $staffCollected,
+        ]);
     }
 }
