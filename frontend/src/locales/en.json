@@ -129,7 +129,8 @@
     "invoices": "bills",
     "more": "More",
     "next": "Next",
-    "no_data": "No records found"
+    "no_data": "No records found",
+    "history": "History"
   },
   "nav": {
     "group_overview": "Overview",
@@ -567,7 +568,8 @@
     "recent_transactions": "Financial Transactions",
     "export_financials": "Export Financial Report",
     "empty_payments": "No fee collections recorded yet",
-    "empty_payments_desc": "Collect membership fees, package renewals, or pending dues from members."
+    "empty_payments_desc": "Collect membership fees, package renewals, or pending dues from members.",
+    "difference": "Difference"
   },
   "action_center": {
     "title": "Action Center",
