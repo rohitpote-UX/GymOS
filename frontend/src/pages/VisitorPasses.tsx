@@ -207,7 +207,7 @@ export default function VisitorPasses() {
             <span className="text-[11px] font-bold">Today's Paid Passes</span>
             <Ticket className="w-4 h-4 text-emerald-500" />
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2 font-mono">
+          <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2 tabular-nums">
             {stats.today_passes_count}
           </div>
           <span className="text-[11px] text-slate-400 mt-1 block">Checked-in & paid today</span>
@@ -218,7 +218,7 @@ export default function VisitorPasses() {
             <span className="text-[11px] font-bold">Today's Revenue</span>
             <Wallet className="w-4 h-4 text-ak-red" />
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2 font-mono">
+          <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2 tabular-nums">
             ₹{stats.today_revenue.toLocaleString('en-IN')}
           </div>
           <span className="text-[11px] text-emerald-600 dark:text-emerald-400 mt-1 block font-semibold">
@@ -231,7 +231,7 @@ export default function VisitorPasses() {
             <span className="text-[11px] font-bold">Month Total Passes</span>
             <Users className="w-4 h-4 text-sky-500" />
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2 font-mono">
+          <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2 tabular-nums">
             {stats.month_passes_count}
           </div>
           <span className="text-[11px] text-slate-400 mt-1 block">Calendar month walk-ins</span>
@@ -242,7 +242,7 @@ export default function VisitorPasses() {
             <span className="text-[11px] font-bold">Pending Orders</span>
             <Clock className="w-4 h-4 text-amber-500" />
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2 font-mono">
+          <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2 tabular-nums">
             {stats.today_pending}
           </div>
           <span className="text-[11px] text-slate-400 mt-1 block">Awaiting checkout completion</span>
@@ -339,7 +339,7 @@ export default function VisitorPasses() {
                       <span className="font-bold text-slate-900 dark:text-white block">
                         {pass.full_name}
                       </span>
-                      <span className="text-[11px] text-slate-400 font-mono">
+                      <span className="text-[11px] text-slate-400 tabular-nums">
                         {pass.phone} {pass.gender ? `• ${pass.gender}` : ''}
                       </span>
                     </td>
@@ -361,7 +361,7 @@ export default function VisitorPasses() {
                       )}
                     </td>
                     <td className="py-3 px-4">
-                      <span className="font-bold text-slate-900 dark:text-white block font-mono">
+                      <span className="font-bold text-slate-900 dark:text-white block tabular-nums">
                         ₹{pass.total_amount}
                       </span>
                       <span className="text-[10px] text-slate-400">

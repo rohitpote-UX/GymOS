@@ -1022,7 +1022,7 @@ export const Purchases: React.FC = () => {
                       <span className="text-slate-500 dark:text-slate-400 text-[10px]">{item.transaction_date}</span>
                     </div>
                     <div className="text-slate-500 dark:text-slate-400 text-[11px]">{item.notes || item.reference_number || '—'}</div>
-                    <div className="flex items-center justify-between pt-1 border-t border-slate-200 dark:border-slate-800/60 font-mono">
+                    <div className="flex items-center justify-between pt-1 border-t border-slate-200 dark:border-slate-800/60 tabular-nums">
                       <div>
                         {parseFloat(item.debit) > 0 && <span className="text-rose-600 dark:text-rose-400 font-bold">Debit: +₹{item.debit}</span>}
                         {parseFloat(item.credit) > 0 && <span className="text-emerald-600 dark:text-emerald-400 font-bold">Credit: -₹{item.credit}</span>}

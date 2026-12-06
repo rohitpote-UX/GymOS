@@ -324,22 +324,22 @@ export default function CashClosing() {
                       <ArrowDownRight className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                       {t('cash_closing.money_in', 'Money in')}
                     </span>
-                    <span className="font-mono text-emerald-600 dark:text-emerald-400">
+                    <span className="tabular-nums text-emerald-600 dark:text-emerald-400">
                       +₹{Number(summary.breakdown.in.total || 0).toLocaleString('en-IN')}
                     </span>
                   </div>
                   <div className="space-y-1.5 text-slate-600 dark:text-slate-300">
                     <div className="flex justify-between">
                       <span>{t('cash_closing.source_payments', 'Memberships & fees')}</span>
-                      <span className="font-mono font-medium">₹{Number(summary.breakdown.in.by_source.payments.total || 0).toLocaleString('en-IN')}</span>
+                      <span className="tabular-nums font-medium">₹{Number(summary.breakdown.in.by_source.payments.total || 0).toLocaleString('en-IN')}</span>
                     </div>
                     <div className="flex justify-between">
                       <span>{t('cash_closing.source_pos_orders', 'Store sales')}</span>
-                      <span className="font-mono font-medium">₹{Number(summary.breakdown.in.by_source.pos_orders.total || 0).toLocaleString('en-IN')}</span>
+                      <span className="tabular-nums font-medium">₹{Number(summary.breakdown.in.by_source.pos_orders.total || 0).toLocaleString('en-IN')}</span>
                     </div>
                     <div className="flex justify-between">
                       <span>{t('cash_closing.source_visitor_passes', 'Visitor passes')}</span>
-                      <span className="font-mono font-medium">₹{Number(summary.breakdown.in.by_source.visitor_passes.total || 0).toLocaleString('en-IN')}</span>
+                      <span className="tabular-nums font-medium">₹{Number(summary.breakdown.in.by_source.visitor_passes.total || 0).toLocaleString('en-IN')}</span>
                     </div>
                   </div>
                 </div>
@@ -350,26 +350,26 @@ export default function CashClosing() {
                       <ArrowUpRight className="w-4 h-4 text-rose-600 dark:text-rose-400" />
                       {t('cash_closing.money_out', 'Money out')}
                     </span>
-                    <span className="font-mono text-rose-600 dark:text-rose-400">
+                    <span className="tabular-nums text-rose-600 dark:text-rose-400">
                       -₹{Number(summary.breakdown.out.total || 0).toLocaleString('en-IN')}
                     </span>
                   </div>
                   <div className="space-y-1.5 text-slate-600 dark:text-slate-300">
                     <div className="flex justify-between">
                       <span>{t('cash_closing.source_expenses', 'Expenses')}</span>
-                      <span className="font-mono font-medium">₹{Number(summary.breakdown.out.by_source.expenses.total || 0).toLocaleString('en-IN')}</span>
+                      <span className="tabular-nums font-medium">₹{Number(summary.breakdown.out.by_source.expenses.total || 0).toLocaleString('en-IN')}</span>
                     </div>
                     <div className="flex justify-between">
                       <span>{t('cash_closing.source_payment_refunds', 'Membership refunds')}</span>
-                      <span className="font-mono font-medium">₹{Number(summary.breakdown.out.by_source.payment_refunds.total || 0).toLocaleString('en-IN')}</span>
+                      <span className="tabular-nums font-medium">₹{Number(summary.breakdown.out.by_source.payment_refunds.total || 0).toLocaleString('en-IN')}</span>
                     </div>
                     <div className="flex justify-between">
                       <span>{t('cash_closing.source_pos_refunds', 'Store refunds')}</span>
-                      <span className="font-mono font-medium">₹{Number(summary.breakdown.out.by_source.pos_refunds.total || 0).toLocaleString('en-IN')}</span>
+                      <span className="tabular-nums font-medium">₹{Number(summary.breakdown.out.by_source.pos_refunds.total || 0).toLocaleString('en-IN')}</span>
                     </div>
                     <div className="flex justify-between">
                       <span>{t('cash_closing.source_supplier_payments', 'Supplier payments')}</span>
-                      <span className="font-mono font-medium">₹{Number(summary.breakdown.out.by_source.supplier_payments.total || 0).toLocaleString('en-IN')}</span>
+                      <span className="tabular-nums font-medium">₹{Number(summary.breakdown.out.by_source.supplier_payments.total || 0).toLocaleString('en-IN')}</span>
                     </div>
                   </div>
                 </div>
@@ -391,7 +391,7 @@ export default function CashClosing() {
                           className="flex items-center justify-between bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-3 py-2"
                         >
                           <span className="text-slate-700 dark:text-slate-300 truncate mr-2">{c.name}</span>
-                          <span className="font-mono font-bold text-slate-900 dark:text-white shrink-0">
+                          <span className="tabular-nums font-bold text-slate-900 dark:text-white shrink-0">
                             ₹{Number(c.amount).toLocaleString('en-IN')}
                           </span>
                         </div>
@@ -440,7 +440,7 @@ export default function CashClosing() {
                   disabled={!canEditForm}
                   value={openingCashInput}
                   onChange={(e) => setOpeningCashInput(e.target.value)}
-                  className="min-h-[44px] w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500 disabled:opacity-50"
+                  className="min-h-[44px] w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white tabular-nums focus:outline-none focus:border-emerald-500 disabled:opacity-50"
                 />
               </div>
 
@@ -456,7 +456,7 @@ export default function CashClosing() {
                   disabled={!canEditForm}
                   value={actualCash}
                   onChange={(e) => setActualCash(e.target.value)}
-                  className="min-h-[44px] w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono text-base font-bold focus:outline-none focus:border-emerald-500 disabled:opacity-50"
+                  className="min-h-[44px] w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white tabular-nums text-base font-bold focus:outline-none focus:border-emerald-500 disabled:opacity-50"
                 />
               </div>
 
@@ -479,7 +479,7 @@ export default function CashClosing() {
                         ? 'CASH SHORTAGE'
                         : 'CASH EXCESS'}
                     </span>
-                    <span className="font-mono text-sm">
+                    <span className="tabular-nums text-sm">
                       {discrepancy > 0 ? '+' : ''}₹{discrepancy.toLocaleString('en-IN')}
                     </span>
                   </div>
@@ -589,13 +589,13 @@ export default function CashClosing() {
                   const disc = Number(h.cash_discrepancy);
                   return (
                     <tr key={h.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/30 transition-colors">
-                      <td className="py-3 px-4 text-slate-900 dark:text-white font-mono font-medium">{h.closing_date}</td>
-                      <td className="py-3 px-4 text-slate-700 dark:text-slate-300 font-mono">₹{Number(h.opening_cash).toLocaleString('en-IN')}</td>
-                      <td className="py-3 px-4 text-emerald-600 dark:text-emerald-400 font-mono">+₹{Number(h.cash_collected).toLocaleString('en-IN')}</td>
-                      <td className="py-3 px-4 text-rose-600 dark:text-rose-400 font-mono">-₹{Number(h.cash_expenses).toLocaleString('en-IN')}</td>
-                      <td className="py-3 px-4 text-slate-900 dark:text-white font-mono font-semibold">₹{Number(h.expected_cash_in_hand).toLocaleString('en-IN')}</td>
-                      <td className="py-3 px-4 text-slate-900 dark:text-white font-mono font-bold">₹{Number(h.actual_cash_in_hand).toLocaleString('en-IN')}</td>
-                      <td className="py-3 px-4 font-mono font-bold">
+                      <td className="py-3 px-4 text-slate-900 dark:text-white tabular-nums font-medium">{h.closing_date}</td>
+                      <td className="py-3 px-4 text-slate-700 dark:text-slate-300 tabular-nums">₹{Number(h.opening_cash).toLocaleString('en-IN')}</td>
+                      <td className="py-3 px-4 text-emerald-600 dark:text-emerald-400 tabular-nums">+₹{Number(h.cash_collected).toLocaleString('en-IN')}</td>
+                      <td className="py-3 px-4 text-rose-600 dark:text-rose-400 tabular-nums">-₹{Number(h.cash_expenses).toLocaleString('en-IN')}</td>
+                      <td className="py-3 px-4 text-slate-900 dark:text-white tabular-nums font-semibold">₹{Number(h.expected_cash_in_hand).toLocaleString('en-IN')}</td>
+                      <td className="py-3 px-4 text-slate-900 dark:text-white tabular-nums font-bold">₹{Number(h.actual_cash_in_hand).toLocaleString('en-IN')}</td>
+                      <td className="py-3 px-4 tabular-nums font-bold">
                         {disc === 0 ? (
                           <span className="text-emerald-600 dark:text-emerald-400">₹0</span>
                         ) : disc < 0 ? (

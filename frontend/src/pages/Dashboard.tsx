@@ -334,7 +334,7 @@ export default function Dashboard() {
           </div>
         )}
 
-        <div className="text-gym-sub text-[11px] font-mono hidden md:block shrink-0">
+        <div className="text-gym-sub text-[11px] tabular-nums hidden md:block shrink-0">
           {data?.date_range ? `${data.date_range.from} → ${data.date_range.to}` : ''}
         </div>
       </div>
@@ -421,7 +421,7 @@ export default function Dashboard() {
                 </span>
                 <Receipt className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gym-red shrink-0" />
               </div>
-              <div className="text-xl sm:text-gym-hero font-display font-bold text-gym-red mt-1.5 font-mono truncate">
+              <div className="text-xl sm:text-gym-hero font-display font-bold text-gym-red mt-1.5 tabular-nums truncate">
                 {formatCurrency(kpis?.membership_collections ?? 0, i18n.language)}
               </div>
               <p className={`text-[11px] sm:text-xs font-semibold mt-0.5 truncate ${revenueGrowth >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
@@ -448,7 +448,7 @@ export default function Dashboard() {
                 </span>
                 <Coins className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-amber-500 shrink-0" />
               </div>
-              <div className="text-xl sm:text-gym-hero font-display font-bold text-amber-600 dark:text-amber-400 mt-1.5 font-mono truncate">
+              <div className="text-xl sm:text-gym-hero font-display font-bold text-amber-600 dark:text-amber-400 mt-1.5 tabular-nums truncate">
                 {formatCurrency(kpis?.outstanding_dues ?? 0, i18n.language)}
               </div>
               <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate hidden sm:block">
@@ -667,7 +667,7 @@ export default function Dashboard() {
             <span className="text-gym-micro block truncate">
               1. {t('dashboard.monthly_collections', 'Collections')}
             </span>
-            <div className="text-lg sm:text-xl font-bold font-display text-slate-900 dark:text-ak-ink font-mono truncate">
+            <div className="text-lg sm:text-xl font-bold font-display text-slate-900 dark:text-ak-ink tabular-nums truncate">
               {formatCurrency(kpis?.membership_collections ?? 0, i18n.language)}
             </div>
             <span className="text-slate-500 dark:text-slate-400 text-[10px] hidden sm:block">Memberships & renewals</span>
@@ -678,11 +678,11 @@ export default function Dashboard() {
               <span className="text-gym-micro text-sky-600 dark:text-sky-400 truncate">
                 2. {t('dashboard.supplement_sales', 'Store Profit')}
               </span>
-              <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 font-mono shrink-0">
+              <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 tabular-nums shrink-0">
                 {kpis?.supplement_gross_margin_percent ?? 0}%
               </span>
             </div>
-            <div className="text-lg sm:text-xl font-bold font-display text-slate-900 dark:text-ak-ink font-mono truncate">
+            <div className="text-lg sm:text-xl font-bold font-display text-slate-900 dark:text-ak-ink tabular-nums truncate">
               {formatCurrency(kpis?.supplement_gross_profit ?? 0, i18n.language)}
             </div>
             <span className="text-slate-500 dark:text-slate-400 text-[10px] hidden sm:block">
@@ -694,7 +694,7 @@ export default function Dashboard() {
             <span className="text-gym-micro text-rose-600 dark:text-rose-400 block truncate">
               3. {t('dashboard.monthly_expenses', 'Expenses')}
             </span>
-            <div className="text-lg sm:text-xl font-bold font-display text-rose-600 dark:text-rose-400 font-mono truncate">
+            <div className="text-lg sm:text-xl font-bold font-display text-rose-600 dark:text-rose-400 tabular-nums truncate">
               − {formatCurrency(kpis?.total_expenses ?? 0, i18n.language)}
             </div>
             <span className="text-slate-500 dark:text-slate-400 text-[10px] hidden sm:block">Rent, salaries & utilities</span>
@@ -704,7 +704,7 @@ export default function Dashboard() {
             <span className="text-gym-micro text-gym-red block truncate">
               {t('dashboard.operating_profit', 'Net Profit')}
             </span>
-            <div className="text-lg sm:text-xl font-bold font-display text-gym-red font-mono truncate">
+            <div className="text-lg sm:text-xl font-bold font-display text-gym-red tabular-nums truncate">
               = {formatCurrency(kpis?.operating_profit ?? 0, i18n.language)}
             </div>
             <span className="text-slate-600 dark:text-slate-300 text-[10px] hidden sm:block">Operating surplus</span>
@@ -737,26 +737,26 @@ export default function Dashboard() {
                     <span className="w-2 h-2 rounded-full bg-gym-red shrink-0" />
                     <span>{b.name}</span>
                   </div>
-                  <span className="font-mono font-bold text-gym-red">
+                  <span className="tabular-nums font-bold text-gym-red">
                     {formatCurrency(b.operating_profit, i18n.language)}
                   </span>
                 </div>
                 <div className="grid grid-cols-3 gap-2 text-[11px] pt-1 border-t border-slate-200 dark:border-ak-line">
                   <div>
                     <span className="text-slate-500 dark:text-slate-400 block">Members</span>
-                    <span className="font-mono font-semibold text-slate-900 dark:text-white">
+                    <span className="tabular-nums font-semibold text-slate-900 dark:text-white">
                       {formatNumber(b.active_members, i18n.language)}
                     </span>
                   </div>
                   <div>
                     <span className="text-slate-500 dark:text-slate-400 block">Collected</span>
-                    <span className="font-mono font-semibold text-slate-900 dark:text-white">
+                    <span className="tabular-nums font-semibold text-slate-900 dark:text-white">
                       {formatCurrency(b.collections, i18n.language)}
                     </span>
                   </div>
                   <div className="text-right">
                     <span className="text-slate-500 dark:text-slate-400 block">Expenses</span>
-                    <span className="font-mono font-semibold text-rose-600 dark:text-rose-400">
+                    <span className="tabular-nums font-semibold text-rose-600 dark:text-rose-400">
                       {formatCurrency(b.expenses, i18n.language)}
                     </span>
                   </div>
@@ -790,19 +790,19 @@ export default function Dashboard() {
                         </span>
                       )}
                     </td>
-                    <td className="p-3.5 font-mono">
+                    <td className="p-3.5 tabular-nums">
                       {formatNumber(b.active_members, i18n.language)}
                     </td>
-                    <td className="p-3.5 font-mono text-gym-red font-semibold">
+                    <td className="p-3.5 tabular-nums text-gym-red font-semibold">
                       {formatCurrency(b.collections, i18n.language)}
                     </td>
-                    <td className="p-3.5 font-mono">
+                    <td className="p-3.5 tabular-nums">
                       {formatCurrency(b.supplement_sales, i18n.language)}
                     </td>
-                    <td className="p-3.5 font-mono text-rose-600 dark:text-rose-400">
+                    <td className="p-3.5 tabular-nums text-rose-600 dark:text-rose-400">
                       {formatCurrency(b.expenses, i18n.language)}
                     </td>
-                    <td className="p-3.5 font-mono text-right font-bold text-gym-red">
+                    <td className="p-3.5 tabular-nums text-right font-bold text-gym-red">
                       {formatCurrency(b.operating_profit, i18n.language)}
                     </td>
                   </tr>

@@ -327,7 +327,7 @@ export default function Trainers() {
                   <div>
                     <h3 className="font-bold text-slate-900 dark:text-white text-sm">{t.name}</h3>
                     <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">{t.specialization || 'Fitness Coach'}</p>
-                    <p className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">{t.phone}</p>
+                    <p className="text-[10px] text-slate-500 dark:text-slate-400 tabular-nums">{t.phone}</p>
                   </div>
                 </div>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
@@ -340,13 +340,13 @@ export default function Trainers() {
               <div className="grid grid-cols-2 gap-2 pt-3 border-t border-slate-200 dark:border-slate-800/80 text-xs">
                 <div className="bg-slate-50 dark:bg-ak-surface p-2.5 rounded-xl border border-slate-200 dark:border-slate-800">
                   <span className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold block">Base Salary</span>
-                  <span className="font-bold text-slate-900 dark:text-white mt-0.5 block font-mono">
+                  <span className="font-bold text-slate-900 dark:text-white mt-0.5 block tabular-nums">
                     ₹{Number(t.base_salary || 0).toLocaleString('en-IN')}/mo
                   </span>
                 </div>
                 <div className="bg-slate-50 dark:bg-ak-surface p-2.5 rounded-xl border border-slate-200 dark:border-slate-800">
                   <span className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold block">Per Session Rate</span>
-                  <span className="font-bold text-emerald-600 dark:text-emerald-400 mt-0.5 block font-mono">
+                  <span className="font-bold text-emerald-600 dark:text-emerald-400 mt-0.5 block tabular-nums">
                     ₹{Number(t.pt_session_rate || 0).toLocaleString('en-IN')}/sess
                   </span>
                 </div>
@@ -387,7 +387,7 @@ export default function Trainers() {
                     const isCompleted = sess.status === 'completed';
                     return (
                       <tr key={sess.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/30 transition-colors">
-                        <td className="py-3 px-4 text-slate-900 dark:text-white font-mono">
+                        <td className="py-3 px-4 text-slate-900 dark:text-white tabular-nums">
                           {sess.session_date}
                           {sess.start_time && <span className="text-slate-500 dark:text-slate-400 ml-1.5">{sess.start_time}</span>}
                         </td>
@@ -469,11 +469,11 @@ export default function Trainers() {
                 {payouts.map((row) => (
                   <tr key={row.trainer_id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/30 transition-colors">
                     <td className="py-3 px-4 font-bold text-slate-900 dark:text-white">{row.trainer_name}</td>
-                    <td className="py-3 px-4 text-slate-700 dark:text-slate-300 font-mono">₹{Number(row.base_salary).toLocaleString('en-IN')}</td>
+                    <td className="py-3 px-4 text-slate-700 dark:text-slate-300 tabular-nums">₹{Number(row.base_salary).toLocaleString('en-IN')}</td>
                     <td className="py-3 px-4 text-emerald-600 dark:text-emerald-400 font-bold">{row.completed_sessions_count} sessions</td>
-                    <td className="py-3 px-4 text-slate-500 dark:text-slate-400 font-mono">₹{Number(row.session_rate).toLocaleString('en-IN')}</td>
-                    <td className="py-3 px-4 text-emerald-600 dark:text-emerald-400 font-mono font-bold">₹{Number(row.pt_session_earnings).toLocaleString('en-IN')}</td>
-                    <td className="py-3 px-4 text-right font-mono font-extrabold text-slate-900 dark:text-white text-sm">
+                    <td className="py-3 px-4 text-slate-500 dark:text-slate-400 tabular-nums">₹{Number(row.session_rate).toLocaleString('en-IN')}</td>
+                    <td className="py-3 px-4 text-emerald-600 dark:text-emerald-400 tabular-nums font-bold">₹{Number(row.pt_session_earnings).toLocaleString('en-IN')}</td>
+                    <td className="py-3 px-4 text-right tabular-nums font-extrabold text-slate-900 dark:text-white text-sm">
                       ₹{Number(row.total_monthly_payout).toLocaleString('en-IN')}
                     </td>
                   </tr>
@@ -510,7 +510,7 @@ export default function Trainers() {
                     <tr key={l.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/30 transition-colors">
                       <td className="py-3 px-4 font-semibold text-slate-900 dark:text-white">{l.user?.name || 'Staff'}</td>
                       <td className="py-3 px-4 capitalize text-slate-700 dark:text-slate-300">{l.leave_type}</td>
-                      <td className="py-3 px-4 font-mono text-slate-500 dark:text-slate-400">{l.start_date} to {l.end_date}</td>
+                      <td className="py-3 px-4 tabular-nums text-slate-500 dark:text-slate-400">{l.start_date} to {l.end_date}</td>
                       <td className="py-3 px-4 font-bold text-slate-900 dark:text-white">{l.days_count} days</td>
                       <td className="py-3 px-4 text-slate-500 dark:text-slate-400">{l.reason || '—'}</td>
                       <td className="py-3 px-4">
@@ -610,7 +610,7 @@ export default function Trainers() {
                     required
                     value={scheduleForm.session_date}
                     onChange={(e) => setScheduleForm({ ...scheduleForm, session_date: e.target.value })}
-                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white tabular-nums focus:outline-none focus:border-emerald-500"
                   />
                 </div>
                 <div>
@@ -619,7 +619,7 @@ export default function Trainers() {
                     type="time"
                     value={scheduleForm.start_time}
                     onChange={(e) => setScheduleForm({ ...scheduleForm, start_time: e.target.value })}
-                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white tabular-nums focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               </div>
@@ -727,7 +727,7 @@ export default function Trainers() {
                     required
                     value={leaveForm.start_date}
                     onChange={(e) => setLeaveForm({ ...leaveForm, start_date: e.target.value })}
-                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white tabular-nums focus:outline-none focus:border-emerald-500"
                   />
                 </div>
                 <div>
@@ -737,7 +737,7 @@ export default function Trainers() {
                     required
                     value={leaveForm.end_date}
                     onChange={(e) => setLeaveForm({ ...leaveForm, end_date: e.target.value })}
-                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white tabular-nums focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               </div>

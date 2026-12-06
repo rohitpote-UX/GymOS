@@ -1092,7 +1092,7 @@ export default function MemberPortal() {
                           {item.sets} Sets × {item.reps}
                         </span>
                         {item.target_weight_kg && item.target_weight_kg > 0 ? (
-                          <span className="text-[10px] text-slate-400 font-mono block">
+                          <span className="text-[10px] text-slate-400 tabular-nums block">
                             Target: {item.target_weight_kg} kg
                           </span>
                         ) : null}
@@ -1140,25 +1140,25 @@ export default function MemberPortal() {
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
                   <div className="p-2.5 rounded-2xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line">
                     <span className="text-[9px] font-bold text-slate-400 block">Calories</span>
-                    <span className="text-xs font-extrabold text-amber-500 font-mono mt-0.5 block">
+                    <span className="text-xs font-extrabold text-amber-500 tabular-nums mt-0.5 block">
                       {todayDiet.target_calories} kcal
                     </span>
                   </div>
                   <div className="p-2.5 rounded-2xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line">
                     <span className="text-[9px] font-bold text-slate-400 block">Protein</span>
-                    <span className="text-xs font-extrabold text-emerald-500 font-mono mt-0.5 block">
+                    <span className="text-xs font-extrabold text-emerald-500 tabular-nums mt-0.5 block">
                       {todayDiet.target_protein_g}g
                     </span>
                   </div>
                   <div className="p-2.5 rounded-2xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line">
                     <span className="text-[9px] font-bold text-slate-400 block">Carbs</span>
-                    <span className="text-xs font-extrabold text-blue-500 font-mono mt-0.5 block">
+                    <span className="text-xs font-extrabold text-blue-500 tabular-nums mt-0.5 block">
                       {todayDiet.target_carbs_g}g
                     </span>
                   </div>
                   <div className="p-2.5 rounded-2xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line">
                     <span className="text-[9px] font-bold text-slate-400 block">Fats</span>
-                    <span className="text-xs font-extrabold text-rose-500 font-mono mt-0.5 block">
+                    <span className="text-xs font-extrabold text-rose-500 tabular-nums mt-0.5 block">
                       {todayDiet.target_fat_g}g
                     </span>
                   </div>
@@ -1206,7 +1206,7 @@ export default function MemberPortal() {
                             >
                               {slot.slot_title}
                             </h4>
-                            <span className="text-[10px] text-slate-400 font-mono shrink-0">
+                            <span className="text-[10px] text-slate-400 tabular-nums shrink-0">
                               ({slot.time})
                             </span>
                           </div>
@@ -1254,13 +1254,13 @@ export default function MemberPortal() {
                       <h4 className="text-base font-extrabold text-slate-900 dark:text-white">Hydration Level</h4>
                     </div>
                   </div>
-                  <span className="text-xs font-mono font-extrabold text-cyan-500">
+                  <span className="text-xs tabular-nums font-extrabold text-cyan-500">
                     {waterData.percent}%
                   </span>
                 </div>
 
                 <div className="text-center my-6 space-y-1">
-                  <div className="text-3xl font-extrabold text-slate-900 dark:text-white font-mono">
+                  <div className="text-3xl font-extrabold text-slate-900 dark:text-white tabular-nums">
                     {waterData.consumed_ml.toLocaleString('en-IN')}{' '}
                     <span className="text-xs font-normal text-slate-400">/ {waterData.target_ml} ml</span>
                   </div>
@@ -1342,7 +1342,7 @@ export default function MemberPortal() {
                     <span className="text-[10px] font-bold text-slate-400 block">
                       {t('fitness_dashboard.starting_weight', 'Starting')}
                     </span>
-                    <span className="text-sm font-extrabold text-slate-800 dark:text-slate-200 font-mono mt-0.5 block">
+                    <span className="text-sm font-extrabold text-slate-800 dark:text-slate-200 tabular-nums mt-0.5 block">
                       {startWeightDisplay} kg
                     </span>
                   </div>
@@ -1351,7 +1351,7 @@ export default function MemberPortal() {
                     <span className="text-[10px] font-bold text-ak-red dark:text-ak-red block">
                       {t('fitness_dashboard.current_weight', 'Current')}
                     </span>
-                    <span className="text-sm font-extrabold text-slate-900 dark:text-white font-mono mt-0.5 block">
+                    <span className="text-sm font-extrabold text-slate-900 dark:text-white tabular-nums mt-0.5 block">
                       {currentWeightDisplay} kg
                     </span>
                   </div>
@@ -1360,7 +1360,7 @@ export default function MemberPortal() {
                     <span className="text-[10px] font-bold text-emerald-500 block">
                       {t('fitness_dashboard.target_weight', 'Target Goal')}
                     </span>
-                    <span className="text-sm font-extrabold text-slate-800 dark:text-slate-200 font-mono mt-0.5 block">
+                    <span className="text-sm font-extrabold text-slate-800 dark:text-slate-200 tabular-nums mt-0.5 block">
                       {targetWeightDisplay} kg
                     </span>
                   </div>
@@ -1370,7 +1370,7 @@ export default function MemberPortal() {
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between text-xs">
                     <span className="text-slate-500 font-medium">Goal Completion</span>
-                    <span className="font-mono font-bold text-emerald-500">{goalProgressPercent}%</span>
+                    <span className="tabular-nums font-bold text-emerald-500">{goalProgressPercent}%</span>
                   </div>
                   <div className="w-full bg-slate-200 dark:bg-ak-sunken h-2.5 rounded-full overflow-hidden">
                     <div
@@ -1384,7 +1384,7 @@ export default function MemberPortal() {
                   <div className="p-3 rounded-xl bg-slate-100 dark:bg-ak-surface flex items-center justify-between text-xs">
                     <span className="text-slate-500">Weight Delta since inception:</span>
                     <span
-                      className={`font-extrabold font-mono ${
+                      className={`font-extrabold tabular-nums ${
                         weightChange < 0 ? 'text-emerald-500' : 'text-blue-500'
                       }`}
                     >
@@ -1437,7 +1437,7 @@ export default function MemberPortal() {
                     <span className="text-[9px] font-bold text-slate-400 block">
                       {t('fitness_dashboard.visits_month', 'Visits This Month')}
                     </span>
-                    <span className="text-sm font-extrabold text-slate-900 dark:text-white font-mono mt-0.5 block">
+                    <span className="text-sm font-extrabold text-slate-900 dark:text-white tabular-nums mt-0.5 block">
                       {attendance?.total_visits_this_month || 0} Visits
                     </span>
                   </div>
@@ -1544,28 +1544,28 @@ export default function MemberPortal() {
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div className="p-4 rounded-[1.25rem] bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
                 <span className="text-[10px] font-bold text-slate-400 block">Daily Energy</span>
-                <span className="text-2xl font-extrabold text-amber-500 font-mono mt-1 block">
+                <span className="text-2xl font-extrabold text-amber-500 tabular-nums mt-1 block">
                   {todayDiet.target_calories}{' '}
                   <span className="text-xs font-normal text-slate-400">kcal</span>
                 </span>
               </div>
               <div className="p-4 rounded-[1.25rem] bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
                 <span className="text-[10px] font-bold text-slate-400 block">Protein Target</span>
-                <span className="text-2xl font-extrabold text-emerald-500 font-mono mt-1 block">
+                <span className="text-2xl font-extrabold text-emerald-500 tabular-nums mt-1 block">
                   {todayDiet.target_protein_g}{' '}
                   <span className="text-xs font-normal text-slate-400">g</span>
                 </span>
               </div>
               <div className="p-4 rounded-[1.25rem] bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
                 <span className="text-[10px] font-bold text-slate-400 block">Carbohydrates</span>
-                <span className="text-2xl font-extrabold text-blue-500 font-mono mt-1 block">
+                <span className="text-2xl font-extrabold text-blue-500 tabular-nums mt-1 block">
                   {todayDiet.target_carbs_g}{' '}
                   <span className="text-xs font-normal text-slate-400">g</span>
                 </span>
               </div>
               <div className="p-4 rounded-[1.25rem] bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
                 <span className="text-[10px] font-bold text-slate-400 block">Healthy Fats</span>
-                <span className="text-2xl font-extrabold text-rose-500 font-mono mt-1 block">
+                <span className="text-2xl font-extrabold text-rose-500 tabular-nums mt-1 block">
                   {todayDiet.target_fat_g}{' '}
                   <span className="text-xs font-normal text-slate-400">g</span>
                 </span>
@@ -1599,7 +1599,7 @@ export default function MemberPortal() {
                           <h4 className="text-sm font-extrabold text-slate-900 dark:text-white">
                             {slot.slot_title}
                           </h4>
-                          <span className="text-[11px] text-slate-400 font-mono">
+                          <span className="text-[11px] text-slate-400 tabular-nums">
                             Scheduled at: {slot.time}
                           </span>
                         </div>
@@ -1629,7 +1629,7 @@ export default function MemberPortal() {
                             <span className="font-bold text-slate-900 dark:text-white">{item.food_name}</span>
                             <span className="text-slate-400 ml-2">({item.quantity})</span>
                           </div>
-                          <div className="flex items-center gap-3 font-mono text-[11px]">
+                          <div className="flex items-center gap-3 tabular-nums text-[11px]">
                             <span className="text-amber-500 font-bold">{item.calories} kcal</span>
                             <span className="text-emerald-500">P: {item.protein}g</span>
                             <span className="text-blue-500">C: {item.carbs}g</span>
@@ -1670,7 +1670,7 @@ export default function MemberPortal() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="p-4 rounded-[1.25rem] bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
               <span className="text-[10px] font-bold text-slate-400 block">Current Weight</span>
-              <span className="text-2xl font-extrabold text-slate-900 dark:text-white mt-1 block font-mono">
+              <span className="text-2xl font-extrabold text-slate-900 dark:text-white mt-1 block tabular-nums">
                 {latestLog?.weight_kg || currentWeightDisplay || '—'}{' '}
                 <span className="text-xs font-normal text-slate-400">kg</span>
               </span>
@@ -1687,7 +1687,7 @@ export default function MemberPortal() {
 
             <div className="p-4 rounded-[1.25rem] bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
               <span className="text-[10px] font-bold text-slate-400 block">Body Fat %</span>
-              <span className="text-2xl font-extrabold text-slate-900 dark:text-white mt-1 block font-mono">
+              <span className="text-2xl font-extrabold text-slate-900 dark:text-white mt-1 block tabular-nums">
                 {latestLog?.body_fat_percent || '—'}{' '}
                 <span className="text-xs font-normal text-slate-400">%</span>
               </span>
@@ -1696,7 +1696,7 @@ export default function MemberPortal() {
 
             <div className="p-4 rounded-[1.25rem] bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
               <span className="text-[10px] font-bold text-slate-400 block">Chest & Waist</span>
-              <span className="text-base font-extrabold text-slate-900 dark:text-white mt-2 block font-mono">
+              <span className="text-base font-extrabold text-slate-900 dark:text-white mt-2 block tabular-nums">
                 {latestLog?.chest_cm ? `${latestLog.chest_cm}cm` : '—'} /{' '}
                 {latestLog?.waist_cm ? `${latestLog.waist_cm}cm` : '—'}
               </span>
@@ -1705,7 +1705,7 @@ export default function MemberPortal() {
 
             <div className="p-4 rounded-[1.25rem] bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
               <span className="text-[10px] font-bold text-slate-400 block">Arms (Biceps)</span>
-              <span className="text-2xl font-extrabold text-slate-900 dark:text-white mt-1 block font-mono">
+              <span className="text-2xl font-extrabold text-slate-900 dark:text-white mt-1 block tabular-nums">
                 {latestLog?.arms_cm ? `${latestLog.arms_cm} cm` : '—'}
               </span>
               <span className="text-[10px] text-slate-400 block mt-0.5">Flexed</span>
@@ -1740,13 +1740,13 @@ export default function MemberPortal() {
                     {progressLogs.map((log) => (
                       <tr key={log.id} className="hover:bg-slate-100/50 dark:hover:bg-ak-sunken/50">
                         <td className="py-2.5 px-3 font-semibold text-slate-900 dark:text-white">{log.log_date}</td>
-                        <td className="py-2.5 px-3 font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                        <td className="py-2.5 px-3 tabular-nums font-bold text-emerald-600 dark:text-emerald-400">
                           {log.weight_kg ? `${log.weight_kg} kg` : '—'}
                         </td>
-                        <td className="py-2.5 px-3 font-mono">{log.body_fat_percent ? `${log.body_fat_percent}%` : '—'}</td>
-                        <td className="py-2.5 px-3 font-mono">{log.chest_cm ? `${log.chest_cm} cm` : '—'}</td>
-                        <td className="py-2.5 px-3 font-mono">{log.waist_cm ? `${log.waist_cm} cm` : '—'}</td>
-                        <td className="py-2.5 px-3 font-mono">{log.arms_cm ? `${log.arms_cm} cm` : '—'}</td>
+                        <td className="py-2.5 px-3 tabular-nums">{log.body_fat_percent ? `${log.body_fat_percent}%` : '—'}</td>
+                        <td className="py-2.5 px-3 tabular-nums">{log.chest_cm ? `${log.chest_cm} cm` : '—'}</td>
+                        <td className="py-2.5 px-3 tabular-nums">{log.waist_cm ? `${log.waist_cm} cm` : '—'}</td>
+                        <td className="py-2.5 px-3 tabular-nums">{log.arms_cm ? `${log.arms_cm} cm` : '—'}</td>
                         <td className="py-2.5 px-3 text-slate-400 text-[11px] truncate max-w-xs">{log.notes || '—'}</td>
                       </tr>
                     ))}
@@ -1869,7 +1869,7 @@ export default function MemberPortal() {
                   </div>
                   <div>
                     <span className="text-[10px] text-slate-400 block font-semibold">Valid Until</span>
-                    <span className="font-bold text-emerald-400 text-sm font-mono">
+                    <span className="font-bold text-emerald-400 text-sm tabular-nums">
                       {profile?.active_membership?.end_date
                         ? formatDate(profile.active_membership.end_date, i18n.language)
                         : 'N/A'}
@@ -1898,7 +1898,7 @@ export default function MemberPortal() {
                     includeMargin={false}
                   />
                 </div>
-                <span className="text-[10px] text-slate-400 font-mono">TAP TO ENLARGE PASS</span>
+                <span className="text-[10px] text-slate-400">TAP TO ENLARGE PASS</span>
               </div>
             </div>
 
@@ -2049,7 +2049,7 @@ export default function MemberPortal() {
                           <td className="py-2.5 px-3 font-medium text-slate-800 dark:text-slate-200">
                             {inv.membership?.plan?.name || 'Gym Membership'}
                           </td>
-                          <td className="py-2.5 px-3 font-mono">
+                          <td className="py-2.5 px-3 tabular-nums">
                             ₹{Number(inv.final_amount).toLocaleString('en-IN')}
                             {Number(inv.discount_amount) > 0 && (
                               <span className="block text-[10px] text-emerald-500">
@@ -2057,10 +2057,10 @@ export default function MemberPortal() {
                               </span>
                             )}
                           </td>
-                          <td className="py-2.5 px-3 font-mono text-emerald-600 dark:text-emerald-400 font-bold">
+                          <td className="py-2.5 px-3 tabular-nums text-emerald-600 dark:text-emerald-400 font-bold">
                             ₹{Number(inv.paid_amount).toLocaleString('en-IN')}
                           </td>
-                          <td className="py-2.5 px-3 font-mono">
+                          <td className="py-2.5 px-3 tabular-nums">
                             <span className={hasDue ? 'text-red-500 font-bold' : 'text-slate-400'}>
                               ₹{Number(inv.balance_due).toLocaleString('en-IN')}
                             </span>
@@ -2148,7 +2148,7 @@ export default function MemberPortal() {
                 </div>
                 <div>
                   <span className="text-[10px] font-bold text-slate-400 block">Rest Countdown</span>
-                  <span className="text-lg font-extrabold font-mono text-slate-900 dark:text-white">
+                  <span className="text-lg font-extrabold tabular-nums text-slate-900 dark:text-white">
                     {Math.floor(restTimerSeconds / 60)}:
                     {String(restTimerSeconds % 60).padStart(2, '0')}
                   </span>
@@ -2220,7 +2220,7 @@ export default function MemberPortal() {
                     min={1}
                     value={activeSetNum}
                     onChange={(e) => setActiveSetNum(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-xs font-bold text-center font-mono"
+                    className="w-full px-3 py-2 rounded-xl bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-xs font-bold text-center tabular-nums"
                   />
                 </div>
 
@@ -2233,7 +2233,7 @@ export default function MemberPortal() {
                     min={1}
                     value={actualReps}
                     onChange={(e) => setActualReps(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-xs font-bold text-center font-mono"
+                    className="w-full px-3 py-2 rounded-xl bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-xs font-bold text-center tabular-nums"
                   />
                 </div>
 
@@ -2245,7 +2245,7 @@ export default function MemberPortal() {
                     type="number"
                     value={actualWeight}
                     onChange={(e) => setActualWeight(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-xs font-bold text-center font-mono"
+                    className="w-full px-3 py-2 rounded-xl bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-xs font-bold text-center tabular-nums"
                   />
                 </div>
 
@@ -2286,7 +2286,7 @@ export default function MemberPortal() {
                         {item.sets} Sets × {item.reps}
                       </span>
                       {item.target_weight_kg && item.target_weight_kg > 0 && (
-                        <span className="text-[10px] text-slate-400 block font-mono">
+                        <span className="text-[10px] text-slate-400 block tabular-nums">
                           {item.target_weight_kg} kg • Rest {item.rest_seconds || 60}s
                         </span>
                       )}
@@ -2311,7 +2311,7 @@ export default function MemberPortal() {
                     max={240}
                     value={sessionDuration}
                     onChange={(e) => setSessionDuration(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-300 dark:border-ak-line text-xs font-bold font-mono"
+                    className="w-full px-3 py-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-300 dark:border-ak-line text-xs font-bold tabular-nums"
                   />
                 </div>
 
@@ -2387,7 +2387,7 @@ export default function MemberPortal() {
                     required
                     value={progWeight}
                     onChange={(e) => setProgWeight(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line text-xs font-bold font-mono"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line text-xs font-bold tabular-nums"
                   />
                 </div>
 
@@ -2399,7 +2399,7 @@ export default function MemberPortal() {
                     placeholder="e.g. 15.5"
                     value={progFat}
                     onChange={(e) => setProgFat(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line text-xs font-bold font-mono"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line text-xs font-bold tabular-nums"
                   />
                 </div>
 
@@ -2411,7 +2411,7 @@ export default function MemberPortal() {
                     placeholder="e.g. 102"
                     value={progChest}
                     onChange={(e) => setProgChest(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line text-xs font-bold font-mono"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line text-xs font-bold tabular-nums"
                   />
                 </div>
 
@@ -2423,7 +2423,7 @@ export default function MemberPortal() {
                     placeholder="e.g. 82"
                     value={progWaist}
                     onChange={(e) => setProgWaist(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line text-xs font-bold font-mono"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line text-xs font-bold tabular-nums"
                   />
                 </div>
 
@@ -2435,7 +2435,7 @@ export default function MemberPortal() {
                     placeholder="e.g. 96"
                     value={progHips}
                     onChange={(e) => setProgHips(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line text-xs font-bold font-mono"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line text-xs font-bold tabular-nums"
                   />
                 </div>
 
@@ -2447,7 +2447,7 @@ export default function MemberPortal() {
                     placeholder="e.g. 38"
                     value={progArms}
                     onChange={(e) => setProgArms(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line text-xs font-bold font-mono"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line text-xs font-bold tabular-nums"
                   />
                 </div>
               </div>
@@ -2713,33 +2713,33 @@ export default function MemberPortal() {
               </div>
               <div className="flex justify-between py-1.5 border-b border-slate-100 dark:border-ak-line">
                 <span className="text-slate-400">Original Fee:</span>
-                <span className="font-mono text-slate-800 dark:text-slate-200">
+                <span className="tabular-nums text-slate-800 dark:text-slate-200">
                   ₹{Number(receiptModalInvoice.original_amount).toLocaleString('en-IN')}
                 </span>
               </div>
               {Number(receiptModalInvoice.discount_amount) > 0 && (
                 <div className="flex justify-between py-1.5 border-b border-slate-100 dark:border-ak-line text-emerald-500">
                   <span>Discount Applied:</span>
-                  <span className="font-mono font-bold">
+                  <span className="tabular-nums font-bold">
                     -₹{Number(receiptModalInvoice.discount_amount).toLocaleString('en-IN')}
                   </span>
                 </div>
               )}
               <div className="flex justify-between py-1.5 border-b border-slate-100 dark:border-ak-line font-bold">
                 <span className="text-slate-900 dark:text-white">Final Net Payable:</span>
-                <span className="font-mono text-slate-900 dark:text-white text-sm">
+                <span className="tabular-nums text-slate-900 dark:text-white text-sm">
                   ₹{Number(receiptModalInvoice.final_amount).toLocaleString('en-IN')}
                 </span>
               </div>
               <div className="flex justify-between py-1.5 border-b border-slate-100 dark:border-ak-line text-emerald-600 dark:text-emerald-400">
                 <span className="font-bold">Total Paid to Date:</span>
-                <span className="font-mono font-bold">
+                <span className="tabular-nums font-bold">
                   ₹{Number(receiptModalInvoice.paid_amount).toLocaleString('en-IN')}
                 </span>
               </div>
               <div className="flex justify-between py-2 bg-red-500/10 px-3 rounded-xl">
                 <span className="font-bold text-ak-red">Remaining Balance (Udhar):</span>
-                <span className="font-mono font-bold text-ak-red text-sm">
+                <span className="tabular-nums font-bold text-ak-red text-sm">
                   ₹{Number(receiptModalInvoice.balance_due).toLocaleString('en-IN')}
                 </span>
               </div>
@@ -2763,7 +2763,7 @@ export default function MemberPortal() {
                           ({alloc.payment?.payment_method || 'Cash'})
                         </span>
                       </div>
-                      <span className="font-mono font-bold text-emerald-500">
+                      <span className="tabular-nums font-bold text-emerald-500">
                         ₹{Number(alloc.amount).toLocaleString('en-IN')}
                       </span>
                     </div>

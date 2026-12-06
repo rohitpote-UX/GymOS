@@ -896,14 +896,14 @@ export const Pos: React.FC = () => {
                         {ord.member && (
                           <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono mt-0.5">#{ord.member.member_code}</div>
                         )}
-                        <div className="text-[10px] text-slate-500 dark:text-slate-400 font-mono mt-1">{ord.order_date} • {ord.payment_method.toUpperCase()}</div>
+                        <div className="text-[10px] text-slate-500 dark:text-slate-400 tabular-nums mt-1">{ord.order_date} • {ord.payment_method.toUpperCase()}</div>
                       </div>
 
                       <div className="text-right">
-                        <div className="font-bold text-slate-900 dark:text-white text-sm font-mono">₹{parseFloat(ord.total_amount as string).toFixed(2)}</div>
-                        <div className="text-[10px] text-emerald-600 dark:text-emerald-400 font-mono">Paid: ₹{parseFloat(ord.paid_amount as string).toFixed(2)}</div>
+                        <div className="font-bold text-slate-900 dark:text-white text-sm tabular-nums">₹{parseFloat(ord.total_amount as string).toFixed(2)}</div>
+                        <div className="text-[10px] text-emerald-600 dark:text-emerald-400 tabular-nums">Paid: ₹{parseFloat(ord.paid_amount as string).toFixed(2)}</div>
                         {parseFloat(ord.balance_due as string) > 0 && (
-                          <div className="text-[10px] text-amber-600 dark:text-amber-400 font-mono">Due: ₹{parseFloat(ord.balance_due as string).toFixed(2)}</div>
+                          <div className="text-[10px] text-amber-600 dark:text-amber-400 tabular-nums">Due: ₹{parseFloat(ord.balance_due as string).toFixed(2)}</div>
                         )}
                       </div>
                     </div>

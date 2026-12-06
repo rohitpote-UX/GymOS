@@ -347,7 +347,7 @@ export default function PendingPayments() {
             </div>
           </div>
           <div className="mt-2">
-            <span className="text-2xl sm:text-3xl font-extrabold text-rose-600 dark:text-rose-400 font-mono tracking-tight">
+            <span className="text-2xl sm:text-3xl font-extrabold text-rose-600 dark:text-rose-400 tabular-nums tracking-tight">
               ₹{Number(kpis.total_outstanding || 0).toLocaleString('en-IN')}
             </span>
           </div>
@@ -365,7 +365,7 @@ export default function PendingPayments() {
             </div>
           </div>
           <div className="mt-2">
-            <span className="text-2xl sm:text-3xl font-extrabold text-amber-600 dark:text-amber-400 font-mono tracking-tight">
+            <span className="text-2xl sm:text-3xl font-extrabold text-amber-600 dark:text-amber-400 tabular-nums tracking-tight">
               ₹{Number(kpis.overdue_amount || 0).toLocaleString('en-IN')}
             </span>
           </div>
@@ -383,7 +383,7 @@ export default function PendingPayments() {
             </div>
           </div>
           <div className="mt-2">
-            <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white font-mono tracking-tight">
+            <span className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tabular-nums tracking-tight">
               {kpis.partial_invoices_count || 0}
             </span>
           </div>
@@ -401,7 +401,7 @@ export default function PendingPayments() {
             </div>
           </div>
           <div className="mt-2">
-            <span className="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 font-mono tracking-tight">
+            <span className="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums tracking-tight">
               ₹{Number(kpis.collected_today || 0).toLocaleString('en-IN')}
             </span>
           </div>
@@ -533,7 +533,7 @@ export default function PendingPayments() {
                             <span className="font-bold text-sm text-slate-900 dark:text-white block truncate">
                               {inv.member ? `${inv.member.first_name} ${inv.member.last_name || ''}` : 'Member'}
                             </span>
-                            <span className="text-[11px] text-slate-500 dark:text-slate-400 font-mono block truncate">
+                            <span className="text-[11px] text-slate-500 dark:text-slate-400 block truncate">
                               {inv.member?.phone} • {inv.membership?.plan?.name || 'Plan'}
                             </span>
                           </div>
@@ -544,19 +544,19 @@ export default function PendingPayments() {
                       <div className="grid grid-cols-3 gap-2 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-200/80 dark:border-ak-line p-2.5 text-center">
                         <div className="min-w-0">
                           <span className="block text-[9px] font-bold text-slate-400">Total</span>
-                          <span className="font-mono font-bold text-xs text-slate-900 dark:text-white">
+                          <span className="tabular-nums font-bold text-xs text-slate-900 dark:text-white">
                             ₹{Number(inv.total_amount).toLocaleString('en-IN')}
                           </span>
                         </div>
                         <div className="min-w-0">
                           <span className="block text-[9px] font-bold text-slate-400">Paid</span>
-                          <span className="font-mono font-bold text-xs text-emerald-600 dark:text-emerald-400">
+                          <span className="tabular-nums font-bold text-xs text-emerald-600 dark:text-emerald-400">
                             ₹{Number(inv.paid_amount).toLocaleString('en-IN')}
                           </span>
                         </div>
                         <div className="min-w-0">
                           <span className="block text-[9px] font-bold text-slate-400">Pending</span>
-                          <span className="font-mono font-extrabold text-xs text-rose-600 dark:text-rose-400">
+                          <span className="tabular-nums font-extrabold text-xs text-rose-600 dark:text-rose-400">
                             ₹{balance.toLocaleString('en-IN')}
                           </span>
                         </div>
@@ -667,7 +667,7 @@ export default function PendingPayments() {
                           </td>
 
                           {/* Total */}
-                          <td className="py-3 px-3 text-right font-mono font-bold text-slate-900 dark:text-white">
+                          <td className="py-3 px-3 text-right tabular-nums font-bold text-slate-900 dark:text-white">
                             ₹{Number(inv.total_amount).toLocaleString('en-IN')}
                             {Number(inv.discount_amount) > 0 && (
                               <div className="text-[9px] text-emerald-500 font-normal">
@@ -677,12 +677,12 @@ export default function PendingPayments() {
                           </td>
 
                           {/* Paid */}
-                          <td className="py-3 px-3 text-right font-mono text-emerald-600 dark:text-emerald-400 font-bold">
+                          <td className="py-3 px-3 text-right tabular-nums text-emerald-600 dark:text-emerald-400 font-bold">
                             ₹{Number(inv.paid_amount).toLocaleString('en-IN')}
                           </td>
 
                           {/* Pending Balance */}
-                          <td className="py-3 px-3 text-right font-mono font-extrabold text-rose-600 dark:text-rose-400 text-sm">
+                          <td className="py-3 px-3 text-right tabular-nums font-extrabold text-rose-600 dark:text-rose-400 text-sm">
                             ₹{balance.toLocaleString('en-IN')}
                           </td>
 
@@ -782,7 +782,7 @@ export default function PendingPayments() {
               </div>
               <div className="text-right">
                 <span className="text-[10px] font-bold text-slate-400 block">Pending Due</span>
-                <span className="text-lg font-extrabold text-rose-500 font-mono">
+                <span className="text-lg font-extrabold text-rose-500 tabular-nums">
                   ₹{Number(collectModalInvoice.balance_due).toLocaleString('en-IN')}
                 </span>
               </div>
@@ -802,7 +802,7 @@ export default function PendingPayments() {
                   value={collectAmount}
                   onChange={(e) => setCollectAmount(e.target.value)}
                   required
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-slate-900 dark:text-white font-mono text-base font-bold focus:outline-none focus:border-rose-500"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-slate-900 dark:text-white tabular-nums text-base font-bold focus:outline-none focus:border-rose-500"
                 />
 
                 {/* Preset Fast Click Buttons */}
@@ -833,7 +833,7 @@ export default function PendingPayments() {
                 <div className="mt-2 text-right">
                   <span className="text-[11px] font-semibold text-slate-400">
                     Remaining balance after payment:{' '}
-                    <strong className="text-slate-800 dark:text-white font-mono">
+                    <strong className="text-slate-800 dark:text-white tabular-nums">
                       ₹{Math.max(0, collectModalInvoice.balance_due - (parseFloat(collectAmount) || 0)).toLocaleString('en-IN')}
                     </strong>
                   </span>
@@ -966,17 +966,17 @@ export default function PendingPayments() {
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-400">Mobile:</span>
-                <span className="font-mono text-slate-900 dark:text-white">{reminderModalInvoice.member?.phone}</span>
+                <span className="tabular-nums text-slate-900 dark:text-white">{reminderModalInvoice.member?.phone}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-400">Pending Amount:</span>
-                <span className="font-mono font-bold text-rose-500">
+                <span className="tabular-nums font-bold text-rose-500">
                   ₹{Number(reminderModalInvoice.balance_due).toLocaleString('en-IN')}
                 </span>
               </div>
               <div className="flex justify-between">
                 <span className="text-slate-500 dark:text-slate-400">Due Date:</span>
-                <span className="font-mono text-slate-800 dark:text-slate-300">{reminderModalInvoice.due_date}</span>
+                <span className="tabular-nums text-slate-800 dark:text-slate-300">{reminderModalInvoice.due_date}</span>
               </div>
             </div>
 
@@ -1108,7 +1108,7 @@ export default function PendingPayments() {
                   <span className="font-extrabold text-slate-900 dark:text-white text-sm block">
                     {detailsModalInvoice.member?.first_name} {detailsModalInvoice.member?.last_name}
                   </span>
-                  <span className="text-slate-400 font-mono text-[11px] block">
+                  <span className="text-slate-400 tabular-nums text-[11px] block">
                     Phone: {detailsModalInvoice.member?.phone}
                   </span>
                   <span className="text-slate-400 font-mono text-[11px] block">
@@ -1141,13 +1141,13 @@ export default function PendingPayments() {
                       <td className="py-2.5 px-3 font-semibold text-slate-800 dark:text-slate-200">
                         {detailsModalInvoice.membership?.plan?.name || 'Gym Membership'}
                       </td>
-                      <td className="py-2.5 px-3 text-right font-mono">
+                      <td className="py-2.5 px-3 text-right tabular-nums">
                         ₹{Number(detailsModalInvoice.subtotal).toLocaleString('en-IN')}
                       </td>
-                      <td className="py-2.5 px-3 text-right font-mono text-emerald-500">
+                      <td className="py-2.5 px-3 text-right tabular-nums text-emerald-500">
                         -₹{Number(detailsModalInvoice.discount_amount).toLocaleString('en-IN')}
                       </td>
-                      <td className="py-2.5 px-3 text-right font-mono font-bold text-slate-900 dark:text-white">
+                      <td className="py-2.5 px-3 text-right tabular-nums font-bold text-slate-900 dark:text-white">
                         ₹{Number(detailsModalInvoice.total_amount).toLocaleString('en-IN')}
                       </td>
                     </tr>
@@ -1183,7 +1183,7 @@ export default function PendingPayments() {
                             <td className="py-2 px-3 text-slate-400 text-[10px]">
                               {alloc.payment?.payment_method || 'CASH'}
                             </td>
-                            <td className="py-2 px-3 text-right font-mono font-bold text-emerald-500">
+                            <td className="py-2 px-3 text-right tabular-nums font-bold text-emerald-500">
                               ₹{Number(alloc.amount).toLocaleString('en-IN')}
                             </td>
                           </tr>
@@ -1198,14 +1198,14 @@ export default function PendingPayments() {
               <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line flex items-center justify-between">
                 <div>
                   <span className="text-xs font-semibold text-slate-400">Total Confirmed Payments:</span>
-                  <div className="text-sm font-bold font-mono text-emerald-500">
+                  <div className="text-sm font-bold tabular-nums text-emerald-500">
                     ₹{Number(detailsModalInvoice.paid_amount).toLocaleString('en-IN')}
                   </div>
                 </div>
 
                 <div className="text-right">
                   <span className="text-xs font-semibold text-slate-400">Current Balance Due (बाकी):</span>
-                  <div className="text-xl font-extrabold font-mono text-rose-500">
+                  <div className="text-xl font-extrabold tabular-nums text-rose-500">
                     ₹{Number(detailsModalInvoice.balance_due).toLocaleString('en-IN')}
                   </div>
                 </div>

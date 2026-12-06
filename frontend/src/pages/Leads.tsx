@@ -450,7 +450,7 @@ export default function Leads() {
                       <div className="space-y-0.5">
                         <a
                           href={`tel:${lead.phone}`}
-                          className="text-emerald-600 dark:text-emerald-400 font-mono text-xs flex items-center gap-1 hover:underline"
+                          className="text-emerald-600 dark:text-emerald-400 tabular-nums text-xs flex items-center gap-1 hover:underline"
                         >
                           <Phone className="w-3 h-3 text-slate-500 dark:text-slate-400" />
                           <span>{lead.phone}</span>
@@ -458,7 +458,7 @@ export default function Leads() {
                         {lead.email && <div className="text-[10px] text-slate-500 dark:text-slate-400 truncate max-w-[150px]">{lead.email}</div>}
                       </div>
 
-                      <div className="text-right text-[11px] font-mono">
+                      <div className="text-right text-[11px] tabular-nums">
                         {lead.followup_date && (
                           <div className="text-amber-600 dark:text-amber-400 flex items-center gap-1 justify-end">
                             <Clock className="w-3 h-3" />
@@ -565,7 +565,7 @@ export default function Leads() {
                           )}
                         </td>
                         <td className="py-3 px-4">
-                          <div className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300 font-mono">
+                          <div className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300 tabular-nums">
                             <Phone className="w-3 h-3 text-slate-500 dark:text-slate-400" />
                             <a href={`tel:${lead.phone}`} className="hover:underline">{lead.phone}</a>
                           </div>
@@ -581,7 +581,7 @@ export default function Leads() {
                         </td>
                         <td className="py-3 px-4">
                           {lead.followup_date ? (
-                            <div className="flex items-center gap-1 font-mono text-slate-700 dark:text-slate-300">
+                            <div className="flex items-center gap-1 tabular-nums text-slate-700 dark:text-slate-300">
                               <Clock className="w-3 h-3 text-amber-600 dark:text-amber-400" />
                               {lead.followup_date}
                             </div>
@@ -722,7 +722,7 @@ export default function Leads() {
                     placeholder="98200XXXXX"
                     value={newLeadForm.phone}
                     onChange={(e) => setNewLeadForm({ ...newLeadForm, phone: e.target.value })}
-                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 font-mono"
+                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 tabular-nums"
                   />
                 </div>
                 <div>
@@ -776,7 +776,7 @@ export default function Leads() {
                     type="date"
                     value={newLeadForm.followup_date}
                     onChange={(e) => setNewLeadForm({ ...newLeadForm, followup_date: e.target.value })}
-                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 font-mono"
+                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 tabular-nums"
                   />
                 </div>
                 <div>
@@ -859,7 +859,7 @@ export default function Leads() {
                     type="date"
                     value={followupForm.next_followup_date}
                     onChange={(e) => setFollowupForm({ ...followupForm, next_followup_date: e.target.value })}
-                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 font-mono"
+                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 tabular-nums"
                   />
                 </div>
               </div>
@@ -940,7 +940,7 @@ export default function Leads() {
                         placeholder="0.00"
                         value={convertForm.paid_amount}
                         onChange={(e) => setConvertForm({ ...convertForm, paid_amount: e.target.value })}
-                        className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
+                        className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white tabular-nums focus:outline-none focus:border-emerald-500"
                       />
                     </div>
                     <div>
@@ -952,7 +952,7 @@ export default function Leads() {
                         placeholder="0.00"
                         value={convertForm.discount_amount}
                         onChange={(e) => setConvertForm({ ...convertForm, discount_amount: e.target.value })}
-                        className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
+                        className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white tabular-nums focus:outline-none focus:border-emerald-500"
                       />
                     </div>
                   </div>
@@ -1005,7 +1005,7 @@ export default function Leads() {
                   required
                   value={trialForm.trial_date}
                   onChange={(e) => setTrialForm({ ...trialForm, trial_date: e.target.value })}
-                  className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 font-mono"
+                  className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 tabular-nums"
                 />
               </div>
 

@@ -248,7 +248,7 @@ export default function Reports() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-2xl p-5 backdrop-blur-sm">
               <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Gross Collections Today</span>
-              <div className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-2 font-mono">
+              <div className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-2 tabular-nums">
                 ₹{Number(dailyData.collections || 0).toLocaleString('en-IN')}
               </div>
               <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Receipts recorded today</p>
@@ -256,7 +256,7 @@ export default function Reports() {
 
             <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-2xl p-5 backdrop-blur-sm">
               <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Expenses Paid Today</span>
-              <div className="text-2xl font-bold text-rose-600 dark:text-rose-400 mt-2 font-mono">
+              <div className="text-2xl font-bold text-rose-600 dark:text-rose-400 mt-2 tabular-nums">
                 ₹{Number(dailyData.expenses || 0).toLocaleString('en-IN')}
               </div>
               <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Cash & bank vouchers</p>
@@ -264,7 +264,7 @@ export default function Reports() {
 
             <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-2xl p-5 backdrop-blur-sm">
               <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Net Cash Flow Today</span>
-              <div className="text-2xl font-bold text-slate-900 dark:text-white mt-2 font-mono">
+              <div className="text-2xl font-bold text-slate-900 dark:text-white mt-2 tabular-nums">
                 ₹{Number(dailyData.net_cash_flow || 0).toLocaleString('en-IN')}
               </div>
               <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Collections minus expenses</p>
@@ -302,7 +302,7 @@ export default function Reports() {
                 return (
                   <div key={method} className="bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-slate-800 rounded-xl p-3.5">
                     <span className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold block">{method.replace('_', ' ')}</span>
-                    <span className="text-base font-bold text-slate-900 dark:text-white mt-1 block font-mono">
+                    <span className="text-base font-bold text-slate-900 dark:text-white mt-1 block tabular-nums">
                       ₹{Number(amt).toLocaleString('en-IN')}
                     </span>
                   </div>
@@ -319,21 +319,21 @@ export default function Reports() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-2xl p-5 backdrop-blur-sm">
               <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Month-To-Date Revenue</span>
-              <div className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-2 font-mono">
+              <div className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-2 tabular-nums">
                 ₹{Number(monthlyData.total_collections || 0).toLocaleString('en-IN')}
               </div>
             </div>
 
             <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-2xl p-5 backdrop-blur-sm">
               <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Month-To-Date Expenses</span>
-              <div className="text-2xl font-extrabold text-rose-600 dark:text-rose-400 mt-2 font-mono">
+              <div className="text-2xl font-extrabold text-rose-600 dark:text-rose-400 mt-2 tabular-nums">
                 ₹{Number(monthlyData.total_expenses || 0).toLocaleString('en-IN')}
               </div>
             </div>
 
             <div className="bg-white dark:bg-slate-900/60 shadow-xs dark:shadow-none border border-slate-200 dark:border-slate-800 rounded-2xl p-5 backdrop-blur-sm">
               <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">Net Operating Profit</span>
-              <div className="text-2xl font-extrabold text-slate-900 dark:text-white mt-2 font-mono">
+              <div className="text-2xl font-extrabold text-slate-900 dark:text-white mt-2 tabular-nums">
                 ₹{Number(monthlyData.net_operating_profit || 0).toLocaleString('en-IN')}
               </div>
             </div>
@@ -362,10 +362,10 @@ export default function Reports() {
                     const net = row.collections - row.expenses;
                     return (
                       <tr key={row.date} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/30 transition-colors">
-                        <td className="py-2.5 px-4 font-mono text-slate-700 dark:text-slate-300">{row.day}</td>
-                        <td className="py-2.5 px-4 font-mono text-emerald-600 dark:text-emerald-400">₹{row.collections.toLocaleString('en-IN')}</td>
-                        <td className="py-2.5 px-4 font-mono text-rose-600 dark:text-rose-400">₹{row.expenses.toLocaleString('en-IN')}</td>
-                        <td className={`py-2.5 px-4 font-mono font-bold ${net >= 0 ? 'text-slate-900 dark:text-white' : 'text-rose-600 dark:text-rose-400'}`}>
+                        <td className="py-2.5 px-4 tabular-nums text-slate-700 dark:text-slate-300">{row.day}</td>
+                        <td className="py-2.5 px-4 tabular-nums text-emerald-600 dark:text-emerald-400">₹{row.collections.toLocaleString('en-IN')}</td>
+                        <td className="py-2.5 px-4 tabular-nums text-rose-600 dark:text-rose-400">₹{row.expenses.toLocaleString('en-IN')}</td>
+                        <td className={`py-2.5 px-4 tabular-nums font-bold ${net >= 0 ? 'text-slate-900 dark:text-white' : 'text-rose-600 dark:text-rose-400'}`}>
                           ₹{net.toLocaleString('en-IN')}
                         </td>
                         <td className="py-2.5 px-4 text-slate-700 dark:text-slate-300">{row.check_ins} check-ins</td>
@@ -434,9 +434,9 @@ export default function Reports() {
                           {row.member?.first_name} {row.member?.last_name}
                         </td>
                         <td className="py-2.5 px-4 text-slate-500 dark:text-slate-400 font-mono">{row.member?.member_code}</td>
-                        <td className="py-2.5 px-4 text-slate-700 dark:text-slate-300 font-mono">{row.member?.phone}</td>
+                        <td className="py-2.5 px-4 text-slate-700 dark:text-slate-300 tabular-nums">{row.member?.phone}</td>
                         <td className="py-2.5 px-4 text-slate-700 dark:text-slate-300">{row.plan?.name}</td>
-                        <td className="py-2.5 px-4 text-rose-600 dark:text-rose-400 font-mono font-bold">{row.end_date}</td>
+                        <td className="py-2.5 px-4 text-rose-600 dark:text-rose-400 tabular-nums font-bold">{row.end_date}</td>
                         <td className="py-2.5 px-4 text-right">
                           <a
                             href={`https://wa.me/91${row.member?.phone}?text=Hi%20${row.member?.first_name},%20your%20gym%20membership%20is%20expiring%20on%20${row.end_date}.%20Kindly%20renew%20to%20continue%20your%20workouts!`}
@@ -502,7 +502,7 @@ export default function Reports() {
                       <tr key={m.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/30 transition-colors">
                         <td className="py-2.5 px-4 font-semibold text-slate-900 dark:text-white">{m.first_name} {m.last_name}</td>
                         <td className="py-2.5 px-4 text-slate-500 dark:text-slate-400 font-mono">{m.member_code}</td>
-                        <td className="py-2.5 px-4 text-slate-700 dark:text-slate-300 font-mono">{m.phone}</td>
+                        <td className="py-2.5 px-4 text-slate-700 dark:text-slate-300 tabular-nums">{m.phone}</td>
                         <td className="py-2.5 px-4 text-slate-700 dark:text-slate-300">{m.active_membership?.plan?.name || 'Active'}</td>
                         <td className="py-2.5 px-4 text-right">
                           <a
@@ -532,7 +532,7 @@ export default function Reports() {
               <span className="text-[10px] font-semibold text-rose-600 dark:text-rose-400">
                 Total Outstanding Dues Balance
               </span>
-              <div className="text-3xl font-extrabold text-rose-600 dark:text-rose-400 mt-1 font-mono">
+              <div className="text-3xl font-extrabold text-rose-600 dark:text-rose-400 mt-1 tabular-nums">
                 ₹{Number(duesData.total_dues_amount || 0).toLocaleString('en-IN')}
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Pending payments across all active member accounts</p>
@@ -564,10 +564,10 @@ export default function Reports() {
                     <tr key={m.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/30 transition-colors">
                       <td className="py-2.5 px-4 font-semibold text-slate-900 dark:text-white">{m.first_name} {m.last_name}</td>
                       <td className="py-2.5 px-4 text-slate-500 dark:text-slate-400 font-mono">{m.member_code}</td>
-                      <td className="py-2.5 px-4 text-slate-700 dark:text-slate-300 font-mono">{m.phone}</td>
-                      <td className="py-2.5 px-4 text-slate-700 dark:text-slate-300 font-mono">₹{Number(m.total_fees_billed).toLocaleString('en-IN')}</td>
-                      <td className="py-2.5 px-4 text-emerald-600 dark:text-emerald-400 font-mono">₹{Number(m.total_fees_paid).toLocaleString('en-IN')}</td>
-                      <td className="py-2.5 px-4 text-right font-mono font-bold text-rose-600 dark:text-rose-400">
+                      <td className="py-2.5 px-4 text-slate-700 dark:text-slate-300 tabular-nums">{m.phone}</td>
+                      <td className="py-2.5 px-4 text-slate-700 dark:text-slate-300 tabular-nums">₹{Number(m.total_fees_billed).toLocaleString('en-IN')}</td>
+                      <td className="py-2.5 px-4 text-emerald-600 dark:text-emerald-400 tabular-nums">₹{Number(m.total_fees_paid).toLocaleString('en-IN')}</td>
+                      <td className="py-2.5 px-4 text-right tabular-nums font-bold text-rose-600 dark:text-rose-400">
                         ₹{Number(m.outstanding_balance).toLocaleString('en-IN')}
                       </td>
                     </tr>
@@ -587,7 +587,7 @@ export default function Reports() {
               <span className="text-[10px] font-semibold text-rose-600 dark:text-rose-400">
                 Audited Debt Aging Overview (थकीत उधारी वयोमान)
               </span>
-              <div className="text-3xl font-extrabold text-rose-600 dark:text-rose-400 mt-1 font-mono">
+              <div className="text-3xl font-extrabold text-rose-600 dark:text-rose-400 mt-1 tabular-nums">
                 ₹{Number(agingData?.summary?.total_outstanding || 0).toLocaleString('en-IN')}
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -607,35 +607,35 @@ export default function Reports() {
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
             <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800">
               <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 block">Not Yet Due</span>
-              <span className="text-lg font-extrabold text-slate-900 dark:text-white font-mono mt-1 block">
+              <span className="text-lg font-extrabold text-slate-900 dark:text-white tabular-nums mt-1 block">
                 ₹{Number(agingData?.summary?.current_not_due || 0).toLocaleString('en-IN')}
               </span>
               <span className="text-[10px] text-emerald-600 dark:text-emerald-400">Within payment terms</span>
             </div>
             <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
               <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400 block">1–7 Days</span>
-              <span className="text-lg font-extrabold text-amber-700 dark:text-amber-300 font-mono mt-1 block">
+              <span className="text-lg font-extrabold text-amber-700 dark:text-amber-300 tabular-nums mt-1 block">
                 ₹{Number(agingData?.summary?.days_1_to_7 || 0).toLocaleString('en-IN')}
               </span>
               <span className="text-[10px] text-amber-400/80">Gentle Reminder</span>
             </div>
             <div className="p-4 rounded-xl bg-orange-500/10 border border-orange-500/20">
               <span className="text-[10px] font-bold text-orange-600 dark:text-orange-400 block">8–30 Days</span>
-              <span className="text-lg font-extrabold text-orange-700 dark:text-orange-300 font-mono mt-1 block">
+              <span className="text-lg font-extrabold text-orange-700 dark:text-orange-300 tabular-nums mt-1 block">
                 ₹{Number(agingData?.summary?.days_8_to_30 || 0).toLocaleString('en-IN')}
               </span>
               <span className="text-[10px] text-orange-400/80">Follow-up Call</span>
             </div>
             <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20">
               <span className="text-[10px] font-bold text-rose-600 dark:text-rose-400 block">31–60 Days</span>
-              <span className="text-lg font-extrabold text-rose-700 dark:text-rose-300 font-mono mt-1 block">
+              <span className="text-lg font-extrabold text-rose-700 dark:text-rose-300 tabular-nums mt-1 block">
                 ₹{Number(agingData?.summary?.days_31_to_60 || 0).toLocaleString('en-IN')}
               </span>
               <span className="text-[10px] text-rose-400/80">Urgent Notice</span>
             </div>
             <div className="p-4 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-500/30">
               <span className="text-[10px] font-bold text-red-600 dark:text-red-400 block">&gt; 60 Days</span>
-              <span className="text-lg font-extrabold text-red-600 dark:text-red-400 font-mono mt-1 block">
+              <span className="text-lg font-extrabold text-red-600 dark:text-red-400 tabular-nums mt-1 block">
                 ₹{Number(agingData?.summary?.days_over_60 || 0).toLocaleString('en-IN')}
               </span>
               <span className="text-[10px] text-red-600 dark:text-red-400">Critical Overdue</span>
@@ -677,8 +677,8 @@ export default function Reports() {
                         <td className="py-2.5 px-4 font-semibold text-slate-800 dark:text-slate-200">
                           {inv.member?.first_name} {inv.member?.last_name}
                         </td>
-                        <td className="py-2.5 px-4 text-slate-700 dark:text-slate-300 font-mono">{inv.member?.phone}</td>
-                        <td className="py-2.5 px-4 text-slate-500 dark:text-slate-400 font-mono">{inv.due_date}</td>
+                        <td className="py-2.5 px-4 text-slate-700 dark:text-slate-300 tabular-nums">{inv.member?.phone}</td>
+                        <td className="py-2.5 px-4 text-slate-500 dark:text-slate-400 tabular-nums">{inv.due_date}</td>
                         <td className="py-2.5 px-4">
                           <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
                             inv.aging_bracket === 'days_over_60'
@@ -694,9 +694,9 @@ export default function Reports() {
                             {inv.aging_bracket?.replace(/_/g, ' ')} ({inv.age_days}d)
                           </span>
                         </td>
-                        <td className="py-2.5 px-4 text-slate-700 dark:text-slate-300 font-mono">₹{Number(inv.final_amount).toLocaleString('en-IN')}</td>
-                        <td className="py-2.5 px-4 text-emerald-600 dark:text-emerald-400 font-mono">₹{Number(inv.paid_amount).toLocaleString('en-IN')}</td>
-                        <td className="py-2.5 px-4 text-right font-mono font-bold text-rose-600 dark:text-rose-400">
+                        <td className="py-2.5 px-4 text-slate-700 dark:text-slate-300 tabular-nums">₹{Number(inv.final_amount).toLocaleString('en-IN')}</td>
+                        <td className="py-2.5 px-4 text-emerald-600 dark:text-emerald-400 tabular-nums">₹{Number(inv.paid_amount).toLocaleString('en-IN')}</td>
+                        <td className="py-2.5 px-4 text-right tabular-nums font-bold text-rose-600 dark:text-rose-400">
                           ₹{Number(inv.balance_due).toLocaleString('en-IN')}
                         </td>
                       </tr>
@@ -717,14 +717,14 @@ export default function Reports() {
               <span className="text-[10px] font-semibold text-indigo-600 dark:text-indigo-400">
                 Membership Discount Audit Trail & Compliance
               </span>
-              <div className="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1 font-mono">
+              <div className="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400 mt-1 tabular-nums">
                 ₹{Number(discountData?.summary?.total_discount_amount || 0).toLocaleString('en-IN')}
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                 Complete audit log of all discounts granted by Owners, Managers, and Front Desk staff.
               </p>
             </div>
-            <div className="flex gap-4 text-xs font-mono">
+            <div className="flex gap-4 text-xs tabular-nums">
               <div className="bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 p-3 rounded-xl">
                 <span className="text-[10px] text-slate-500 dark:text-slate-400 block">Discounts Granted</span>
                 <span className="font-bold text-slate-900 dark:text-white text-base">{discountData?.summary?.discounted_invoices_count || 0}</span>
@@ -745,7 +745,7 @@ export default function Reports() {
                     <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 block">{role.replace(/_/g, ' ')}</span>
                     <span className="text-xs text-slate-500 dark:text-slate-400">{stats.count} approved discounts</span>
                   </div>
-                  <span className="text-base font-extrabold text-indigo-600 dark:text-indigo-400 font-mono">
+                  <span className="text-base font-extrabold text-indigo-600 dark:text-indigo-400 tabular-nums">
                     ₹{Number(stats.total).toLocaleString('en-IN')}
                   </span>
                 </div>
@@ -783,7 +783,7 @@ export default function Reports() {
                   ) : (
                     discountData?.audits?.map((aud: any) => (
                       <tr key={aud.id} className="hover:bg-slate-100/80 dark:hover:bg-slate-800/30 transition-colors">
-                        <td className="py-2.5 px-4 font-mono text-slate-500 dark:text-slate-400">{aud.created_at?.split('T')[0]}</td>
+                        <td className="py-2.5 px-4 tabular-nums text-slate-500 dark:text-slate-400">{aud.created_at?.split('T')[0]}</td>
                         <td className="py-2.5 px-4 font-semibold text-slate-900 dark:text-white">
                           {aud.member?.first_name} {aud.member?.last_name}
                         </td>
@@ -799,7 +799,7 @@ export default function Reports() {
                         <td className="py-2.5 px-4 text-slate-500 dark:text-slate-400 italic">
                           {aud.reason || 'Standard concession'}
                         </td>
-                        <td className="py-2.5 px-4 text-right font-mono font-bold text-indigo-600 dark:text-indigo-400">
+                        <td className="py-2.5 px-4 text-right tabular-nums font-bold text-indigo-600 dark:text-indigo-400">
                           ₹{Number(aud.discount_amount).toLocaleString('en-IN')}
                         </td>
                       </tr>
@@ -820,7 +820,7 @@ export default function Reports() {
               <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
                 Invoiced Sales vs Actual Cash Collections
               </span>
-              <div className="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1 font-mono">
+              <div className="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1 tabular-nums">
                 {salesVsColsData?.summary?.collection_efficiency || 100}%
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -829,7 +829,7 @@ export default function Reports() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 font-mono">
+          <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 tabular-nums">
             <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800">
               <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 block font-sans">Invoiced Sales (Accrual)</span>
               <span className="text-xl font-extrabold text-slate-900 dark:text-white mt-1 block">
@@ -872,7 +872,7 @@ export default function Reports() {
                 {Object.entries(salesVsColsData.collections_by_method).map(([method, stats]: [string, any]) => (
                   <div key={method} className="p-3 bg-white dark:bg-slate-900/80 rounded-xl border border-slate-200 dark:border-slate-800">
                     <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 block">{method.replace(/_/g, ' ')}</span>
-                    <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400 font-mono mt-1 block">
+                    <span className="text-base font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums mt-1 block">
                       ₹{Number(stats.total).toLocaleString('en-IN')}
                     </span>
                     <span className="text-[10px] text-slate-500 dark:text-slate-400">{stats.count} transactions</span>
@@ -912,9 +912,9 @@ export default function Reports() {
                     <td className="py-3 px-4 text-slate-500 dark:text-slate-400 font-mono">{b.code}</td>
                     <td className="py-3 px-4 text-slate-700 dark:text-slate-300">{b.city || 'Mumbai'}</td>
                     <td className="py-3 px-4 text-emerald-600 dark:text-emerald-400 font-bold">{b.active_members} members</td>
-                    <td className="py-3 px-4 font-mono text-emerald-600 dark:text-emerald-400 font-semibold">₹{Number(b.collections).toLocaleString('en-IN')}</td>
-                    <td className="py-3 px-4 font-mono text-rose-600 dark:text-rose-400 font-semibold">₹{Number(b.expenses).toLocaleString('en-IN')}</td>
-                    <td className="py-3 px-4 text-right font-mono font-bold text-slate-900 dark:text-white">
+                    <td className="py-3 px-4 tabular-nums text-emerald-600 dark:text-emerald-400 font-semibold">₹{Number(b.collections).toLocaleString('en-IN')}</td>
+                    <td className="py-3 px-4 tabular-nums text-rose-600 dark:text-rose-400 font-semibold">₹{Number(b.expenses).toLocaleString('en-IN')}</td>
+                    <td className="py-3 px-4 text-right tabular-nums font-bold text-slate-900 dark:text-white">
                       ₹{Number(b.net_profit).toLocaleString('en-IN')}
                     </td>
                   </tr>

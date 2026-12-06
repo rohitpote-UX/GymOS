@@ -242,7 +242,7 @@ export default function AiAdvisor() {
                 {insights.churn_risks.slice(0, 2).map((m) => (
                   <div key={m.id} className="text-[11px] text-slate-700 dark:text-slate-300 flex items-center justify-between">
                     <span className="truncate">{m.name}</span>
-                    <span className="text-amber-400/90 font-mono text-[10px]">{m.reason}</span>
+                    <span className="text-amber-400/90 text-[10px]">{m.reason}</span>
                   </div>
                 ))}
               </div>
@@ -265,7 +265,7 @@ export default function AiAdvisor() {
                 {insights.top_margin_products.slice(0, 3).map((prod, idx) => (
                   <div key={idx} className="flex items-center justify-between text-xs">
                     <span className="text-slate-800 dark:text-slate-200 truncate">{prod.name}</span>
-                    <span className="text-emerald-600 dark:text-emerald-400 font-mono font-bold text-[11px]">
+                    <span className="text-emerald-600 dark:text-emerald-400 tabular-nums font-bold text-[11px]">
                       {prod.gross_margin_percent}% margin
                     </span>
                   </div>

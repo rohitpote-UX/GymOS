@@ -399,7 +399,7 @@ export default function SupportTickets() {
                         </span>
                       </td>
 
-                      <td className="py-3.5 px-4 text-right text-slate-500 dark:text-slate-400 font-mono text-[11px]">
+                      <td className="py-3.5 px-4 text-right text-slate-500 dark:text-slate-400 tabular-nums text-[11px]">
                         {new Date(t.created_at).toLocaleDateString()}
                       </td>
                     </tr>

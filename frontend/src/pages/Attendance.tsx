@@ -560,7 +560,7 @@ export default function Attendance() {
                     {t('attendance.scan_member_pass', 'Front Desk Barcode / QR Scanner')}
                   </h3>
                 </div>
-                <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-mono">
+                <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">
                   {t('attendance.usb_camera', 'USB / Scanner Ready')}
                 </span>
               </div>
@@ -699,7 +699,7 @@ export default function Attendance() {
                         <div className="flex items-center justify-between text-xs pt-1 border-t border-slate-200 dark:border-slate-800/60">
                           <div className="space-y-0.5">
                             <span className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold block">In: {item.check_in_at}</span>
-                            <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono block">
+                            <span className="text-[10px] text-slate-500 dark:text-slate-400 tabular-nums block">
                               Out: {item.check_out_at || 'Currently on floor'}
                             </span>
                           </div>
@@ -750,10 +750,10 @@ export default function Attendance() {
                             <td className="py-3 px-4 font-mono text-slate-500 dark:text-slate-400">
                               {item.member?.member_code}
                             </td>
-                            <td className="py-3 px-4 font-mono text-slate-700 dark:text-slate-300">
+                            <td className="py-3 px-4 tabular-nums text-slate-700 dark:text-slate-300">
                               {item.member?.phone}
                             </td>
-                            <td className="py-3 px-4 font-mono text-emerald-600 dark:text-emerald-400">
+                            <td className="py-3 px-4 tabular-nums text-emerald-600 dark:text-emerald-400">
                               {item.check_in_at}
                             </td>
                             <td className="py-3 px-4">
@@ -765,7 +765,7 @@ export default function Attendance() {
                                 {item.method === 'qr_self_check_in' ? 'Self QR' : item.method.replace('_', ' ')}
                               </span>
                             </td>
-                            <td className="py-3 px-4 font-mono text-slate-500 dark:text-slate-400">
+                            <td className="py-3 px-4 tabular-nums text-slate-500 dark:text-slate-400">
                               {item.check_out_at || '—'}
                             </td>
                             <td className="py-3 px-4 text-right">
@@ -920,7 +920,7 @@ export default function Attendance() {
                       </div>
 
                       <div className="text-right">
-                        <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono block">Code</span>
+                        <span className="text-[10px] text-slate-500 dark:text-slate-400 block">Code</span>
                         <span className="text-xs font-mono font-bold text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-800">
                           {selectedQr.code}
                         </span>
@@ -1075,7 +1075,7 @@ export default function Attendance() {
                             value={geoLat}
                             onChange={(e) => setGeoLat(e.target.value)}
                             placeholder="e.g. 18.5204"
-                            className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-white font-mono"
+                            className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-white tabular-nums"
                           />
                         </div>
                         <div>
@@ -1085,7 +1085,7 @@ export default function Attendance() {
                             value={geoLon}
                             onChange={(e) => setGeoLon(e.target.value)}
                             placeholder="e.g. 73.8567"
-                            className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-white font-mono"
+                            className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-white tabular-nums"
                           />
                         </div>
                       </div>
@@ -1174,13 +1174,13 @@ export default function Attendance() {
                             <td className="py-2.5 px-4 font-mono text-slate-500 dark:text-slate-400">
                               {log.member?.member_code}
                             </td>
-                            <td className="py-2.5 px-4 font-mono text-slate-700 dark:text-slate-300">
+                            <td className="py-2.5 px-4 tabular-nums text-slate-700 dark:text-slate-300">
                               {log.member?.phone}
                             </td>
-                            <td className="py-2.5 px-4 font-mono text-emerald-600 dark:text-emerald-400">
+                            <td className="py-2.5 px-4 tabular-nums text-emerald-600 dark:text-emerald-400">
                               {log.check_in_at}
                             </td>
-                            <td className="py-2.5 px-4 font-mono text-slate-500 dark:text-slate-400">
+                            <td className="py-2.5 px-4 tabular-nums text-slate-500 dark:text-slate-400">
                               {log.check_out_at || 'Currently inside'}
                             </td>
                             <td className="py-2.5 px-4 text-right">

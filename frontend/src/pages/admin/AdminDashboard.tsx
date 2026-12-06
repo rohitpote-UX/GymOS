@@ -1256,7 +1256,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
 
                         <div className="text-right shrink-0">
                           {getStatusBadge(g.status)}
-                          <span className="text-[10px] text-gym-muted block mt-1 font-mono">
+                          <span className="text-[10px] text-gym-muted block mt-1 tabular-nums">
                             {new Date(g.created_at).toLocaleDateString()}
                           </span>
                         </div>
@@ -1397,7 +1397,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                             By {log.user?.name || 'Super Admin'} {log.gym ? `on ${log.gym.name}` : ''}
                           </span>
                         </div>
-                        <span className="text-[10px] text-gym-muted shrink-0 font-mono">
+                        <span className="text-[10px] text-gym-muted shrink-0 tabular-nums">
                           {new Date(log.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                         </span>
                       </div>
@@ -1601,7 +1601,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                           </div>
                           <div className="flex items-center justify-between text-gym-secondary">
                             <span className="text-gym-muted">Contact:</span>
-                            <span className="font-mono text-gym-secondary">
+                            <span className="tabular-nums text-gym-secondary">
                               {gym.phone || owner?.phone || '—'}
                             </span>
                           </div>
@@ -1673,7 +1673,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                           <button
                             onClick={() => handleExtend(gym, 30)}
                             title="Extend Subscription 30 Days"
-                            className="px-2 py-1.5 rounded-lg bg-gym-main border border-gym hover:border-emerald-500 text-gym-secondary hover:text-emerald-500 text-xs font-mono font-semibold transition-colors cursor-pointer"
+                            className="px-2 py-1.5 rounded-lg bg-gym-main border border-gym hover:border-emerald-500 text-gym-secondary hover:text-emerald-500 text-xs tabular-nums font-semibold transition-colors cursor-pointer"
                           >
                             +30d
                           </button>
@@ -1793,7 +1793,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                                 <button
                                   onClick={() => handleExtend(g, 30)}
                                   title="Extend 30 Days"
-                                  className="px-1.5 py-1 rounded bg-gym-main border border-gym text-gym-secondary text-[11px] font-mono cursor-pointer"
+                                  className="px-1.5 py-1 rounded bg-gym-main border border-gym text-gym-secondary text-[11px] tabular-nums cursor-pointer"
                                 >
                                   +30d
                                 </button>
@@ -1983,14 +1983,14 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                         <td className="py-3.5 px-4 font-extrabold text-emerald-500">
                           ₹{Number(p.amount).toLocaleString('en-IN')}
                         </td>
-                        <td className="py-3.5 px-4 text-gym-secondary font-mono text-[11px]">
+                        <td className="py-3.5 px-4 text-gym-secondary text-[11px]">
                           {p.payment_method || 'bank_transfer'}
                         </td>
-                        <td className="py-3.5 px-4 text-gym-muted text-[11px] font-mono">
+                        <td className="py-3.5 px-4 text-gym-muted text-[11px] tabular-nums">
                           {p.period_start ? new Date(p.period_start).toLocaleDateString() : '—'} →{' '}
                           {p.period_end ? new Date(p.period_end).toLocaleDateString() : '—'}
                         </td>
-                        <td className="py-3.5 px-4 text-right font-mono text-gym-muted text-[11px]">
+                        <td className="py-3.5 px-4 text-right tabular-nums text-gym-muted text-[11px]">
                           {new Date(p.created_at).toLocaleString()}
                         </td>
                       </tr>
@@ -2176,7 +2176,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                       <td className="py-3 px-4 font-mono text-[11px] text-gym-muted max-w-xs truncate">
                         {a.payload ? JSON.stringify(a.payload) : '—'}
                       </td>
-                      <td className="py-3 px-4 text-right font-mono text-gym-muted text-[11px]">
+                      <td className="py-3 px-4 text-right tabular-nums text-gym-muted text-[11px]">
                         {new Date(a.created_at).toLocaleString()}
                       </td>
                     </tr>
@@ -2415,7 +2415,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                       placeholder="9820011223"
                       value={regPhone}
                       onChange={(e) => setRegPhone(e.target.value)}
-                      className="w-full px-3 py-2 bg-gym-main border border-gym rounded-xl text-xs text-gym-primary font-mono"
+                      className="w-full px-3 py-2 bg-gym-main border border-gym rounded-xl text-xs text-gym-primary tabular-nums"
                     />
                   </div>
                 </div>
@@ -2502,7 +2502,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                       placeholder="9820011223"
                       value={regOwnerMobile}
                       onChange={(e) => setRegOwnerMobile(e.target.value)}
-                      className="w-full px-3 py-2 bg-gym-main border border-gym rounded-xl text-xs text-gym-primary font-mono"
+                      className="w-full px-3 py-2 bg-gym-main border border-gym rounded-xl text-xs text-gym-primary tabular-nums"
                     />
                   </div>
 
@@ -2607,7 +2607,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                         >
                           <div className="flex items-center justify-between mb-1">
                             <span className="font-bold text-xs text-gym-primary">{p.name}</span>
-                            <span className="text-[10px] font-mono font-bold text-gym-red">
+                            <span className="text-[10px] tabular-nums font-bold text-gym-red">
                               ₹{p.price}/{p.interval}
                             </span>
                           </div>
@@ -2807,7 +2807,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                   <div className="space-y-1.5 text-xs">
                     <div className="flex justify-between">
                       <span className="text-gym-muted">Phone:</span>
-                      <span className="font-mono text-gym-primary">{selectedGymForDetails.phone || '—'}</span>
+                      <span className="tabular-nums text-gym-primary">{selectedGymForDetails.phone || '—'}</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gym-muted">Email:</span>
@@ -2819,7 +2819,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gym-muted">Registered On:</span>
-                      <span className="font-mono text-gym-primary">
+                      <span className="tabular-nums text-gym-primary">
                         {new Date(selectedGymForDetails.created_at).toLocaleDateString()}
                       </span>
                     </div>
@@ -2843,7 +2843,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                       </div>
                       <div className="flex justify-between">
                         <span className="text-gym-muted">Phone:</span>
-                        <span className="font-mono text-gym-primary">{selectedGymForDetails.users[0].phone || '—'}</span>
+                        <span className="tabular-nums text-gym-primary">{selectedGymForDetails.users[0].phone || '—'}</span>
                       </div>
                       <div className="pt-2">
                         <button
@@ -2880,7 +2880,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pt-2 border-t border-gym text-xs">
                   <div>
                     <span className="text-gym-muted block">Expires At:</span>
-                    <span className="font-mono font-bold text-gym-primary">
+                    <span className="tabular-nums font-bold text-gym-primary">
                       {selectedGymForDetails.subscription_expires_at
                         ? new Date(selectedGymForDetails.subscription_expires_at).toLocaleString()
                         : 'Lifetime / Uncapped'}

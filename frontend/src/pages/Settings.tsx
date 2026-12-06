@@ -317,7 +317,7 @@ export const Settings: React.FC = () => {
             <Globe className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
             <span>{t('settings.language_preference', 'Language Preference')}</span>
           </h3>
-          <span className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+          <span className="text-[11px] text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
             {SUPPORTED_LANGUAGES.find((l) => l.code === (user?.language || i18n.language?.slice(0, 2)))?.nativeName}
           </span>
         </div>

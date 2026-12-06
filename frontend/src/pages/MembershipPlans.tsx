@@ -166,7 +166,7 @@ export default function MembershipPlans() {
               </div>
 
               <div className="my-4 pb-4 border-b border-slate-200 dark:border-slate-800">
-                <span className="text-3xl font-extrabold text-slate-900 dark:text-white font-mono">
+                <span className="text-3xl font-extrabold text-slate-900 dark:text-white tabular-nums">
                   ₹{Number(plan.price).toLocaleString('en-IN')}
                 </span>
                 <span className="text-xs text-slate-500 dark:text-slate-400 ml-1.5">/ {plan.duration_days} days</span>
@@ -273,7 +273,7 @@ export default function MembershipPlans() {
                     min="1"
                     value={durationDays}
                     onChange={(e) => setDurationDays(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white tabular-nums focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               </div>
@@ -288,7 +288,7 @@ export default function MembershipPlans() {
                     placeholder="2500"
                     value={price}
                     onChange={(e) => setPrice(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white tabular-nums focus:outline-none focus:border-emerald-500"
                   />
                 </div>
                 <div>
@@ -299,7 +299,7 @@ export default function MembershipPlans() {
                     placeholder="15"
                     value={maxFreezeDays}
                     onChange={(e) => setMaxFreezeDays(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white tabular-nums focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               </div>
@@ -312,7 +312,7 @@ export default function MembershipPlans() {
                     min="1"
                     value={ptSessionsCount}
                     onChange={(e) => setPtSessionsCount(e.target.value)}
-                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-emerald-500"
+                    className="w-full bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-slate-900 dark:text-white tabular-nums focus:outline-none focus:border-emerald-500"
                   />
                 </div>
               )}

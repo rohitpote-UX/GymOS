@@ -1354,7 +1354,7 @@ export default function WorkoutPlans() {
                                 {item.sets} Sets × {item.reps} Reps
                               </span>
                               {item.target_weight_kg && item.target_weight_kg > 0 && (
-                                <span className="text-[10px] text-slate-400 block font-mono">
+                                <span className="text-[10px] text-slate-400 block tabular-nums">
                                   {item.target_weight_kg} kg • Rest {item.rest_seconds || 60}s
                                 </span>
                               )}

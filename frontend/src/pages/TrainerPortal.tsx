@@ -412,7 +412,7 @@ export default function TrainerPortal() {
             <span className="text-gym-micro">Estimated PT Earnings</span>
             <TrendingUp className="w-4 h-4 text-gym-red" />
           </div>
-          <div className="text-gym-hero text-gym-red mt-2 font-mono">
+          <div className="text-gym-hero text-gym-red mt-2 tabular-nums">
             ₹{(metrics?.total_pt_earnings || 0).toLocaleString('en-IN')}
           </div>
           <span className="text-gym-sub text-[11px] mt-1">Commission & payouts</span>
@@ -457,7 +457,7 @@ export default function TrainerPortal() {
                       </div>
                     </td>
 
-                    <td className="py-3 px-3 text-slate-700 dark:text-slate-300 font-mono">
+                    <td className="py-3 px-3 text-slate-700 dark:text-slate-300 tabular-nums">
                       {new Date(sess.scheduled_at).toLocaleString([], {
                         dateStyle: 'short',
                         timeStyle: 'short',
@@ -911,7 +911,7 @@ export default function TrainerPortal() {
                     type="number"
                     value={dietCals}
                     onChange={(e) => setDietCals(Number(e.target.value))}
-                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white font-mono"
+                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white tabular-nums"
                   />
                 </div>
 
@@ -921,7 +921,7 @@ export default function TrainerPortal() {
                     type="number"
                     value={dietProtein}
                     onChange={(e) => setDietProtein(Number(e.target.value))}
-                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white font-mono"
+                    className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white tabular-nums"
                   />
                 </div>
               </div>

@@ -669,7 +669,7 @@ export default function ActionCenter() {
 
                       {/* Due Date */}
                       <td className="py-3.5 px-4">
-                        <span className="text-slate-500 dark:text-slate-400 font-mono text-[11px]">
+                        <span className="text-slate-500 dark:text-slate-400 tabular-nums text-[11px]">
                           {item.due_date || new Date(item.created_at).toLocaleDateString()}
                         </span>
                       </td>

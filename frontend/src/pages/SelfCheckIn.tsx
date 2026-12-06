@@ -603,7 +603,7 @@ export default function SelfCheckIn() {
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-slate-500 dark:text-slate-400">Check-in Time:</span>
-                <span className="font-mono text-slate-700 dark:text-slate-300">
+                <span className="tabular-nums text-slate-700 dark:text-slate-300">
                   {new Date(visitorPassReceipt.check_in_at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}
                 </span>
               </div>
@@ -701,7 +701,7 @@ export default function SelfCheckIn() {
                     year: 'numeric',
                   })}
                 </span>
-                <span className="text-sm font-extrabold text-slate-900 dark:text-white font-mono">
+                <span className="text-sm font-extrabold text-slate-900 dark:text-white tabular-nums">
                   {currentTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
                 </span>
               </div>
@@ -991,7 +991,7 @@ export default function SelfCheckIn() {
                       </h4>
                     </div>
                     <div className="text-right">
-                      <span className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 font-mono">
+                      <span className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums">
                         ₹{pricing.total_amount}
                       </span>
                       <span className="text-[10px] text-slate-500 dark:text-slate-400 block">
