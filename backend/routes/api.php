@@ -22,6 +22,7 @@ use App\Http\Controllers\Api\GymQrCodeController;
 use App\Http\Controllers\Api\InventoryController;
 use App\Http\Controllers\Api\InvoiceController;
 use App\Http\Controllers\Api\LeadController;
+use App\Http\Controllers\Api\MemberAccessController;
 use App\Http\Controllers\Api\MemberController;
 use App\Http\Controllers\Api\MemberMembershipController;
 use App\Http\Controllers\Api\MemberPortalController;
@@ -56,6 +57,9 @@ use Illuminate\Support\Facades\Route;
 // -------------------------------------------------------------
 Route::post('/register', [AuthController::class, 'registerGym'])->middleware('throttle:15,1');
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:20,1');
+Route::get('/member-access/{token}', [MemberAccessController::class, 'showToken'])->middleware('throttle:20,1');
+Route::post('/member-access/{token}', [MemberAccessController::class, 'consumeToken'])->middleware('throttle:20,1');
+Route::post('/member-login', [MemberAccessController::class, 'memberLogin'])->middleware('throttle:10,1');
 Route::post('/billing/webhook', [RazorpayWebhookController::class, 'platform'])->middleware('throttle:120,1');
 Route::match(['get', 'post'], '/whatsapp/webhook', [WhatsAppController::class, 'webhook']);
 
@@ -157,6 +161,10 @@ Route::middleware(['auth:sanctum', 'gym', 'branch'])->group(function () {
     Route::get('/membership-plans', [MembershipPlanController::class, 'index'])->name('membership-plans.index');
 
     // Member Experience Portal (Core)
+    Route::get('/member-portal/bootstrap', [MemberPortalController::class, 'bootstrap']);
+    Route::post('/member-portal/consent', [MemberPortalController::class, 'consent']);
+    Route::post('/member-portal/invite-friend', [MemberPortalController::class, 'inviteFriend']);
+    Route::post('/member-portal/data-request', [MemberPortalController::class, 'dataRequest']);
     Route::get('/member-portal/profile', [MemberPortalController::class, 'profile']);
     Route::get('/member-portal/pass', [MemberPortalController::class, 'pass']);
     Route::get('/member-portal/exercise-library', [MemberPortalController::class, 'exerciseLibrary']);
@@ -225,6 +233,8 @@ Route::middleware(['auth:sanctum', 'gym', 'branch'])->group(function () {
             ->only(['store', 'update', 'destroy'])
             ->middleware('permission:members.manage');
         Route::post('/members/{id}/photo', [MemberController::class, 'updatePhoto'])
+            ->middleware('permission:members.manage');
+        Route::post('/members/{id}/app-access', [MemberAccessController::class, 'sendAccess'])
             ->middleware('permission:members.manage');
 
         // Module 2: Membership Plans & Subscriptions Lifecycle (Core)

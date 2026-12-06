@@ -631,7 +631,14 @@ class RolePermissionTest extends TestCase
             ->getJson("/api/member-portal/profile?member_id={$this->memberB->id}")
             ->assertStatus(200);
         $this->assertEquals($this->memberA->id, $portalRes->json('member.id'));
+        $this->actingAs($this->memberUserA)
+            ->getJson("/api/member-portal/bootstrap?member_id={$this->memberB->id}")
+            ->assertStatus(200)
+            ->assertJsonPath('profile.member_code', $this->memberA->member_code);
         $this->actingAs($this->memberUserA)->getJson('/api/membership-plans')->assertStatus(200);
+        $this->actingAs($this->memberUserA)->postJson("/api/members/{$this->memberB->id}/app-access")->assertStatus(403);
+        $this->actingAs($this->trainer)->postJson("/api/members/{$this->memberA->id}/app-access")->assertStatus(403);
+        $this->actingAs($this->frontDesk)->postJson("/api/members/{$this->memberA->id}/app-access")->assertStatus(201);
 
         // 5. Expired gym owner reaches /billing
         $this->gym->update(['subscription_expires_at' => now()->subDays(5)]);
