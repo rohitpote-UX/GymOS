@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\ActionItem;
+use App\Models\AttendanceLog;
 use App\Models\AuditLog;
 use App\Models\Member;
 use App\Models\MemberDietPlan;
@@ -15,9 +16,24 @@ use App\Models\User;
 use App\Support\CurrentGym;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class TrainerPortalController extends Controller
 {
+    protected function assertMemberAccessible(Request $request, int $memberId): Member
+    {
+        $gymId = CurrentGym::require();
+        $member = Member::where('gym_id', $gymId)->findOrFail($memberId);
+        $user = $request->user();
+
+        if ($user->role === User::ROLE_TRAINER && (int) $member->assigned_trainer_id !== (int) $user->id) {
+            abort(response()->json([
+                'message' => 'This member is not assigned to you.',
+            ], 403));
+        }
+
+        return $member;
+    }
     /**
      * Resolve the trainer user from request.
      */
@@ -91,27 +107,124 @@ class TrainerPortalController extends Controller
 
     public function members(Request $request)
     {
-        $trainer = $this->resolveTrainer($request);
+        $gymId = CurrentGym::require();
+        $user = $request->user();
+        $allForGym = $user->role !== User::ROLE_TRAINER && $request->boolean('all');
 
-        $members = Member::with([
-            'activeMembership.plan',
+        $query = Member::with([
+            'activeMembership:id,member_id,plan_id,end_date',
+            'activeMembership.plan:id,name',
             'primaryBranch:id,name',
         ])
-        ->where('assigned_trainer_id', $trainer->id)
-        ->latest('id')
-        ->get();
+            ->where('gym_id', $gymId)
+            ->addSelect([
+                'has_workout_flag' => MemberWorkoutPlan::selectRaw('1')
+                    ->whereColumn('member_id', 'members.id')
+                    ->where('status', 'active')
+                    ->limit(1),
+                'has_diet_flag' => MemberDietPlan::selectRaw('1')
+                    ->whereColumn('member_id', 'members.id')
+                    ->where('status', 'active')
+                    ->limit(1),
+                'active_workout_end' => MemberWorkoutPlan::select('end_date')
+                    ->whereColumn('member_id', 'members.id')
+                    ->where('status', 'active')
+                    ->orderBy('end_date')
+                    ->limit(1),
+                'active_diet_end' => MemberDietPlan::select('end_date')
+                    ->whereColumn('member_id', 'members.id')
+                    ->where('status', 'active')
+                    ->orderBy('end_date')
+                    ->limit(1),
+                'last_visit_at' => AttendanceLog::select('check_in_at')
+                    ->whereColumn('member_id', 'members.id')
+                    ->orderByDesc('check_in_at')
+                    ->limit(1),
+            ]);
+
+        if (!$allForGym) {
+            $trainer = $this->resolveTrainer($request);
+            $query->where('assigned_trainer_id', $trainer->id);
+        } elseif ($request->filled('trainer_id')) {
+            $query->where('assigned_trainer_id', (int) $request->query('trainer_id'));
+        }
+
+        $members = $query->latest('id')->get();
+        $memberIds = $members->pluck('id');
+
+        $logsByMember = $memberIds->isEmpty()
+            ? collect()
+            : MemberProgressLog::where('gym_id', $gymId)
+                ->whereIn('member_id', $memberIds)
+                ->whereNotNull('weight_kg')
+                ->orderBy('log_date')
+                ->orderBy('id')
+                ->get(['member_id', 'log_date', 'weight_kg'])
+                ->groupBy('member_id');
+
+        $today = Carbon::today();
+        $cutoff30 = $today->copy()->subDays(30)->toDateString();
+
+        $enriched = $members->map(function (Member $m) use ($logsByMember, $today, $cutoff30) {
+            $wEnd = $m->active_workout_end ? Carbon::parse($m->active_workout_end)->toDateString() : null;
+            $dEnd = $m->active_diet_end ? Carbon::parse($m->active_diet_end)->toDateString() : null;
+            $ends = array_values(array_filter([$wEnd, $dEnd]));
+            sort($ends);
+            $planEndsOn = $ends[0] ?? null;
+
+            $lastVisit = $m->last_visit_at ? Carbon::parse($m->last_visit_at)->toDateString() : null;
+            $daysAbsent = $lastVisit ? (int) Carbon::parse($lastVisit)->startOfDay()->diffInDays($today) : null;
+
+            $logs = $logsByMember->get($m->id, collect());
+            $lastLog = $logs->last();
+            $lastWeight = $lastLog ? round((float) $lastLog->weight_kg, 1) : null;
+            $weightChange30d = null;
+
+            if ($lastLog && Carbon::parse($lastLog->log_date)->toDateString() >= $cutoff30 && $logs->count() >= 2) {
+                $baseline = $logs->first(fn ($l) => Carbon::parse($l->log_date)->toDateString() >= $cutoff30 && $l->id !== $lastLog->id)
+                    ?? $logs->slice(-2, 1)->first();
+                if ($baseline) {
+                    $weightChange30d = round((float) $lastLog->weight_kg - (float) $baseline->weight_kg, 1);
+                }
+            }
+
+            $arr = $m->toArray();
+            unset(
+                $arr['has_workout_flag'],
+                $arr['has_diet_flag'],
+                $arr['active_workout_end'],
+                $arr['active_diet_end'],
+                $arr['last_visit_at']
+            );
+            $arr['has_workout'] = (bool) $m->has_workout_flag;
+            $arr['has_diet'] = (bool) $m->has_diet_flag;
+            $arr['plan_ends_on'] = $planEndsOn;
+            $arr['last_visit'] = $lastVisit;
+            $arr['days_absent'] = $daysAbsent;
+            $arr['last_weight'] = $lastWeight;
+            $arr['weight_change_30d'] = $weightChange30d;
+
+            return $arr;
+        });
 
         return response()->json([
-            'members' => $members,
+            'members' => $enriched->values(),
         ]);
     }
 
     public function sessions(Request $request)
     {
-        $trainer = $this->resolveTrainer($request);
+        $user = $request->user();
+        $allForGym = $user->role !== User::ROLE_TRAINER && $request->boolean('all');
 
-        $query = PtSession::with('member:id,first_name,last_name,phone,member_code')
-            ->where('trainer_id', $trainer->id);
+        $query = PtSession::with(['member:id,first_name,last_name,phone,member_code', 'trainer:id,name']);
+
+        if (!$allForGym) {
+            $trainer = $this->resolveTrainer($request);
+            $query->where('trainer_id', $trainer->id);
+        } elseif ($request->filled('trainer_id')) {
+            $query->where('trainer_id', (int) $request->query('trainer_id'));
+        }
 
         if ($request->filled('status')) {
             $query->where('status', $request->query('status'));
@@ -134,16 +247,22 @@ class TrainerPortalController extends Controller
 
     public function completeSession(Request $request, $id)
     {
-        $session = PtSession::findOrFail($id);
+        $session = PtSession::where('gym_id', CurrentGym::require())->findOrFail($id);
+        $user = $request->user();
+        if ($user->role === User::ROLE_TRAINER && (int) $session->trainer_id !== (int) $user->id) {
+            abort(response()->json(['message' => 'This session is not assigned to you.'], 403));
+        }
 
         $validated = $request->validate([
             'notes' => 'nullable|string|max:500',
             'client_feedback' => 'nullable|string|max:500',
+            'status' => 'nullable|string|in:completed,no_show,cancelled',
         ]);
 
+        $newStatus = $validated['status'] ?? 'completed';
         $session->update([
-            'status' => 'completed',
-            'completed_at' => now(),
+            'status' => $newStatus,
+            'completed_at' => $newStatus === 'completed' ? now() : null,
             'notes' => $validated['notes'] ?? $session->notes,
         ]);
 
@@ -151,10 +270,13 @@ class TrainerPortalController extends Controller
             'session_id' => $session->id,
             'trainer_id' => $session->trainer_id,
             'member_id' => $session->member_id,
+            'status' => $newStatus,
         ]);
 
         return response()->json([
-            'message' => 'PT Session marked as completed successfully',
+            'message' => $newStatus === 'completed'
+                ? 'PT Session marked as completed successfully'
+                : 'PT Session status updated',
             'session' => $session->fresh(['member']),
         ]);
     }
@@ -162,11 +284,12 @@ class TrainerPortalController extends Controller
     public function assignWorkout(Request $request)
     {
         $trainer = $this->resolveTrainer($request);
+        $gymId = CurrentGym::require();
 
         $validated = $request->validate([
-            'member_id' => 'required|exists:members,id',
+            'member_id' => ['required', Rule::exists('members', 'id')->where('gym_id', $gymId)],
             'title' => 'required|string|max:150',
-            'goal' => 'required|string|in:fat_loss,muscle_hypertrophy,strength_conditioning,general_fitness,rehab',
+            'goal' => 'required|string|in:fat_loss,weight_loss,muscle_hypertrophy,strength_conditioning,strength_training,general_fitness,beginner_fitness,home_workout,women_fitness,senior_fitness,rehab',
             'difficulty' => 'required|string|in:beginner,intermediate,advanced',
             'days_per_week' => 'required|integer|min:1|max:7',
             'exercises' => 'required|array|min:1',
@@ -175,9 +298,11 @@ class TrainerPortalController extends Controller
             'end_date' => 'nullable|date',
         ]);
 
+        $member = $this->assertMemberAccessible($request, (int) $validated['member_id']);
+
         $plan = MemberWorkoutPlan::create([
-            'gym_id' => CurrentGym::require(),
-            'member_id' => $validated['member_id'],
+            'gym_id' => $gymId,
+            'member_id' => $member->id,
             'trainer_id' => $trainer->id,
             'title' => $validated['title'],
             'goal' => $validated['goal'],
@@ -206,9 +331,10 @@ class TrainerPortalController extends Controller
     public function logProgress(Request $request)
     {
         $trainer = $this->resolveTrainer($request);
+        $gymId = CurrentGym::require();
 
         $validated = $request->validate([
-            'member_id' => 'required|exists:members,id',
+            'member_id' => ['required', Rule::exists('members', 'id')->where('gym_id', $gymId)],
             'log_date' => 'nullable|date',
             'weight_kg' => 'nullable|numeric|min:20|max:300',
             'body_fat_percent' => 'nullable|numeric|min:3|max:60',
@@ -218,9 +344,11 @@ class TrainerPortalController extends Controller
             'notes' => 'nullable|string|max:500',
         ]);
 
+        $member = $this->assertMemberAccessible($request, (int) $validated['member_id']);
+
         $log = MemberProgressLog::create([
-            'gym_id' => CurrentGym::require(),
-            'member_id' => $validated['member_id'],
+            'gym_id' => $gymId,
+            'member_id' => $member->id,
             'logged_by_user_id' => $trainer->id,
             'log_date' => $validated['log_date'] ?? now()->toDateString(),
             'weight_kg' => $validated['weight_kg'] ?? null,
@@ -303,10 +431,8 @@ class TrainerPortalController extends Controller
      */
     public function memberFitnessDetail(Request $request, $id)
     {
-        $trainer = $this->resolveTrainer($request);
         $gymId = CurrentGym::require();
-
-        $member = Member::where('gym_id', $gymId)->findOrFail($id);
+        $member = $this->assertMemberAccessible($request, (int) $id);
 
         $workoutPlans = MemberWorkoutPlan::where('gym_id', $gymId)
             ->where('member_id', $id)
@@ -348,10 +474,10 @@ class TrainerPortalController extends Controller
         $gymId = CurrentGym::require();
 
         $validated = $request->validate([
-            'member_id' => 'required|exists:members,id',
+            'member_id' => ['required', Rule::exists('members', 'id')->where('gym_id', $gymId)],
             'title' => 'required|string|max:150',
             'goal' => 'required|string|max:60',
-            'dietary_preference' => 'required|string|in:vegetarian,non_vegetarian,vegan,eggetarian',
+            'dietary_preference' => 'required|string|in:vegetarian,non_vegetarian,vegan,eggetarian,jain',
             'food_allergies' => 'nullable|string',
             'food_preferences' => 'nullable|string',
             'target_calories' => 'nullable|integer',
@@ -364,7 +490,7 @@ class TrainerPortalController extends Controller
             'notes' => 'nullable|string',
         ]);
 
-        $member = Member::where('gym_id', $gymId)->findOrFail($validated['member_id']);
+        $member = $this->assertMemberAccessible($request, (int) $validated['member_id']);
 
         // Archive previous active diet plan
         MemberDietPlan::where('gym_id', $gymId)

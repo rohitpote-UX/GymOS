@@ -200,6 +200,7 @@ const AppRoutes: React.FC = () => {
         <Route element={<LazyLayoutShell />}>
           <Route element={<OutletSuspense />}>
             <Route path="/trainer-portal" element={<TrainerPortal />} />
+            <Route path="/trainer-portal/member/:memberId" element={<TrainerPortal />} />
             <Route path="/workouts" element={<WorkoutPlans />} />
             <Route path="/diets" element={<DietPlans />} />
             <Route path="/exercise-library" element={<ExerciseLibrary />} />
@@ -233,6 +234,7 @@ const AppRoutes: React.FC = () => {
             {/* Portals (cross-accessible to owners & managers for testing/preview) */}
             <Route path="/portal" element={<MemberPortal />} />
             <Route path="/trainer-portal" element={<TrainerPortal />} />
+            <Route path="/trainer-portal/member/:memberId" element={<TrainerPortal />} />
 
             {/* Operational Modules */}
             <Route path="/attendance" element={<Attendance />} />

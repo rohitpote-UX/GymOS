@@ -9,9 +9,17 @@ use App\Models\MemberWorkoutPlan;
 use App\Models\WorkoutTemplate;
 use App\Support\CurrentGym;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class WorkoutPlanController extends Controller
 {
+    protected function assertTrainerCanAccessMember(Request $request, Member $member): void
+    {
+        $user = $request->user();
+        if ($user && $user->role === 'trainer' && (int) $member->assigned_trainer_id !== (int) $user->id) {
+            abort(response()->json(['message' => 'This member is not assigned to you.'], 403));
+        }
+    }
     protected function checkFitnessAccess(Request $request): ?\Illuminate\Http\JsonResponse
     {
         $user = $request->user();
@@ -73,9 +81,10 @@ class WorkoutPlanController extends Controller
         }
 
         $user = $request->user();
+        $gymId = CurrentGym::require();
 
         $validated = $request->validate([
-            'member_id' => 'required|exists:members,id',
+            'member_id' => ['required', Rule::exists('members', 'id')->where('gym_id', $gymId)],
             'title' => 'required|string|max:150',
             'goal' => 'required|string|max:60',
             'difficulty' => 'required|string|in:beginner,intermediate,advanced',
@@ -87,7 +96,8 @@ class WorkoutPlanController extends Controller
             'status' => 'nullable|string|in:draft,active,paused,completed',
         ]);
 
-        $member = Member::findOrFail($validated['member_id']);
+        $member = Member::where('gym_id', $gymId)->findOrFail($validated['member_id']);
+        $this->assertTrainerCanAccessMember($request, $member);
         $trainerId = ($user->role === 'trainer') ? $user->id : ($member->assigned_trainer_id ?: $user->id);
 
         // If newly created plan is active, deactivate/archive any previous active plans for this member
@@ -165,7 +175,10 @@ class WorkoutPlanController extends Controller
 
         $user = $request->user();
 
-        $existingPlan = MemberWorkoutPlan::findOrFail($id);
+        $existingPlan = MemberWorkoutPlan::with('member')->findOrFail($id);
+        if ($existingPlan->member) {
+            $this->assertTrainerCanAccessMember($request, $existingPlan->member);
+        }
 
         $validated = $request->validate([
             'title' => 'required|string|max:150',
@@ -245,7 +258,10 @@ class WorkoutPlanController extends Controller
             return $denied;
         }
 
-        $plan = MemberWorkoutPlan::findOrFail($id);
+        $plan = MemberWorkoutPlan::with('member')->findOrFail($id);
+        if ($plan->member) {
+            $this->assertTrainerCanAccessMember($request, $plan->member);
+        }
 
         $copy = $plan->replicate(['id', 'created_at', 'updated_at']);
         $copy->title = $plan->title . ' (Copy)';
@@ -270,7 +286,10 @@ class WorkoutPlanController extends Controller
             return $denied;
         }
 
-        $plan = MemberWorkoutPlan::findOrFail($id);
+        $plan = MemberWorkoutPlan::with('member')->findOrFail($id);
+        if ($plan->member) {
+            $this->assertTrainerCanAccessMember($request, $plan->member);
+        }
 
         $validated = $request->validate([
             'status' => 'required|string|in:draft,active,paused,completed,archived',

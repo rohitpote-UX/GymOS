@@ -8,9 +8,17 @@ use App\Models\Member;
 use App\Models\MemberDietPlan;
 use App\Support\CurrentGym;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class DietPlanController extends Controller
 {
+    protected function assertTrainerCanAccessMember(Request $request, Member $member): void
+    {
+        $user = $request->user();
+        if ($user && $user->role === 'trainer' && (int) $member->assigned_trainer_id !== (int) $user->id) {
+            abort(response()->json(['message' => 'This member is not assigned to you.'], 403));
+        }
+    }
     protected function checkFitnessAccess(Request $request): ?\Illuminate\Http\JsonResponse
     {
         $user = $request->user();
@@ -71,12 +79,13 @@ class DietPlanController extends Controller
         }
 
         $user = $request->user();
+        $gymId = CurrentGym::require();
 
         $validated = $request->validate([
-            'member_id' => 'required|exists:members,id',
+            'member_id' => ['required', Rule::exists('members', 'id')->where('gym_id', $gymId)],
             'title' => 'required|string|max:150',
             'goal' => 'required|string|max:60',
-            'dietary_preference' => 'required|string|in:vegetarian,non_vegetarian,vegan,eggetarian',
+            'dietary_preference' => 'required|string|in:vegetarian,non_vegetarian,vegan,eggetarian,jain',
             'food_allergies' => 'nullable|string',
             'food_preferences' => 'nullable|string',
             'target_calories' => 'nullable|integer|min:800|max:8000',
@@ -90,7 +99,8 @@ class DietPlanController extends Controller
             'status' => 'nullable|string|in:draft,active,paused,completed',
         ]);
 
-        $member = Member::findOrFail($validated['member_id']);
+        $member = Member::where('gym_id', $gymId)->findOrFail($validated['member_id']);
+        $this->assertTrainerCanAccessMember($request, $member);
         $trainerId = ($user->role === 'trainer') ? $user->id : ($member->assigned_trainer_id ?: $user->id);
 
         // Calculate macro sums if targets were left empty
@@ -190,12 +200,15 @@ class DietPlanController extends Controller
 
         $user = $request->user();
 
-        $existing = MemberDietPlan::findOrFail($id);
+        $existing = MemberDietPlan::with('member')->findOrFail($id);
+        if ($existing->member) {
+            $this->assertTrainerCanAccessMember($request, $existing->member);
+        }
 
         $validated = $request->validate([
             'title' => 'required|string|max:150',
             'goal' => 'required|string|max:60',
-            'dietary_preference' => 'required|string|in:vegetarian,non_vegetarian,vegan,eggetarian',
+            'dietary_preference' => 'required|string|in:vegetarian,non_vegetarian,vegan,eggetarian,jain',
             'food_allergies' => 'nullable|string',
             'food_preferences' => 'nullable|string',
             'target_calories' => 'nullable|integer',
@@ -265,7 +278,10 @@ class DietPlanController extends Controller
             return $denied;
         }
 
-        $plan = MemberDietPlan::findOrFail($id);
+        $plan = MemberDietPlan::with('member')->findOrFail($id);
+        if ($plan->member) {
+            $this->assertTrainerCanAccessMember($request, $plan->member);
+        }
 
         $copy = $plan->replicate(['id', 'created_at', 'updated_at']);
         $copy->title = $plan->title . ' (Copy)';
@@ -289,7 +305,10 @@ class DietPlanController extends Controller
             return $denied;
         }
 
-        $plan = MemberDietPlan::findOrFail($id);
+        $plan = MemberDietPlan::with('member')->findOrFail($id);
+        if ($plan->member) {
+            $this->assertTrainerCanAccessMember($request, $plan->member);
+        }
 
         $validated = $request->validate([
             'status' => 'required|string|in:draft,active,paused,completed,archived',
