@@ -432,7 +432,7 @@ export default function DietPlans() {
     <div className="p-4 md:p-8 max-w-7xl mx-auto space-y-6">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 bg-emerald-600 text-white px-5 py-3 rounded-2xl shadow-[var(--ak-shadow-float)] flex items-center gap-2 text-sm font-semibold animate-in slide-in-from-bottom">
+        <div className="fixed bottom-6 right-6 z-50 bg-ak-green-tint text-ak-green border border-ak-line px-5 py-3 rounded-2xl shadow-[var(--ak-shadow-float)] flex items-center gap-2 text-sm font-semibold animate-in slide-in-from-bottom">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{toastMessage}</span>
         </div>
@@ -800,7 +800,7 @@ export default function DietPlans() {
               </div>
               <button
                 onClick={() => setTemplatesOpen(true)}
-                className="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-bold hover:bg-amber-400 cursor-pointer shrink-0"
+                className="px-3 py-1.5 rounded-xl bg-ak-surface border border-ak-line text-ak-ink font-bold hover:bg-ak-sunken cursor-pointer shrink-0"
               >
                 Load From Template
               </button>
@@ -1174,7 +1174,7 @@ export default function DietPlans() {
                 type="button"
                 onClick={() => handleSavePlan(false)}
                 disabled={savingPlan}
-                className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-[var(--ak-shadow-card)] cursor-pointer flex items-center gap-2"
+                className="px-6 py-2.5 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-extrabold shadow-[var(--ak-shadow-card)] cursor-pointer flex items-center gap-2"
               >
                 {savingPlan ? 'Publishing...' : 'Publish Active Diet Plan'}
               </button>
@@ -1259,7 +1259,7 @@ export default function DietPlans() {
                 <button
                   type="submit"
                   disabled={creatingFood}
-                  className="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 cursor-pointer"
+                  className="px-3 py-2 rounded-xl bg-ak-red-solid text-white text-xs font-bold hover:bg-ak-red-hover cursor-pointer"
                 >
                   {creatingFood ? 'Adding...' : '+ Add'}
                 </button>
@@ -1389,7 +1389,7 @@ export default function DietPlans() {
                       setTemplatesOpen(false);
                       openNewPlanBuilder(tmpl);
                     }}
-                    className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0 cursor-pointer flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold shrink-0 cursor-pointer flex items-center gap-1.5"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Use Template</span>

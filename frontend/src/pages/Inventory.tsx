@@ -311,7 +311,7 @@ export const Inventory: React.FC = () => {
 
           <button
             onClick={() => setShowAddModal(true)}
-            className="flex items-center gap-1.5 px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-bold rounded-lg shadow-[var(--ak-shadow-card)] transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-4 py-2 bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-bold rounded-lg shadow-[var(--ak-shadow-card)] transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             New Product
@@ -400,7 +400,7 @@ export const Inventory: React.FC = () => {
             onClick={() => setSelectedCategory(cat.key)}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
               selectedCategory === cat.key
-                ? 'bg-emerald-500 text-slate-950 font-bold'
+                ? 'bg-ak-ink text-ak-chalk font-bold'
                 : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
             }`}
           >
@@ -729,7 +729,7 @@ export const Inventory: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold rounded-lg cursor-pointer"
+                  className="px-4 py-2 bg-ak-red-solid hover:bg-ak-red-hover text-white font-bold rounded-lg cursor-pointer"
                 >
                   Create Product & Record Stock
                 </button>
@@ -823,7 +823,7 @@ export const Inventory: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-lg cursor-pointer"
+                  className="px-4 py-2 bg-ak-red-solid hover:bg-ak-red-hover text-white font-bold rounded-lg cursor-pointer"
                 >
                   Apply Stock Adjustment
                 </button>
@@ -933,7 +933,7 @@ export const Inventory: React.FC = () => {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-slate-950 font-bold rounded-lg cursor-pointer"
+                  className="px-4 py-2 bg-ak-red-solid hover:bg-ak-red-hover text-white font-bold rounded-lg cursor-pointer"
                 >
                   Transfer Stock
                 </button>

@@ -403,7 +403,7 @@ export default function WorkoutPlans() {
     <div className="p-4 md:p-8 max-w-7xl mx-auto space-y-6">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 bg-emerald-600 text-white px-5 py-3 rounded-2xl shadow-[var(--ak-shadow-float)] flex items-center gap-2 text-sm font-semibold animate-in slide-in-from-bottom">
+        <div className="fixed bottom-6 right-6 z-50 bg-ak-green-tint text-ak-green border border-ak-line px-5 py-3 rounded-2xl shadow-[var(--ak-shadow-float)] flex items-center gap-2 text-sm font-semibold animate-in slide-in-from-bottom">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{toastMessage}</span>
         </div>
@@ -760,7 +760,7 @@ export default function WorkoutPlans() {
               </div>
               <button
                 onClick={() => setTemplatesOpen(true)}
-                className="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-bold hover:bg-amber-400 cursor-pointer shrink-0"
+                className="px-3 py-1.5 rounded-xl bg-ak-surface border border-ak-line text-ak-ink font-bold hover:bg-ak-sunken cursor-pointer shrink-0"
               >
                 Load From Template
               </button>
