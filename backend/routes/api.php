@@ -26,6 +26,7 @@ use App\Http\Controllers\Api\LeadController;
 use App\Http\Controllers\Api\PublicEnquiryController;
 use App\Http\Controllers\Api\MemberAccessController;
 use App\Http\Controllers\Api\MemberController;
+use App\Http\Controllers\Api\MemberImportController;
 use App\Http\Controllers\Api\MemberMembershipController;
 use App\Http\Controllers\Api\MemberPortalController;
 use App\Http\Controllers\Api\MembershipPlanController;
@@ -244,6 +245,13 @@ Route::middleware(['auth:sanctum', 'gym', 'branch'])->group(function () {
             ->middleware('permission:members.manage');
         Route::post('/members/{id}/photo', [MemberController::class, 'updatePhoto'])
             ->middleware('permission:members.manage');
+        // Register import (owner/manager checked in controller)
+        Route::middleware('permission:members.manage')->group(function () {
+            Route::get('/member-imports', [MemberImportController::class, 'index']);
+            Route::post('/member-imports/preview', [MemberImportController::class, 'preview']);
+            Route::post('/member-imports', [MemberImportController::class, 'store']);
+            Route::post('/member-imports/{id}/undo', [MemberImportController::class, 'undo'])->whereNumber('id');
+        });
         Route::post('/members/{id}/app-access', [MemberAccessController::class, 'sendAccess'])
             ->middleware('permission:members.manage');
         Route::put('/members/{id}/do-not-message', [ReminderController::class, 'updateDoNotMessage'])

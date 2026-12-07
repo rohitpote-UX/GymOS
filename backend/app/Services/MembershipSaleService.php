@@ -80,6 +80,10 @@ class SaleRequest
         public readonly ?string $clientUuid = null,
         public readonly string $source = 'renewal',
         public readonly bool $force = false,
+        // Opening balance (register import): historic sale, custom fee/end date, already-paid amount not counted as today's collection
+        public readonly bool $opening = false,
+        public readonly ?string $endDate = null,
+        public readonly ?float $openingFee = null,
     ) {
     }
 
@@ -108,6 +112,9 @@ class SaleRequest
             clientUuid: !empty($data['client_uuid']) ? trim((string) $data['client_uuid']) : null,
             source: (string) ($data['source'] ?? 'renewal'),
             force: (bool) ($data['force'] ?? false),
+            opening: (bool) ($data['opening'] ?? false),
+            endDate: $data['end_date'] ?? null,
+            openingFee: isset($data['opening_fee']) ? round((float) $data['opening_fee'], 2) : null,
         );
     }
 }
@@ -209,7 +216,7 @@ class MembershipSaleService
             }
 
             // 2. Always enforce role-based discount authorization
-            $subtotal = round((float) $r->plan->price, 2);
+            $subtotal = round((float) ($r->opening && $r->openingFee !== null ? $r->openingFee : $r->plan->price), 2);
             $discountData = $this->financeService->validateDiscount(
                 $r->actor,
                 $subtotal,
@@ -230,7 +237,7 @@ class MembershipSaleService
                 : 0.0;
             $gstInclusive = (bool) ($gymSettings['gst_inclusive'] ?? true);
 
-            if ($gstEnabled && $gstRate > 0.0001) {
+            if (!$r->opening && $gstEnabled && $gstRate > 0.0001) {
                 $gstSplit = GstCalculator::split($afterDiscount, $gstRate, $gstInclusive);
                 $taxRate = $gstRate;
                 $taxableAmount = $gstSplit['taxable'];
@@ -267,7 +274,7 @@ class MembershipSaleService
                 ->lockForUpdate()
                 ->firstOrFail();
 
-            if (!$r->force) {
+            if (!$r->force && !$r->opening) {
                 $recent = MemberMembership::where('gym_id', $gymId)
                     ->where('member_id', $member->id)
                     ->where('membership_plan_id', $r->plan->id)
@@ -298,7 +305,11 @@ class MembershipSaleService
                     : now()->startOfDay();
             }
 
-            $endDate = MemberMembership::endDateFor($startDate, (int) $r->plan->duration_days);
+            $endDate = ($r->opening && $r->endDate)
+                ? Carbon::parse($r->endDate)->startOfDay()
+                : MemberMembership::endDateFor($startDate, (int) $r->plan->duration_days);
+            // Opening entries happened before the app: date them on the start day
+            $bookDate = $r->opening ? $startDate->toDateString() : now()->toDateString();
 
             // 6. Create Membership
             $membership = MemberMembership::create([
@@ -310,7 +321,7 @@ class MembershipSaleService
                 'assigned_trainer_id' => $member->assigned_trainer_id,
                 'start_date' => $startDate->toDateString(),
                 'end_date' => $endDate->toDateString(),
-                'status' => 'active',
+                'status' => ($r->opening && $endDate->lt(now()->startOfDay())) ? 'expired' : 'active',
                 'category' => $r->plan->category ?? 'monthly',
                 'total_price' => $subtotal,
                 'discount_amount' => $discountAmount,
@@ -326,7 +337,7 @@ class MembershipSaleService
             $invoiceNumber = NumberSequence::next($gymId, 'invoice');
             $resolvedDueDate = $r->dueDate
                 ? Carbon::parse($r->dueDate)->toDateString()
-                : now()->addDays(7)->toDateString();
+                : ($r->opening ? $bookDate : now()->addDays(7)->toDateString());
 
             $invStatus = 'unpaid';
             if ($balanceDue <= 0.005) {
@@ -344,7 +355,7 @@ class MembershipSaleService
                 'member_id' => $member->id,
                 'member_membership_id' => $membership->id,
                 'invoice_number' => $invoiceNumber,
-                'invoice_date' => now()->toDateString(),
+                'invoice_date' => $bookDate,
                 'due_date' => $resolvedDueDate,
                 'subtotal' => $subtotal,
                 'discount_type' => $discountData['discount_type'],
@@ -390,7 +401,7 @@ class MembershipSaleService
                 'debit' => $finalPrice,
                 'credit' => 0,
                 'running_balance' => $runningAfterDebit,
-                'transaction_date' => now()->toDateString(),
+                'transaction_date' => $bookDate,
                 'created_by_user_id' => $r->actor->id,
             ]);
 
@@ -399,6 +410,11 @@ class MembershipSaleService
             if ($paid > 0.005) {
                 $receiptNumber = NumberSequence::next($gymId, 'receipt');
                 $payDate = $r->paymentDate ? Carbon::parse($r->paymentDate)->toDateString() : now()->toDateString();
+                if ($r->opening) {
+                    // Paid before the app: never today, so it stays out of today's collection and cash drawer
+                    $payDate = min($bookDate, now()->subDay()->toDateString());
+                }
+                $payMethod = $r->opening ? 'opening_balance' : $r->paymentMethod;
 
                 $payment = Payment::create([
                     'gym_id' => $gymId,
@@ -412,7 +428,7 @@ class MembershipSaleService
                     'amount' => $paid,
                     'discount_amount' => $discountAmount,
                     'balance_after_payment' => $balanceDue,
-                    'payment_method' => $r->paymentMethod,
+                    'payment_method' => $payMethod,
                     'payment_date' => $payDate,
                     'reference_id' => $r->referenceId,
                     'status' => 'completed',
@@ -436,7 +452,7 @@ class MembershipSaleService
                     'type' => 'payment',
                     'reference_type' => 'payment',
                     'reference_id' => $payment->id,
-                    'description' => "Payment #{$receiptNumber} via " . strtoupper($r->paymentMethod),
+                    'description' => $r->opening ? "Opening balance already paid #{$receiptNumber}" : "Payment #{$receiptNumber} via " . strtoupper($r->paymentMethod),
                     'debit' => 0,
                     'credit' => $paid,
                     'running_balance' => round(max(0.0, $runningAfterDebit - $paid), 2),
@@ -449,7 +465,7 @@ class MembershipSaleService
             $member->recalculateBalances();
             $member->syncStatusFromMemberships();
 
-            AuditLog::record('membership.sold', [
+            AuditLog::record($r->opening ? 'membership.imported' : 'membership.sold', [
                 'member_id' => $member->id,
                 'membership_id' => $membership->id,
                 'invoice_id' => $invoice->id,
