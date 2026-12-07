@@ -16,6 +16,7 @@ use App\Models\User;
 use App\Support\CurrentGym;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
 class TrainerPortalController extends Controller
@@ -59,42 +60,71 @@ class TrainerPortalController extends Controller
 
     public function dashboard(Request $request)
     {
-        $trainer = $this->resolveTrainer($request);
+        $user = $request->user();
+        $gymId = CurrentGym::require();
         $now = Carbon::now();
-
-        $assignedMembersCount = Member::where('assigned_trainer_id', $trainer->id)
-            ->where('status', 'active')
-            ->count();
-
-        $todaySessions = PtSession::with('member:id,first_name,last_name,phone,avatar_url')
-            ->where('trainer_id', $trainer->id)
-            ->whereDate('scheduled_at', $now->toDateString())
-            ->orderBy('scheduled_at', 'asc')
-            ->get();
-
         $monthStart = $now->copy()->startOfMonth()->toDateString();
         $monthEnd = $now->copy()->endOfMonth()->toDateString();
 
-        $completedSessionsMonth = PtSession::where('trainer_id', $trainer->id)
-            ->where('status', 'completed')
-            ->whereBetween('scheduled_at', [$monthStart, $monthEnd . ' 23:59:59'])
+        // Owners and managers can see the whole team (all=1) or one trainer (trainer_id).
+        $wholeTeam = $user->role !== User::ROLE_TRAINER && !$request->filled('trainer_id') && $request->boolean('all');
+        $trainer = $wholeTeam ? null : $this->resolveTrainer($request);
+        $scope = function ($q) use ($trainer, $gymId) {
+            $q->where('gym_id', $gymId);
+            $trainer ? $q->where('trainer_id', $trainer->id) : $q->whereNotNull('trainer_id');
+        };
+
+        $assignedMembersCount = Member::where('gym_id', $gymId)
+            ->where('status', 'active')
+            ->when(
+                $trainer,
+                fn ($q) => $q->where('assigned_trainer_id', $trainer->id),
+                fn ($q) => $q->whereNotNull('assigned_trainer_id')
+            )
             ->count();
 
-        $sessionRate = (float) $trainer->pt_session_rate;
-        $commissionPct = (float) $trainer->commission_percent;
-        $sessionEarnings = round($completedSessionsMonth * $sessionRate, 2);
+        $todaySessions = PtSession::with([
+            'member:id,first_name,last_name,phone,member_code',
+            'trainer:id,name',
+            'membership:id,total_pt_sessions,completed_pt_sessions',
+        ])
+            ->where($scope)
+            ->whereDate('session_date', $now->toDateString())
+            ->orderBy('start_time')
+            ->get()
+            ->each(function (PtSession $s) {
+                $m = $s->membership;
+                $s->setAttribute('sessions_left', $m && (int) $m->total_pt_sessions > 0
+                    ? max(0, (int) $m->total_pt_sessions - (int) $m->completed_pt_sessions)
+                    : null);
+            });
+
+        // Earnings: each trainer's completed sessions × that trainer's own session rate.
+        $doneByTrainer = PtSession::where($scope)
+            ->where('status', 'completed')
+            ->whereBetween('session_date', [$monthStart, $monthEnd])
+            ->selectRaw('trainer_id, COUNT(*) as n')
+            ->groupBy('trainer_id')
+            ->pluck('n', 'trainer_id');
+        $rates = User::whereIn('id', $doneByTrainer->keys())->pluck('pt_session_rate', 'id');
+        $completedSessionsMonth = (int) $doneByTrainer->sum();
+        $sessionEarnings = round($doneByTrainer->reduce(fn ($sum, $n, $tid) => $sum + $n * (float) ($rates[$tid] ?? 0), 0.0), 2);
 
         return response()->json([
-            'trainer' => [
+            'trainer' => $trainer ? [
                 'id' => $trainer->id,
                 'name' => $trainer->name,
                 'specialization' => $trainer->specialization,
                 'phone' => $trainer->phone,
                 'avatar_url' => $trainer->avatar_url,
                 'base_salary' => (float) $trainer->base_salary,
-                'session_rate' => $sessionRate,
-                'commission_percent' => $commissionPct,
-            ],
+                'session_rate' => (float) $trainer->pt_session_rate,
+                'commission_percent' => (float) $trainer->commission_percent,
+            ] : null,
+            'trainers' => $user->role === User::ROLE_TRAINER ? [] : User::where('gym_id', $gymId)
+                ->where('role', User::ROLE_TRAINER)
+                ->orderBy('name')
+                ->get(['id', 'name']),
             'metrics' => [
                 'assigned_members_count' => $assignedMembersCount,
                 'today_sessions_count' => $todaySessions->count(),
@@ -112,7 +142,13 @@ class TrainerPortalController extends Controller
         $allForGym = $user->role !== User::ROLE_TRAINER && $request->boolean('all');
 
         $query = Member::with([
-            'activeMembership:id,member_id,plan_id,end_date',
+            // Qualified columns: activeMembership is an ofMany join (unqualified ones are ambiguous).
+            'activeMembership' => fn ($q) => $q->select(
+                'member_memberships.id',
+                'member_memberships.member_id',
+                'member_memberships.membership_plan_id',
+                'member_memberships.end_date'
+            ),
             'activeMembership.plan:id,name',
             'primaryBranch:id,name',
         ])
@@ -231,14 +267,14 @@ class TrainerPortalController extends Controller
         }
 
         if ($request->filled('from')) {
-            $query->whereDate('scheduled_at', '>=', $request->query('from'));
+            $query->whereDate('session_date', '>=', $request->query('from'));
         }
 
         if ($request->filled('to')) {
-            $query->whereDate('scheduled_at', '<=', $request->query('to'));
+            $query->whereDate('session_date', '<=', $request->query('to'));
         }
 
-        $sessions = $query->latest('scheduled_at')->paginate(25);
+        $sessions = $query->orderByDesc('session_date')->orderByDesc('start_time')->paginate(25);
 
         return response()->json([
             'sessions' => $sessions,
@@ -260,11 +296,23 @@ class TrainerPortalController extends Controller
         ]);
 
         $newStatus = $validated['status'] ?? 'completed';
-        $session->update([
-            'status' => $newStatus,
-            'completed_at' => $newStatus === 'completed' ? now() : null,
-            'notes' => $validated['notes'] ?? $session->notes,
-        ]);
+        $wasCompleted = $session->status === 'completed';
+        DB::transaction(function () use ($session, $validated, $newStatus, $wasCompleted) {
+            $session->update([
+                'status' => $newStatus,
+                'completed_at' => $newStatus === 'completed' ? ($session->completed_at ?? now()) : null,
+                'trainer_notes' => $validated['notes'] ?? $session->trainer_notes,
+                'client_feedback' => $validated['client_feedback'] ?? $session->client_feedback,
+            ]);
+
+            // Keep the member's PT package count right (sessions left = total − completed).
+            $membership = $session->membership;
+            if ($membership && !$wasCompleted && $newStatus === 'completed') {
+                $membership->increment('completed_pt_sessions');
+            } elseif ($membership && $wasCompleted && $newStatus !== 'completed' && $membership->completed_pt_sessions > 0) {
+                $membership->decrement('completed_pt_sessions');
+            }
+        });
 
         AuditLog::record('trainer.session_completed', [
             'session_id' => $session->id,

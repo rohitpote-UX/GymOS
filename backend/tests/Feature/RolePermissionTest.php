@@ -603,6 +603,17 @@ class RolePermissionTest extends TestCase
             'member_id' => $this->memberA->id,
         ])->assertStatus(201);
 
+        // Phase 14: trainers only plan for members assigned to them.
+        $this->actingAs($this->trainer)->postJson('/api/workout-plans', [
+            'member_id' => $this->memberB->id,
+            'title' => 'Not mine',
+            'goal' => 'strength',
+            'difficulty' => 'beginner',
+            'days_per_week' => 3,
+            'schedule' => ['Monday' => [['exercise_name' => 'Push Ups', 'sets' => 3, 'reps' => '12']]],
+        ])->assertStatus(403);
+
+        $this->memberA->update(['assigned_trainer_id' => $this->trainer->id]);
         $this->actingAs($this->trainer)->postJson('/api/workout-plans', [
             'member_id' => $this->memberA->id,
             'title' => 'Beginner Strength',
@@ -614,7 +625,6 @@ class RolePermissionTest extends TestCase
             ],
         ])->assertStatus(201);
 
-        $this->memberA->update(['assigned_trainer_id' => $this->trainer->id]);
         $this->actingAs($this->trainer)
             ->getJson("/api/member-portal/profile?member_id={$this->memberA->id}")
             ->assertStatus(200);

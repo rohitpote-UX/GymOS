@@ -1,59 +1,64 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BookOpen, Dumbbell, RefreshCw, Utensils } from 'lucide-react';
-import api, { errorMessage } from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
-import { toast } from '../../components/feedback/feedbackStore';
-import { Button, Card, EmptyState, ListRow, PageHeader, SkeletonCard, StatTile, StatusPill } from '../../components/ui';
+import { Button, Card, ChoiceChips, PageHeader, SkeletonCard, StatTile } from '../../components/ui';
+import { AssignPlanSheet } from './AssignPlanSheet';
 import { MemberFitness } from './MemberFitness';
 import { MyMembers } from './MyMembers';
+import { PtToday } from './PtToday';
 import { useTrainer } from './useTrainer';
+
+type Kind = 'workout' | 'diet' | 'both';
 
 export default function TrainerPortalPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { memberId } = useParams<{ memberId?: string }>();
   const { user } = useAuth();
-  const { metrics, members, sessions, loading, error, refresh } = useTrainer();
-  const [completingId, setCompletingId] = useState<number | null>(null);
+  const { isOwnerOrManager, trainerFilter, setTrainerFilter, trainers, metrics, members, todaySessions, loading, error, refresh } =
+    useTrainer();
+  const [assignIds, setAssignIds] = useState<number[]>([]);
+  const [assignKind, setAssignKind] = useState<Kind>('both');
+  const [fitnessVersion, setFitnessVersion] = useState(0);
 
-  const selectedMemberId = memberId ? Number(memberId) : null;
-
-  const handleQuickDone = async (sessionId: number) => {
-    setCompletingId(sessionId);
-    try {
-      await api.post(`/trainer-portal/sessions/${sessionId}/complete`, { status: 'completed' });
-      toast.success(t('trainer.pt_done', 'Marked done'));
-      refresh();
-    } catch (err) {
-      toast.error(errorMessage(err));
-    } finally {
-      setCompletingId(null);
-    }
+  const openAssign = (ids: number[], kind: Kind = 'both') => {
+    setAssignKind(kind);
+    setAssignIds(ids);
   };
 
-  if (selectedMemberId) {
+  const sheet = (
+    <AssignPlanSheet
+      open={assignIds.length > 0}
+      memberIds={assignIds}
+      defaultIncludeWorkout={assignKind !== 'diet'}
+      defaultIncludeDiet={assignKind !== 'workout'}
+      onClose={() => setAssignIds([])}
+      onAssigned={() => {
+        refresh();
+        setFitnessVersion((v) => v + 1); // reload the open member page
+      }}
+    />
+  );
+
+  if (memberId) {
     return (
       <div className="p-4 md:p-8 max-w-4xl mx-auto">
-        <MemberFitness
-          memberId={selectedMemberId}
-          onBack={() => navigate('/trainer-portal')}
-          onGivePlan={(_id, kind) => navigate(kind === 'diet' ? '/diets' : '/workouts')}
-        />
+        <MemberFitness key={fitnessVersion} memberId={Number(memberId)} onBack={() => navigate('/trainer-portal')} onGivePlan={(id, kind) => openAssign([id], kind || 'both')} />
+        {sheet}
       </div>
     );
   }
 
-  const todayIso = new Date().toISOString().slice(0, 10);
-  const todaySessions = sessions.filter((s) => s.scheduled_at?.startsWith(todayIso));
   const noPlanCount = members.filter((m) => !m.has_workout || !m.has_diet).length;
+  const teamView = isOwnerOrManager && trainerFilter === 'all';
 
   return (
     <div className="p-4 md:p-8 max-w-4xl mx-auto space-y-5">
       <PageHeader
         title={t('trainer.title', 'Trainer')}
-        subtitle={`${user?.name || ''}${noPlanCount > 0 ? ` · ${t('trainer.members_no_plan', '{{count}} have no plan', { count: noPlanCount })}` : ''}`}
+        subtitle={teamView ? t('trainer.whole_team', 'Whole team') : user?.role === 'trainer' ? user?.name : undefined}
         action={
           <Button size="sm" variant="secondary" icon={<RefreshCw className="w-4 h-4" />} onClick={refresh} disabled={loading}>
             {t('common.refresh', 'Refresh')}
@@ -61,85 +66,52 @@ export default function TrainerPortalPage() {
         }
       />
 
+      {isOwnerOrManager && trainers.length > 0 && (
+        <ChoiceChips
+          value={trainerFilter}
+          onChange={(v) => setTrainerFilter(v)}
+          options={[{ value: 'all' as const, label: t('trainer.all_trainers', 'All trainers') }, ...trainers.map((tr) => ({ value: tr.id, label: tr.name }))]}
+        />
+      )}
+
       {error && (
         <Card variant="surface" padding="sm" className="text-ak-danger ak-small">
           {error}
         </Card>
       )}
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-        <StatTile label={t('trainer.my_members', 'My members')} value={String(metrics?.assigned_members_count ?? members.length)} />
+      <div className="grid grid-cols-3 gap-3">
+        <StatTile label={t('trainer.members_title', 'Members')} value={String(metrics?.assigned_members_count ?? members.length)} />
         <StatTile label={t('trainer.filter_no_plan', 'No plan')} value={String(noPlanCount)} tone={noPlanCount > 0 ? 'amber' : 'neutral'} />
         <StatTile label={t('trainer.today_pt', 'PT today')} value={String(todaySessions.length)} />
       </div>
 
-      {/* PT sessions today */}
-      <div className="space-y-2">
-        <h2 className="ak-h3 font-bold text-ak-ink">{t('trainer.today_pt', 'Today')}</h2>
-        {loading && sessions.length === 0 ? (
-          <SkeletonCard />
-        ) : todaySessions.length === 0 ? (
-          <EmptyState title={t('trainer.today_pt', 'PT today')} description={t('trainer.no_pt_today', 'No PT sessions scheduled today')} />
-        ) : (
-          <Card variant="surface" padding="none" className="divide-y divide-ak-line overflow-hidden">
-            {todaySessions.map((sess) => {
-              const done = sess.status === 'completed';
-              const memberName = sess.member ? `${sess.member.first_name} ${sess.member.last_name || ''}`.trim() : 'Member';
-              const timeStr = new Date(sess.scheduled_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-              return (
-                <ListRow
-                  key={sess.id}
-                  title={memberName}
-                  subtitle={`${timeStr}${sess.notes ? ` · ${sess.notes}` : ''}`}
-                  trailing={
-                    done ? (
-                      <StatusPill status="paid" label={t('trainer.pt_done', 'Done')} />
-                    ) : (
-                      <Button size="sm" variant="primary" loading={completingId === sess.id} onClick={() => handleQuickDone(sess.id)}>
-                        {t('trainer.pt_done', 'Done')}
-                      </Button>
-                    )
-                  }
-                />
-              );
-            })}
-          </Card>
-        )}
-      </div>
+      <PtToday sessions={todaySessions} metrics={metrics} loading={loading} showTrainer={teamView} onChanged={refresh} />
 
-      {/* My members */}
-      <div className="space-y-2">
-        <h2 className="ak-h3 font-bold text-ak-ink">{t('trainer.my_members', 'My members')}</h2>
+      <section className="space-y-2">
+        <h2 className="ak-section text-ak-ink">{t('trainer.members_title', 'Members')}</h2>
         {loading && members.length === 0 ? (
           <SkeletonCard />
         ) : (
-          <MyMembers
-            members={members}
-            onSelectMember={(m) => navigate(`/trainer-portal/member/${m.id}`)}
-          />
+          <MyMembers members={members} onSelectMember={(m) => navigate(`/trainer-portal/member/${m.id}`)} onAssignBulk={(ids) => openAssign(ids)} />
         )}
-      </div>
+      </section>
 
-      {/* Quick links */}
+      {sheet}
+
       <div className="grid grid-cols-3 gap-2">
-        <Link to="/workouts">
-          <Card variant="surface" padding="sm" interactive className="flex items-center gap-2">
-            <Dumbbell className="w-4 h-4 text-ak-red shrink-0" />
-            <span className="ak-body-sm font-medium text-ak-ink truncate">{t('trainer.workout_plan', 'Workouts')}</span>
-          </Card>
-        </Link>
-        <Link to="/diets">
-          <Card variant="surface" padding="sm" interactive className="flex items-center gap-2">
-            <Utensils className="w-4 h-4 text-ak-green shrink-0" />
-            <span className="ak-body-sm font-medium text-ak-ink truncate">{t('trainer.diet_plan', 'Diets')}</span>
-          </Card>
-        </Link>
-        <Link to="/exercise-library">
-          <Card variant="surface" padding="sm" interactive className="flex items-center gap-2">
-            <BookOpen className="w-4 h-4 text-ak-ink-2 shrink-0" />
-            <span className="ak-body-sm font-medium text-ak-ink truncate">{t('trainer.library', 'Library')}</span>
-          </Card>
-        </Link>
+        {[
+          { to: '/workouts', icon: <Dumbbell className="w-4 h-4 text-ak-red shrink-0" />, label: t('trainer.workout_plan', 'Workouts') },
+          { to: '/diets', icon: <Utensils className="w-4 h-4 text-ak-green shrink-0" />, label: t('trainer.diet_plan', 'Diets') },
+          { to: '/exercise-library', icon: <BookOpen className="w-4 h-4 text-ak-ink-2 shrink-0" />, label: t('trainer.library', 'Library') },
+        ].map((l) => (
+          <Link key={l.to} to={l.to}>
+            <Card variant="surface" padding="sm" interactive className="flex items-center gap-2 min-h-11">
+              {l.icon}
+              <span className="ak-small font-medium text-ak-ink truncate">{l.label}</span>
+            </Card>
+          </Link>
+        ))}
       </div>
     </div>
   );

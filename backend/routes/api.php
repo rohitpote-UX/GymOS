@@ -15,6 +15,7 @@ use App\Http\Controllers\Api\CashClosingController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\DietPlanController;
 use App\Http\Controllers\Api\ExerciseController;
+use App\Http\Controllers\Api\FitnessToolsController;
 use App\Http\Controllers\Api\ExpenseController;
 use App\Http\Controllers\Api\GlobalSearchController;
 use App\Http\Controllers\Api\GymExerciseLibraryController;
@@ -268,12 +269,18 @@ Route::middleware(['auth:sanctum', 'gym', 'branch'])->group(function () {
         Route::get('/foods', [ExerciseController::class, 'foods']);
         Route::post('/foods', [ExerciseController::class, 'storeFood'])->middleware('permission:diet.manage');
         Route::get('/diet-templates', [ExerciseController::class, 'dietTemplates']);
+        Route::get('/exercise-favourites', [ExerciseController::class, 'favourites']);
+        Route::post('/exercise-favourites', [ExerciseController::class, 'addFavourite']);
+        Route::delete('/exercise-favourites/{exerciseId}', [ExerciseController::class, 'removeFavourite']);
+        Route::get('/fitness/suggest', [FitnessToolsController::class, 'suggest']);
+        Route::get('/foods/{id}/similar', [FitnessToolsController::class, 'similarFoods'])->whereNumber('id');
 
         // Workout Routine Management
         Route::get('/workout-plans', [WorkoutPlanController::class, 'index']);
         Route::get('/workout-plans/{id}', [WorkoutPlanController::class, 'show']);
         Route::middleware('permission:workouts.manage')->group(function () {
             Route::post('/workout-plans', [WorkoutPlanController::class, 'store']);
+            Route::post('/workout-plans/bulk-assign', [WorkoutPlanController::class, 'bulkAssign']);
             Route::put('/workout-plans/{id}', [WorkoutPlanController::class, 'update']);
             Route::post('/workout-plans/{id}/duplicate', [WorkoutPlanController::class, 'duplicate']);
             Route::patch('/workout-plans/{id}/status', [WorkoutPlanController::class, 'updateStatus']);
@@ -284,6 +291,8 @@ Route::middleware(['auth:sanctum', 'gym', 'branch'])->group(function () {
         Route::get('/diet-plans/{id}', [DietPlanController::class, 'show']);
         Route::middleware('permission:diet.manage')->group(function () {
             Route::post('/diet-plans', [DietPlanController::class, 'store']);
+            Route::post('/diet-plans/bulk-assign', [DietPlanController::class, 'bulkAssign']);
+            Route::post('/diet-plans/{id}/swap-item', [FitnessToolsController::class, 'swapDietItem'])->whereNumber('id');
             Route::put('/diet-plans/{id}', [DietPlanController::class, 'update']);
             Route::post('/diet-plans/{id}/duplicate', [DietPlanController::class, 'duplicate']);
             Route::patch('/diet-plans/{id}/status', [DietPlanController::class, 'updateStatus']);

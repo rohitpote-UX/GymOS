@@ -14,8 +14,15 @@ export interface FoodItem {
   dietary_tags?: string[];
 }
 
+/** Server keeps both old and new field names (see backend MealFormat). */
 export interface MealSlotItem {
   food_name: string;
+  name?: string;
+  name_hi?: string | null;
+  name_mr?: string | null;
+  food_id?: number | null;
+  amount?: number | null;
+  unit?: string | null;
   quantity: string;
   calories: number;
   protein: number;
@@ -24,6 +31,8 @@ export interface MealSlotItem {
 }
 
 export interface MealSlot {
+  slot?: string;
+  slot_title?: string;
   slot_name: string;
   time_hint: string;
   items: MealSlotItem[];

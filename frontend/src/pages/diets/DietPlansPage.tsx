@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Apple, Flame, Layers, PieChart, Plus, RefreshCw, Salad, Search, Utensils } from 'lucide-react';
 import api, { errorMessage } from '../../api/client';
 import { toast } from '../../components/feedback/feedbackStore';
@@ -16,6 +17,7 @@ import {
 } from './types';
 
 export default function DietPlansPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [plans, setPlans] = useState<DietPlan[]>([]);
   const [foods, setFoods] = useState<FoodItem[]>([]);
   const [templates, setTemplates] = useState<DietTemplateItem[]>([]);
@@ -82,6 +84,20 @@ export default function DietPlansPage() {
   useEffect(() => {
     fetchData();
   }, []);
+
+  useEffect(() => {
+    const tid = Number(searchParams.get('template_id'));
+    const mid = Number(searchParams.get('member_id'));
+    if (tid && templates.length > 0 && !builderOpen) {
+      const tmpl = templates.find((t) => t.id === tid);
+      if (tmpl) {
+        openNewPlanBuilder(tmpl);
+        if (mid) setSelectedMemberId(mid);
+      }
+      // Open once: drop the link params so a later reload of templates does not reopen the builder.
+      setSearchParams({}, { replace: true });
+    }
+  }, [searchParams, templates]);
 
   const macroTotals = React.useMemo(() => {
     let calories = 0, protein = 0, carbs = 0, fat = 0;

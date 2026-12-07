@@ -91,6 +91,8 @@ export interface DietMealSlot {
   completed_at?: string;
   items: Array<{
     food_name: string;
+    name_hi?: string | null;
+    name_mr?: string | null;
     quantity: string;
     calories: number;
     protein: number;

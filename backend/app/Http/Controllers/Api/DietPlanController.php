@@ -4,10 +4,13 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
+use App\Models\DietTemplate;
 use App\Models\Member;
 use App\Models\MemberDietPlan;
 use App\Support\CurrentGym;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
 class DietPlanController extends Controller
@@ -327,5 +330,121 @@ class DietPlanController extends Controller
             'message' => "Diet plan status updated to '{$validated['status']}'",
             'diet_plan' => $plan,
         ]);
+    }
+
+    /**
+     * Bulk assign a diet template to up to 50 gym members.
+     */
+    public function bulkAssign(Request $request)
+    {
+        if ($denied = $this->checkFitnessAccess($request)) {
+            return $denied;
+        }
+
+        $user = $request->user();
+        $gymId = CurrentGym::require();
+
+        $validated = $request->validate([
+            'template_id' => ['required', 'integer', 'exists:diet_templates,id'],
+            'member_ids' => ['required', 'array', 'min:1', 'max:50'],
+            'member_ids.*' => ['integer', 'distinct', Rule::exists('members', 'id')->where('gym_id', $gymId)],
+            'start_date' => ['nullable', 'date'],
+            'replace' => ['nullable', 'boolean'],
+        ]);
+
+        $template = DietTemplate::findOrFail($validated['template_id']);
+        $memberIds = array_values(array_map('intval', $validated['member_ids']));
+        $members = Member::where('gym_id', $gymId)->whereIn('id', $memberIds)->get()->keyBy('id');
+
+        if ($user->role === 'trainer') {
+            foreach ($memberIds as $mId) {
+                $m = $members->get($mId);
+                if (!$m || (int) $m->assigned_trainer_id !== (int) $user->id) {
+                    return response()->json([
+                        'message' => 'This member is not assigned to you.',
+                    ], 403);
+                }
+            }
+        }
+
+        $replace = (bool) ($validated['replace'] ?? false);
+        $startDate = isset($validated['start_date'])
+            ? Carbon::parse($validated['start_date'])->toDateString()
+            : now()->toDateString();
+        $endDate = Carbon::parse($startDate)->addMonths(2)->toDateString();
+
+        $created = 0;
+        $skipped = 0;
+
+        DB::transaction(function () use (
+            $gymId,
+            $memberIds,
+            $members,
+            $template,
+            $user,
+            $replace,
+            $startDate,
+            $endDate,
+            &$created,
+            &$skipped
+        ) {
+            $activeIds = MemberDietPlan::where('gym_id', $gymId)
+                ->whereIn('member_id', $memberIds)
+                ->where('status', 'active')
+                ->pluck('member_id')
+                ->all();
+            $hasActiveMap = array_flip($activeIds);
+
+            if ($replace && !empty($activeIds)) {
+                MemberDietPlan::where('gym_id', $gymId)
+                    ->whereIn('member_id', $memberIds)
+                    ->where('status', 'active')
+                    ->update(['status' => 'archived']);
+            }
+
+            foreach ($memberIds as $mId) {
+                if (!$replace && isset($hasActiveMap[$mId])) {
+                    $skipped++;
+                    continue;
+                }
+                $member = $members->get($mId);
+                if (!$member) {
+                    continue;
+                }
+
+                MemberDietPlan::create([
+                    'gym_id' => $gymId,
+                    'branch_id' => $member->primary_branch_id,
+                    'member_id' => $member->id,
+                    'trainer_id' => $user->role === 'trainer'
+                        ? $user->id
+                        : ($member->assigned_trainer_id ?: $user->id),
+                    'title' => $template->title,
+                    'goal' => $template->goal,
+                    'dietary_preference' => $template->dietary_preference,
+                    'target_calories' => $template->target_calories,
+                    'target_protein_g' => $template->target_protein_g,
+                    'target_carbs_g' => $template->target_carbs_g,
+                    'target_fat_g' => $template->target_fat_g,
+                    'meals' => $template->meals,
+                    'start_date' => $startDate,
+                    'end_date' => $endDate,
+                    'status' => 'active',
+                    'version' => 1,
+                ]);
+                $created++;
+            }
+        });
+
+        AuditLog::record('diet_plan.bulk_assigned', [
+            'template_id' => $template->id,
+            'created' => $created,
+            'skipped' => $skipped,
+        ]);
+
+        return response()->json([
+            'created' => $created,
+            'skipped' => $skipped,
+        ], 201);
     }
 }

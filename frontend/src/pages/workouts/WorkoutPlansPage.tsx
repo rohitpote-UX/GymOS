@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { BookOpen, Dumbbell, Flame, History, Layers, Plus, RefreshCw, Search, Sparkles } from 'lucide-react';
 import api, { errorMessage } from '../../api/client';
 import { toast } from '../../components/feedback/feedbackStore';
@@ -16,6 +17,7 @@ import {
 } from './types';
 
 export default function WorkoutPlansPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [plans, setPlans] = useState<WorkoutPlan[]>([]);
   const [exercises, setExercises] = useState<ExerciseLibraryItem[]>([]);
   const [templates, setTemplates] = useState<WorkoutTemplateItem[]>([]);
@@ -75,6 +77,20 @@ export default function WorkoutPlansPage() {
   useEffect(() => {
     fetchData();
   }, []);
+
+  useEffect(() => {
+    const tid = Number(searchParams.get('template_id'));
+    const mid = Number(searchParams.get('member_id'));
+    if (tid && templates.length > 0 && !builderOpen) {
+      const tmpl = templates.find((t) => t.id === tid);
+      if (tmpl) {
+        openNewPlanBuilder(tmpl);
+        if (mid) setSelectedMemberId(mid);
+      }
+      // Open once: drop the link params so a later reload of templates does not reopen the builder.
+      setSearchParams({}, { replace: true });
+    }
+  }, [searchParams, templates]);
 
   const openNewPlanBuilder = (template?: WorkoutTemplateItem) => {
     setEditingPlanId(null);
@@ -260,34 +276,10 @@ export default function WorkoutPlansPage() {
       {error && <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-500 text-xs">{error}</div>}
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
-          <span className="text-[11px] font-bold text-slate-500 dark:text-ak-muted block">Active Routines</span>
-          <div className="flex items-center justify-between mt-2">
-            <span className="text-2xl font-extrabold text-slate-900 dark:text-white">{plans.filter((p) => p.status === 'active').length}</span>
-            <Flame className="w-5 h-5 text-ak-red" />
-          </div>
-        </div>
-        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
-          <span className="text-[11px] font-bold text-slate-500 dark:text-ak-muted block">Drafts & Revisions</span>
-          <div className="flex items-center justify-between mt-2">
-            <span className="text-2xl font-extrabold text-slate-900 dark:text-white">{plans.filter((p) => p.status === 'draft' || p.status === 'paused').length}</span>
-            <History className="w-5 h-5 text-amber-500" />
-          </div>
-        </div>
-        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
-          <span className="text-[11px] font-bold text-slate-500 dark:text-ak-muted block">Exercise Database</span>
-          <div className="flex items-center justify-between mt-2">
-            <span className="text-2xl font-extrabold text-slate-900 dark:text-white">{exercises.length}</span>
-            <Dumbbell className="w-5 h-5 text-emerald-500" />
-          </div>
-        </div>
-        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line">
-          <span className="text-[11px] font-bold text-slate-500 dark:text-ak-muted block">Ready Templates</span>
-          <div className="flex items-center justify-between mt-2">
-            <span className="text-2xl font-extrabold text-slate-900 dark:text-white">{(Array.isArray(templates) ? templates : []).length}</span>
-            <Sparkles className="w-5 h-5 text-indigo-500" />
-          </div>
-        </div>
+        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line"><span className="text-[11px] font-bold text-slate-500 block">Active Routines</span><div className="flex items-center justify-between mt-2"><span className="text-2xl font-extrabold text-slate-900 dark:text-white">{plans.filter((p) => p.status === 'active').length}</span><Flame className="w-5 h-5 text-ak-red" /></div></div>
+        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line"><span className="text-[11px] font-bold text-slate-500 block">Drafts & Revisions</span><div className="flex items-center justify-between mt-2"><span className="text-2xl font-extrabold text-slate-900 dark:text-white">{plans.filter((p) => p.status === 'draft' || p.status === 'paused').length}</span><History className="w-5 h-5 text-amber-500" /></div></div>
+        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line"><span className="text-[11px] font-bold text-slate-500 block">Exercise Database</span><div className="flex items-center justify-between mt-2"><span className="text-2xl font-extrabold text-slate-900 dark:text-white">{exercises.length}</span><Dumbbell className="w-5 h-5 text-emerald-500" /></div></div>
+        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line"><span className="text-[11px] font-bold text-slate-500 block">Ready Templates</span><div className="flex items-center justify-between mt-2"><span className="text-2xl font-extrabold text-slate-900 dark:text-white">{(Array.isArray(templates) ? templates : []).length}</span><Sparkles className="w-5 h-5 text-indigo-500" /></div></div>
       </div>
 
       <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line flex flex-col md:flex-row items-center justify-between gap-3">

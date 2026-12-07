@@ -22,6 +22,7 @@ class Food extends Model
         'name_hi',
         'serving_size',
         'serving_unit',
+        'household_unit',
         'calories',
         'protein_g',
         'carbs_g',

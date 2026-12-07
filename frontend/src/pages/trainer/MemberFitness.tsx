@@ -8,6 +8,20 @@ import { formatDate } from '../../lib/formatters';
 import { Button, Card, EmptyState, ListRow, PageHeader, SkeletonCard, StatusPill } from '../../components/ui';
 import { Line } from '../reports/charts/Line';
 import { QuickLogSheet } from './QuickLogSheet';
+import { SwapFoodSheet, type PlanMeal } from './SwapFoodSheet';
+import { localName, mealTitle } from '../../lib/foodName';
+
+type ScheduleDay = { day_name?: string; is_rest_day?: boolean; exercises?: Array<{ name: string; sets: number; reps: string }> };
+
+/** Today's day from a schedule stored as a list (Monday first) or keyed by weekday — same rule as the member app. */
+function todayFrom(schedule: ScheduleDay[] | Record<string, ScheduleDay> | undefined): ScheduleDay | undefined {
+  if (!schedule) return undefined;
+  const now = new Date();
+  const weekday = now.toLocaleDateString('en-US', { weekday: 'long' });
+  const days = Array.isArray(schedule) ? schedule : Object.values(schedule);
+  if (!Array.isArray(schedule) && schedule[weekday.toLowerCase()]) return schedule[weekday.toLowerCase()];
+  return days.find((d) => (d.day_name || '').toLowerCase().includes(weekday.toLowerCase())) ?? days[(now.getDay() + 6) % 7];
+}
 
 interface DossierResponse {
   member: {
@@ -24,7 +38,7 @@ interface DossierResponse {
     goal: string;
     days_per_week: number;
     end_date?: string;
-    schedule?: Record<string, { day_name: string; is_rest_day: boolean; exercises?: Array<{ name: string; sets: number; reps: string }> }>;
+    schedule?: ScheduleDay[] | Record<string, ScheduleDay>;
   }>;
   diet_plans: Array<{
     id: number;
@@ -32,7 +46,7 @@ interface DossierResponse {
     status: string;
     dietary_preference: string;
     target_calories: number;
-    meals?: Array<{ slot_name: string; time_hint?: string; items?: Array<{ food_name: string; quantity: string; calories?: number }> }>;
+    meals?: PlanMeal[];
   }>;
   sessions: Array<{
     id: number;
@@ -61,6 +75,7 @@ export const MemberFitness: React.FC<Props> = ({ memberId, onBack, onGivePlan })
   const [data, setData] = useState<DossierResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [logOpen, setLogOpen] = useState(false);
+  const [swapMeal, setSwapMeal] = useState<number | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -100,8 +115,7 @@ export const MemberFitness: React.FC<Props> = ({ memberId, onBack, onGivePlan })
   const activeWorkout = data.workout_plans.find((p) => p.status === 'active') || data.workout_plans[0] || null;
   const activeDiet = data.diet_plans.find((p) => p.status === 'active') || data.diet_plans[0] || null;
 
-  const weekday = new Date().toLocaleDateString('en-US', { weekday: 'long' }).toLowerCase();
-  const todayDay = activeWorkout?.schedule?.[weekday];
+  const todayDay = todayFrom(activeWorkout?.schedule);
   const workoutExercises = todayDay && !todayDay.is_rest_day ? todayDay.exercises || [] : [];
 
   const weightPoints = [...data.progress_logs]
@@ -201,12 +215,17 @@ export const MemberFitness: React.FC<Props> = ({ memberId, onBack, onGivePlan })
         ) : (
           <div className="space-y-2">
             <div className="ak-body font-semibold text-ak-ink">{activeDiet.title}</div>
+            {activeDiet.status === 'active' && (
+              <p className="ak-tiny text-ak-muted">{t('trainer.tap_meal_to_swap', 'Tap a meal to change a food')}</p>
+            )}
             <div className="divide-y divide-ak-line border-t border-ak-line pt-1">
               {(activeDiet.meals || []).map((slot, sIdx) => (
                 <ListRow
                   key={sIdx}
-                  title={slot.slot_name}
-                  subtitle={(slot.items || []).map((i) => `${i.food_name} (${i.quantity})`).join(', ')}
+                  title={mealTitle(slot, t)}
+                  subtitle={(slot.items || []).map((i) => `${localName(i)}${i.quantity ? ` (${i.quantity})` : ''}`).join(', ')}
+                  chevron={activeDiet.status === 'active' && (slot.items?.length ?? 0) > 0}
+                  onClick={activeDiet.status === 'active' && (slot.items?.length ?? 0) > 0 ? () => setSwapMeal(sIdx) : undefined}
                 />
               ))}
             </div>
@@ -242,8 +261,20 @@ export const MemberFitness: React.FC<Props> = ({ memberId, onBack, onGivePlan })
       </Card>
 
       <p className="ak-caption text-ak-muted text-center pt-1">
-        {t('trainer.safety_disclaimer', 'General fitness guidance. If you have a health problem, ask a doctor first.')}
+        {t('trainer.safety_disclaimer', 'General fitness guidance. If the member has a health problem, ask a doctor first.')}
       </p>
+
+      {activeDiet && (
+        <SwapFoodSheet
+          open={swapMeal !== null}
+          planId={activeDiet.id}
+          preference={activeDiet.dietary_preference}
+          meal={swapMeal !== null ? activeDiet.meals?.[swapMeal] ?? null : null}
+          mealIndex={swapMeal ?? 0}
+          onClose={() => setSwapMeal(null)}
+          onSwapped={load}
+        />
+      )}
 
       <QuickLogSheet
         open={logOpen}

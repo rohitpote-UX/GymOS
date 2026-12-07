@@ -1,8 +1,8 @@
 export interface TrainerMetrics {
   assigned_members_count: number;
-  completed_sessions_this_month: number;
-  scheduled_sessions_today: number;
-  total_pt_earnings: number;
+  today_sessions_count: number;
+  completed_sessions_month: number;
+  session_earnings_month: number;
 }
 
 export interface AssignedMember {
@@ -20,9 +20,14 @@ export interface AssignedMember {
 export interface PtSessionItem {
   id: number;
   member_id: number;
+  session_date: string;
+  start_time?: string | null;
   scheduled_at: string;
-  status: 'scheduled' | 'completed' | 'cancelled';
-  notes?: string;
+  status: 'scheduled' | 'completed' | 'cancelled' | 'no_show';
+  trainer_notes?: string | null;
+  /** PT package sessions still left (null when the member has no package). */
+  sessions_left?: number | null;
+  trainer?: { id: number; name: string } | null;
   member?: {
     id: number;
     first_name: string;

@@ -13,21 +13,16 @@ export interface EnrichedMember extends AssignedMember {
   weight_change_30d?: number | null;
 }
 
-export function useTrainer(initialTrainerFilter: number | 'all' = 'all') {
+/** Trainer home data. Owners and managers see the whole team, or one trainer when filtered. */
+export function useTrainer() {
   const { user } = useAuth();
-  const isOwnerOrManager =
-    user?.role === 'gym_owner' || user?.role === 'branch_manager' || user?.role === 'super_admin';
+  const isOwnerOrManager = user?.role === 'gym_owner' || user?.role === 'branch_manager' || user?.role === 'super_admin';
 
-  const [trainerFilter, setTrainerFilter] = useState<number | 'all'>(initialTrainerFilter);
+  const [trainerFilter, setTrainerFilter] = useState<number | 'all'>('all');
   const [metrics, setMetrics] = useState<TrainerMetrics | null>(null);
-  const [trainerInfo, setTrainerInfo] = useState<{
-    id: number;
-    name: string;
-    session_rate?: number;
-    commission_percent?: number;
-  } | null>(null);
+  const [trainers, setTrainers] = useState<Array<{ id: number; name: string }>>([]);
   const [members, setMembers] = useState<EnrichedMember[]>([]);
-  const [sessions, setSessions] = useState<PtSessionItem[]>([]);
+  const [todaySessions, setTodaySessions] = useState<PtSessionItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -35,25 +30,18 @@ export function useTrainer(initialTrainerFilter: number | 'all' = 'all') {
     try {
       setLoading(true);
       setError(null);
-      const portalParams = isOwnerOrManager
-        ? trainerFilter === 'all'
-          ? { all: 1 }
-          : { trainer_id: trainerFilter }
-        : undefined;
+      const params = isOwnerOrManager ? (trainerFilter === 'all' ? { all: 1 } : { trainer_id: trainerFilter }) : undefined;
 
-      const [dashRes, memRes, sessRes] = await Promise.all([
-        api.get('/trainer-portal/dashboard', { params: portalParams }),
-        api.get('/trainer-portal/members', { params: portalParams }).catch(() => ({ data: { members: [] } })),
-        api.get('/trainer-portal/sessions', { params: portalParams }).catch(() => ({ data: { sessions: [] } })),
+      const [dashRes, memRes] = await Promise.all([
+        api.get('/trainer-portal/dashboard', { params }),
+        api.get('/trainer-portal/members', { params }).catch(() => ({ data: { members: [] } })),
       ]);
 
-      const rawMembers = memRes.data?.members?.data ?? memRes.data?.members ?? memRes.data?.data ?? memRes.data;
-      const rawSessions = sessRes.data?.sessions?.data ?? sessRes.data?.sessions ?? sessRes.data?.data ?? sessRes.data;
-
-      setTrainerInfo(dashRes.data?.trainer || null);
+      const rawMembers = memRes.data?.members?.data ?? memRes.data?.members ?? [];
       setMetrics(dashRes.data?.metrics || null);
+      setTrainers(Array.isArray(dashRes.data?.trainers) ? dashRes.data.trainers : []);
+      setTodaySessions(Array.isArray(dashRes.data?.today_sessions) ? dashRes.data.today_sessions : []);
       setMembers(Array.isArray(rawMembers) ? rawMembers : []);
-      setSessions(Array.isArray(rawSessions) ? rawSessions : []);
     } catch (err) {
       setError(errorMessage(err));
     } finally {
@@ -65,16 +53,5 @@ export function useTrainer(initialTrainerFilter: number | 'all' = 'all') {
     load();
   }, [load]);
 
-  return {
-    isOwnerOrManager,
-    trainerFilter,
-    setTrainerFilter,
-    trainerInfo,
-    metrics,
-    members,
-    sessions,
-    loading,
-    error,
-    refresh: load,
-  };
+  return { isOwnerOrManager, trainerFilter, setTrainerFilter, trainers, metrics, members, todaySessions, loading, error, refresh: load };
 }

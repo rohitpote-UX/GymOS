@@ -16,10 +16,12 @@ class DietTemplate extends Model
 
     protected $fillable = [
         'gym_id',
+        'slug',
         'created_by_user_id',
         'title',
         'goal',
         'dietary_preference',
+        'is_budget',
         'target_calories',
         'target_protein_g',
         'target_carbs_g',
@@ -32,11 +34,12 @@ class DietTemplate extends Model
     protected function casts(): array
     {
         return [
+            'is_budget' => 'boolean',
             'target_calories' => 'integer',
             'target_protein_g' => 'integer',
             'target_carbs_g' => 'integer',
             'target_fat_g' => 'integer',
-            'meals' => 'array',
+            'meals' => \App\Casts\MealsCast::class,
             'is_system' => 'boolean',
             'is_active' => 'boolean',
         ];

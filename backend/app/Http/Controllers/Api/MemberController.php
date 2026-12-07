@@ -348,7 +348,7 @@ class MemberController extends Controller
             'attendance' => fn ($q) => $q->latest('check_in_at')->take(30),
             'attendance.branch:id,name',
             'ledger' => fn ($q) => $q->latest('id')->take(50),
-            'ptSessions' => fn ($q) => $q->latest('scheduled_at')->take(20),
+            'ptSessions' => fn ($q) => $q->orderByDesc('session_date')->orderByDesc('start_time')->take(20),
             'ptSessions.trainer:id,name',
             'posOrders' => fn ($q) => $q->with(['items.product:id,name,brand,sku', 'refunds'])->latest('order_date')->take(20),
         ])->findOrFail($id);

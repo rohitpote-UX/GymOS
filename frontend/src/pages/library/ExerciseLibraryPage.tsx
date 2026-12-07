@@ -1,252 +1,235 @@
-import React, { useEffect, useState } from 'react';
-import { Search, Settings, Video } from 'lucide-react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Dumbbell, PlayCircle, Settings, Star } from 'lucide-react';
 import api, { errorMessage } from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
 import { toast } from '../../components/feedback/feedbackStore';
-import { ExerciseCards } from './ExerciseCards';
+import { Button, Card, ChoiceChips, EmptyState, ListRow, PageHeader, SearchBox, SkeletonRow } from '../../components/ui';
+import { localName } from '../../lib/foodName';
+import { ExerciseSheet } from './ExerciseSheet';
 import { LibraryModals } from './LibraryModals';
 import type { GymExerciseItem, GymVideoSettings } from './types';
 
+/** Muscle chips → the categories they cover. */
+const MUSCLES: Record<string, string[]> = {
+  chest: ['chest'],
+  back: ['back'],
+  shoulders: ['shoulders'],
+  arms: ['biceps', 'triceps', 'arms'],
+  legs: ['legs', 'glutes'],
+  core: ['core', 'abs_core'],
+  cardio: ['cardio', 'mobility', 'full_body'],
+};
+
+const EMPTY_VIDEO_FORM = { title: '', provider: 'youtube', video_url: '', creator_name: '', attribution_text: '', set_as_active_override: true };
+
 export const ExerciseLibraryPage: React.FC = () => {
+  const { t } = useTranslation();
   const { user } = useAuth();
-  const [exercises, setExercises] = useState<GymExerciseItem[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [statusFilter, setStatusFilter] = useState<'all' | 'overridden' | 'platform_default' | 'no_video'>('all');
-  const [selectedMuscle, setSelectedMuscle] = useState('all');
-
-  const [activeWatchVideo, setActiveWatchVideo] = useState<GymExerciseItem | null>(null);
-  const [uploadModalExercise, setUploadModalExercise] = useState<GymExerciseItem | null>(null);
-  const [showSettingsModal, setShowSettingsModal] = useState(false);
-  const [settings, setSettings] = useState<GymVideoSettings>({
-    allow_trainer_uploads: true,
-    enable_member_library: true,
-    require_approval: false,
-  });
-
-  const [customVideoForm, setCustomVideoForm] = useState({
-    title: '',
-    provider: 'youtube',
-    video_url: '',
-    creator_name: '',
-    attribution_text: '',
-    set_as_active_override: true,
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
   const isOwnerOrManager = user?.role === 'gym_owner' || user?.role === 'branch_manager' || user?.role === 'super_admin';
+  const canManageVideo = isOwnerOrManager || user?.role === 'trainer';
 
-  const fetchExercises = async () => {
+  const [exercises, setExercises] = useState<GymExerciseItem[]>([]);
+  const [favourites, setFavourites] = useState<number[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState('');
+  const [muscle, setMuscle] = useState<string>('all');
+  const [open, setOpen] = useState<GymExerciseItem | null>(null);
+
+  const [uploadFor, setUploadFor] = useState<GymExerciseItem | null>(null);
+  const [videoForm, setVideoForm] = useState(EMPTY_VIDEO_FORM);
+  const [showSettings, setShowSettings] = useState(false);
+  const [settings, setSettings] = useState<GymVideoSettings>({ allow_trainer_uploads: true, enable_member_library: true, require_approval: false });
+  const [submitting, setSubmitting] = useState(false);
+
+  const load = useCallback(async () => {
     try {
       setLoading(true);
-      const res = await api.get('/exercise-library');
-      setExercises(res.data);
-    } catch {
-      toast.error('Could not load exercise library');
+      const [libRes, favRes] = await Promise.all([
+        api.get<GymExerciseItem[]>('/exercise-library'),
+        api.get<{ exercise_ids: number[] }>('/exercise-favourites').catch(() => ({ data: { exercise_ids: [] } })),
+      ]);
+      setExercises(Array.isArray(libRes.data) ? libRes.data : []);
+      setFavourites(favRes.data.exercise_ids || []);
+    } catch (err) {
+      toast.error(errorMessage(err));
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
-    fetchExercises();
+    load();
     if (isOwnerOrManager) {
       api.get('/exercise-library/settings/config').then((res) => setSettings(res.data)).catch(() => {});
     }
-  }, []);
+  }, [load, isOwnerOrManager]);
 
-  const filteredExercises = exercises.filter((ex) => {
-    const matchesSearch =
-      !searchQuery ||
-      ex.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      (ex.name_mr && ex.name_mr.includes(searchQuery)) ||
-      (ex.name_hi && ex.name_hi.includes(searchQuery)) ||
-      (ex.code && ex.code.toLowerCase().includes(searchQuery.toLowerCase())) ||
-      (ex.target_muscle_group && ex.target_muscle_group.toLowerCase().includes(searchQuery.toLowerCase()));
+  const shown = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    const list = exercises.filter((ex) => {
+      if (muscle === 'saved' && !favourites.includes(ex.id)) return false;
+      if (muscle !== 'all' && muscle !== 'saved' && !(MUSCLES[muscle] || []).includes(ex.category)) return false;
+      if (!q) return true;
+      return [ex.name, ex.name_hi, ex.name_mr, ex.target_muscle_group].some((v) => v && v.toLowerCase().includes(q));
+    });
+    // Saved ones first, then A–Z.
+    return list.sort((a, b) => Number(favourites.includes(b.id)) - Number(favourites.includes(a.id)) || a.name.localeCompare(b.name));
+  }, [exercises, favourites, muscle, search]);
 
-    const matchesMuscle =
-      selectedMuscle === 'all' ||
-      ex.category === selectedMuscle ||
-      (ex.target_muscle_group && ex.target_muscle_group.toLowerCase().includes(selectedMuscle.toLowerCase()));
-
-    const matchesStatus =
-      statusFilter === 'all' ||
-      (statusFilter === 'overridden' && ex.is_overridden) ||
-      (statusFilter === 'platform_default' && !ex.is_overridden && ex.resolved_video.has_playable_video) ||
-      (statusFilter === 'no_video' && !ex.resolved_video.has_playable_video);
-
-    return matchesSearch && matchesMuscle && matchesStatus;
-  });
-
-  const handleUploadCustomVideo = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!uploadModalExercise) return;
+  const toggleFavourite = async (ex: GymExerciseItem) => {
+    const saved = favourites.includes(ex.id);
+    setFavourites((f) => (saved ? f.filter((id) => id !== ex.id) : [...f, ex.id]));
     try {
-      setIsSubmitting(true);
-      await api.post(`/exercise-library/${uploadModalExercise.id}/custom-video`, customVideoForm);
-      toast.success('Gym tutorial saved! Members now see your custom demonstration.');
-      setUploadModalExercise(null);
-      setCustomVideoForm({
-        title: '',
-        provider: 'youtube',
-        video_url: '',
-        creator_name: user?.name || '',
-        attribution_text: '',
-        set_as_active_override: true,
-      });
-      fetchExercises();
+      if (saved) await api.delete(`/exercise-favourites/${ex.id}`);
+      else await api.post('/exercise-favourites', { exercise_id: ex.id });
     } catch (err) {
-      toast.error(errorMessage(err) || 'Error saving video');
+      setFavourites((f) => (saved ? [...f, ex.id] : f.filter((id) => id !== ex.id)));
+      toast.error(errorMessage(err));
+    }
+  };
+
+  const openUpload = (ex: GymExerciseItem) => {
+    setOpen(null);
+    setUploadFor(ex);
+    setVideoForm({ ...EMPTY_VIDEO_FORM, title: `${user?.gym?.name || ''} ${ex.name}`.trim(), creator_name: user?.name || '' });
+  };
+
+  const saveVideo = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!uploadFor) return;
+    setSubmitting(true);
+    try {
+      await api.post(`/exercise-library/${uploadFor.id}/custom-video`, videoForm);
+      toast.success(t('library.video_saved', 'Gym video saved. Members will see it.'));
+      setUploadFor(null);
+      load();
+    } catch (err) {
+      toast.error(errorMessage(err));
     } finally {
-      setIsSubmitting(false);
+      setSubmitting(false);
     }
   };
 
-  const handleRestoreDefault = async (exercise: GymExerciseItem) => {
+  const restoreDefault = async (ex: GymExerciseItem) => {
     try {
-      await api.post(`/exercise-library/${exercise.id}/restore-default`);
-      toast.success(`Platform default tutorial restored for ${exercise.name}`);
-      fetchExercises();
+      await api.post(`/exercise-library/${ex.id}/restore-default`);
+      toast.success(t('library.default_restored', 'Default video is back'));
+      setOpen(null);
+      load();
     } catch (err) {
-      toast.error(errorMessage(err) || 'Error restoring default');
+      toast.error(errorMessage(err));
     }
   };
 
-  const handleSaveSettings = async (e: React.FormEvent) => {
+  const saveSettings = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitting(true);
     try {
-      setIsSubmitting(true);
       await api.put('/exercise-library/settings/config', settings);
-      toast.success('Video library settings updated successfully');
-      setShowSettingsModal(false);
+      toast.success(t('common.saved', 'Saved'));
+      setShowSettings(false);
     } catch (err) {
-      toast.error(errorMessage(err) || 'Failed to update settings');
+      toast.error(errorMessage(err));
     } finally {
-      setIsSubmitting(false);
+      setSubmitting(false);
     }
   };
 
-  const getYouTubeId = (url: string) => {
-    const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=))([^"&?\/ ]{8,32})/);
-    return match ? match[1] : null;
-  };
+  const chips = [
+    { value: 'all', label: t('library.all', 'All') },
+    { value: 'saved', label: `★ ${t('library.saved', 'Saved')}` },
+    ...Object.keys(MUSCLES).map((m) => ({ value: m, label: t(`library.muscle_${m}`, m) })),
+  ];
 
   return (
-    <div className="w-full min-w-0 p-3 sm:p-6 md:p-8 max-w-7xl mx-auto space-y-5 sm:space-y-6">
-      <div className="bg-gym-card border border-gym rounded-2xl p-5 md:p-6 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-gym-red-subtle text-gym-red">Smart Video Priority</span>
-            <span className="text-xs text-gym-secondary font-medium">Automatic Fallback & Zero Manual Setup</span>
+    <div className="p-4 md:p-8 max-w-3xl mx-auto space-y-4">
+      <PageHeader
+        title={t('library.title', 'Exercise library')}
+        subtitle={t('library.count', '{{count}} exercises', { count: exercises.length })}
+        action={
+          isOwnerOrManager ? (
+            <Button size="sm" variant="secondary" icon={<Settings className="w-4 h-4" />} onClick={() => setShowSettings(true)}>
+              {t('library.settings', 'Settings')}
+            </Button>
+          ) : undefined
+        }
+      />
+
+      <SearchBox value={search} onChange={setSearch} placeholder={t('library.search', 'Search: squat, स्क्वाट, chest…')} />
+      <div className="overflow-x-auto no-scrollbar -mx-1 px-1">
+        <ChoiceChips value={muscle} onChange={setMuscle} options={chips} className="flex-nowrap" />
+      </div>
+
+      <Card padding="none" className="overflow-hidden">
+        {loading ? (
+          <div className="p-4 space-y-3">
+            <SkeletonRow />
+            <SkeletonRow />
+            <SkeletonRow />
           </div>
-          <h1 className="text-xl md:text-2xl font-extrabold text-gym-primary flex items-center gap-2">
-            <Video className="w-6 h-6 text-gym-red" />
-            Exercise Video Library
-          </h1>
-          <p className="text-xs md:text-sm text-gym-secondary mt-1">
-            Professional tutorials ready out-of-the-box. Add your gym's custom videos anytime to personalize demonstrations.
-          </p>
-        </div>
-        {isOwnerOrManager && (
-          <button onClick={() => setShowSettingsModal(true)} className="flex items-center gap-2 px-3.5 py-2.5 rounded-xl border border-gym text-gym-primary hover:border-gym-red text-xs font-bold transition-all cursor-pointer bg-gym-base">
-            <Settings className="w-4 h-4 text-gym-secondary" />
-            <span>Library Settings</span>
-          </button>
-        )}
-      </div>
-
-      <div className="flex flex-wrap items-center gap-2 border-b border-gym pb-3">
-        {[
-          { id: 'all', label: 'All Exercises', count: exercises.length },
-          { id: 'overridden', label: 'My Gym Custom Videos', count: exercises.filter((e) => e.is_overridden).length },
-          { id: 'platform_default', label: 'Platform Tutorials', count: exercises.filter((e) => !e.is_overridden && e.resolved_video.has_playable_video).length },
-          { id: 'no_video', label: 'Instructions Only', count: exercises.filter((e) => !e.resolved_video.has_playable_video).length },
-        ].map((tab) => (
-          <button
-            key={tab.id}
-            onClick={() => setStatusFilter(tab.id as any)}
-            className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-              statusFilter === tab.id ? 'bg-gym-red text-white shadow-[var(--ak-shadow-card)]' : 'bg-gym-card border border-gym text-gym-secondary hover:text-gym-primary'
-            }`}
-          >
-            <span>{tab.label}</span>
-            <span className={`text-[10px] px-1.5 rounded-full font-bold ${statusFilter === tab.id ? 'bg-white/20 text-white' : 'bg-gym-base text-gym-secondary'}`}>
-              {tab.count}
-            </span>
-          </button>
-        ))}
-      </div>
-
-      <div className="bg-gym-card border border-gym rounded-2xl p-4 shadow-xs space-y-3">
-        <div className="relative">
-          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-gym-secondary" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search exercises by English name, मराठी नाव, हिंदी नाम, or target muscle..."
-            className="w-full pl-10 pr-4 py-2 bg-gym-base border border-gym rounded-xl text-xs font-medium text-gym-primary focus:outline-none focus:border-gym-red"
+        ) : shown.length === 0 ? (
+          <EmptyState
+            icon={<Dumbbell className="w-6 h-6" />}
+            title={muscle === 'saved' ? t('library.none_saved', 'Tap ☆ on an exercise to save it here') : t('library.none_found', 'No exercise found')}
           />
-        </div>
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1">
-          {[
-            { id: 'all', label: 'All Muscles' },
-            { id: 'chest', label: 'Chest' },
-            { id: 'back', label: 'Back' },
-            { id: 'shoulders', label: 'Shoulders' },
-            { id: 'biceps', label: 'Biceps' },
-            { id: 'triceps', label: 'Triceps' },
-            { id: 'legs', label: 'Legs' },
-            { id: 'glutes', label: 'Glutes' },
-            { id: 'abs_core', label: 'Abs & Core' },
-            { id: 'full_body', label: 'Full Body' },
-          ].map((pill) => (
-            <button
-              key={pill.id}
-              onClick={() => setSelectedMuscle(pill.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
-                selectedMuscle === pill.id ? 'bg-gym-primary text-gym-base' : 'bg-gym-base border border-gym text-gym-secondary hover:text-gym-primary'
-              }`}
-            >
-              {pill.label}
-            </button>
-          ))}
-        </div>
-      </div>
+        ) : (
+          shown.map((ex) => {
+            const saved = favourites.includes(ex.id);
+            const name = localName(ex);
+            return (
+              <ListRow
+                key={ex.id}
+                divided
+                onClick={() => setOpen(ex)}
+                title={name}
+                subtitle={[name !== ex.name ? ex.name : null, ex.target_muscle_group, t(`trainer.level_${ex.difficulty_level}`, ex.difficulty_level)]
+                  .filter(Boolean)
+                  .join(' · ')}
+                leading={
+                  <button
+                    type="button"
+                    aria-label={saved ? t('library.unsave', 'Remove from saved') : t('library.save', 'Save')}
+                    aria-pressed={saved}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleFavourite(ex);
+                    }}
+                    className="w-11 h-11 -m-2 flex items-center justify-center rounded-full cursor-pointer"
+                  >
+                    <Star className={`w-5 h-5 ${saved ? 'fill-current text-ak-amber' : 'text-ak-muted'}`} />
+                  </button>
+                }
+                trailing={ex.resolved_video?.has_playable_video ? <PlayCircle className="w-5 h-5 text-ak-muted" aria-hidden="true" /> : undefined}
+              />
+            );
+          })
+        )}
+      </Card>
 
-      <ExerciseCards
-        loading={loading}
-        exercises={filteredExercises}
-        onWatch={setActiveWatchVideo}
-        onUploadModal={(ex) => {
-          setUploadModalExercise(ex);
-          setCustomVideoForm({
-            title: `${user?.gym?.name || 'Our Gym'} — ${ex.name} Technique`,
-            provider: 'youtube',
-            video_url: '',
-            creator_name: user?.name || '',
-            attribution_text: '',
-            set_as_active_override: true,
-          });
-        }}
-        onRestoreDefault={handleRestoreDefault}
+      <ExerciseSheet
+        exercise={open}
+        canManageVideo={canManageVideo}
+        onClose={() => setOpen(null)}
+        onAddVideo={openUpload}
+        onRestoreDefault={restoreDefault}
       />
 
       <LibraryModals
-        activeWatchVideo={activeWatchVideo}
-        setActiveWatchVideo={setActiveWatchVideo}
-        uploadModalExercise={uploadModalExercise}
-        setUploadModalExercise={setUploadModalExercise}
-        customVideoForm={customVideoForm}
-        setCustomVideoForm={setCustomVideoForm}
-        onUploadCustomVideo={handleUploadCustomVideo}
-        showSettingsModal={showSettingsModal}
-        setShowSettingsModal={setShowSettingsModal}
+        activeWatchVideo={null}
+        setActiveWatchVideo={() => {}}
+        uploadModalExercise={uploadFor}
+        setUploadModalExercise={setUploadFor}
+        customVideoForm={videoForm}
+        setCustomVideoForm={setVideoForm}
+        onUploadCustomVideo={saveVideo}
+        showSettingsModal={showSettings}
+        setShowSettingsModal={setShowSettings}
         settings={settings}
         setSettings={setSettings}
-        onSaveSettings={handleSaveSettings}
-        isSubmitting={isSubmitting}
-        getYouTubeId={getYouTubeId}
+        onSaveSettings={saveSettings}
+        isSubmitting={submitting}
+        getYouTubeId={(url: string) => url.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{8,32})/)?.[1] ?? null}
       />
     </div>
   );

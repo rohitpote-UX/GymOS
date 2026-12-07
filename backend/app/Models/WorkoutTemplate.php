@@ -16,6 +16,7 @@ class WorkoutTemplate extends Model
 
     protected $fillable = [
         'gym_id',
+        'slug',
         'created_by_user_id',
         'title',
         'goal',
