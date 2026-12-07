@@ -76,11 +76,11 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="text-base font-extrabold tracking-tight text-gym-primary">GymOS</span>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-gym-red-subtle text-gym-red border border-gym-red">
+                    <span className="text-[13px] font-bold px-2 py-0.5 rounded-md bg-gym-red-subtle text-gym-red border border-gym-red">
                       Super Admin
                     </span>
                   </div>
-                  <p className="text-[11px] text-gym-muted hidden sm:block">Multi-Tenant Platform Control Plane & SaaS Billing</p>
+                  <p className="text-[13px] text-gym-muted hidden sm:block">Multi-Tenant Platform Control Plane & SaaS Billing</p>
                 </div>
               </div>
 
@@ -151,7 +151,7 @@ export const AdminDashboard: React.FC<{ initialTab?: AdminTabType }> = ({ initia
                     <span>{tab.label}</span>
                     {tab.count !== null && (
                       <span
-                        className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
+                        className={`text-[13px] px-1.5 py-0.2 rounded-full font-bold ${
                           isActive ? 'bg-gym-red text-white' : 'bg-gym-main text-gym-secondary border border-gym'
                         }`}
                       >

@@ -30,7 +30,7 @@ export default function TicketsTab() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-gym-main text-gym-muted text-[10px] border-b border-gym">
+                <thead className="bg-gym-main text-gym-muted text-[13px] border-b border-gym">
                   <tr>
                     <th className="py-3 px-3">Ticket ID</th>
                     <th className="py-3 px-3">Gym Tenant</th>
@@ -51,16 +51,16 @@ export default function TicketsTab() {
                       <td className="py-3 px-3 font-mono font-bold text-gym-red">{t.ticket_number}</td>
                       <td className="py-3 px-3">
                         <span className="font-semibold text-gym-primary block">{t.gym?.name}</span>
-                        <span className="text-[10px] text-gym-muted">{t.creator?.email}</span>
+                        <span className="text-[13px] text-gym-muted">{t.creator?.email}</span>
                       </td>
                       <td className="py-3 px-3 max-w-xs truncate font-medium text-gym-primary">{t.subject}</td>
                       <td className="py-3 px-3">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-gym-main border border-gym text-gym-secondary">
+                        <span className="px-2 py-0.5 rounded-full text-[13px] font-bold bg-gym-main border border-gym text-gym-secondary">
                           {t.priority}
                         </span>
                       </td>
                       <td className="py-3 px-3">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold capitalize bg-gym-red-subtle text-gym-red border border-gym-red">
+                        <span className="px-2 py-0.5 rounded-full text-[13px] font-bold capitalize bg-gym-red-subtle text-gym-red border border-gym-red">
                           {t.status}
                         </span>
                       </td>
@@ -87,7 +87,7 @@ export default function TicketsTab() {
 
             <div className="flex-1 p-3.5 overflow-y-auto space-y-3">
               <div className="bg-gym-main p-3 rounded-xl border border-gym text-xs text-gym-primary">
-                <span className="text-[10px] text-gym-red font-semibold block mb-1">
+                <span className="text-[13px] text-gym-red font-semibold block mb-1">
                   {selectedTicket.creator?.name} ({selectedTicket.gym?.name}):
                 </span>
                 <p className="whitespace-pre-wrap">{selectedTicket.description}</p>
@@ -95,7 +95,7 @@ export default function TicketsTab() {
 
               {(selectedTicket.messages || []).map((m) => (
                 <div key={m.id} className="bg-gym-main/80 p-3 rounded-xl border border-gym text-xs text-gym-primary">
-                  <span className="text-[10px] text-gym-muted block mb-0.5">
+                  <span className="text-[13px] text-gym-muted block mb-0.5">
                     {m.user?.name} ({m.user?.role}):
                   </span>
                   <p className="whitespace-pre-wrap">{m.message}</p>

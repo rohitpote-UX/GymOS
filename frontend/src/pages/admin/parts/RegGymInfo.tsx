@@ -93,15 +93,15 @@ export default function RegGymInfo() {
             <div className="flex items-center justify-between mb-1">
               <label className="text-xs font-semibold text-gym-primary">Unique URL Slug *</label>
               {slugChecking ? (
-                <span className="text-[10px] text-gym-muted flex items-center gap-1 font-mono">
+                <span className="text-[13px] text-gym-muted flex items-center gap-1 font-mono">
                   <RefreshCw className="w-2.5 h-2.5 animate-spin" /> checking...
                 </span>
               ) : slugAvailable === true ? (
-                <span className="text-[10px] font-bold text-emerald-500 flex items-center gap-1">
+                <span className="text-[13px] font-bold text-emerald-500 flex items-center gap-1">
                   <Check className="w-3 h-3" /> available
                 </span>
               ) : slugAvailable === false ? (
-                <span className="text-[10px] font-bold text-rose-500 flex items-center gap-1">
+                <span className="text-[13px] font-bold text-rose-500 flex items-center gap-1">
                   <X className="w-3 h-3" /> taken
                 </span>
               ) : null}
@@ -125,7 +125,7 @@ export default function RegGymInfo() {
             </div>
 
             {slugAvailable === false && slugSuggestion && (
-              <div className="mt-1 text-[11px] text-gym-secondary flex items-center gap-1.5">
+              <div className="mt-1 text-[13px] text-gym-secondary flex items-center gap-1.5">
                 <span>Suggestion:</span>
                 <button
                   type="button"
@@ -173,7 +173,7 @@ export default function RegGymInfo() {
                 >
                   {regLogoBase64 ? 'Change Logo' : 'Select Image File'}
                 </label>
-                <p className="text-[10px] text-gym-muted mt-1">PNG, JPG or SVG up to 2MB</p>
+                <p className="text-[13px] text-gym-muted mt-1">PNG, JPG or SVG up to 2MB</p>
               </div>
             </div>
           </div>

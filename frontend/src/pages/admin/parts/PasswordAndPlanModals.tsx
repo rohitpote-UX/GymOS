@@ -47,7 +47,7 @@ export default function PasswordAndPlanModals() {
                 <div className="bg-gym-main p-2.5 rounded-lg border border-gym font-mono text-sm text-gym-primary select-all text-center">
                   {tempPasswordResult}
                 </div>
-                <p className="text-[11px] text-gym-muted">Share this temporary password securely with the gym owner.</p>
+                <p className="text-[13px] text-gym-muted">Share this temporary password securely with the gym owner.</p>
               </div>
             ) : (
               <form onSubmit={handleResetPasswordSubmit} className="space-y-3">

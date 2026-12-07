@@ -147,7 +147,7 @@ export default function GymDetailsModal() {
                         ? new Date(selectedGymForDetails.subscription_expires_at).toLocaleString()
                         : 'Lifetime / Uncapped'}
                     </span>
-                    <span className="text-[11px] text-gym-muted block mt-0.5">
+                    <span className="text-[13px] text-gym-muted block mt-0.5">
                       {getDaysRemaining(selectedGymForDetails.subscription_expires_at).text}
                     </span>
                   </div>
@@ -184,7 +184,7 @@ export default function GymDetailsModal() {
                       <Layers className="w-3.5 h-3.5" />
                       <span>Platform Feature Entitlements</span>
                     </h4>
-                    <p className="text-[11px] text-gym-muted mt-0.5">
+                    <p className="text-[13px] text-gym-muted mt-0.5">
                       Super Admin overrides for enabling/disabling specific OS modules for this tenant.
                     </p>
                   </div>
@@ -232,7 +232,7 @@ export default function GymDetailsModal() {
               <div className="p-4 rounded-2xl bg-gym-main border border-gym flex items-center justify-between">
                 <div>
                   <span className="text-xs font-bold text-gym-primary block">Tenant Status Control</span>
-                  <span className="text-[11px] text-gym-muted">Lock or unlock platform operations for this tenant.</span>
+                  <span className="text-[13px] text-gym-muted">Lock or unlock platform operations for this tenant.</span>
                 </div>
 
                 <div>

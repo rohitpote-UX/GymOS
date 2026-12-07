@@ -85,7 +85,7 @@ export default function RegOwnerPlan() {
               <button
                 type="button"
                 onClick={generateRandomPassword}
-                className="text-[11px] font-bold text-gym-red hover:underline flex items-center gap-1 cursor-pointer"
+                className="text-[13px] font-bold text-gym-red hover:underline flex items-center gap-1 cursor-pointer"
               >
                 <RefreshCw className="w-3 h-3" />
                 <span>Auto-Generate</span>
@@ -150,11 +150,11 @@ export default function RegOwnerPlan() {
                 >
                   <div className="flex items-center justify-between mb-1">
                     <span className="font-bold text-xs text-gym-primary">{p.name}</span>
-                    <span className="text-[10px] tabular-nums font-bold text-gym-red">
+                    <span className="text-[13px] tabular-nums font-bold text-gym-red">
                       ₹{p.price}/{p.interval}
                     </span>
                   </div>
-                  <p className="text-[11px] text-gym-muted">
+                  <p className="text-[13px] text-gym-muted">
                     {p.branch_limit} branch(es) • {p.member_limit} members
                   </p>
                 </div>
@@ -180,7 +180,7 @@ export default function RegOwnerPlan() {
                 <CheckCircle2 className="w-4 h-4 text-emerald-500" />
                 <span className="text-xs font-bold text-gym-primary">Option 2: Payment Already Done</span>
               </div>
-              <p className="text-[11px] text-gym-muted mt-1">
+              <p className="text-[13px] text-gym-muted mt-1">
                 Record transaction reference & activate gym tenant immediately with active license.
               </p>
             </button>
@@ -198,7 +198,7 @@ export default function RegOwnerPlan() {
                 <Clock className="w-4 h-4 text-purple-400" />
                 <span className="text-xs font-bold text-gym-primary">Option 1: Payment Pending</span>
               </div>
-              <p className="text-[11px] text-gym-muted mt-1">
+              <p className="text-[13px] text-gym-muted mt-1">
                 Create gym in Pending status. Access restricted according to subscription policy.
               </p>
             </button>

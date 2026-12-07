@@ -23,7 +23,7 @@ export default function DashKpis() {
             <span className="text-3xl font-extrabold text-gym-primary">{metrics?.total_gyms || 0}</span>
             <span className="text-xs text-gym-muted">tenants</span>
           </div>
-          <div className="mt-2 text-[11px] text-gym-secondary flex items-center justify-between">
+          <div className="mt-2 text-[13px] text-gym-secondary flex items-center justify-between">
             <span>View directory</span>
             <ArrowRight className="w-3 h-3 text-gym-muted group-hover:translate-x-1 transition-transform" />
           </div>
@@ -45,7 +45,7 @@ export default function DashKpis() {
             <span className="text-3xl font-extrabold text-emerald-500">{metrics?.active_gyms || 0}</span>
             <span className="text-xs text-emerald-500/70">operating</span>
           </div>
-          <div className="mt-2 text-[11px] text-emerald-500/80 flex items-center justify-between">
+          <div className="mt-2 text-[13px] text-emerald-500/80 flex items-center justify-between">
             <span>Filter active</span>
             <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
           </div>
@@ -67,7 +67,7 @@ export default function DashKpis() {
             <span className="text-3xl font-extrabold text-rose-500">{metrics?.suspended_gyms || 0}</span>
             <span className="text-xs text-rose-500/70">locked</span>
           </div>
-          <div className="mt-2 text-[11px] text-rose-500/80 flex items-center justify-between">
+          <div className="mt-2 text-[13px] text-rose-500/80 flex items-center justify-between">
             <span>Review suspended</span>
             <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
           </div>
@@ -89,7 +89,7 @@ export default function DashKpis() {
             <span className="text-3xl font-extrabold text-amber-500">{metrics?.expired_subscriptions || 0}</span>
             <span className="text-xs text-amber-500/70">action needed</span>
           </div>
-          <div className="mt-2 text-[11px] text-amber-500/80 flex items-center justify-between">
+          <div className="mt-2 text-[13px] text-amber-500/80 flex items-center justify-between">
             <span>Extend / follow up</span>
             <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
           </div>
@@ -105,7 +105,7 @@ export default function DashKpis() {
             <span className="text-3xl font-extrabold text-gym-primary">{metrics?.total_branches || 0}</span>
             <span className="text-xs text-gym-muted">facilities</span>
           </div>
-          <p className="mt-2 text-[11px] text-gym-muted">Across all gym networks</p>
+          <p className="mt-2 text-[13px] text-gym-muted">Across all gym networks</p>
         </div>
 
         {/* 6. Total Members Across All Gyms */}
@@ -118,7 +118,7 @@ export default function DashKpis() {
             <span className="text-3xl font-extrabold text-gym-primary">{metrics?.total_members || 0}</span>
             <span className="text-xs text-gym-muted">enrolled users</span>
           </div>
-          <p className="mt-2 text-[11px] text-emerald-500 font-medium">Platform-wide fitness base</p>
+          <p className="mt-2 text-[13px] text-emerald-500 font-medium">Platform-wide fitness base</p>
         </div>
 
         {/* 7. Monthly Recurring Revenue (MRR) */}
@@ -135,7 +135,7 @@ export default function DashKpis() {
             <span className="text-3xl font-extrabold text-gym-primary">{Math.round(metrics?.mrr || 0).toLocaleString('en-IN')}</span>
             <span className="text-xs text-gym-muted">/mo</span>
           </div>
-          <p className="mt-2 text-[11px] text-gym-secondary">Live active SaaS subscriptions</p>
+          <p className="mt-2 text-[13px] text-gym-secondary">Live active SaaS subscriptions</p>
         </div>
 
         {/* 8. New Gym Registrations (30d) */}
@@ -148,7 +148,7 @@ export default function DashKpis() {
             <span className="text-3xl font-extrabold text-gym-primary">+{metrics?.new_registrations || 0}</span>
             <span className="text-xs text-gym-muted">last 30 days</span>
           </div>
-          <p className="mt-2 text-[11px] text-gym-muted">Tenant growth velocity</p>
+          <p className="mt-2 text-[13px] text-gym-muted">Tenant growth velocity</p>
         </div>
       </div>
     </>

@@ -114,7 +114,7 @@ export default function GymsTab() {
                   <span>{filter.label}</span>
                   {filter.count !== undefined && (
                     <span
-                      className={`text-[10px] px-1.5 py-0.2 rounded-full font-bold ${
+                      className={`text-[13px] px-1.5 py-0.2 rounded-full font-bold ${
                         isSelected ? 'bg-white/20 text-white' : 'bg-gym-card text-gym-muted'
                       }`}
                     >
