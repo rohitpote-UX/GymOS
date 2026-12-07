@@ -388,7 +388,7 @@ export default function QrPosters() {
                           <h3 className="font-extrabold text-slate-900 dark:text-white text-base">
                             {selectedQr.name}
                           </h3>
-                          <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                          <span className={`px-2 py-0.5 rounded text-[13px] font-bold ${
                             selectedQr.is_active
                               ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
                               : 'bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/30'
@@ -403,7 +403,7 @@ export default function QrPosters() {
                       </div>
 
                       <div className="text-right">
-                        <span className="text-[10px] text-slate-500 dark:text-slate-400 block">Code</span>
+                        <span className="text-[13px] text-slate-500 dark:text-slate-400 block">Code</span>
                         <span className="text-xs font-mono font-bold text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-800">
                           {selectedQr.code}
                         </span>
@@ -426,14 +426,14 @@ export default function QrPosters() {
                       {/* Details & Direct URL */}
                       <div className="space-y-3">
                         <div>
-                          <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 block mb-1">
+                          <label className="text-[13px] font-bold text-slate-500 dark:text-slate-400 block mb-1">
                             Public Self Check-In URL
                           </label>
                           <div className="flex items-center gap-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2 rounded-xl text-xs font-mono text-emerald-600 dark:text-emerald-400 overflow-hidden">
                             <span className="truncate flex-1">{publicUrl}</span>
                             <button
                               onClick={copyCheckInUrl}
-                              className="px-2 py-1 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 rounded font-sans text-[11px] font-semibold cursor-pointer shrink-0 transition"
+                              className="px-2 py-1 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 rounded font-sans text-[13px] font-semibold cursor-pointer shrink-0 transition"
                             >
                               Copy
                             </button>
@@ -442,13 +442,13 @@ export default function QrPosters() {
 
                         <div className="grid grid-cols-2 gap-2 text-xs">
                           <div className="bg-white/95 dark:bg-slate-900/90 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800/60">
-                            <span className="text-[10px] text-slate-500 dark:text-slate-400 block">Total Scans</span>
+                            <span className="text-[13px] text-slate-500 dark:text-slate-400 block">Total Scans</span>
                             <span className="text-base font-extrabold text-slate-900 dark:text-white">
                               {selectedQr.scan_count || 0}
                             </span>
                           </div>
                           <div className="bg-white/95 dark:bg-slate-900/90 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800/60">
-                            <span className="text-[10px] text-slate-500 dark:text-slate-400 block">GPS Shield</span>
+                            <span className="text-[13px] text-slate-500 dark:text-slate-400 block">GPS Shield</span>
                             <span className={`text-xs font-bold ${selectedQr.require_location ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'}`}>
                               {selectedQr.require_location ? `Active (${selectedQr.radius_meters}m)` : 'Disabled'}
                             </span>
@@ -509,7 +509,7 @@ export default function QrPosters() {
                       Entrance Geofence & Fraud Shield
                     </h3>
                   </div>
-                  <span className="text-[10px] text-slate-500 dark:text-slate-400">Optional</span>
+                  <span className="text-[13px] text-slate-500 dark:text-slate-400">Optional</span>
                 </div>
 
                 <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
@@ -522,7 +522,7 @@ export default function QrPosters() {
                       <span className="text-xs font-bold text-slate-900 dark:text-white block">
                         Require GPS Geofencing
                       </span>
-                      <span className="text-[10px] text-slate-500 dark:text-slate-400 block">
+                      <span className="text-[13px] text-slate-500 dark:text-slate-400 block">
                         Member mobile browser will verify entrance coordinates
                       </span>
                     </div>
@@ -537,13 +537,13 @@ export default function QrPosters() {
                   {geoReqLocation && (
                     <div className="space-y-3 p-3 bg-slate-50 dark:bg-slate-950/50 rounded-xl border border-slate-200 dark:border-slate-800 animate-in fade-in duration-200">
                       <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-semibold text-slate-700 dark:text-slate-300">
+                        <span className="text-[13px] font-semibold text-slate-700 dark:text-slate-300">
                           Gym Entrance Coordinates
                         </span>
                         <button
                           type="button"
                           onClick={handleDetectCoordinates}
-                          className="text-[10px] text-emerald-600 dark:text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1 cursor-pointer"
+                          className="text-[13px] text-emerald-600 dark:text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1 cursor-pointer"
                         >
                           <Navigation className="w-3 h-3" />
                           <span>Detect Location</span>
@@ -552,7 +552,7 @@ export default function QrPosters() {
 
                       <div className="grid grid-cols-2 gap-2">
                         <div>
-                          <label className="text-[10px] text-slate-500 dark:text-slate-400 block mb-0.5">Latitude</label>
+                          <label className="text-[13px] text-slate-500 dark:text-slate-400 block mb-0.5">Latitude</label>
                           <input
                             type="text"
                             value={geoLat}
@@ -562,7 +562,7 @@ export default function QrPosters() {
                           />
                         </div>
                         <div>
-                          <label className="text-[10px] text-slate-500 dark:text-slate-400 block mb-0.5">Longitude</label>
+                          <label className="text-[13px] text-slate-500 dark:text-slate-400 block mb-0.5">Longitude</label>
                           <input
                             type="text"
                             value={geoLon}
@@ -574,7 +574,7 @@ export default function QrPosters() {
                       </div>
 
                       <div>
-                        <div className="flex items-center justify-between text-[11px] mb-1">
+                        <div className="flex items-center justify-between text-[13px] mb-1">
                           <span className="text-slate-500 dark:text-slate-400">Allowed Distance Radius</span>
                           <span className="font-bold text-emerald-600 dark:text-emerald-400">{geoRadius} meters</span>
                         </div>
@@ -587,7 +587,7 @@ export default function QrPosters() {
                           onChange={(e) => setGeoRadius(parseInt(e.target.value))}
                           className="w-full accent-emerald-500 cursor-pointer"
                         />
-                        <div className="flex justify-between text-[9px] text-slate-500 dark:text-slate-400 mt-0.5">
+                        <div className="flex justify-between text-[13px] text-slate-500 dark:text-slate-400 mt-0.5">
                           <span>30m (Strict entrance)</span>
                           <span>150m (Building floor)</span>
                           <span>500m (Campus)</span>
@@ -638,7 +638,7 @@ export default function QrPosters() {
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-slate-100/80 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 text-[10px] border-b border-slate-200 dark:border-slate-800">
+                      <thead className="bg-slate-100/80 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 text-[13px] border-b border-slate-200 dark:border-slate-800">
                         <tr>
                           <th className="py-2.5 px-4">Member Name</th>
                           <th className="py-2.5 px-4">Member Code</th>
@@ -667,7 +667,7 @@ export default function QrPosters() {
                               {log.check_out_at || 'Currently inside'}
                             </td>
                             <td className="py-2.5 px-4 text-right">
-                              <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-teal-500/20 text-teal-700 dark:text-teal-300 border border-teal-500/30">
+                              <span className="px-2 py-0.5 rounded text-[13px] font-medium bg-teal-500/20 text-teal-700 dark:text-teal-300 border border-teal-500/30">
                                 Mobile Camera Scan
                               </span>
                             </td>
