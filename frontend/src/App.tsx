@@ -48,7 +48,7 @@ const Pos = lazy(() => import('./pages/shop/ShopPage'));
 const Profitability = lazy(() => import('./pages/Profitability'));
 const Purchases = lazy(() => import('./pages/stock/SuppliersPage'));
 const Reports = lazy(() => import('./pages/Reports'));
-const Settings = lazy(() => import('./pages/Settings'));
+const Settings = lazy(() => import('./pages/settings/SettingsPage'));
 const Staff = lazy(() => import('./pages/Staff'));
 const SupportTickets = lazy(() => import('./pages/SupportTickets'));
 const TrainerPortal = lazy(loadTrainerPortal);
