@@ -34,7 +34,8 @@ const DietPlans = lazy(() => import('./pages/DietPlans'));
 const ExerciseLibrary = lazy(() => import('./pages/ExerciseLibrary'));
 const Expenses = lazy(() => import('./pages/Expenses'));
 const Inventory = lazy(() => import('./pages/stock/StockPage'));
-const Leads = lazy(() => import('./pages/Leads'));
+const Leads = lazy(() => import('./pages/enquiries/EnquiriesPage'));
+const EnquiryPublic = lazy(() => import('./pages/enquiries/EnquiryPublic'));
 const MemberPortal = lazy(loadMemberPortal);
 const MemberLogin = lazy(() => import('./pages/member/MemberLogin'));
 const MemberAccess = lazy(() => import('./pages/member/MemberAccess'));
@@ -148,6 +149,7 @@ const AppRoutes: React.FC = () => {
     <Routes>
       {/* Public QR Self-Attendance Endpoints (Camera Scan / PWA) */}
       <Route element={<OutletSuspense />}>
+        <Route path="/enquiry/:gymSlug/:branchCode" element={<EnquiryPublic />} />
         <Route path="/checkin/:gymSlug/:branchCode" element={<SelfCheckIn />} />
         <Route path="/check-in/:gymSlug/:branchCode" element={<SelfCheckIn />} />
         <Route path="/checkin/:token" element={<SelfCheckIn />} />
