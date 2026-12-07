@@ -39,9 +39,9 @@ export const LibraryModals: React.FC<Props> = (p) => {
                     {p.activeWatchVideo.name}
                   </h3>
                   {p.activeWatchVideo.resolved_video.is_override ? (
-                    <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-gym-red text-white">Gym Video</span>
+                    <span className="px-2 py-0.5 rounded-md text-[13px] font-extrabold bg-gym-red text-white">Gym Video</span>
                   ) : (
-                    <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-neutral-200 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700">
+                    <span className="px-2 py-0.5 rounded-md text-[13px] font-extrabold bg-neutral-200 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700">
                       Platform Tutorial
                     </span>
                   )}
@@ -78,7 +78,7 @@ export const LibraryModals: React.FC<Props> = (p) => {
             <div className="p-4 space-y-3 max-h-60 overflow-y-auto text-xs">
               {p.activeWatchVideo.instructions && (
                 <div>
-                  <h4 className="font-bold text-gym-primary mb-1 text-[10px]">Step-by-Step Technique</h4>
+                  <h4 className="font-bold text-gym-primary mb-1 text-[13px]">Step-by-Step Technique</h4>
                   <p className="text-gym-secondary leading-relaxed">{p.activeWatchVideo.instructions}</p>
                 </div>
               )}
@@ -88,13 +88,13 @@ export const LibraryModals: React.FC<Props> = (p) => {
                     <AlertTriangle className="w-3.5 h-3.5" />
                     <span>Safety & Injury Prevention Notes</span>
                   </div>
-                  <p className="text-[11px] leading-relaxed">{p.activeWatchVideo.safety_notes}</p>
+                  <p className="text-[13px] leading-relaxed">{p.activeWatchVideo.safety_notes}</p>
                 </div>
               )}
             </div>
 
             <div className="p-3 bg-gym-base border-t border-gym flex items-center justify-between text-xs">
-              <span className="text-gym-secondary text-[11px]">
+              <span className="text-gym-secondary text-[13px]">
                 {p.activeWatchVideo.resolved_video.creator_name
                   ? `Demonstration provided by: ${p.activeWatchVideo.resolved_video.creator_name}`
                   : 'Gym Management SaaS Centralized Library'}
@@ -136,7 +136,7 @@ export const LibraryModals: React.FC<Props> = (p) => {
               </div>
               {p.customVideoForm.video_url && p.getYouTubeId(p.customVideoForm.video_url) && (
                 <div className="space-y-1.5">
-                  <span className="text-[11px] font-bold text-emerald-500 flex items-center gap-1">
+                  <span className="text-[13px] font-bold text-emerald-500 flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     Valid Video Preview (Privacy-Enhanced Player)
                   </span>
@@ -191,21 +191,21 @@ export const LibraryModals: React.FC<Props> = (p) => {
               <div className="flex items-center justify-between p-3 rounded-xl bg-gym-base border border-gym">
                 <div>
                   <div className="text-xs font-bold text-gym-primary">Allow Trainer Video Uploads</div>
-                  <div className="text-[11px] text-gym-secondary">Trainers can upload custom gym tutorials</div>
+                  <div className="text-[13px] text-gym-secondary">Trainers can upload custom gym tutorials</div>
                 </div>
                 <input type="checkbox" checked={p.settings.allow_trainer_uploads} onChange={(e) => p.setSettings({ ...p.settings, allow_trainer_uploads: e.target.checked })} className="w-4 h-4 rounded border-gym text-gym-red cursor-pointer" />
               </div>
               <div className="flex items-center justify-between p-3 rounded-xl bg-gym-base border border-gym">
                 <div>
                   <div className="text-xs font-bold text-gym-primary">Enable Member Video Library</div>
-                  <div className="text-[11px] text-gym-secondary">Members can browse tutorials inside portal</div>
+                  <div className="text-[13px] text-gym-secondary">Members can browse tutorials inside portal</div>
                 </div>
                 <input type="checkbox" checked={p.settings.enable_member_library} onChange={(e) => p.setSettings({ ...p.settings, enable_member_library: e.target.checked })} className="w-4 h-4 rounded border-gym text-gym-red cursor-pointer" />
               </div>
               <div className="flex items-center justify-between p-3 rounded-xl bg-gym-base border border-gym">
                 <div>
                   <div className="text-xs font-bold text-gym-primary">Require Owner Approval</div>
-                  <div className="text-[11px] text-gym-secondary">Review trainer videos before publishing</div>
+                  <div className="text-[13px] text-gym-secondary">Review trainer videos before publishing</div>
                 </div>
                 <input type="checkbox" checked={p.settings.require_approval} onChange={(e) => p.setSettings({ ...p.settings, require_approval: e.target.checked })} className="w-4 h-4 rounded border-gym text-gym-red cursor-pointer" />
               </div>

@@ -110,11 +110,11 @@ export const WorkoutModals: React.FC<Props> = (p) => {
                     <div className="flex items-start justify-between gap-1">
                       <div>
                         <h4 className="text-xs font-extrabold text-slate-900 dark:text-white leading-tight">{ex.name}</h4>
-                        {(ex.name_mr || ex.name_hi) && <span className="text-[10px] text-slate-400 block mt-0.5 font-medium">{ex.name_mr || ex.name_hi}</span>}
+                        {(ex.name_mr || ex.name_hi) && <span className="text-[13px] text-slate-400 block mt-0.5 font-medium">{ex.name_mr || ex.name_hi}</span>}
                       </div>
-                      <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-500 shrink-0">{ex.target_muscle}</span>
+                      <span className="text-[13px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-500/10 text-emerald-500 shrink-0">{ex.target_muscle}</span>
                     </div>
-                    <div className="flex items-center gap-1.5 text-[10px] text-slate-500 dark:text-ak-muted">
+                    <div className="flex items-center gap-1.5 text-[13px] text-slate-500 dark:text-ak-muted">
                       <span>{ex.equipment}</span>
                       <span>•</span>
                       <span className="capitalize">{ex.difficulty}</span>
@@ -145,8 +145,8 @@ export const WorkoutModals: React.FC<Props> = (p) => {
                   <div className="space-y-1 flex-1">
                     <div className="flex items-center gap-2">
                       <h4 className="text-sm font-extrabold text-slate-900 dark:text-white">{tmpl.title}</h4>
-                      <span className="text-[10px] font-bold capitalize px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-500">{tmpl.difficulty}</span>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">{tmpl.days_per_week} Days/Week</span>
+                      <span className="text-[13px] font-bold capitalize px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-500">{tmpl.difficulty}</span>
+                      <span className="text-[13px] font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">{tmpl.days_per_week} Days/Week</span>
                     </div>
                     <p className="text-xs text-slate-500 dark:text-slate-400">{tmpl.description}</p>
                   </div>
@@ -167,7 +167,7 @@ export const WorkoutModals: React.FC<Props> = (p) => {
             <div className="flex items-center justify-between border-b border-slate-200 dark:border-ak-line pb-4">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500">{p.viewPlan.status} • v{p.viewPlan.version}</span>
+                  <span className="text-[13px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500">{p.viewPlan.status} • v{p.viewPlan.version}</span>
                   <span className="text-xs text-slate-400">For {p.viewPlan.member?.first_name} {p.viewPlan.member?.last_name}</span>
                 </div>
                 <h2 className="text-xl font-extrabold text-slate-900 dark:text-white mt-1">{p.viewPlan.title}</h2>
@@ -182,7 +182,7 @@ export const WorkoutModals: React.FC<Props> = (p) => {
                   <div key={d} className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line space-y-2">
                     <div className="flex items-center justify-between">
                       <span className="text-xs font-extrabold text-slate-800 dark:text-slate-200">{d} — {day.day_name}</span>
-                      {day.is_rest_day && <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-200 dark:bg-ak-sunken text-slate-500">Rest Day</span>}
+                      {day.is_rest_day && <span className="text-[13px] font-bold px-2 py-0.5 rounded-md bg-slate-200 dark:bg-ak-sunken text-slate-500">Rest Day</span>}
                     </div>
                     {!day.is_rest_day && day.exercises && (
                       <div className="space-y-1.5 pt-1">
@@ -190,12 +190,12 @@ export const WorkoutModals: React.FC<Props> = (p) => {
                           <div key={i} className="p-2.5 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line flex items-center justify-between text-xs">
                             <div>
                               <span className="font-bold text-slate-900 dark:text-white block">{item.name}</span>
-                              {item.notes && <span className="text-[10px] text-slate-400 italic">"{item.notes}"</span>}
+                              {item.notes && <span className="text-[13px] text-slate-400 italic">"{item.notes}"</span>}
                             </div>
                             <div className="text-right">
                               <span className="font-bold text-ak-red">{item.sets} Sets × {item.reps} Reps</span>
                               {item.target_weight_kg && item.target_weight_kg > 0 && (
-                                <span className="text-[10px] text-slate-400 block tabular-nums">{item.target_weight_kg} kg • Rest {item.rest_seconds || 60}s</span>
+                                <span className="text-[13px] text-slate-400 block tabular-nums">{item.target_weight_kg} kg • Rest {item.rest_seconds || 60}s</span>
                               )}
                             </div>
                           </div>

@@ -109,10 +109,10 @@ export const DietBuilderModal: React.FC<Props> = (p) => {
             <span className="text-xs text-slate-500 font-medium">Auto-sums as you add foods</span>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-            <div className="p-2.5 rounded-xl bg-white dark:bg-ak-chalk"><span className="text-[10px] text-slate-400 block font-bold">Calories</span><span className="text-sm font-extrabold text-amber-500 tabular-nums">{p.macroTotals.calories} kcal</span></div>
-            <div className="p-2.5 rounded-xl bg-white dark:bg-ak-chalk"><span className="text-[10px] text-slate-400 block font-bold">Protein</span><span className="text-sm font-extrabold text-emerald-500 tabular-nums">{p.macroTotals.protein} g</span></div>
-            <div className="p-2.5 rounded-xl bg-white dark:bg-ak-chalk"><span className="text-[10px] text-slate-400 block font-bold">Carbs</span><span className="text-sm font-extrabold text-blue-500 tabular-nums">{p.macroTotals.carbs} g</span></div>
-            <div className="p-2.5 rounded-xl bg-white dark:bg-ak-chalk"><span className="text-[10px] text-slate-400 block font-bold">Fats</span><span className="text-sm font-extrabold text-rose-500 tabular-nums">{p.macroTotals.fat} g</span></div>
+            <div className="p-2.5 rounded-xl bg-white dark:bg-ak-chalk"><span className="text-[13px] text-slate-400 block font-bold">Calories</span><span className="text-sm font-extrabold text-amber-500 tabular-nums">{p.macroTotals.calories} kcal</span></div>
+            <div className="p-2.5 rounded-xl bg-white dark:bg-ak-chalk"><span className="text-[13px] text-slate-400 block font-bold">Protein</span><span className="text-sm font-extrabold text-emerald-500 tabular-nums">{p.macroTotals.protein} g</span></div>
+            <div className="p-2.5 rounded-xl bg-white dark:bg-ak-chalk"><span className="text-[13px] text-slate-400 block font-bold">Carbs</span><span className="text-sm font-extrabold text-blue-500 tabular-nums">{p.macroTotals.carbs} g</span></div>
+            <div className="p-2.5 rounded-xl bg-white dark:bg-ak-chalk"><span className="text-[13px] text-slate-400 block font-bold">Fats</span><span className="text-sm font-extrabold text-rose-500 tabular-nums">{p.macroTotals.fat} g</span></div>
           </div>
         </div>
 
@@ -145,7 +145,7 @@ export const DietBuilderModal: React.FC<Props> = (p) => {
                 </div>
                 <div className="space-y-2 pt-1">
                   {(!slot.items || slot.items.length === 0) ? (
-                    <p className="text-[11px] text-slate-400 italic">No food items added yet to {slot.slot_name}.</p>
+                    <p className="text-[13px] text-slate-400 italic">No food items added yet to {slot.slot_name}.</p>
                   ) : (
                     slot.items.map((it, iIdx) => (
                       <div key={iIdx} className="p-3.5 rounded-2xl bg-white dark:bg-ak-surface border border-slate-200/90 dark:border-ak-line space-y-2.5">

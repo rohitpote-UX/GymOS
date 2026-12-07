@@ -37,11 +37,11 @@ export const TrainersTabs: React.FC<Props> = ({
                 </div>
                 <div>
                   <h3 className="font-bold text-slate-900 dark:text-white text-sm">{t.name}</h3>
-                  <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">{t.specialization || 'Fitness Coach'}</p>
-                  <p className="text-[10px] text-slate-500 dark:text-slate-400 tabular-nums">{t.phone}</p>
+                  <p className="text-[13px] text-emerald-600 dark:text-emerald-400 font-medium">{t.specialization || 'Fitness Coach'}</p>
+                  <p className="text-[13px] text-slate-500 dark:text-slate-400 tabular-nums">{t.phone}</p>
                 </div>
               </div>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
+              <span className="px-2 py-0.5 rounded-full text-[13px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
                 TRAINER
               </span>
             </div>
@@ -50,13 +50,13 @@ export const TrainersTabs: React.FC<Props> = ({
 
             <div className="grid grid-cols-2 gap-2 pt-3 border-t border-slate-200 dark:border-slate-800/80 text-xs">
               <div className="bg-slate-50 dark:bg-ak-surface p-2.5 rounded-xl border border-slate-200 dark:border-slate-800">
-                <span className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold block">Base Salary</span>
+                <span className="text-[13px] text-slate-500 dark:text-slate-400 font-semibold block">Base Salary</span>
                 <span className="font-bold text-slate-900 dark:text-white mt-0.5 block tabular-nums">
                   ₹{Number(t.base_salary || 0).toLocaleString('en-IN')}/mo
                 </span>
               </div>
               <div className="bg-slate-50 dark:bg-ak-surface p-2.5 rounded-xl border border-slate-200 dark:border-slate-800">
-                <span className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold block">Per Session Rate</span>
+                <span className="text-[13px] text-slate-500 dark:text-slate-400 font-semibold block">Per Session Rate</span>
                 <span className="font-bold text-emerald-600 dark:text-emerald-400 mt-0.5 block tabular-nums">
                   ₹{Number(t.pt_session_rate || 0).toLocaleString('en-IN')}/sess
                 </span>
@@ -108,7 +108,7 @@ export const TrainersTabs: React.FC<Props> = ({
                           {sess.member ? `${sess.member.first_name} ${sess.member.last_name}` : 'Member'}
                         </div>
                         {sess.member?.member_code && (
-                          <span className="text-[10px] text-slate-500 dark:text-slate-400 font-mono">{sess.member.member_code}</span>
+                          <span className="text-[13px] text-slate-500 dark:text-slate-400 font-mono">{sess.member.member_code}</span>
                         )}
                       </td>
                       <td className="py-3 px-4 text-slate-700 dark:text-slate-300 font-medium">
@@ -117,7 +117,7 @@ export const TrainersTabs: React.FC<Props> = ({
                       <td className="py-3 px-4 text-slate-500 dark:text-slate-400">{sess.duration_minutes} mins</td>
                       <td className="py-3 px-4">
                         <span
-                          className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                          className={`px-2 py-0.5 rounded-full text-[13px] font-bold border ${
                             isCompleted
                               ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
                               : 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/30'
@@ -133,7 +133,7 @@ export const TrainersTabs: React.FC<Props> = ({
                         {!isCompleted && (
                           <button
                             onClick={() => onCompleteSession(sess)}
-                            className="px-2.5 py-1 bg-ak-surface border border-ak-line text-ak-ink hover:bg-ak-sunken font-bold rounded-lg transition-colors cursor-pointer text-[10px]"
+                            className="px-2.5 py-1 bg-ak-surface border border-ak-line text-ak-ink hover:bg-ak-sunken font-bold rounded-lg transition-colors cursor-pointer text-[13px]"
                           >
                             Mark Completed
                           </button>
@@ -157,7 +157,7 @@ export const TrainersTabs: React.FC<Props> = ({
           <h3 className="font-bold text-slate-900 dark:text-white text-xs">
             Trainer Compensation & Payout Audit (Month-To-Date)
           </h3>
-          <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+          <p className="text-[13px] text-slate-500 dark:text-slate-400 mt-0.5">
             Automated server-side formula: Fixed Base Salary + (Completed PT Sessions × Per-Session Payout Rate)
           </p>
         </div>
@@ -223,7 +223,7 @@ export const TrainersTabs: React.FC<Props> = ({
                   <td className="py-3 px-4 text-slate-500 dark:text-slate-400">{l.reason || '—'}</td>
                   <td className="py-3 px-4">
                     <span
-                      className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
+                      className={`px-2.5 py-0.5 rounded-full text-[13px] font-bold border ${
                         l.status === 'approved'
                           ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
                           : l.status === 'rejected'
@@ -240,13 +240,13 @@ export const TrainersTabs: React.FC<Props> = ({
                         <div className="flex items-center justify-end gap-1.5">
                           <button
                             onClick={() => onReviewLeave(l.id, 'approved')}
-                            className="px-2.5 py-1 bg-ak-surface border border-ak-line text-ak-ink hover:bg-ak-sunken font-bold rounded-lg transition-colors cursor-pointer text-[10px]"
+                            className="px-2.5 py-1 bg-ak-surface border border-ak-line text-ak-ink hover:bg-ak-sunken font-bold rounded-lg transition-colors cursor-pointer text-[13px]"
                           >
                             Approve
                           </button>
                           <button
                             onClick={() => onReviewLeave(l.id, 'rejected')}
-                            className="px-2.5 py-1 bg-rose-500/20 hover:bg-rose-500 text-rose-600 dark:text-rose-400 hover:text-white font-bold rounded-lg transition-colors cursor-pointer text-[10px]"
+                            className="px-2.5 py-1 bg-rose-500/20 hover:bg-rose-500 text-rose-600 dark:text-rose-400 hover:text-white font-bold rounded-lg transition-colors cursor-pointer text-[13px]"
                           >
                             Reject
                           </button>

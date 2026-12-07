@@ -61,7 +61,7 @@ export const WorkoutPlansGrid: React.FC<Props> = ({
                 <div>
                   <div className="flex items-center gap-1.5 flex-wrap">
                     <span
-                      className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
+                      className={`text-[13px] font-extrabold px-2 py-0.5 rounded-full ${
                         plan.status === 'active'
                           ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
                           : plan.status === 'draft'
@@ -71,15 +71,15 @@ export const WorkoutPlansGrid: React.FC<Props> = ({
                     >
                       {plan.status}
                     </span>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                    <span className="text-[13px] font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
                       v{plan.version}
                     </span>
-                    <span className="text-[10px] font-bold capitalize px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-500 border border-blue-500/20">
+                    <span className="text-[13px] font-bold capitalize px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-500 border border-blue-500/20">
                       {plan.difficulty}
                     </span>
                   </div>
                   <h3 className="text-base font-extrabold text-slate-900 dark:text-white mt-2 leading-snug">{plan.title}</h3>
-                  <p className="text-[11px] font-medium text-slate-500 dark:text-ak-muted capitalize">
+                  <p className="text-[13px] font-medium text-slate-500 dark:text-ak-muted capitalize">
                     Goal: {plan.goal.replace('_', ' ')}
                   </p>
                 </div>
@@ -103,7 +103,7 @@ export const WorkoutPlansGrid: React.FC<Props> = ({
                     <span className="text-xs font-bold text-slate-900 dark:text-white block">
                       {plan.member?.first_name} {plan.member?.last_name}
                     </span>
-                    <span className="text-[10px] text-slate-400 font-mono">
+                    <span className="text-[13px] text-slate-400 font-mono">
                       {plan.member?.member_code} • {plan.member?.phone}
                     </span>
                   </div>
@@ -112,11 +112,11 @@ export const WorkoutPlansGrid: React.FC<Props> = ({
 
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <div className="p-2.5 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line">
-                  <span className="text-[10px] text-slate-400 block font-semibold">Weekly Frequency</span>
+                  <span className="text-[13px] text-slate-400 block font-semibold">Weekly Frequency</span>
                   <span className="font-bold text-slate-900 dark:text-white mt-0.5 block">{plan.days_per_week} Days / Week</span>
                 </div>
                 <div className="p-2.5 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line">
-                  <span className="text-[10px] text-slate-400 block font-semibold">Total Exercises</span>
+                  <span className="text-[13px] text-slate-400 block font-semibold">Total Exercises</span>
                   <span className="font-bold text-slate-900 dark:text-white mt-0.5 block">{exercisesCount} Prescribed</span>
                 </div>
               </div>
@@ -129,7 +129,7 @@ export const WorkoutPlansGrid: React.FC<Props> = ({
                   return (
                     <span
                       key={d}
-                      className={`text-[9px] font-bold px-1.5 py-0.5 rounded-md ${
+                      className={`text-[13px] font-bold px-1.5 py-0.5 rounded-md ${
                         !isRest && hasItems ? 'bg-red-500/15 text-ak-red' : 'bg-slate-200 dark:bg-ak-sunken text-slate-400'
                       }`}
                     >
@@ -147,12 +147,12 @@ export const WorkoutPlansGrid: React.FC<Props> = ({
               </button>
               <div className="flex items-center gap-1">
                 {plan.status === 'active' ? (
-                  <button onClick={() => onToggleStatus(plan, 'paused')} className="px-2.5 py-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 text-[10px] font-bold flex items-center gap-1 cursor-pointer">
+                  <button onClick={() => onToggleStatus(plan, 'paused')} className="px-2.5 py-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 text-[13px] font-bold flex items-center gap-1 cursor-pointer">
                     <PauseCircle className="w-3 h-3" />
                     <span>Pause</span>
                   </button>
                 ) : (
-                  <button onClick={() => onToggleStatus(plan, 'active')} className="px-2.5 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold flex items-center gap-1 cursor-pointer">
+                  <button onClick={() => onToggleStatus(plan, 'active')} className="px-2.5 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[13px] font-bold flex items-center gap-1 cursor-pointer">
                     <PlayCircle className="w-3 h-3" />
                     <span>Activate</span>
                   </button>

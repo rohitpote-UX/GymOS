@@ -126,7 +126,7 @@ export const WorkoutBuilderModal: React.FC<Props> = (p) => {
               <Calendar className="w-4 h-4 text-ak-red" />
               <span>Weekly Schedule (Monday to Sunday)</span>
             </h3>
-            <p className="text-[11px] text-slate-400">Configure exercises, sets, reps and target weights for each day.</p>
+            <p className="text-[13px] text-slate-400">Configure exercises, sets, reps and target weights for each day.</p>
           </div>
 
           <div className="space-y-3">
@@ -167,7 +167,7 @@ export const WorkoutBuilderModal: React.FC<Props> = (p) => {
                   {!day.is_rest_day && (
                     <div className="space-y-2 pt-2">
                       {!day.exercises || day.exercises.length === 0 ? (
-                        <p className="text-[11px] text-slate-400 italic">No exercises added yet. Tap "Add Exercise".</p>
+                        <p className="text-[13px] text-slate-400 italic">No exercises added yet. Tap "Add Exercise".</p>
                       ) : (
                         day.exercises.map((item, idx) => (
                           <div key={idx} className="p-3 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
@@ -175,19 +175,19 @@ export const WorkoutBuilderModal: React.FC<Props> = (p) => {
                               <input type="text" value={item.name} onChange={(e) => p.onUpdateExercise(dayKey, idx, 'name', e.target.value)} placeholder="Exercise name" className="w-full px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-xs font-bold" />
                             </div>
                             <div className="sm:col-span-2 flex items-center gap-1">
-                              <span className="text-[10px] text-slate-400">Sets</span>
+                              <span className="text-[13px] text-slate-400">Sets</span>
                               <input type="number" min={1} max={20} value={item.sets} onChange={(e) => p.onUpdateExercise(dayKey, idx, 'sets', Number(e.target.value))} className="w-full px-2 py-1 rounded-lg bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-xs font-bold text-center" />
                             </div>
                             <div className="sm:col-span-2 flex items-center gap-1">
-                              <span className="text-[10px] text-slate-400">Reps</span>
+                              <span className="text-[13px] text-slate-400">Reps</span>
                               <input type="text" value={item.reps} onChange={(e) => p.onUpdateExercise(dayKey, idx, 'reps', e.target.value)} placeholder="8-12" className="w-full px-2 py-1 rounded-lg bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-xs font-bold text-center" />
                             </div>
                             <div className="sm:col-span-2 flex items-center gap-1">
-                              <span className="text-[10px] text-slate-400">Kg</span>
+                              <span className="text-[13px] text-slate-400">Kg</span>
                               <input type="number" value={item.target_weight_kg || 0} onChange={(e) => p.onUpdateExercise(dayKey, idx, 'target_weight_kg', Number(e.target.value))} className="w-full px-2 py-1 rounded-lg bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-xs font-bold text-center" />
                             </div>
                             <div className="sm:col-span-1">
-                              <input type="number" value={item.rest_seconds || 60} onChange={(e) => p.onUpdateExercise(dayKey, idx, 'rest_seconds', Number(e.target.value))} title="Rest seconds" className="w-full px-2 py-1 rounded-lg bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-[11px] font-bold text-center" />
+                              <input type="number" value={item.rest_seconds || 60} onChange={(e) => p.onUpdateExercise(dayKey, idx, 'rest_seconds', Number(e.target.value))} title="Rest seconds" className="w-full px-2 py-1 rounded-lg bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line text-[13px] font-bold text-center" />
                             </div>
                             <div className="sm:col-span-1 text-right">
                               <button type="button" onClick={() => p.onRemoveExercise(dayKey, idx)} className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-500/10 cursor-pointer">

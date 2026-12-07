@@ -57,7 +57,7 @@ export const DietPlansGrid: React.FC<Props> = ({
                 <div>
                   <div className="flex items-center gap-1.5 flex-wrap">
                     <span
-                      className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
+                      className={`text-[13px] font-extrabold px-2 py-0.5 rounded-full ${
                         plan.status === 'active'
                           ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
                           : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
@@ -65,11 +65,11 @@ export const DietPlansGrid: React.FC<Props> = ({
                     >
                       {plan.status}
                     </span>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                    <span className="text-[13px] font-bold px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
                       v{plan.version}
                     </span>
                     <span
-                      className={`text-[10px] font-bold capitalize px-2 py-0.5 rounded-full ${
+                      className={`text-[13px] font-bold capitalize px-2 py-0.5 rounded-full ${
                         plan.dietary_preference === 'vegetarian'
                           ? 'bg-green-500/10 text-green-600 border border-green-500/20'
                           : plan.dietary_preference === 'non_vegetarian'
@@ -81,7 +81,7 @@ export const DietPlansGrid: React.FC<Props> = ({
                     </span>
                   </div>
                   <h3 className="text-base font-extrabold text-slate-900 dark:text-white mt-2 leading-snug">{plan.title}</h3>
-                  <p className="text-[11px] font-medium text-slate-500 dark:text-ak-muted capitalize">
+                  <p className="text-[13px] font-medium text-slate-500 dark:text-ak-muted capitalize">
                     Goal: {plan.goal.replace('_', ' ')}
                   </p>
                 </div>
@@ -105,7 +105,7 @@ export const DietPlansGrid: React.FC<Props> = ({
                     <span className="text-xs font-bold text-slate-900 dark:text-white block">
                       {plan.member?.first_name} {plan.member?.last_name}
                     </span>
-                    <span className="text-[10px] text-slate-400 font-mono">{plan.member?.member_code}</span>
+                    <span className="text-[13px] text-slate-400 font-mono">{plan.member?.member_code}</span>
                   </div>
                 </div>
                 <span className="text-xs font-bold text-slate-600 dark:text-slate-400">{mealsCount} Meals / Day</span>
@@ -113,25 +113,25 @@ export const DietPlansGrid: React.FC<Props> = ({
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-center">
                 <div className="p-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line">
-                  <span className="text-[9px] text-slate-400 block font-semibold">Calories</span>
+                  <span className="text-[13px] text-slate-400 block font-semibold">Calories</span>
                   <span className="text-xs font-extrabold text-amber-500 mt-0.5 block tabular-nums">{plan.target_calories}</span>
                 </div>
                 <div className="p-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line">
-                  <span className="text-[9px] text-slate-400 block font-semibold">Protein</span>
+                  <span className="text-[13px] text-slate-400 block font-semibold">Protein</span>
                   <span className="text-xs font-extrabold text-emerald-500 mt-0.5 block tabular-nums">{plan.target_protein_g}g</span>
                 </div>
                 <div className="p-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line">
-                  <span className="text-[9px] text-slate-400 block font-semibold">Carbs</span>
+                  <span className="text-[13px] text-slate-400 block font-semibold">Carbs</span>
                   <span className="text-xs font-extrabold text-blue-500 mt-0.5 block tabular-nums">{plan.target_carbs_g}g</span>
                 </div>
                 <div className="p-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line">
-                  <span className="text-[9px] text-slate-400 block font-semibold">Fats</span>
+                  <span className="text-[13px] text-slate-400 block font-semibold">Fats</span>
                   <span className="text-xs font-extrabold text-rose-500 mt-0.5 block tabular-nums">{plan.target_fat_g}g</span>
                 </div>
               </div>
 
               {plan.food_allergies && (
-                <div className="text-[10px] text-rose-600 dark:text-rose-400 bg-rose-500/10 px-2.5 py-1 rounded-lg">
+                <div className="text-[13px] text-rose-600 dark:text-rose-400 bg-rose-500/10 px-2.5 py-1 rounded-lg">
                   <strong>Allergies:</strong> {plan.food_allergies}
                 </div>
               )}
@@ -144,12 +144,12 @@ export const DietPlansGrid: React.FC<Props> = ({
               </button>
               <div className="flex items-center gap-1">
                 {plan.status === 'active' ? (
-                  <button onClick={() => onToggleStatus(plan, 'paused')} className="px-2.5 py-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 text-[10px] font-bold flex items-center gap-1 cursor-pointer">
+                  <button onClick={() => onToggleStatus(plan, 'paused')} className="px-2.5 py-1 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 text-[13px] font-bold flex items-center gap-1 cursor-pointer">
                     <PauseCircle className="w-3 h-3" />
                     <span>Pause</span>
                   </button>
                 ) : (
-                  <button onClick={() => onToggleStatus(plan, 'active')} className="px-2.5 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold flex items-center gap-1 cursor-pointer">
+                  <button onClick={() => onToggleStatus(plan, 'active')} className="px-2.5 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[13px] font-bold flex items-center gap-1 cursor-pointer">
                     <PlayCircle className="w-3 h-3" />
                     <span>Activate</span>
                   </button>
