@@ -296,13 +296,13 @@ export default function ActionCenter() {
             }`}
           >
             <div className={`flex items-center justify-between ${radar.expiring_memberships > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-500 dark:text-slate-400'}`}>
-              <span className="text-[10px] font-bold">{t('actionCenter.expiring_7d', 'Expiring 7D')}</span>
+              <span className="text-[13px] font-bold">{t('actionCenter.expiring_7d', 'Expiring 7D')}</span>
               <Clock className="w-3.5 h-3.5" />
             </div>
             <div className={`mt-2 text-2xl font-extrabold ${radar.expiring_memberships > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-700 dark:text-slate-300'}`}>
               {radar.expiring_memberships}
             </div>
-            <span className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">{t('actionCenter.need_renewals', 'Need renewals')}</span>
+            <span className="text-[13px] text-slate-500 dark:text-slate-400 mt-0.5">{t('actionCenter.need_renewals', 'Need renewals')}</span>
           </button>
 
           <button
@@ -316,13 +316,13 @@ export default function ActionCenter() {
             }`}
           >
             <div className={`flex items-center justify-between ${radar.overdue_payments > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-500 dark:text-slate-400'}`}>
-              <span className="text-[10px] font-bold">{t('actionCenter.overdue_dues', 'Overdue Dues')}</span>
+              <span className="text-[13px] font-bold">{t('actionCenter.overdue_dues', 'Overdue Dues')}</span>
               <AlertTriangle className="w-3.5 h-3.5" />
             </div>
             <div className={`mt-2 text-2xl font-extrabold ${radar.overdue_payments > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-700 dark:text-slate-300'}`}>
               {radar.overdue_payments}
             </div>
-            <span className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">{t('actionCenter.members_owing', 'Members owing')}</span>
+            <span className="text-[13px] text-slate-500 dark:text-slate-400 mt-0.5">{t('actionCenter.members_owing', 'Members owing')}</span>
           </button>
 
           <button
@@ -336,13 +336,13 @@ export default function ActionCenter() {
             }`}
           >
             <div className={`flex items-center justify-between ${radar.inactive_members_10d > 0 ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-500 dark:text-slate-400'}`}>
-              <span className="text-[10px] font-bold">{t('actionCenter.inactive_10d', 'Inactive 10D')}</span>
+              <span className="text-[13px] font-bold">{t('actionCenter.inactive_10d', 'Inactive 10D')}</span>
               <UserMinus className="w-3.5 h-3.5" />
             </div>
             <div className={`mt-2 text-2xl font-extrabold ${radar.inactive_members_10d > 0 ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-700 dark:text-slate-300'}`}>
               {radar.inactive_members_10d}
             </div>
-            <span className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">{t('actionCenter.churn_danger', 'Churn danger')}</span>
+            <span className="text-[13px] text-slate-500 dark:text-slate-400 mt-0.5">{t('actionCenter.churn_danger', 'Churn danger')}</span>
           </button>
 
           <button
@@ -356,13 +356,13 @@ export default function ActionCenter() {
             }`}
           >
             <div className={`flex items-center justify-between ${radar.low_stock_items > 0 ? 'text-orange-600 dark:text-orange-400' : 'text-slate-500 dark:text-slate-400'}`}>
-              <span className="text-[10px] font-bold">{t('actionCenter.low_stock', 'Low Stock')}</span>
+              <span className="text-[13px] font-bold">{t('actionCenter.low_stock', 'Low Stock')}</span>
               <Package className="w-3.5 h-3.5" />
             </div>
             <div className={`mt-2 text-2xl font-extrabold ${radar.low_stock_items > 0 ? 'text-orange-600 dark:text-orange-400' : 'text-slate-700 dark:text-slate-300'}`}>
               {radar.low_stock_items}
             </div>
-            <span className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">{t('actionCenter.below_threshold', 'Below threshold')}</span>
+            <span className="text-[13px] text-slate-500 dark:text-slate-400 mt-0.5">{t('actionCenter.below_threshold', 'Below threshold')}</span>
           </button>
 
           <button
@@ -376,13 +376,13 @@ export default function ActionCenter() {
             }`}
           >
             <div className={`flex items-center justify-between ${radar.expiring_products_30d > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-500 dark:text-slate-400'}`}>
-              <span className="text-[10px] font-bold">{t('actionCenter.expiring_batches', 'Expiring Batches')}</span>
+              <span className="text-[13px] font-bold">{t('actionCenter.expiring_batches', 'Expiring Batches')}</span>
               <Flame className="w-3.5 h-3.5" />
             </div>
             <div className={`mt-2 text-2xl font-extrabold ${radar.expiring_products_30d > 0 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-700 dark:text-slate-300'}`}>
               {radar.expiring_products_30d}
             </div>
-            <span className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">{t('actionCenter.next_30_days', 'Next 30 days')}</span>
+            <span className="text-[13px] text-slate-500 dark:text-slate-400 mt-0.5">{t('actionCenter.next_30_days', 'Next 30 days')}</span>
           </button>
 
           <button
@@ -396,13 +396,13 @@ export default function ActionCenter() {
             }`}
           >
             <div className={`flex items-center justify-between ${radar.uncontacted_leads_24h > 0 ? 'text-sky-600 dark:text-sky-400' : 'text-slate-500 dark:text-slate-400'}`}>
-              <span className="text-[10px] font-bold">{t('actionCenter.cold_leads', 'Cold Leads')}</span>
+              <span className="text-[13px] font-bold">{t('actionCenter.cold_leads', 'Cold Leads')}</span>
               <Users className="w-3.5 h-3.5" />
             </div>
             <div className={`mt-2 text-2xl font-extrabold ${radar.uncontacted_leads_24h > 0 ? 'text-sky-600 dark:text-sky-400' : 'text-slate-700 dark:text-slate-300'}`}>
               {radar.uncontacted_leads_24h}
             </div>
-            <span className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">{t('actionCenter.uncalled_24h', '>24h uncalled')}</span>
+            <span className="text-[13px] text-slate-500 dark:text-slate-400 mt-0.5">{t('actionCenter.uncalled_24h', '>24h uncalled')}</span>
           </button>
 
           <button
@@ -416,13 +416,13 @@ export default function ActionCenter() {
             }`}
           >
             <div className={`flex items-center justify-between ${radar.unresolved_tickets > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-500 dark:text-slate-400'}`}>
-              <span className="text-[10px] font-bold">{t('actionCenter.open_tickets', 'Open Tickets')}</span>
+              <span className="text-[13px] font-bold">{t('actionCenter.open_tickets', 'Open Tickets')}</span>
               <MessageSquare className="w-3.5 h-3.5" />
             </div>
             <div className={`mt-2 text-2xl font-extrabold ${radar.unresolved_tickets > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-slate-700 dark:text-slate-300'}`}>
               {radar.unresolved_tickets}
             </div>
-            <span className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">{t('actionCenter.need_resolution', 'Need resolution')}</span>
+            <span className="text-[13px] text-slate-500 dark:text-slate-400 mt-0.5">{t('actionCenter.need_resolution', 'Need resolution')}</span>
           </button>
 
           <button
@@ -436,13 +436,13 @@ export default function ActionCenter() {
             }`}
           >
             <div className={`flex items-center justify-between ${radar.pending_pt_sessions > 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'}`}>
-              <span className="text-[10px] font-bold">{t('actionCenter.pending_pt', 'Pending PT')}</span>
+              <span className="text-[13px] font-bold">{t('actionCenter.pending_pt', 'Pending PT')}</span>
               <UserCheck className="w-3.5 h-3.5" />
             </div>
             <div className={`mt-2 text-2xl font-extrabold ${radar.pending_pt_sessions > 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-700 dark:text-slate-300'}`}>
               {radar.pending_pt_sessions}
             </div>
-            <span className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">{t('actionCenter.unlogged_workouts', 'Unlogged workouts')}</span>
+            <span className="text-[13px] text-slate-500 dark:text-slate-400 mt-0.5">{t('actionCenter.unlogged_workouts', 'Unlogged workouts')}</span>
           </button>
         </div>
       )}

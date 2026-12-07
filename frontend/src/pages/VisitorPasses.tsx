@@ -205,48 +205,48 @@ export default function VisitorPasses() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-xs">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
-            <span className="text-[11px] font-bold">Today's Paid Passes</span>
+            <span className="text-[13px] font-bold">Today's Paid Passes</span>
             <Ticket className="w-4 h-4 text-emerald-500" />
           </div>
           <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2 tabular-nums">
             {stats.today_passes_count}
           </div>
-          <span className="text-[11px] text-slate-400 mt-1 block">Checked-in & paid today</span>
+          <span className="text-[13px] text-slate-400 mt-1 block">Checked-in & paid today</span>
         </div>
 
         <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-xs">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
-            <span className="text-[11px] font-bold">Today's Revenue</span>
+            <span className="text-[13px] font-bold">Today's Revenue</span>
             <Wallet className="w-4 h-4 text-ak-red" />
           </div>
           <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2 tabular-nums">
             ₹{stats.today_revenue.toLocaleString('en-IN')}
           </div>
-          <span className="text-[11px] text-emerald-600 dark:text-emerald-400 mt-1 block font-semibold">
+          <span className="text-[13px] text-emerald-600 dark:text-emerald-400 mt-1 block font-semibold">
             From 1-day pass entries
           </span>
         </div>
 
         <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-xs">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
-            <span className="text-[11px] font-bold">Month Total Passes</span>
+            <span className="text-[13px] font-bold">Month Total Passes</span>
             <Users className="w-4 h-4 text-sky-500" />
           </div>
           <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2 tabular-nums">
             {stats.month_passes_count}
           </div>
-          <span className="text-[11px] text-slate-400 mt-1 block">Calendar month walk-ins</span>
+          <span className="text-[13px] text-slate-400 mt-1 block">Calendar month walk-ins</span>
         </div>
 
         <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-xs">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
-            <span className="text-[11px] font-bold">Pending Orders</span>
+            <span className="text-[13px] font-bold">Pending Orders</span>
             <Clock className="w-4 h-4 text-amber-500" />
           </div>
           <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2 tabular-nums">
             {stats.today_pending}
           </div>
-          <span className="text-[11px] text-slate-400 mt-1 block">Awaiting checkout completion</span>
+          <span className="text-[13px] text-slate-400 mt-1 block">Awaiting checkout completion</span>
         </div>
       </div>
 
@@ -312,14 +312,14 @@ export default function VisitorPasses() {
             <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
               No visitor passes found for this filter.
             </p>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[13px] text-slate-400">
               Walk-in visitors can buy passes via the branch QR poster or counter registration.
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 dark:bg-ak-surface text-slate-500 text-[10px] border-b border-slate-200 dark:border-ak-line">
+              <thead className="bg-slate-50 dark:bg-ak-surface text-slate-500 text-[13px] border-b border-slate-200 dark:border-ak-line">
                 <tr>
                   <th className="py-3 px-4">Pass Code</th>
                   <th className="py-3 px-4">Visitor Name & Phone</th>
@@ -340,7 +340,7 @@ export default function VisitorPasses() {
                       <span className="font-bold text-slate-900 dark:text-white block">
                         {pass.full_name}
                       </span>
-                      <span className="text-[11px] text-slate-400 tabular-nums">
+                      <span className="text-[13px] text-slate-400 tabular-nums">
                         {pass.phone} {pass.gender ? `• ${pass.gender}` : ''}
                       </span>
                     </td>
@@ -353,26 +353,26 @@ export default function VisitorPasses() {
                           <span className="font-semibold text-slate-900 dark:text-slate-200 block">
                             {new Date(pass.check_in_at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}
                           </span>
-                          <span className="text-[10px] text-slate-400">
+                          <span className="text-[13px] text-slate-400">
                             {formatDate(pass.valid_on)}
                           </span>
                         </>
                       ) : (
-                        <span className="text-slate-400 text-[11px]">Not checked in</span>
+                        <span className="text-slate-400 text-[13px]">Not checked in</span>
                       )}
                     </td>
                     <td className="py-3 px-4">
                       <span className="font-bold text-slate-900 dark:text-white block tabular-nums">
                         ₹{pass.total_amount}
                       </span>
-                      <span className="text-[10px] text-slate-400">
+                      <span className="text-[13px] text-slate-400">
                         Base: ₹{pass.base_amount} + GST ₹{pass.gst_amount}
                       </span>
                     </td>
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-1.5">
                         <span
-                          className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                          className={`px-2 py-0.5 rounded-full text-[13px] font-bold ${
                             pass.payment_status === 'paid'
                               ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
                               : pass.payment_status === 'pending'
@@ -382,7 +382,7 @@ export default function VisitorPasses() {
                         >
                           {pass.payment_status}
                         </span>
-                        <span className="text-[10px] text-slate-400 capitalize">
+                        <span className="text-[13px] text-slate-400 capitalize">
                           ({pass.payment_method})
                         </span>
                       </div>
@@ -390,7 +390,7 @@ export default function VisitorPasses() {
                     <td className="py-3 px-4 text-right">
                       <button
                         onClick={() => setReceiptPass(pass)}
-                        className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-ak-sunken hover:bg-slate-200 dark:hover:bg-ak-sunken text-slate-700 dark:text-slate-300 text-[11px] font-bold cursor-pointer transition"
+                        className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-ak-sunken hover:bg-slate-200 dark:hover:bg-ak-sunken text-slate-700 dark:text-slate-300 text-[13px] font-bold cursor-pointer transition"
                       >
                         Receipt
                       </button>
@@ -558,7 +558,7 @@ export default function VisitorPasses() {
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white text-slate-900 rounded-[1.25rem] p-6 sm:p-8 w-full max-w-sm shadow-[var(--ak-shadow-card)] space-y-4 text-center border-2 border-slate-200">
             <div className="flex justify-between items-center pb-2 border-b border-slate-100">
-              <span className="text-[10px] font-extrabold text-emerald-600">
+              <span className="text-[13px] font-extrabold text-emerald-600">
                 Official Gym Pass Receipt
               </span>
               <button
