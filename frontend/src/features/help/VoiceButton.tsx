@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Mic, MicOff } from 'lucide-react';
-import { recognitionCtor, speechLang, type Recognition } from './speech';
+import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Mic, MicOff } from "lucide-react";
+import { recognitionCtor, speechLang, type Recognition } from "./speech";
 
 interface Props {
   /** Called with what was heard. */
@@ -10,7 +10,7 @@ interface Props {
 }
 
 /** Tap, speak, done. Renders nothing where the browser cannot listen. */
-export function VoiceButton({ onText, className = '' }: Props) {
+export function VoiceButton({ onText, className = "" }: Props) {
   const { t, i18n } = useTranslation();
   const [listening, setListening] = useState(false);
   const recRef = useRef<Recognition | null>(null);
@@ -26,14 +26,14 @@ export function VoiceButton({ onText, className = '' }: Props) {
       return;
     }
     const rec = new Ctor();
-    rec.lang = speechLang(i18n.language || 'en');
+    rec.lang = speechLang(i18n.language || "en");
     rec.interimResults = false;
     rec.maxAlternatives = 1;
     rec.continuous = false;
     rec.onresult = (e) => {
       const said = Array.from(e.results)
-        .map((r) => r[0]?.transcript ?? '')
-        .join(' ')
+        .map((r) => r[0]?.transcript ?? "")
+        .join(" ")
         .trim();
       if (said) onText(said);
     };
@@ -48,7 +48,9 @@ export function VoiceButton({ onText, className = '' }: Props) {
     }
   };
 
-  const label = listening ? t('help.stopListening', 'Stop listening') : t('help.speak', 'Speak instead of typing');
+  const label = listening
+    ? t("help.stopListening", "Stop listening")
+    : t("help.speak", "Speak instead of typing");
   return (
     <button
       type="button"
@@ -57,12 +59,18 @@ export function VoiceButton({ onText, className = '' }: Props) {
       title={label}
       aria-pressed={listening}
       className={[
-        'w-11 h-11 min-w-[44px] rounded-full inline-flex items-center justify-center shrink-0 cursor-pointer',
-        listening ? 'bg-ak-red-solid text-ak-chalk animate-pulse' : 'text-ak-muted hover:text-ak-ink',
+        "w-11 h-11 min-w-[44px] rounded-full inline-flex items-center justify-center shrink-0 cursor-pointer",
+        listening
+          ? "bg-ak-red-solid text-ak-chalk animate-pulse"
+          : "text-ak-muted hover:text-ak-ink",
         className,
-      ].join(' ')}
+      ].join(" ")}
     >
-      {listening ? <MicOff className="w-5 h-5" aria-hidden /> : <Mic className="w-5 h-5" aria-hidden />}
+      {listening ? (
+        <MicOff className="w-5 h-5" aria-hidden />
+      ) : (
+        <Mic className="w-5 h-5" aria-hidden />
+      )}
     </button>
   );
 }

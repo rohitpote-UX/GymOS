@@ -1600,7 +1600,9 @@
     "offline_simple": "इंटरनेट नाही: कामे फोनवर सेव्ह होतील",
     "open_outbox": "उघडा",
     "pages_section": "पाने",
-    "records_section": "नोंदी"
+    "records_section": "नोंदी",
+    "mode_simple": "सोपे",
+    "mode_full": "पूर्ण"
   },
   "today": {
     "title": "आज",

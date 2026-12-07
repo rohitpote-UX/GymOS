@@ -1600,7 +1600,9 @@
     "offline_simple": "इंटरनेट नहीं: काम फोन में सेव होंगे",
     "open_outbox": "खोलें",
     "pages_section": "पेज",
-    "records_section": "रिकॉर्ड"
+    "records_section": "रिकॉर्ड",
+    "mode_simple": "आसान",
+    "mode_full": "पूरा"
   },
   "today": {
     "title": "आज",

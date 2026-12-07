@@ -1,4 +1,4 @@
-import type { LucideIcon } from 'lucide-react';
+import type { LucideIcon } from "lucide-react";
 import {
   BarChart3,
   Bell,
@@ -21,27 +21,30 @@ import {
   UserPlus,
   Users,
   Wallet,
-} from 'lucide-react';
+} from "lucide-react";
 
 export type TopicKey =
-  | 'today'
-  | 'members'
-  | 'import'
-  | 'attendance'
-  | 'payments'
-  | 'leads'
-  | 'reminders'
-  | 'expenses'
-  | 'stock'
-  | 'reports'
-  | 'plans'
-  | 'staff'
-  | 'settings'
-  | 'workouts'
-  | 'general';
+  | "today"
+  | "members"
+  | "import"
+  | "attendance"
+  | "payments"
+  | "leads"
+  | "reminders"
+  | "expenses"
+  | "stock"
+  | "reports"
+  | "plans"
+  | "staff"
+  | "settings"
+  | "workouts"
+  | "general";
 
 /** Three pictures (icons) per screen; the words live in the locale files as help.<topic>.s1..s3. */
-export const TOPIC_ICONS: Record<TopicKey, [LucideIcon, LucideIcon, LucideIcon]> = {
+export const TOPIC_ICONS: Record<
+  TopicKey,
+  [LucideIcon, LucideIcon, LucideIcon]
+> = {
   today: [ListChecks, Phone, CheckCircle2],
   members: [Search, UserPlus, IndianRupee],
   import: [ClipboardPaste, ListChecks, CheckCircle2],
@@ -60,20 +63,21 @@ export const TOPIC_ICONS: Record<TopicKey, [LucideIcon, LucideIcon, LucideIcon]>
 };
 
 const ROUTES: Array<[RegExp, TopicKey]> = [
-  [/^\/members\/import/, 'import'],
-  [/^\/members/, 'members'],
-  [/^\/(attendance|visitor-passes|counter)/, 'attendance'],
-  [/^\/(payments|pending-payments|invoices|cash-closing)/, 'payments'],
-  [/^\/leads/, 'leads'],
-  [/^\/(whatsapp|reminders|action-center)/, 'reminders'],
-  [/^\/expenses/, 'expenses'],
-  [/^\/(inventory|pos|purchases)/, 'stock'],
-  [/^\/(reports|profitability|business)/, 'reports'],
-  [/^\/plans/, 'plans'],
-  [/^\/(staff|trainers|branches)/, 'staff'],
-  [/^\/(settings|billing)/, 'settings'],
-  [/^\/(workouts|diets|exercise-library|trainer-portal)/, 'workouts'],
-  [/^\/$/, 'today'],
+  [/^\/members\/import/, "import"],
+  [/^\/members/, "members"],
+  [/^\/(attendance|visitor-passes|counter)/, "attendance"],
+  [/^\/(payments|pending-payments|invoices|cash-closing)/, "payments"],
+  [/^\/leads/, "leads"],
+  [/^\/(whatsapp|reminders|action-center)/, "reminders"],
+  [/^\/expenses/, "expenses"],
+  [/^\/(inventory|pos|purchases)/, "stock"],
+  [/^\/(reports|profitability|business)/, "reports"],
+  [/^\/plans/, "plans"],
+  [/^\/(staff|trainers|branches)/, "staff"],
+  [/^\/(settings|billing)/, "settings"],
+  [/^\/(workouts|diets|exercise-library|trainer-portal)/, "workouts"],
+  [/^\/$/, "today"],
 ];
 
-export const topicFor = (path: string): TopicKey => ROUTES.find(([re]) => re.test(path))?.[1] ?? 'general';
+export const topicFor = (path: string): TopicKey =>
+  ROUTES.find(([re]) => re.test(path))?.[1] ?? "general";

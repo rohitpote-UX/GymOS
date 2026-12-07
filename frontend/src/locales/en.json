@@ -1600,7 +1600,9 @@
     "offline_simple": "No internet: actions saved on phone",
     "open_outbox": "Open",
     "pages_section": "Pages",
-    "records_section": "Records"
+    "records_section": "Records",
+    "mode_simple": "Simple",
+    "mode_full": "Full"
   },
   "today": {
     "title": "Today",

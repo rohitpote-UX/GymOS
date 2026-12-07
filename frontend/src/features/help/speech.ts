@@ -1,8 +1,12 @@
 /** Read-aloud (speechSynthesis) and voice typing (SpeechRecognition), both feature-detected. */
 
-export const speechLang = (lng: string) => (lng.startsWith('mr') ? 'mr-IN' : lng.startsWith('hi') ? 'hi-IN' : 'en-IN');
+export const speechLang = (lng: string) =>
+  lng.startsWith("mr") ? "mr-IN" : lng.startsWith("hi") ? "hi-IN" : "en-IN";
 
-const synth = () => (typeof window !== 'undefined' && 'speechSynthesis' in window ? window.speechSynthesis : null);
+const synth = () =>
+  typeof window !== "undefined" && "speechSynthesis" in window
+    ? window.speechSynthesis
+    : null;
 
 /** A voice for this language, or null. Marathi voices are missing on many phones, so callers hide the button then. */
 export function findVoice(lang: string): SpeechSynthesisVoice | null {
@@ -10,7 +14,11 @@ export function findVoice(lang: string): SpeechSynthesisVoice | null {
   if (!s) return null;
   const voices = s.getVoices();
   const base = lang.slice(0, 2);
-  return voices.find((v) => v.lang.replace('_', '-') === lang) ?? voices.find((v) => v.lang.toLowerCase().startsWith(base)) ?? null;
+  return (
+    voices.find((v) => v.lang.replace("_", "-") === lang) ??
+    voices.find((v) => v.lang.toLowerCase().startsWith(base)) ??
+    null
+  );
 }
 
 /** Voices load late on Chrome/Android; wait for them once. */
@@ -18,8 +26,8 @@ export function onVoicesReady(cb: () => void): () => void {
   const s = synth();
   if (!s) return () => undefined;
   cb();
-  s.addEventListener?.('voiceschanged', cb);
-  return () => s.removeEventListener?.('voiceschanged', cb);
+  s.addEventListener?.("voiceschanged", cb);
+  return () => s.removeEventListener?.("voiceschanged", cb);
 }
 
 export function speak(text: string, lang: string, onEnd?: () => void): boolean {
@@ -61,7 +69,10 @@ export interface Recognition {
 type RecognitionCtor = new () => Recognition;
 
 export function recognitionCtor(): RecognitionCtor | null {
-  if (typeof window === 'undefined') return null;
-  const w = window as unknown as { SpeechRecognition?: RecognitionCtor; webkitSpeechRecognition?: RecognitionCtor };
+  if (typeof window === "undefined") return null;
+  const w = window as unknown as {
+    SpeechRecognition?: RecognitionCtor;
+    webkitSpeechRecognition?: RecognitionCtor;
+  };
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }

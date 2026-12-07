@@ -114,19 +114,25 @@ class MemberImportTest extends TestCase
         $this->postJson('/api/member-imports/' . $second->json('batch_id') . '/undo', [], $this->h())->assertStatus(422)->assertJsonPath('code', 'undo_expired');
     }
 
+    public function test_finishing_setup_is_remembered(): void
+    {
+        $this->actingAs($this->owner)->putJson('/api/settings', ['settings' => ['setup_done' => true]], $this->h())->assertOk();
+        $this->getJson('/api/settings', $this->h())->assertOk()->assertJsonPath('settings.setup_done', true);
+    }
+
     public function test_sample_members_never_get_messages_and_can_be_removed_any_time(): void
     {
         $res = $this->actingAs($this->owner)->postJson('/api/member-imports/sample', [], $this->h())->assertCreated();
         $this->assertSame(6, $res->json('created'));
         $this->assertSame(6, Member::where('do_not_message', true)->count());
-        $this->assertGreaterThan(0, (float) Member::where('first_name', 'Sample')->where('last_name', 'Kavita')->value('outstanding_balance'));
+        $this->assertGreaterThan(0, (float) Member::where('first_name', 'Kavita')->where('last_name', 'Sample')->value('outstanding_balance'));
         $this->assertSame($res->json('batch_id'), $this->gym->fresh()->settings['sample_batch_id']);
 
         // A second tap does not add more.
         $this->postJson('/api/member-imports/sample', [], $this->h())->assertOk()->assertJsonPath('already', true);
 
         // Used and old: still removable in one tap.
-        $member = Member::where('last_name', 'Ramesh')->firstOrFail();
+        $member = Member::where('first_name', 'Ramesh')->firstOrFail();
         Payment::create([
             'gym_id' => $this->gym->id, 'branch_id' => $this->branch->id, 'member_id' => $member->id, 'receipt_number' => 'R-S',
             'type' => 'payment', 'amount' => 100, 'payment_method' => 'cash', 'payment_date' => now()->toDateString(), 'status' => 'completed',

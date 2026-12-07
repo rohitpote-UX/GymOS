@@ -71,12 +71,12 @@ class MemberImportController extends Controller
         $days = (int) ($plan?->duration_days ?? 30);
         $d = fn (int $offset) => now()->addDays($offset)->toDateString();
         $people = [
-            ['Sample Ramesh', -5, $price, 0],
-            ['Sample Sunita', -20, $price, 0],
-            ['Sample Vikram', 3 - $days, $price, 0],
-            ['Sample Pooja', -10, round($price / 2), round($price / 2)],
-            ['Sample Arjun', -$days - 10, $price, 0],
-            ['Sample Kavita', -2, 0, $price],
+            ['Ramesh Sample', -5, $price, 0],
+            ['Sunita Sample', -20, $price, 0],
+            ['Vikram Sample', 3 - $days, $price, 0],
+            ['Pooja Sample', -10, round($price / 2), round($price / 2)],
+            ['Arjun Sample', -$days - 10, $price, 0],
+            ['Kavita Sample', -2, 0, $price],
         ];
         $rows = [];
         foreach ($people as $i => [$name, $offset, $paid, $due]) {

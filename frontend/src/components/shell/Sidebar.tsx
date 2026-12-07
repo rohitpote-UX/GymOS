@@ -192,11 +192,11 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
               type="button"
               onClick={() => setSimpleMode(!simpleMode)}
               title={t('shell.simple_view_desc')}
-              className={`min-h-[36px] px-2 rounded-lg border ak-tiny font-semibold cursor-pointer ${
+              className={`min-h-[44px] px-2 rounded-lg border ak-tiny font-semibold cursor-pointer ${
                 simpleMode ? 'bg-ak-red-tint text-[var(--ak-red-pill-ink)] border-ak-line' : 'bg-ak-sunken text-ak-muted border-ak-line'
               }`}
             >
-              {simpleMode ? 'Simple' : 'Full'}
+              {simpleMode ? t('shell.mode_simple', 'Simple') : t('shell.mode_full', 'Full')}
             </button>
             <HelpButton small />
             <IconButton
