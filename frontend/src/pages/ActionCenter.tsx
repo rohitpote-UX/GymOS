@@ -165,7 +165,7 @@ export default function ActionCenter() {
       setAssignModalItem(null);
       fetchActionCenterData();
     } catch (err) {
-      alert(errorMessage(err));
+      toast.error(errorMessage(err));
     } finally {
       setIsSubmitting(false);
     }
@@ -184,7 +184,7 @@ export default function ActionCenter() {
       setResolutionNotes('');
       fetchActionCenterData();
     } catch (err) {
-      alert(errorMessage(err));
+      toast.error(errorMessage(err));
     } finally {
       setIsSubmitting(false);
     }
@@ -208,7 +208,7 @@ export default function ActionCenter() {
       setNewDueDate('');
       fetchActionCenterData();
     } catch (err) {
-      alert(errorMessage(err));
+      toast.error(errorMessage(err));
     } finally {
       setIsSubmitting(false);
     }
