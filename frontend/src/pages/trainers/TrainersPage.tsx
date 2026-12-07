@@ -196,7 +196,7 @@ export default function TrainersPage() {
           }`}
         >
           <Users className="w-4 h-4" />
-          Trainer Profiles & Roster ({trainers.length})
+          {t('fit.trainer_profiles_roster', 'Trainer Profiles & Roster (')}{trainers.length})
         </button>
         <button
           onClick={() => setActiveTab('sessions')}
@@ -205,7 +205,7 @@ export default function TrainersPage() {
           }`}
         >
           <Clock className="w-4 h-4" />
-          PT Sessions Calendar ({sessions.length})
+          {t('fit.pt_sessions_calendar', 'PT Sessions Calendar (')}{sessions.length})
         </button>
         <button
           onClick={() => setActiveTab('payouts')}
@@ -214,7 +214,7 @@ export default function TrainersPage() {
           }`}
         >
           <Wallet className="w-4 h-4" />
-          Performance & Salary Payouts
+          {t('fit.performance_salary_payouts', 'Performance & Salary Payouts')}
         </button>
         <button
           onClick={() => setActiveTab('leaves')}
@@ -223,7 +223,7 @@ export default function TrainersPage() {
           }`}
         >
           <Calendar className="w-4 h-4" />
-          Staff Leaves ({leaves.length})
+          {t('fit.staff_leaves', 'Staff Leaves (')}{leaves.length})
         </button>
       </div>
 
