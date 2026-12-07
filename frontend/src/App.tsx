@@ -33,7 +33,7 @@ const MorePage = lazy(() => import('./components/shell/MoreSheet').then((m) => (
 const DietPlans = lazy(() => import('./pages/DietPlans'));
 const ExerciseLibrary = lazy(() => import('./pages/ExerciseLibrary'));
 const Expenses = lazy(() => import('./pages/Expenses'));
-const Inventory = lazy(() => import('./pages/Inventory'));
+const Inventory = lazy(() => import('./pages/stock/StockPage'));
 const Leads = lazy(() => import('./pages/Leads'));
 const MemberPortal = lazy(loadMemberPortal);
 const MemberLogin = lazy(() => import('./pages/member/MemberLogin'));
@@ -45,7 +45,7 @@ const PendingPayments = lazy(() => import('./pages/PendingPayments'));
 const PlanExpired = lazy(() => import('./pages/PlanExpired'));
 const Pos = lazy(() => import('./pages/shop/ShopPage'));
 const Profitability = lazy(() => import('./pages/Profitability'));
-const Purchases = lazy(() => import('./pages/Purchases'));
+const Purchases = lazy(() => import('./pages/stock/SuppliersPage'));
 const Reports = lazy(() => import('./pages/Reports'));
 const Settings = lazy(() => import('./pages/Settings'));
 const Staff = lazy(() => import('./pages/Staff'));

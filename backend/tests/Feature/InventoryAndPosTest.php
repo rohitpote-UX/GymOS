@@ -607,4 +607,32 @@ class InventoryAndPosTest extends TestCase
         $names = collect($listResponse->json('products.data'))->pluck('name');
         $this->assertFalse($names->contains('Gym A Secret Blend'));
     }
+
+    /** Phase 15: the Stock page needs when a product last sold, and photos stay small. */
+    public function test_product_list_reports_last_sold_and_caps_photo_size(): void
+    {
+        $make = function (string $name) {
+            $product = Product::create(['gym_id' => $this->gym->id, 'name' => $name, 'category' => 'creatine', 'cost_price' => 100, 'selling_price' => 200, 'tax_percent' => 0]);
+            ProductBranchStock::create(['gym_id' => $this->gym->id, 'branch_id' => $this->branchMain->id, 'product_id' => $product->id, 'quantity' => 5, 'cost_price' => 100, 'selling_price' => 200]);
+
+            return $product;
+        };
+        $sold = $make('Sold Creatine');
+        $idle = $make('Idle Creatine');
+
+        $this->postJson('/api/pos/checkout', [
+            'branch_id' => $this->branchMain->id,
+            'items' => [['product_id' => $sold->id, 'quantity' => 1]],
+            'payment_method' => 'cash',
+            'paid_amount' => 200,
+        ], $this->authHeaders())->assertStatus(201);
+
+        $rows = collect($this->getJson('/api/products?per_page=50', $this->authHeaders())->assertOk()->json('products.data'))->keyBy('name');
+        $this->assertNotNull($rows['Sold Creatine']['last_sold_at']);
+        $this->assertNull($rows['Idle Creatine']['last_sold_at']);
+        $this->assertSame(4, $rows['Sold Creatine']['branch_stocks'][0]['quantity']);
+
+        $this->putJson("/api/products/{$idle->id}", ['photo_data' => str_repeat('a', 400001)], $this->authHeaders())
+            ->assertStatus(422)->assertJsonValidationErrors('photo_data');
+    }
 }

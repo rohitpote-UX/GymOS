@@ -76,7 +76,14 @@ class ProductController extends Controller
             });
         }
 
-        $perPage = (int) $request->query('per_page', 20);
+        // When it last sold (any branch), so the Stock page can show "dead" stock.
+        $query->select('products.*')->addSelect([
+            'last_sold_at' => DB::table('pos_order_items')
+                ->selectRaw('MAX(created_at)')
+                ->whereColumn('pos_order_items.product_id', 'products.id'),
+        ]);
+
+        $perPage = min(200, max(1, (int) $request->query('per_page', 20)));
         $products = $query->latest('id')->paginate($perPage);
 
         // Compute metrics for current gym & branch
@@ -109,7 +116,7 @@ class ProductController extends Controller
             'sku' => 'nullable|string|max:60',
             'barcode' => 'nullable|string|max:80',
             'image_url' => 'nullable|string|max:255',
-            'photo_data' => 'nullable|string',
+            'photo_data' => 'nullable|string|max:400000',
             'size' => 'nullable|string|max:40',
             'weight' => 'nullable|string|max:40',
             'flavour' => 'nullable|string|max:60',
@@ -254,7 +261,7 @@ class ProductController extends Controller
             'sku' => 'nullable|string|max:60',
             'barcode' => 'nullable|string|max:80',
             'image_url' => 'nullable|string|max:255',
-            'photo_data' => 'nullable|string',
+            'photo_data' => 'nullable|string|max:400000',
             'size' => 'nullable|string|max:40',
             'weight' => 'nullable|string|max:40',
             'flavour' => 'nullable|string|max:60',
