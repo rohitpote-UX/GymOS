@@ -2431,6 +2431,7 @@
     "q_margin": "Which products have the highest gross margin?",
     "q_branch": "Which branch is performing best?",
     "q_expense": "What expenses increased this month?",
-    "q_focus": "What should I focus on this week?"
+    "q_focus": "What should I focus on this week?",
+    "locked": "Your app plan does not include the advisor."
   }
 }

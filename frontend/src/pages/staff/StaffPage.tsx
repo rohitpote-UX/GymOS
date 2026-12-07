@@ -43,7 +43,7 @@ export default function StaffPage() {
   }, [staff, view, q]);
 
   return (
-    <div className="max-w-2xl mx-auto space-y-4 pb-10">
+    <div className="w-full min-w-0 max-w-2xl mx-auto px-4 py-4 space-y-4 pb-10">
       <PageHeader
         title={t('staffx.title', 'Staff')}
         subtitle={t('staffx.subtitle', 'Who works here and what they can do')}

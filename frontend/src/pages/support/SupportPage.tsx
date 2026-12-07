@@ -53,7 +53,7 @@ export default function SupportPage() {
   }, [list, q]);
 
   return (
-    <div className="max-w-2xl mx-auto space-y-4 pb-10">
+    <div className="w-full min-w-0 max-w-2xl mx-auto px-4 py-4 space-y-4 pb-10">
       <PageHeader
         title={t('sup.title', 'Complaints & help')}
         subtitle={t('sup.subtitle', 'Gym problems to fix, and questions for the app team')}

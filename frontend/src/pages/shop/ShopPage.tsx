@@ -63,7 +63,7 @@ export default function ShopPage() {
     key === 'all' ? t('shop.cat_all', 'All') : t(`shop.cat_${key}`, CATEGORY_LABELS[key] ?? key.replace(/_/g, ' '));
 
   return (
-    <div className="max-w-6xl mx-auto space-y-4 pb-28">
+    <div className="w-full min-w-0 max-w-6xl mx-auto px-4 py-4 space-y-4 pb-28">
       <PageHeader
         title={t('shop.title', 'Sell')}
         action={

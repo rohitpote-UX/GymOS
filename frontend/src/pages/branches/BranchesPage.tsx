@@ -81,7 +81,7 @@ export default function BranchesPage() {
   const isNew = open === 'new';
 
   return (
-    <div className="max-w-2xl mx-auto space-y-4 pb-10">
+    <div className="w-full min-w-0 max-w-2xl mx-auto px-4 py-4 space-y-4 pb-10">
       <PageHeader
         title={t('set.branches', 'Branches')}
         subtitle={t('br.subtitle', 'Each place your gym runs from')}

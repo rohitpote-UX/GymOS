@@ -103,7 +103,7 @@ export default function BillingPage() {
   const expires = user?.gym?.subscription_expires_at;
 
   return (
-    <div className="max-w-4xl mx-auto space-y-4 pb-10">
+    <div className="w-full min-w-0 max-w-4xl mx-auto px-4 py-4 space-y-4 pb-10">
       <PageHeader
         title={t('billing.title2', 'App subscription')}
         subtitle={

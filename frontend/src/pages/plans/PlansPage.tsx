@@ -38,7 +38,7 @@ export default function PlansPage() {
   const sorted = [...plans].sort((a, b) => Number(b.is_active) - Number(a.is_active) || a.duration_days - b.duration_days);
 
   return (
-    <div className="max-w-4xl mx-auto space-y-4 pb-10">
+    <div className="w-full min-w-0 max-w-4xl mx-auto px-4 py-4 space-y-4 pb-10">
       <PageHeader
         title={t('plans.title', 'Plans')}
         action={
