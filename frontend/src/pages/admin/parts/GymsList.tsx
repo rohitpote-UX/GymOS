@@ -74,7 +74,7 @@ export default function GymsList() {
                         <h3 className="text-sm font-bold text-gym-primary truncate group-hover:text-gym-red transition-colors">
                           {gym.name}
                         </h3>
-                        <span className="text-[11px] font-mono text-gym-muted block truncate">/gyms/{gym.slug}</span>
+                        <span className="text-[13px] font-mono text-gym-muted block truncate">/gyms/{gym.slug}</span>
                       </div>
                     </div>
 
@@ -101,12 +101,12 @@ export default function GymsList() {
                   <div className="mt-3 p-3 rounded-xl bg-gym-main border border-gym space-y-2">
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-semibold text-gym-red">{gym.plan?.name || 'Growth Plan'}</span>
-                      <span className="text-[11px] font-bold text-gym-secondary">
+                      <span className="text-[13px] font-bold text-gym-secondary">
                         ₹{gym.plan?.price || 0}/{gym.plan?.interval || 'mo'}
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-between text-[11px] text-gym-muted pt-1 border-t border-gym">
+                    <div className="flex items-center justify-between text-[13px] text-gym-muted pt-1 border-t border-gym">
                       <span>Expiry:</span>
                       <span
                         className={`font-semibold ${
@@ -120,11 +120,11 @@ export default function GymsList() {
                     <div className="grid grid-cols-2 gap-2 pt-2 border-t border-gym text-center">
                       <div>
                         <span className="text-xs font-bold text-gym-primary block">{gym.branches_count || 1}</span>
-                        <span className="text-[10px] text-gym-muted">Branches</span>
+                        <span className="text-[13px] text-gym-muted">Branches</span>
                       </div>
                       <div>
                         <span className="text-xs font-bold text-gym-primary block">{gym.members_count || 0}</span>
-                        <span className="text-[10px] text-gym-muted">Members</span>
+                        <span className="text-[13px] text-gym-muted">Members</span>
                       </div>
                     </div>
                   </div>
@@ -204,7 +204,7 @@ export default function GymsList() {
         <div className="bg-gym-card border border-gym rounded-2xl overflow-hidden shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-gym-main border-b border-gym text-gym-muted text-[10px] font-semibold">
+              <thead className="bg-gym-main border-b border-gym text-gym-muted text-[13px] font-semibold">
                 <tr>
                   <th className="py-3 px-4">Gym Tenant</th>
                   <th className="py-3 px-4">Slug / Domain</th>
@@ -225,17 +225,17 @@ export default function GymsList() {
                     <tr key={g.id} className="hover:bg-gym-main/60 transition-colors">
                       <td className="py-3.5 px-4">
                         <span className="font-bold text-gym-primary block">{g.name}</span>
-                        <span className="text-[10px] text-gym-muted">{g.email || g.phone}</span>
+                        <span className="text-[13px] text-gym-muted">{g.email || g.phone}</span>
                       </td>
-                      <td className="py-3.5 px-4 font-mono text-gym-red text-[11px]">/gyms/{g.slug}</td>
+                      <td className="py-3.5 px-4 font-mono text-gym-red text-[13px]">/gyms/{g.slug}</td>
                       <td className="py-3.5 px-4">
                         <span className="font-medium text-gym-primary block">{owner?.name || '—'}</span>
-                        <span className="text-[10px] text-gym-muted">{owner?.phone || owner?.email || '—'}</span>
+                        <span className="text-[13px] text-gym-muted">{owner?.phone || owner?.email || '—'}</span>
                       </td>
                       <td className="py-3.5 px-4">
                         <span className="font-semibold text-gym-primary block">{g.plan?.name || 'Standard'}</span>
                         <span
-                          className={`text-[10px] font-semibold ${
+                          className={`text-[13px] font-semibold ${
                             daysInfo.isExpired ? 'text-rose-500' : daysInfo.days <= 14 ? 'text-amber-500' : 'text-emerald-500'
                           }`}
                         >
@@ -250,21 +250,21 @@ export default function GymsList() {
                           <button
                             onClick={() => handleImpersonate(g)}
                             title="Impersonate Owner"
-                            className="px-2 py-1 rounded bg-gym-red-subtle text-gym-red border border-gym-red text-[11px] font-semibold cursor-pointer"
+                            className="px-2 py-1 rounded bg-gym-red-subtle text-gym-red border border-gym-red text-[13px] font-semibold cursor-pointer"
                           >
                             Login
                           </button>
                           <button
                             onClick={() => handleExtend(g, 30)}
                             title="Extend 30 Days"
-                            className="px-1.5 py-1 rounded bg-gym-main border border-gym text-gym-secondary text-[11px] tabular-nums cursor-pointer"
+                            className="px-1.5 py-1 rounded bg-gym-main border border-gym text-gym-secondary text-[13px] tabular-nums cursor-pointer"
                           >
                             +30d
                           </button>
                           <button
                             onClick={() => setSelectedGymForDetails(g)}
                             title="Details"
-                            className="px-2 py-1 rounded bg-gym-primary text-gym-main text-[11px] font-semibold cursor-pointer"
+                            className="px-2 py-1 rounded bg-gym-primary text-gym-main text-[13px] font-semibold cursor-pointer"
                           >
                             Details
                           </button>

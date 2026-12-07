@@ -308,7 +308,7 @@ export default function QrPosters() {
                   }}
                   className="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500 font-medium"
                 >
-                  <option value="all">All Gym Branches</option>
+                  <option value="all">{t('att.all_gym_branches', 'All Gym Branches')}</option>
                   {user.branches.map((b) => (
                     <option key={b.id} value={b.id}>{b.name}</option>
                   ))}
@@ -334,10 +334,10 @@ export default function QrPosters() {
               </div>
               <div className="max-w-md mx-auto">
                 <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                  No Self Check-in QR Codes Generated Yet
+                  {t('att.no_self_check_in_qr', 'No Self Check-in QR Codes Generated Yet')}
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                  Generate a unique QR code for your gym branches. Print it on A4 paper and stick it at your front entrance so members can scan with their smartphone camera to mark attendance.
+                  {t('att.generate_a_unique_qr_code', 'Generate a unique QR code for your gym branches. Print it on A4 paper and stick it at your front entrance so members can scan with their smartphone camera to mark attendance.')}
                 </p>
               </div>
               <button
@@ -388,7 +388,7 @@ export default function QrPosters() {
                           <h3 className="font-extrabold text-slate-900 dark:text-white text-base">
                             {selectedQr.name}
                           </h3>
-                          <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                          <span className={`px-2 py-0.5 rounded text-[13px] font-bold ${
                             selectedQr.is_active
                               ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30'
                               : 'bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/30'
@@ -403,7 +403,7 @@ export default function QrPosters() {
                       </div>
 
                       <div className="text-right">
-                        <span className="text-[10px] text-slate-500 dark:text-slate-400 block">Code</span>
+                        <span className="text-[13px] text-slate-500 dark:text-slate-400 block">{t('att.code', 'Code')}</span>
                         <span className="text-xs font-mono font-bold text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-800">
                           {selectedQr.code}
                         </span>
@@ -426,29 +426,29 @@ export default function QrPosters() {
                       {/* Details & Direct URL */}
                       <div className="space-y-3">
                         <div>
-                          <label className="text-[10px] font-bold text-slate-500 dark:text-slate-400 block mb-1">
-                            Public Self Check-In URL
+                          <label className="text-[13px] font-bold text-slate-500 dark:text-slate-400 block mb-1">
+                            {t('att.public_self_check_in_url', 'Public Self Check-In URL')}
                           </label>
                           <div className="flex items-center gap-1.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2 rounded-xl text-xs font-mono text-emerald-600 dark:text-emerald-400 overflow-hidden">
                             <span className="truncate flex-1">{publicUrl}</span>
                             <button
                               onClick={copyCheckInUrl}
-                              className="px-2 py-1 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 rounded font-sans text-[11px] font-semibold cursor-pointer shrink-0 transition"
+                              className="px-2 py-1 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 rounded font-sans text-[13px] font-semibold cursor-pointer shrink-0 transition"
                             >
-                              Copy
+                              {t('att.copy', 'Copy')}
                             </button>
                           </div>
                         </div>
 
                         <div className="grid grid-cols-2 gap-2 text-xs">
                           <div className="bg-white/95 dark:bg-slate-900/90 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800/60">
-                            <span className="text-[10px] text-slate-500 dark:text-slate-400 block">Total Scans</span>
+                            <span className="text-[13px] text-slate-500 dark:text-slate-400 block">{t('att.total_scans', 'Total Scans')}</span>
                             <span className="text-base font-extrabold text-slate-900 dark:text-white">
                               {selectedQr.scan_count || 0}
                             </span>
                           </div>
                           <div className="bg-white/95 dark:bg-slate-900/90 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800/60">
-                            <span className="text-[10px] text-slate-500 dark:text-slate-400 block">GPS Shield</span>
+                            <span className="text-[13px] text-slate-500 dark:text-slate-400 block">{t('att.gps_shield', 'GPS Shield')}</span>
                             <span className={`text-xs font-bold ${selectedQr.require_location ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-500 dark:text-slate-400'}`}>
                               {selectedQr.require_location ? `Active (${selectedQr.radius_meters}m)` : 'Disabled'}
                             </span>
@@ -464,7 +464,7 @@ export default function QrPosters() {
                         className="py-2.5 px-3 bg-ak-red-solid hover:bg-ak-red-hover text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 transition cursor-pointer shadow-[var(--ak-shadow-card)]"
                       >
                         <Printer className="w-4 h-4" />
-                        <span>Print A4 Poster</span>
+                        <span>{t('att.print_a4_poster', 'Print A4 Poster')}</span>
                       </button>
 
                       <button
@@ -472,7 +472,7 @@ export default function QrPosters() {
                         className="py-2.5 px-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 transition cursor-pointer border border-slate-300 dark:border-slate-700"
                       >
                         <Download className="w-4 h-4" />
-                        <span>Download PNG</span>
+                        <span>{t('att.download_png', 'Download PNG')}</span>
                       </button>
 
                       <button
@@ -490,10 +490,10 @@ export default function QrPosters() {
                       <button
                         onClick={handleRegenerateQr}
                         className="py-2.5 px-3 bg-amber-50 dark:bg-amber-950/30 hover:bg-amber-100 dark:hover:bg-amber-900/40 border border-amber-500/30 text-amber-700 dark:text-amber-300 font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 transition cursor-pointer"
-                        title="Invalidates previous token if compromised"
+                        title={t('att.invalidates_previous_token_if_compromise', 'Invalidates previous token if compromised')}
                       >
                         <RotateCcw className="w-4 h-4" />
-                        <span>Regenerate</span>
+                        <span>{t('att.regenerate', 'Regenerate')}</span>
                       </button>
                     </div>
                   </>
@@ -506,24 +506,24 @@ export default function QrPosters() {
                   <div className="flex items-center gap-2">
                     <ShieldCheck className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                     <h3 className="font-bold text-slate-900 dark:text-white text-sm">
-                      Entrance Geofence & Fraud Shield
+                      {t('att.entrance_geofence_fraud_shield', 'Entrance Geofence & Fraud Shield')}
                     </h3>
                   </div>
-                  <span className="text-[10px] text-slate-500 dark:text-slate-400">Optional</span>
+                  <span className="text-[13px] text-slate-500 dark:text-slate-400">{t('att.optional', 'Optional')}</span>
                 </div>
 
                 <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                  Prevent members from marking attendance remotely by sharing photos of the QR poster. Require physical presence within your gym entrance radius.
+                  {t('att.prevent_members_from_marking_attendance', 'Prevent members from marking attendance remotely by sharing photos of the QR poster. Require physical presence within your gym entrance radius.')}
                 </p>
 
                 <form onSubmit={handleSaveGeofence} className="space-y-4">
                   <label className="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800/80 cursor-pointer">
                     <div>
                       <span className="text-xs font-bold text-slate-900 dark:text-white block">
-                        Require GPS Geofencing
+                        {t('att.require_gps_geofencing', 'Require GPS Geofencing')}
                       </span>
-                      <span className="text-[10px] text-slate-500 dark:text-slate-400 block">
-                        Member mobile browser will verify entrance coordinates
+                      <span className="text-[13px] text-slate-500 dark:text-slate-400 block">
+                        {t('att.member_mobile_browser_will_verify', 'Member mobile browser will verify entrance coordinates')}
                       </span>
                     </div>
                     <input
@@ -537,22 +537,22 @@ export default function QrPosters() {
                   {geoReqLocation && (
                     <div className="space-y-3 p-3 bg-slate-50 dark:bg-slate-950/50 rounded-xl border border-slate-200 dark:border-slate-800 animate-in fade-in duration-200">
                       <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-semibold text-slate-700 dark:text-slate-300">
-                          Gym Entrance Coordinates
+                        <span className="text-[13px] font-semibold text-slate-700 dark:text-slate-300">
+                          {t('att.gym_entrance_coordinates', 'Gym Entrance Coordinates')}
                         </span>
                         <button
                           type="button"
                           onClick={handleDetectCoordinates}
-                          className="text-[10px] text-emerald-600 dark:text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1 cursor-pointer"
+                          className="text-[13px] text-emerald-600 dark:text-emerald-400 hover:text-emerald-300 font-semibold flex items-center gap-1 cursor-pointer"
                         >
                           <Navigation className="w-3 h-3" />
-                          <span>Detect Location</span>
+                          <span>{t('att.detect_location', 'Detect Location')}</span>
                         </button>
                       </div>
 
                       <div className="grid grid-cols-2 gap-2">
                         <div>
-                          <label className="text-[10px] text-slate-500 dark:text-slate-400 block mb-0.5">Latitude</label>
+                          <label className="text-[13px] text-slate-500 dark:text-slate-400 block mb-0.5">{t('att.latitude', 'Latitude')}</label>
                           <input
                             type="text"
                             value={geoLat}
@@ -562,7 +562,7 @@ export default function QrPosters() {
                           />
                         </div>
                         <div>
-                          <label className="text-[10px] text-slate-500 dark:text-slate-400 block mb-0.5">Longitude</label>
+                          <label className="text-[13px] text-slate-500 dark:text-slate-400 block mb-0.5">{t('att.longitude', 'Longitude')}</label>
                           <input
                             type="text"
                             value={geoLon}
@@ -574,9 +574,9 @@ export default function QrPosters() {
                       </div>
 
                       <div>
-                        <div className="flex items-center justify-between text-[11px] mb-1">
-                          <span className="text-slate-500 dark:text-slate-400">Allowed Distance Radius</span>
-                          <span className="font-bold text-emerald-600 dark:text-emerald-400">{geoRadius} meters</span>
+                        <div className="flex items-center justify-between text-[13px] mb-1">
+                          <span className="text-slate-500 dark:text-slate-400">{t('att.allowed_distance_radius', 'Allowed Distance Radius')}</span>
+                          <span className="font-bold text-emerald-600 dark:text-emerald-400">{geoRadius} {t('att.meters', 'meters')}</span>
                         </div>
                         <input
                           type="range"
@@ -587,10 +587,10 @@ export default function QrPosters() {
                           onChange={(e) => setGeoRadius(parseInt(e.target.value))}
                           className="w-full accent-emerald-500 cursor-pointer"
                         />
-                        <div className="flex justify-between text-[9px] text-slate-500 dark:text-slate-400 mt-0.5">
-                          <span>30m (Strict entrance)</span>
-                          <span>150m (Building floor)</span>
-                          <span>500m (Campus)</span>
+                        <div className="flex justify-between text-[13px] text-slate-500 dark:text-slate-400 mt-0.5">
+                          <span>{t('att.30m_strict_entrance', '30m (Strict entrance)')}</span>
+                          <span>{t('att.150m_building_floor', '150m (Building floor)')}</span>
+                          <span>{t('att.500m_campus', '500m (Campus)')}</span>
                         </div>
                       </div>
                     </div>
@@ -602,7 +602,7 @@ export default function QrPosters() {
                     className="w-full py-2.5 px-4 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold rounded-xl text-xs transition cursor-pointer border border-slate-300 dark:border-slate-700 flex items-center justify-center gap-2"
                   >
                     {updatingGeo ? <RotateCcw className="w-3.5 h-3.5 animate-spin" /> : <Shield className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />}
-                    <span>Save Security Policy</span>
+                    <span>{t('att.save_security_policy', 'Save Security Policy')}</span>
                   </button>
                 </form>
               </div>
@@ -613,14 +613,14 @@ export default function QrPosters() {
                   <div className="flex items-center gap-2">
                     <Smartphone className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                     <h3 className="font-bold text-slate-900 dark:text-white text-sm">
-                      Today's Self Check-In Activity Feed
+                      {t('att.today_s_self_check_in', 'Today\'s Self Check-In Activity Feed')}
                     </h3>
                   </div>
                   {selectedQr && (
                     <button
                       onClick={() => loadQrActivity(selectedQr.id)}
                       className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-lg hover:bg-slate-200 dark:hover:bg-slate-800 transition cursor-pointer"
-                      title="Refresh"
+                      title={t('att.refresh', 'Refresh')}
                     >
                       <RotateCcw className={`w-3.5 h-3.5 ${loadingQrActivity ? 'animate-spin' : ''}`} />
                     </button>
@@ -629,23 +629,23 @@ export default function QrPosters() {
 
                 {loadingQrActivity ? (
                   <div className="p-8 text-center text-slate-500 dark:text-slate-400 text-xs">
-                    Loading scan activity...
+                    {t('att.loading_scan_activity', 'Loading scan activity...')}
                   </div>
                 ) : qrActivityLogs.length === 0 ? (
                   <div className="p-8 text-center text-slate-500 dark:text-slate-400 text-xs">
-                    No members have checked in via this QR code yet today.
+                    {t('att.no_members_have_checked_in', 'No members have checked in via this QR code yet today.')}
                   </div>
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs">
-                      <thead className="bg-slate-100/80 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 text-[10px] border-b border-slate-200 dark:border-slate-800">
+                      <thead className="bg-slate-100/80 dark:bg-slate-900/60 text-slate-500 dark:text-slate-400 text-[13px] border-b border-slate-200 dark:border-slate-800">
                         <tr>
-                          <th className="py-2.5 px-4">Member Name</th>
-                          <th className="py-2.5 px-4">Member Code</th>
-                          <th className="py-2.5 px-4">Mobile</th>
-                          <th className="py-2.5 px-4">Check-In Time</th>
-                          <th className="py-2.5 px-4">Check-Out</th>
-                          <th className="py-2.5 px-4 text-right">Method</th>
+                          <th className="py-2.5 px-4">{t('att.member_name', 'Member Name')}</th>
+                          <th className="py-2.5 px-4">{t('att.member_code', 'Member Code')}</th>
+                          <th className="py-2.5 px-4">{t('att.mobile', 'Mobile')}</th>
+                          <th className="py-2.5 px-4">{t('att.check_in_time', 'Check-In Time')}</th>
+                          <th className="py-2.5 px-4">{t('att.check_out', 'Check-Out')}</th>
+                          <th className="py-2.5 px-4 text-right">{t('att.method', 'Method')}</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60 text-slate-800 dark:text-slate-200">
@@ -667,8 +667,8 @@ export default function QrPosters() {
                               {log.check_out_at || 'Currently inside'}
                             </td>
                             <td className="py-2.5 px-4 text-right">
-                              <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-teal-500/20 text-teal-700 dark:text-teal-300 border border-teal-500/30">
-                                Mobile Camera Scan
+                              <span className="px-2 py-0.5 rounded text-[13px] font-medium bg-teal-500/20 text-teal-700 dark:text-teal-300 border border-teal-500/30">
+                                {t('att.mobile_camera_scan', 'Mobile Camera Scan')}
                               </span>
                             </td>
                           </tr>

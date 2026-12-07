@@ -175,10 +175,10 @@ export default function VisitorPasses() {
         <div className="space-y-1">
           <h1 className="text-gym-title font-display font-bold text-ak-ink dark:text-ak-ink flex items-center gap-2">
             <Ticket className="w-6 h-6 text-ak-red" />
-            <span>One-Day Visitor Passes</span>
+            <span>{t('att.one_day_visitor_passes', 'One-Day Visitor Passes')}</span>
           </h1>
           <p className="text-gym-sub">
-            Track QR self-purchased passes, monitor visitor attendance, and register counter walk-ins
+            {t('att.track_qr_self_purchased_passes', 'Track QR self-purchased passes, monitor visitor attendance, and register counter walk-ins')}
           </p>
         </div>
 
@@ -188,7 +188,7 @@ export default function VisitorPasses() {
             className="btn-gym-secondary text-xs min-h-[38px] px-3.5 py-2 cursor-pointer flex items-center gap-1.5"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-            <span>Refresh</span>
+            <span>{t('att.refresh', 'Refresh')}</span>
           </button>
 
           <button
@@ -196,7 +196,7 @@ export default function VisitorPasses() {
             className="btn-gym-primary text-xs min-h-[38px] px-4 py-2 cursor-pointer flex items-center gap-2 shadow-[var(--ak-shadow-card)]"
           >
             <Plus className="w-4 h-4" />
-            <span>+ Register Walk-In Visitor</span>
+            <span>{t('att.register_walk_in_visitor', '+ Register Walk-In Visitor')}</span>
           </button>
         </div>
       </div>
@@ -205,48 +205,48 @@ export default function VisitorPasses() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-xs">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
-            <span className="text-[11px] font-bold">Today's Paid Passes</span>
+            <span className="text-[13px] font-bold">{t('att.today_s_paid_passes', 'Today\'s Paid Passes')}</span>
             <Ticket className="w-4 h-4 text-emerald-500" />
           </div>
           <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2 tabular-nums">
             {stats.today_passes_count}
           </div>
-          <span className="text-[11px] text-slate-400 mt-1 block">Checked-in & paid today</span>
+          <span className="text-[13px] text-slate-400 mt-1 block">{t('att.checked_in_paid_today', 'Checked-in & paid today')}</span>
         </div>
 
         <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-xs">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
-            <span className="text-[11px] font-bold">Today's Revenue</span>
+            <span className="text-[13px] font-bold">{t('att.today_s_revenue', 'Today\'s Revenue')}</span>
             <Wallet className="w-4 h-4 text-ak-red" />
           </div>
           <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2 tabular-nums">
             ₹{stats.today_revenue.toLocaleString('en-IN')}
           </div>
-          <span className="text-[11px] text-emerald-600 dark:text-emerald-400 mt-1 block font-semibold">
-            From 1-day pass entries
+          <span className="text-[13px] text-emerald-600 dark:text-emerald-400 mt-1 block font-semibold">
+            {t('att.from_1_day_pass_entries', 'From 1-day pass entries')}
           </span>
         </div>
 
         <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-xs">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
-            <span className="text-[11px] font-bold">Month Total Passes</span>
+            <span className="text-[13px] font-bold">{t('att.month_total_passes', 'Month Total Passes')}</span>
             <Users className="w-4 h-4 text-sky-500" />
           </div>
           <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2 tabular-nums">
             {stats.month_passes_count}
           </div>
-          <span className="text-[11px] text-slate-400 mt-1 block">Calendar month walk-ins</span>
+          <span className="text-[13px] text-slate-400 mt-1 block">{t('att.calendar_month_walk_ins', 'Calendar month walk-ins')}</span>
         </div>
 
         <div className="p-4 sm:p-5 rounded-2xl bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line shadow-xs">
           <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
-            <span className="text-[11px] font-bold">Pending Orders</span>
+            <span className="text-[13px] font-bold">{t('att.pending_orders', 'Pending Orders')}</span>
             <Clock className="w-4 h-4 text-amber-500" />
           </div>
           <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2 tabular-nums">
             {stats.today_pending}
           </div>
-          <span className="text-[11px] text-slate-400 mt-1 block">Awaiting checkout completion</span>
+          <span className="text-[13px] text-slate-400 mt-1 block">{t('att.awaiting_checkout_completion', 'Awaiting checkout completion')}</span>
         </div>
       </div>
 
@@ -276,10 +276,10 @@ export default function VisitorPasses() {
             onChange={(e) => setStatusFilter(e.target.value)}
             className="px-3 py-2 bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer"
           >
-            <option value="all">All Statuses</option>
-            <option value="paid">Paid & Verified</option>
-            <option value="pending">Pending Payment</option>
-            <option value="failed">Failed / Revoked</option>
+            <option value="all">{t('att.all_statuses', 'All Statuses')}</option>
+            <option value="paid">{t('att.paid_verified', 'Paid & Verified')}</option>
+            <option value="pending">{t('att.pending_payment', 'Pending Payment')}</option>
+            <option value="failed">{t('att.failed_revoked', 'Failed / Revoked')}</option>
           </select>
 
           <form onSubmit={handleSearchSubmit} className="relative flex-1">
@@ -288,7 +288,7 @@ export default function VisitorPasses() {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search visitor, phone, pass code..."
+              placeholder={t('att.search_visitor_phone_pass_code', 'Search visitor, phone, pass code...')}
               className="w-full pl-9 pr-3 py-2 bg-white dark:bg-ak-surface border border-slate-200 dark:border-ak-line rounded-xl text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-ak-red"
             />
           </form>
@@ -300,7 +300,7 @@ export default function VisitorPasses() {
         {loading ? (
           <div className="p-12 text-center text-slate-400 text-xs">
             <RefreshCw className="w-6 h-6 animate-spin mx-auto mb-2 text-ak-red" />
-            <span>Loading visitor passes...</span>
+            <span>{t('att.loading_visitor_passes', 'Loading visitor passes...')}</span>
           </div>
         ) : error ? (
           <div className="p-6 text-center text-rose-500 text-xs">
@@ -310,24 +310,24 @@ export default function VisitorPasses() {
           <div className="p-12 text-center text-slate-400 space-y-2">
             <Ticket className="w-8 h-8 text-slate-300 dark:text-slate-600 mx-auto" />
             <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">
-              No visitor passes found for this filter.
+              {t('att.no_visitor_passes_found_for', 'No visitor passes found for this filter.')}
             </p>
-            <p className="text-[11px] text-slate-400">
-              Walk-in visitors can buy passes via the branch QR poster or counter registration.
+            <p className="text-[13px] text-slate-400">
+              {t('att.walk_in_visitors_can_buy', 'Walk-in visitors can buy passes via the branch QR poster or counter registration.')}
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 dark:bg-ak-surface text-slate-500 text-[10px] border-b border-slate-200 dark:border-ak-line">
+              <thead className="bg-slate-50 dark:bg-ak-surface text-slate-500 text-[13px] border-b border-slate-200 dark:border-ak-line">
                 <tr>
-                  <th className="py-3 px-4">Pass Code</th>
-                  <th className="py-3 px-4">Visitor Name & Phone</th>
-                  <th className="py-3 px-4">Branch</th>
-                  <th className="py-3 px-4">Check-in Time</th>
-                  <th className="py-3 px-4">Amount & Tax</th>
-                  <th className="py-3 px-4">Payment</th>
-                  <th className="py-3 px-4 text-right">Actions</th>
+                  <th className="py-3 px-4">{t('att.pass_code', 'Pass Code')}</th>
+                  <th className="py-3 px-4">{t('att.visitor_name_phone', 'Visitor Name & Phone')}</th>
+                  <th className="py-3 px-4">{t('att.branch', 'Branch')}</th>
+                  <th className="py-3 px-4">{t('att.check_in_time_2', 'Check-in Time')}</th>
+                  <th className="py-3 px-4">{t('att.amount_tax', 'Amount & Tax')}</th>
+                  <th className="py-3 px-4">{t('att.payment', 'Payment')}</th>
+                  <th className="py-3 px-4 text-right">{t('att.actions', 'Actions')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-ak-line">
@@ -340,7 +340,7 @@ export default function VisitorPasses() {
                       <span className="font-bold text-slate-900 dark:text-white block">
                         {pass.full_name}
                       </span>
-                      <span className="text-[11px] text-slate-400 tabular-nums">
+                      <span className="text-[13px] text-slate-400 tabular-nums">
                         {pass.phone} {pass.gender ? `• ${pass.gender}` : ''}
                       </span>
                     </td>
@@ -353,26 +353,26 @@ export default function VisitorPasses() {
                           <span className="font-semibold text-slate-900 dark:text-slate-200 block">
                             {new Date(pass.check_in_at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}
                           </span>
-                          <span className="text-[10px] text-slate-400">
+                          <span className="text-[13px] text-slate-400">
                             {formatDate(pass.valid_on)}
                           </span>
                         </>
                       ) : (
-                        <span className="text-slate-400 text-[11px]">Not checked in</span>
+                        <span className="text-slate-400 text-[13px]">{t('att.not_checked_in', 'Not checked in')}</span>
                       )}
                     </td>
                     <td className="py-3 px-4">
                       <span className="font-bold text-slate-900 dark:text-white block tabular-nums">
                         ₹{pass.total_amount}
                       </span>
-                      <span className="text-[10px] text-slate-400">
-                        Base: ₹{pass.base_amount} + GST ₹{pass.gst_amount}
+                      <span className="text-[13px] text-slate-400">
+                        {t('att.base', 'Base: ₹')}{pass.base_amount} {t('att.gst', '+ GST ₹')}{pass.gst_amount}
                       </span>
                     </td>
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-1.5">
                         <span
-                          className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                          className={`px-2 py-0.5 rounded-full text-[13px] font-bold ${
                             pass.payment_status === 'paid'
                               ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20'
                               : pass.payment_status === 'pending'
@@ -382,7 +382,7 @@ export default function VisitorPasses() {
                         >
                           {pass.payment_status}
                         </span>
-                        <span className="text-[10px] text-slate-400 capitalize">
+                        <span className="text-[13px] text-slate-400 capitalize">
                           ({pass.payment_method})
                         </span>
                       </div>
@@ -390,9 +390,9 @@ export default function VisitorPasses() {
                     <td className="py-3 px-4 text-right">
                       <button
                         onClick={() => setReceiptPass(pass)}
-                        className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-ak-sunken hover:bg-slate-200 dark:hover:bg-ak-sunken text-slate-700 dark:text-slate-300 text-[11px] font-bold cursor-pointer transition"
+                        className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-ak-sunken hover:bg-slate-200 dark:hover:bg-ak-sunken text-slate-700 dark:text-slate-300 text-[13px] font-bold cursor-pointer transition"
                       >
-                        Receipt
+                        {t('att.receipt', 'Receipt')}
                       </button>
                     </td>
                   </tr>
@@ -416,10 +416,10 @@ export default function VisitorPasses() {
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-slate-900 dark:text-white">
-                    Register Walk-In Visitor Pass
+                    {t('att.register_walk_in_visitor_pass', 'Register Walk-In Visitor Pass')}
                   </h3>
                   <p className="text-xs text-slate-400">
-                    Counter registration for guest with instant pass and attendance log
+                    {t('att.counter_registration_for_guest_with', 'Counter registration for guest with instant pass and attendance log')}
                   </p>
                 </div>
               </div>
@@ -434,7 +434,7 @@ export default function VisitorPasses() {
             <form onSubmit={handleWalkInSubmit} className="space-y-3.5">
               {branches.length > 1 && (
                 <div>
-                  <label className="block text-xs font-semibold text-slate-400 mb-1">Select Facility Branch</label>
+                  <label className="block text-xs font-semibold text-slate-400 mb-1">{t('att.select_facility_branch', 'Select Facility Branch')}</label>
                   <select
                     value={walkInForm.branch_id}
                     onChange={(e) => setWalkInForm({ ...walkInForm, branch_id: Number(e.target.value) })}
@@ -451,18 +451,18 @@ export default function VisitorPasses() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-400 mb-1">Visitor Full Name *</label>
+                  <label className="block text-xs font-semibold text-slate-400 mb-1">{t('att.visitor_full_name', 'Visitor Full Name *')}</label>
                   <input
                     type="text"
                     required
                     value={walkInForm.full_name}
                     onChange={(e) => setWalkInForm({ ...walkInForm, full_name: e.target.value })}
-                    placeholder="e.g. Sameer Patel"
+                    placeholder={t('att.e_g_sameer_patel', 'e.g. Sameer Patel')}
                     className="w-full px-3 py-2 bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line rounded-xl text-xs text-slate-900 dark:text-white"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-400 mb-1">Mobile Number *</label>
+                  <label className="block text-xs font-semibold text-slate-400 mb-1">{t('att.mobile_number', 'Mobile Number *')}</label>
                   <input
                     type="tel"
                     required
@@ -476,7 +476,7 @@ export default function VisitorPasses() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-400 mb-1">Email Address</label>
+                  <label className="block text-xs font-semibold text-slate-400 mb-1">{t('att.email_address', 'Email Address')}</label>
                   <input
                     type="email"
                     value={walkInForm.email}
@@ -486,21 +486,21 @@ export default function VisitorPasses() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-400 mb-1">Gender</label>
+                  <label className="block text-xs font-semibold text-slate-400 mb-1">{t('att.gender', 'Gender')}</label>
                   <select
                     value={walkInForm.gender}
                     onChange={(e) => setWalkInForm({ ...walkInForm, gender: e.target.value })}
                     className="w-full px-3 py-2 bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line rounded-xl text-xs text-slate-900 dark:text-white"
                   >
-                    <option value="male">Male</option>
-                    <option value="female">Female</option>
-                    <option value="other">Other</option>
+                    <option value="male">{t('att.male', 'Male')}</option>
+                    <option value="female">{t('att.female', 'Female')}</option>
+                    <option value="other">{t('att.other', 'Other')}</option>
                   </select>
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-400 mb-1">Payment Method</label>
+                <label className="block text-xs font-semibold text-slate-400 mb-1">{t('att.payment_method', 'Payment Method')}</label>
                 <div className="grid grid-cols-3 gap-2">
                   {(['cash', 'upi', 'pos_card'] as const).map((m) => (
                     <button
@@ -520,12 +520,12 @@ export default function VisitorPasses() {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-slate-400 mb-1">Reception Notes</label>
+                <label className="block text-xs font-semibold text-slate-400 mb-1">{t('att.reception_notes', 'Reception Notes')}</label>
                 <input
                   type="text"
                   value={walkInForm.notes}
                   onChange={(e) => setWalkInForm({ ...walkInForm, notes: e.target.value })}
-                  placeholder="e.g. Friend of member ICF-0012"
+                  placeholder={t('att.e_g_friend_of_member', 'e.g. Friend of member ICF-0012')}
                   className="w-full px-3 py-2 bg-slate-50 dark:bg-ak-surface border border-slate-300 dark:border-ak-line rounded-xl text-xs text-slate-900 dark:text-white"
                 />
               </div>
@@ -536,7 +536,7 @@ export default function VisitorPasses() {
                   onClick={() => setWalkInModalOpen(false)}
                   className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-ak-surface text-slate-700 dark:text-slate-300 text-xs font-semibold cursor-pointer"
                 >
-                  Cancel
+                  {t('att.cancel', 'Cancel')}
                 </button>
                 <button
                   type="submit"
@@ -558,8 +558,8 @@ export default function VisitorPasses() {
         <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white text-slate-900 rounded-[1.25rem] p-6 sm:p-8 w-full max-w-sm shadow-[var(--ak-shadow-card)] space-y-4 text-center border-2 border-slate-200">
             <div className="flex justify-between items-center pb-2 border-b border-slate-100">
-              <span className="text-[10px] font-extrabold text-emerald-600">
-                Official Gym Pass Receipt
+              <span className="text-[13px] font-extrabold text-emerald-600">
+                {t('att.official_gym_pass_receipt', 'Official Gym Pass Receipt')}
               </span>
               <button
                 onClick={() => setReceiptPass(null)}
@@ -574,7 +574,7 @@ export default function VisitorPasses() {
                 {receiptPass.full_name}
               </h3>
               <p className="text-xs font-mono font-bold text-ak-red mt-0.5">
-                Pass Code: {receiptPass.pass_code}
+                {t('att.pass_code_2', 'Pass Code:')} {receiptPass.pass_code}
               </p>
             </div>
 
@@ -590,19 +590,19 @@ export default function VisitorPasses() {
 
             <div className="text-left bg-slate-50 rounded-xl p-3.5 space-y-2 text-xs border border-slate-200">
               <div className="flex justify-between">
-                <span className="text-slate-500">Validity:</span>
-                <span className="font-bold text-slate-800">Today ({formatDate(receiptPass.valid_on)})</span>
+                <span className="text-slate-500">{t('att.validity', 'Validity:')}</span>
+                <span className="font-bold text-slate-800">{t('att.today', 'Today (')}{formatDate(receiptPass.valid_on)})</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500">Total Paid:</span>
-                <span className="font-bold text-slate-900">₹{receiptPass.total_amount} (Incl. GST)</span>
+                <span className="text-slate-500">{t('att.total_paid', 'Total Paid:')}</span>
+                <span className="font-bold text-slate-900">₹{receiptPass.total_amount} {t('att.incl_gst', '(Incl. GST)')}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500">Method:</span>
+                <span className="text-slate-500">{t('att.method_2', 'Method:')}</span>
                 <span className="font-semibold text-slate-700">{receiptPass.payment_method}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500">Branch:</span>
+                <span className="text-slate-500">{t('att.branch_2', 'Branch:')}</span>
                 <span className="font-semibold text-slate-700">{receiptPass.branch?.name}</span>
               </div>
             </div>
@@ -613,13 +613,13 @@ export default function VisitorPasses() {
                 className="flex-1 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
               >
                 <Printer className="w-4 h-4" />
-                <span>Print Pass</span>
+                <span>{t('att.print_pass', 'Print Pass')}</span>
               </button>
               <button
                 onClick={() => setReceiptPass(null)}
                 className="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer"
               >
-                Close
+                {t('att.close', 'Close')}
               </button>
             </div>
           </div>

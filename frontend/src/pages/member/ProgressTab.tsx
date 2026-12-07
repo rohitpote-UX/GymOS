@@ -206,7 +206,7 @@ export const ProgressTab: React.FC<Props> = ({
           renderWeightChart()
         ) : (
           <p className="ak-small text-ak-muted py-2">
-            Log at least 2 weights to see your trend chart.
+            {t('ui.log_at_least_2_weights', 'Log at least 2 weights to see your trend chart.')}
           </p>
         )}
 
@@ -233,7 +233,7 @@ export const ProgressTab: React.FC<Props> = ({
             {t('fitness_dashboard.monthly_attendance', 'Monthly Attendance')}
           </h3>
           <span className="ak-small font-semibold text-ak-muted tabular-nums">
-            {attendance?.total_visits_this_month ?? 0} visits
+            {attendance?.total_visits_this_month ?? 0} {t('ui.visits', 'visits')}
           </span>
         </div>
 

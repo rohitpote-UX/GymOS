@@ -97,8 +97,8 @@ export const PayTab: React.FC<Props> = ({
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="ak-body font-semibold text-ak-ink">All Dues Cleared</h3>
-              <p className="ak-small text-ak-muted">₹0 balance remaining</p>
+              <h3 className="ak-body font-semibold text-ak-ink">{t('ui.all_dues_cleared', 'All Dues Cleared')}</h3>
+              <p className="ak-small text-ak-muted">{t('ui.0_balance_remaining', '₹0 balance remaining')}</p>
             </div>
           </div>
           <Button variant="secondary" size="sm" onClick={onOpenRenew} icon={<RefreshCw className="w-4 h-4" />}>
@@ -135,13 +135,13 @@ export const PayTab: React.FC<Props> = ({
       <Card variant="surface" padding="md" className="space-y-3">
         <div className="flex items-center gap-2">
           <Receipt className="w-4 h-4 text-ak-red" />
-          <h3 className="ak-body font-semibold text-ak-ink">Invoices</h3>
+          <h3 className="ak-body font-semibold text-ak-ink">{t('ui.invoices', 'Invoices')}</h3>
         </div>
 
         {invoices === null ? (
           <SkeletonCard />
         ) : invoices.length === 0 ? (
-          <p className="ak-small text-ak-muted py-2">No invoices yet.</p>
+          <p className="ak-small text-ak-muted py-2">{t('ui.no_invoices_yet', 'No invoices yet.')}</p>
         ) : (
           <div className="rounded-xl border border-ak-line divide-y divide-ak-line overflow-hidden">
             {invoices.map((inv) => {
@@ -154,7 +154,7 @@ export const PayTab: React.FC<Props> = ({
                   subtitle={`${inv.invoice_date} · ${inv.membership?.plan?.name || 'Membership'}`}
                   meta={
                     <span className="tabular-nums">
-                      Total ₹{Number(inv.final_amount).toLocaleString('en-IN')}
+                      {t('ui.total', 'Total ₹')}{Number(inv.final_amount).toLocaleString('en-IN')}
                       {hasDue ? ` · Due ₹${Number(inv.balance_due).toLocaleString('en-IN')}` : ''}
                     </span>
                   }
@@ -174,7 +174,7 @@ export const PayTab: React.FC<Props> = ({
                         </Button>
                       )}
                       <Button size="sm" variant="ghost" onClick={() => onSelectInvoice(inv)}>
-                        Bill
+                        {t('ui.bill', 'Bill')}
                       </Button>
                     </div>
                   }

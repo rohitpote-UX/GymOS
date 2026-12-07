@@ -115,7 +115,7 @@ export const TodayTab: React.FC<Props> = ({
               </h3>
               {workout && (
                 <p className="ak-small text-ak-muted truncate">
-                  {workout.plan_title} · {workout.exercises.length} exercises
+                  {workout.plan_title} · {workout.exercises.length} {t('ui.exercises', 'exercises')}
                 </p>
               )}
             </div>
@@ -130,7 +130,7 @@ export const TodayTab: React.FC<Props> = ({
                 label={t('fitness_dashboard.workout_completed', 'Completed Today')}
               />
               <Button variant="secondary" size="sm" onClick={onStartWorkout}>
-                Logs
+                {t('ui.logs', 'Logs')}
               </Button>
             </div>
           ) : workout && workout.exercises.length > 0 ? (
@@ -155,7 +155,7 @@ export const TodayTab: React.FC<Props> = ({
         ) : !workout || workout.exercises.length === 0 ? (
           <div className="p-4 rounded-xl bg-ak-sunken border border-ak-line text-center">
             <p className="ak-small text-ak-muted">
-              No workout scheduled for today. Check with your trainer.
+              {t('ui.no_workout_scheduled_for_today', 'No workout scheduled for today. Check with your trainer.')}
             </p>
           </div>
         ) : (
@@ -167,7 +167,7 @@ export const TodayTab: React.FC<Props> = ({
                     {idx + 1}. {item.name}
                   </p>
                   <p className="ak-small text-ak-muted tabular-nums">
-                    {item.sets} sets × {item.reps}
+                    {item.sets} {t('ui.sets_2', 'sets ×')} {item.reps}
                     {item.target_weight_kg ? ` · ${item.target_weight_kg} kg` : ''}
                   </p>
                 </div>
@@ -187,7 +187,7 @@ export const TodayTab: React.FC<Props> = ({
                     })
                   }
                 >
-                  Form
+                  {t('ui.form', 'Form')}
                 </Button>
               </div>
             ))}
@@ -238,10 +238,10 @@ export const TodayTab: React.FC<Props> = ({
             </Button>
             <div className="grid grid-cols-2 gap-2">
               <Button variant="ghost" size="sm" onClick={() => onIncrementWater(500, 'add')}>
-                +500 ml
+                {t('ui.500_ml', '+500 ml')}
               </Button>
               <Button variant="ghost" size="sm" onClick={() => onIncrementWater(250, 'subtract')}>
-                -250 ml
+                {t('ui.250_ml', '-250 ml')}
               </Button>
             </div>
           </div>
@@ -258,7 +258,7 @@ export const TodayTab: React.FC<Props> = ({
                 </h3>
                 {diet && (
                   <p className="ak-small text-ak-muted tabular-nums">
-                    {diet.target_calories} kcal · P {diet.target_protein_g}g · C{' '}
+                    {diet.target_calories} {t('ui.kcal_p', 'kcal · P')} {diet.target_protein_g}g · C{' '}
                     {diet.target_carbs_g}g · F {diet.target_fat_g}g
                   </p>
                 )}
@@ -273,7 +273,7 @@ export const TodayTab: React.FC<Props> = ({
 
           {!diet || diet.meals.length === 0 ? (
             <div className="p-4 rounded-xl bg-ak-sunken border border-ak-line text-center">
-              <p className="ak-small text-ak-muted">No meal schedule assigned today.</p>
+              <p className="ak-small text-ak-muted">{t('ui.no_meal_schedule_assigned_today', 'No meal schedule assigned today.')}</p>
             </div>
           ) : (
             <div className="rounded-xl border border-ak-line divide-y divide-ak-line overflow-hidden">
@@ -330,7 +330,7 @@ export const TodayTab: React.FC<Props> = ({
               {trainer.phone && (
                 <a href={`tel:${trainer.phone}`}>
                   <Button variant="secondary" size="sm" icon={<Phone className="w-4 h-4" />}>
-                    Call
+                    {t('ui.call', 'Call')}
                   </Button>
                 </a>
               )}

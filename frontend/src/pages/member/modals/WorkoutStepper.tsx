@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
 import { CheckCircle2, RotateCcw, Star, Timer } from 'lucide-react';
 import { errorMessage } from '../../../api/client';
@@ -32,6 +33,7 @@ export const WorkoutStepper: React.FC<Props> = ({
   onLogSet,
   onComplete,
 }) => {
+  const { t } = useTranslation();
   const [activeIdx, setActiveIdx] = useState(0);
   const [activeName, setActiveName] = useState(workout.exercises[0]?.name || '');
   const [setNum, setSetNum] = useState(1);
@@ -132,7 +134,7 @@ export const WorkoutStepper: React.FC<Props> = ({
               <Timer className="w-5 h-5" />
             </div>
             <div>
-              <span className="ak-small text-ak-muted block">Rest Timer</span>
+              <span className="ak-small text-ak-muted block">{t('ui.rest_timer', 'Rest Timer')}</span>
               <span className="ak-h2 tabular-nums text-ak-ink">
                 {Math.floor(restSeconds / 60)}:{String(restSeconds % 60).padStart(2, '0')}
               </span>
@@ -149,7 +151,7 @@ export const WorkoutStepper: React.FC<Props> = ({
                 setRestSeconds(restInitial);
                 setRestRunning(false);
               }}
-              aria-label="Reset rest timer"
+              aria-label={t('ui.reset_rest_timer', 'Reset rest timer')}
             >
               <RotateCcw className="w-4 h-4" />
             </Button>
@@ -158,7 +160,7 @@ export const WorkoutStepper: React.FC<Props> = ({
 
         <form onSubmit={handleRecordSet} className="p-4 rounded-2xl bg-ak-red-tint border border-ak-line space-y-3">
           <div className="space-y-1.5">
-            <label className="ak-small font-semibold text-ak-ink-2 block">Exercise</label>
+            <label className="ak-small font-semibold text-ak-ink-2 block">{t('ui.exercise', 'Exercise')}</label>
             <select
               value={activeName}
               onChange={(e) => {
@@ -173,7 +175,7 @@ export const WorkoutStepper: React.FC<Props> = ({
             >
               {workout.exercises.map((item, i) => (
                 <option key={i} value={item.name}>
-                  {i + 1}. {item.name} ({item.sets} sets)
+                  {i + 1}. {item.name} ({item.sets} {t('ui.sets', 'sets)')}
                 </option>
               ))}
             </select>
@@ -181,14 +183,14 @@ export const WorkoutStepper: React.FC<Props> = ({
 
           <div className="grid grid-cols-3 gap-2">
             <Field
-              label="Set"
+              label={t('ui.set', 'Set')}
               type="number"
               min={1}
               value={setNum}
               onChange={(e) => setSetNum(Number(e.target.value))}
             />
             <Field
-              label="Reps"
+              label={t('ui.reps', 'Reps')}
               type="number"
               min={1}
               value={reps}
@@ -203,7 +205,7 @@ export const WorkoutStepper: React.FC<Props> = ({
           </div>
 
           <Button type="submit" fullWidth loading={savingSet} icon={<CheckCircle2 className="w-4 h-4" />}>
-            Record Set
+            {t('ui.record_set', 'Record Set')}
           </Button>
         </form>
 
@@ -228,7 +230,7 @@ export const WorkoutStepper: React.FC<Props> = ({
         <div className="p-4 rounded-2xl bg-ak-sunken border border-ak-line space-y-3">
           <div className="grid grid-cols-2 gap-3 items-end">
             <Field
-              label="Minutes"
+              label={t('ui.minutes', 'Minutes')}
               type="number"
               min={5}
               max={240}
@@ -236,7 +238,7 @@ export const WorkoutStepper: React.FC<Props> = ({
               onChange={(e) => setDuration(Number(e.target.value))}
             />
             <div>
-              <span className="ak-small font-semibold text-ak-ink-2 block mb-1.5">Rating</span>
+              <span className="ak-small font-semibold text-ak-ink-2 block mb-1.5">{t('ui.rating', 'Rating')}</span>
               <div className="flex items-center gap-1 min-h-[48px]">
                 {[1, 2, 3, 4, 5].map((star) => (
                   <button
@@ -254,11 +256,11 @@ export const WorkoutStepper: React.FC<Props> = ({
           </div>
 
           <Field
-            label="Notes"
+            label={t('ui.notes', 'Notes')}
             type="text"
             value={feedback}
             onChange={(e) => setFeedback(e.target.value)}
-            placeholder="How did it feel today?"
+            placeholder={t('ui.how_did_it_feel_today', 'How did it feel today?')}
           />
 
           <Button
@@ -268,7 +270,7 @@ export const WorkoutStepper: React.FC<Props> = ({
             onClick={handleFinish}
             icon={<CheckCircle2 className="w-4 h-4" />}
           >
-            Mark Workout Complete
+            {t('ui.mark_workout_complete', 'Mark Workout Complete')}
           </Button>
         </div>
       </div>

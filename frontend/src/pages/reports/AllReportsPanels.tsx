@@ -9,6 +9,7 @@ export const LegacyReportBody: React.FC<{
   data: any;
   onExport: (type: string) => void;
 }> = ({ tab, data, onExport }) => {
+  const { t } = useTranslation();
   const { i18n } = useTranslation();
 
   if (tab === 'export') {
@@ -30,7 +31,7 @@ export const LegacyReportBody: React.FC<{
               icon={<ArrowDownToLine className="w-4 h-4" />}
               onClick={() => onExport(ex.type)}
             >
-              Download
+              {t('ui.download', 'Download')}
             </Button>
           </Card>
         ))}
@@ -44,9 +45,9 @@ export const LegacyReportBody: React.FC<{
     return (
       <div className="space-y-4">
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-          <StatTile label="Collections" value={money(data.collections || 0, i18n.language)} tone="green" />
-          <StatTile label="Expenses" value={money(data.expenses || 0, i18n.language)} />
-          <StatTile label="Net cash flow" value={money(data.net_cash_flow || 0, i18n.language)} />
+          <StatTile label={t('ui.collections', 'Collections')} value={money(data.collections || 0, i18n.language)} tone="green" />
+          <StatTile label={t('ui.expenses', 'Expenses')} value={money(data.expenses || 0, i18n.language)} />
+          <StatTile label={t('ui.net_cash_flow', 'Net cash flow')} value={money(data.net_cash_flow || 0, i18n.language)} />
         </div>
         <Card variant="surface" padding="none" className="divide-y divide-ak-line">
           {['cash', 'upi', 'card', 'bank_transfer', 'cheque'].map((m) => (
@@ -64,9 +65,9 @@ export const LegacyReportBody: React.FC<{
   if (tab === 'monthly') {
     return (
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <StatTile label="Collections" value={money(data.total_collections || 0, i18n.language)} tone="green" />
-        <StatTile label="Expenses" value={money(data.total_expenses || 0, i18n.language)} />
-        <StatTile label="Net profit" value={money(data.net_operating_profit || 0, i18n.language)} />
+        <StatTile label={t('ui.collections', 'Collections')} value={money(data.total_collections || 0, i18n.language)} tone="green" />
+        <StatTile label={t('ui.expenses', 'Expenses')} value={money(data.total_expenses || 0, i18n.language)} />
+        <StatTile label={t('ui.net_profit', 'Net profit')} value={money(data.net_operating_profit || 0, i18n.language)} />
       </div>
     );
   }
@@ -75,10 +76,10 @@ export const LegacyReportBody: React.FC<{
     return (
       <div className="space-y-4">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <StatTile label="Active" value={String(data.total_active || 0)} />
-          <StatTile label="Expiring 7d" value={String(data.expiring_7_days_count || 0)} tone="amber" />
-          <StatTile label="Expiring 15d" value={String(data.expiring_15_days_count || 0)} />
-          <StatTile label="Frozen" value={String(data.total_frozen || 0)} />
+          <StatTile label={t('ui.active', 'Active')} value={String(data.total_active || 0)} />
+          <StatTile label={t('ui.expiring_7d', 'Expiring 7d')} value={String(data.expiring_7_days_count || 0)} tone="amber" />
+          <StatTile label={t('ui.expiring_15d', 'Expiring 15d')} value={String(data.expiring_15_days_count || 0)} />
+          <StatTile label={t('ui.frozen', 'Frozen')} value={String(data.total_frozen || 0)} />
         </div>
         {data.expiring_7_days_list?.length > 0 && (
           <Card variant="surface" padding="none" className="divide-y divide-ak-line">
@@ -123,7 +124,7 @@ export const LegacyReportBody: React.FC<{
   if (tab === 'dues') {
     return (
       <div className="space-y-4">
-        <StatTile label="Total due" value={money(data.total_dues_amount || 0, i18n.language)} tone="amber" />
+        <StatTile label={t('ui.total_due', 'Total due')} value={money(data.total_dues_amount || 0, i18n.language)} tone="amber" />
         <Card variant="surface" padding="none" className="divide-y divide-ak-line">
           {(data.members || []).map((m: any) => (
             <ListRow
@@ -173,10 +174,10 @@ export const LegacyReportBody: React.FC<{
     const s = data.summary || {};
     return (
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <StatTile label="Billed" value={money(s.invoiced_sales || 0, i18n.language)} />
-        <StatTile label="Collected" value={money(s.cash_collections || 0, i18n.language)} tone="green" />
-        <StatTile label="Uncollected" value={money(s.net_variance || 0, i18n.language)} tone="amber" />
-        <StatTile label="Efficiency" value={`${s.collection_efficiency || 100}%`} />
+        <StatTile label={t('ui.billed', 'Billed')} value={money(s.invoiced_sales || 0, i18n.language)} />
+        <StatTile label={t('ui.collected', 'Collected')} value={money(s.cash_collections || 0, i18n.language)} tone="green" />
+        <StatTile label={t('ui.uncollected', 'Uncollected')} value={money(s.net_variance || 0, i18n.language)} tone="amber" />
+        <StatTile label={t('ui.efficiency', 'Efficiency')} value={`${s.collection_efficiency || 100}%`} />
       </div>
     );
   }

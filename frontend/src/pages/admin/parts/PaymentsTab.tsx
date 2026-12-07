@@ -23,7 +23,7 @@ export default function PaymentsTab() {
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-gym-main border-b border-gym text-gym-muted text-[10px]">
+            <thead className="bg-gym-main border-b border-gym text-gym-muted text-[13px]">
               <tr>
                 <th className="py-3 px-4">Receipt / Order Ref</th>
                 <th className="py-3 px-4">Gym Tenant</th>
@@ -48,12 +48,12 @@ export default function PaymentsTab() {
                     <td className="py-3.5 px-4 font-semibold text-gym-primary">{p.gym?.name || 'Platform Tenant'}</td>
                     <td className="py-3.5 px-4 text-gym-secondary font-medium">{p.plan?.name || 'Pro Plan'}</td>
                     <td className="py-3.5 px-4 font-extrabold text-emerald-500">₹{Number(p.amount).toLocaleString('en-IN')}</td>
-                    <td className="py-3.5 px-4 text-gym-secondary text-[11px]">{p.payment_method || 'bank_transfer'}</td>
-                    <td className="py-3.5 px-4 text-gym-muted text-[11px] tabular-nums">
+                    <td className="py-3.5 px-4 text-gym-secondary text-[13px]">{p.payment_method || 'bank_transfer'}</td>
+                    <td className="py-3.5 px-4 text-gym-muted text-[13px] tabular-nums">
                       {p.period_start ? new Date(p.period_start).toLocaleDateString() : '—'} →{' '}
                       {p.period_end ? new Date(p.period_end).toLocaleDateString() : '—'}
                     </td>
-                    <td className="py-3.5 px-4 text-right tabular-nums text-gym-muted text-[11px]">
+                    <td className="py-3.5 px-4 text-right tabular-nums text-gym-muted text-[13px]">
                       {new Date(p.created_at).toLocaleString()}
                     </td>
                   </tr>

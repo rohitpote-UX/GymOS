@@ -124,7 +124,7 @@ export const RefundSheet: React.FC<Props> = ({
               label={t('money.refund_reason', 'Reason')}
               value={reason}
               onChange={(e) => setReason(e.target.value)}
-              placeholder="e.g. Entered twice / Plan cancelled"
+              placeholder={t('ui.e_g_entered_twice_plan', 'e.g. Entered twice / Plan cancelled')}
             />
             {canVoid && entry.can_void && (
               <Button

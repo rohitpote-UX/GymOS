@@ -98,7 +98,7 @@ export function BusinessOverview({
           label={t('today.collected_today')}
           amount={today.in}
           action={
-            <Link to="/payments">
+            <Link to="/payments" className="inline-flex">
               <Button variant="secondary" size="sm">{t('shell.money')}</Button>
             </Link>
           }

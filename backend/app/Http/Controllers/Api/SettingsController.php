@@ -72,6 +72,7 @@ class SettingsController extends Controller
             'settings.upi_payee_name' => ['nullable', 'string', 'max:50'],
             'settings.receipt_footer' => ['nullable', 'string', 'max:120'],
             'settings.receipt_language' => ['nullable', 'in:member,en,hi,mr'],
+            'settings.setup_done' => ['nullable', 'boolean'],
             'branding' => ['nullable', 'array'],
         ], [
             'settings.gstin.regex' => 'Enter a valid 15-character GSTIN (e.g. 27ABCDE1234F1Z5).',

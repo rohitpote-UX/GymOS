@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Apple, Flame, Layers, PieChart, Plus, RefreshCw, Salad, Search, Utensils } from 'lucide-react';
@@ -17,6 +18,7 @@ import {
 } from './types';
 
 export default function DietPlansPage() {
+  const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const [plans, setPlans] = useState<DietPlan[]>([]);
   const [foods, setFoods] = useState<FoodItem[]>([]);
@@ -264,19 +266,19 @@ export default function DietPlansPage() {
         <div className="flex items-center gap-3">
           <div className="p-2.5 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"><Utensils className="w-6 h-6" /></div>
           <div>
-            <h1 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Diet & Nutrition Plans</h1>
-            <p className="text-xs md:text-sm text-slate-500 dark:text-ak-muted mt-0.5">Personalized dietary programming, Indian food macro library, and meal slot trackers</p>
+            <h1 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{t('fit.diet_nutrition_plans', 'Diet & Nutrition Plans')}</h1>
+            <p className="text-xs md:text-sm text-slate-500 dark:text-ak-muted mt-0.5">{t('fit.personalized_dietary_programming_indian_', 'Personalized dietary programming, Indian food macro library, and meal slot trackers')}</p>
           </div>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
           <button onClick={() => setFoodDbOpen(true)} className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-ak-surface text-slate-800 dark:text-slate-200 text-xs font-bold flex items-center gap-2 border border-slate-300 dark:border-ak-line cursor-pointer">
-            <Salad className="w-4 h-4 text-emerald-500" /><span>Food Database ({foods.length})</span>
+            <Salad className="w-4 h-4 text-emerald-500" /><span>{t('fit.food_database', 'Food Database (')}{foods.length})</span>
           </button>
           <button onClick={() => setTemplatesOpen(true)} className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-ak-surface text-slate-800 dark:text-slate-200 text-xs font-bold flex items-center gap-2 border border-slate-300 dark:border-ak-line cursor-pointer">
-            <Layers className="w-4 h-4 text-amber-500" /><span>Templates ({(Array.isArray(templates) ? templates : []).length})</span>
+            <Layers className="w-4 h-4 text-amber-500" /><span>{t('fit.templates', 'Templates (')}{(Array.isArray(templates) ? templates : []).length})</span>
           </button>
           <button onClick={() => openNewPlanBuilder()} className="px-5 py-2.5 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-extrabold flex items-center gap-2 shadow-[var(--ak-shadow-card)] cursor-pointer">
-            <Plus className="w-4 h-4" /><span>+ Create Diet Plan</span>
+            <Plus className="w-4 h-4" /><span>{t('fit.create_diet_plan', '+ Create Diet Plan')}</span>
           </button>
         </div>
       </div>
@@ -284,17 +286,17 @@ export default function DietPlansPage() {
       {error && <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-500 text-xs">{error}</div>}
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line"><span className="text-[11px] font-bold text-slate-500 block">Active Diet Plans</span><div className="flex items-center justify-between mt-2"><span className="text-2xl font-extrabold text-slate-900 dark:text-white">{plans.filter((p) => p.status === 'active').length}</span><Utensils className="w-5 h-5 text-emerald-500" /></div></div>
-        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line"><span className="text-[11px] font-bold text-slate-500 block">Avg Daily Calories</span><div className="flex items-center justify-between mt-2"><span className="text-2xl font-extrabold text-slate-900 dark:text-white">{plans.length > 0 ? Math.round(plans.reduce((a, p) => a + (p.target_calories || 0), 0) / plans.length) : 2100} <span className="text-xs font-normal text-slate-400">kcal</span></span><Flame className="w-5 h-5 text-amber-500" /></div></div>
-        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line"><span className="text-[11px] font-bold text-slate-500 block">Indian Foods Library</span><div className="flex items-center justify-between mt-2"><span className="text-2xl font-extrabold text-slate-900 dark:text-white">{foods.length}</span><Apple className="w-5 h-5 text-rose-500" /></div></div>
-        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line"><span className="text-[11px] font-bold text-slate-500 block">Dietary Split</span><div className="flex items-center justify-between mt-2"><span className="text-xs font-bold text-slate-700 dark:text-slate-300">{plans.filter((p) => p.dietary_preference === 'vegetarian').length} Veg • {plans.filter((p) => p.dietary_preference === 'non_vegetarian').length} Non-Veg</span><PieChart className="w-5 h-5 text-blue-500" /></div></div>
+        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line"><span className="text-[13px] font-bold text-slate-500 block">{t('fit.active_diet_plans', 'Active Diet Plans')}</span><div className="flex items-center justify-between mt-2"><span className="text-2xl font-extrabold text-slate-900 dark:text-white">{plans.filter((p) => p.status === 'active').length}</span><Utensils className="w-5 h-5 text-emerald-500" /></div></div>
+        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line"><span className="text-[13px] font-bold text-slate-500 block">{t('fit.avg_daily_calories', 'Avg Daily Calories')}</span><div className="flex items-center justify-between mt-2"><span className="text-2xl font-extrabold text-slate-900 dark:text-white">{plans.length > 0 ? Math.round(plans.reduce((a, p) => a + (p.target_calories || 0), 0) / plans.length) : 2100} <span className="text-xs font-normal text-slate-400">kcal</span></span><Flame className="w-5 h-5 text-amber-500" /></div></div>
+        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line"><span className="text-[13px] font-bold text-slate-500 block">{t('fit.indian_foods_library', 'Indian Foods Library')}</span><div className="flex items-center justify-between mt-2"><span className="text-2xl font-extrabold text-slate-900 dark:text-white">{foods.length}</span><Apple className="w-5 h-5 text-rose-500" /></div></div>
+        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line"><span className="text-[13px] font-bold text-slate-500 block">{t('fit.dietary_split', 'Dietary Split')}</span><div className="flex items-center justify-between mt-2"><span className="text-xs font-bold text-slate-700 dark:text-slate-300">{plans.filter((p) => p.dietary_preference === 'vegetarian').length} {t('fit.veg_2', 'Veg •')} {plans.filter((p) => p.dietary_preference === 'non_vegetarian').length} {t('fit.non_veg', 'Non-Veg')}</span><PieChart className="w-5 h-5 text-blue-500" /></div></div>
       </div>
 
       <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line flex flex-col md:flex-row items-center justify-between gap-3">
-        <div className="relative w-full md:w-96"><Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" /><input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Search member, diet plan title..." className="w-full pl-10 pr-4 py-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs" /></div>
+        <div className="relative w-full md:w-96"><Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" /><input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder={t('fit.search_member_diet_plan_title', 'Search member, diet plan title...')} className="w-full pl-10 pr-4 py-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs" /></div>
         <div className="flex items-center gap-2 w-full md:w-auto">
-          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="px-3 py-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs font-medium cursor-pointer"><option value="all">All Statuses</option><option value="active">Active Plans</option><option value="draft">Drafts</option><option value="paused">Paused</option><option value="archived">Archived</option></select>
-          <select value={preferenceFilter} onChange={(e) => setPreferenceFilter(e.target.value)} className="px-3 py-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs font-medium cursor-pointer"><option value="all">All Food Types</option><option value="vegetarian">Vegetarian</option><option value="non_vegetarian">Non-Vegetarian</option><option value="vegan">Vegan</option><option value="eggetarian">Eggetarian</option></select>
+          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="px-3 py-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs font-medium cursor-pointer"><option value="all">{t('fit.all_statuses', 'All Statuses')}</option><option value="active">{t('fit.active_plans', 'Active Plans')}</option><option value="draft">{t('fit.drafts', 'Drafts')}</option><option value="paused">{t('fit.paused', 'Paused')}</option><option value="archived">{t('fit.archived', 'Archived')}</option></select>
+          <select value={preferenceFilter} onChange={(e) => setPreferenceFilter(e.target.value)} className="px-3 py-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs font-medium cursor-pointer"><option value="all">{t('fit.all_food_types', 'All Food Types')}</option><option value="vegetarian">{t('fit.vegetarian', 'Vegetarian')}</option><option value="non_vegetarian">{t('fit.non_vegetarian', 'Non-Vegetarian')}</option><option value="vegan">{t('fit.vegan', 'Vegan')}</option><option value="eggetarian">{t('fit.eggetarian', 'Eggetarian')}</option></select>
           <button onClick={fetchData} className="p-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-slate-500 cursor-pointer"><RefreshCw className="w-4 h-4" /></button>
         </div>
       </div>

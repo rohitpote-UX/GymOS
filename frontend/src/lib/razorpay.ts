@@ -1,3 +1,4 @@
+import { confirmSheet } from '../components/feedback/feedbackStore';
 export interface RazorpayCheckoutOptions {
   key: string;
   amount_paise: number;
@@ -115,7 +116,7 @@ export async function openCheckout(
     const promptText =
       opts.confirmText ||
       `Test payment: Confirm ₹${rupeeAmount} for ${opts.name}?`;
-    if (!window.confirm(promptText)) {
+    if (!(await confirmSheet({ title: promptText }))) {
       return null;
     }
     return {

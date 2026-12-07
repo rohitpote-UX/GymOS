@@ -61,14 +61,14 @@ export const RenewRequest: React.FC<Props> = ({
 
         <div className="space-y-1.5">
           <label className="ak-small font-semibold text-ak-ink-2 block">
-            Select Preferred Package
+            {t('ui.select_preferred_package', 'Select Preferred Package')}
           </label>
           <select
             value={planId}
             onChange={(e) => setPlanId(e.target.value)}
             className="w-full min-h-[44px] px-3 rounded-xl bg-ak-surface border border-ak-line text-sm text-ak-ink"
           >
-            <option value="">Keep Same Package</option>
+            <option value="">{t('ui.keep_same_package', 'Keep Same Package')}</option>
             {plans.map((pl) => (
               <option key={pl.id} value={pl.id}>
                 {pl.name} (₹{Number(pl.price).toLocaleString('en-IN')})
@@ -85,7 +85,7 @@ export const RenewRequest: React.FC<Props> = ({
             rows={3}
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            placeholder="e.g. Will pay at reception tomorrow"
+            placeholder={t('ui.e_g_will_pay_at', 'e.g. Will pay at reception tomorrow')}
             className="w-full px-3 py-2.5 rounded-xl bg-ak-surface border border-ak-line text-sm text-ak-ink"
           />
         </div>

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Plus, Users } from 'lucide-react';
+import { Plus, Upload, Users } from 'lucide-react';
 import { Button, Card, PageHeader } from '../../components/ui';
 import { openWhatsApp, WhatsAppTemplates } from '../../lib/whatsapp';
 import FilterChips from './FilterChips';
@@ -21,6 +21,7 @@ import type { MemberDetail, MemberListItem } from './types';
 
 export default function MembersPage() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const membersState = useMembers();
   const detail = useMemberDetail({
@@ -209,14 +210,19 @@ export default function MembersPage() {
         subtitle={membersState.activeBranch?.name}
         action={
           canManage ? (
-            <Button
-              variant="primary"
-              size="lg"
-              icon={<Plus className="w-4 h-4" />}
-              onClick={addForm.openAddSheet}
-            >
-              {t('members.add_btn')}
-            </Button>
+            <div className="flex gap-2">
+              <Button variant="secondary" size="lg" icon={<Upload className="w-4 h-4" />} onClick={() => navigate('/members/import')}>
+                {t('imp.short', 'Import')}
+              </Button>
+              <Button
+                variant="primary"
+                size="lg"
+                icon={<Plus className="w-4 h-4" />}
+                onClick={addForm.openAddSheet}
+              >
+                {t('members.add_btn')}
+              </Button>
+            </div>
           ) : undefined
         }
       />

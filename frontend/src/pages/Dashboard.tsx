@@ -163,7 +163,7 @@ export default function Dashboard() {
                 <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-ak-ink truncate">
                   {t('dashboard.setup_checklist_title', 'Quick Start: Set Up Your Gym')}
                 </h3>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate hidden sm:block">
+                <p className="text-[13px] text-slate-500 dark:text-slate-400 truncate hidden sm:block">
                   {t('dashboard.setup_checklist_sub', 'Follow these simple steps to start running your gym effortlessly')}
                 </p>
               </div>
@@ -203,7 +203,7 @@ export default function Dashboard() {
                     <div className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-ak-ink group-hover:text-gym-red transition-colors truncate">
                       {t(step.titleKey, step.defaultTitle)}
                     </div>
-                    <div className="text-slate-500 dark:text-slate-400 text-[11px] mt-0.5 line-clamp-1 hidden sm:block">
+                    <div className="text-slate-500 dark:text-slate-400 text-[13px] mt-0.5 line-clamp-1 hidden sm:block">
                       {t(step.descKey, step.defaultDesc)}
                     </div>
                   </div>
@@ -274,7 +274,7 @@ export default function Dashboard() {
           </div>
           <button
             onClick={fetchDashboard}
-            className="text-[11px] font-bold underline shrink-0 cursor-pointer"
+            className="text-[13px] font-bold underline shrink-0 cursor-pointer"
           >
             {t('common.retry', 'Retry')}
           </button>
@@ -334,7 +334,7 @@ export default function Dashboard() {
           </div>
         )}
 
-        <div className="text-gym-sub text-[11px] tabular-nums hidden md:block shrink-0">
+        <div className="text-gym-sub text-[13px] tabular-nums hidden md:block shrink-0">
           {data?.date_range ? `${data.date_range.from} → ${data.date_range.to}` : ''}
         </div>
       </div>
@@ -369,14 +369,14 @@ export default function Dashboard() {
                   /{formatNumber(kpis?.total_members ?? 0, i18n.language)}
                 </span>
               </div>
-              <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">
+              <p className="text-[13px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate">
                 +{formatNumber(kpis?.new_members ?? 0, i18n.language)} {t('common.new_badge', 'new')}
               </p>
             </div>
             <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-ak-line">
               <Link
                 to="/members"
-                className="text-[11px] sm:text-xs text-gym-red hover:opacity-80 font-semibold flex items-center gap-1"
+                className="text-[13px] sm:text-xs text-gym-red hover:opacity-80 font-semibold flex items-center gap-1"
               >
                 <span className="truncate">{t('dashboard.view_members', 'Members')}</span>
                 <ArrowRight className="w-3 h-3 shrink-0" />
@@ -396,7 +396,7 @@ export default function Dashboard() {
               <div className="text-2xl sm:text-gym-hero font-display font-bold text-slate-900 dark:text-ak-ink mt-1.5 truncate">
                 {formatNumber(kpis?.today_attendance ?? 0, i18n.language)}
               </div>
-              <p className="text-gym-red font-semibold text-[11px] sm:text-xs flex items-center gap-1 mt-0.5 truncate">
+              <p className="text-gym-red font-semibold text-[13px] sm:text-xs flex items-center gap-1 mt-0.5 truncate">
                 <span className="w-1.5 h-1.5 rounded-full bg-gym-red animate-pulse shrink-0" />
                 <span className="truncate">{formatNumber(kpis?.currently_inside ?? 0, i18n.language)} {t('attendance.inside_now', 'inside')}</span>
               </p>
@@ -404,7 +404,7 @@ export default function Dashboard() {
             <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-ak-line">
               <Link
                 to="/attendance"
-                className="text-[11px] sm:text-xs text-gym-red hover:opacity-80 font-semibold flex items-center gap-1"
+                className="text-[13px] sm:text-xs text-gym-red hover:opacity-80 font-semibold flex items-center gap-1"
               >
                 <span className="truncate">{t('attendance.check_in', 'Check-in')}</span>
                 <ArrowRight className="w-3 h-3 shrink-0" />
@@ -424,14 +424,14 @@ export default function Dashboard() {
               <div className="text-xl sm:text-gym-hero font-display font-bold text-gym-red mt-1.5 tabular-nums truncate">
                 {formatCurrency(kpis?.membership_collections ?? 0, i18n.language)}
               </div>
-              <p className={`text-[11px] sm:text-xs font-semibold mt-0.5 truncate ${revenueGrowth >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
+              <p className={`text-[13px] sm:text-xs font-semibold mt-0.5 truncate ${revenueGrowth >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
                 {revenueGrowth >= 0 ? '+' : ''}{revenueGrowth}%
               </p>
             </div>
             <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-ak-line">
               <Link
                 to="/payments?action=new"
-                className="text-[11px] sm:text-xs text-gym-red hover:opacity-80 font-semibold flex items-center gap-1"
+                className="text-[13px] sm:text-xs text-gym-red hover:opacity-80 font-semibold flex items-center gap-1"
               >
                 <span className="truncate">{t('quickActions.collect_payment', 'Collect Fee')}</span>
                 <ArrowRight className="w-3 h-3 shrink-0" />
@@ -451,17 +451,17 @@ export default function Dashboard() {
               <div className="text-xl sm:text-gym-hero font-display font-bold text-amber-600 dark:text-amber-400 mt-1.5 tabular-nums truncate">
                 {formatCurrency(kpis?.outstanding_dues ?? 0, i18n.language)}
               </div>
-              <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate hidden sm:block">
+              <p className="text-[13px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5 truncate hidden sm:block">
                 {t('actionCenter.members_owing', 'Members owing')}
               </p>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate sm:hidden">
+              <p className="text-[13px] text-slate-500 dark:text-slate-400 mt-0.5 truncate sm:hidden">
                 {t('common.udhar', 'Udhar')}
               </p>
             </div>
             <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-ak-line">
               <Link
                 to="/pending-payments"
-                className="text-[11px] sm:text-xs text-amber-600 dark:text-amber-400 font-semibold flex items-center gap-1"
+                className="text-[13px] sm:text-xs text-amber-600 dark:text-amber-400 font-semibold flex items-center gap-1"
               >
                 <span className="truncate">{t('dashboard.view_and_collect', 'View & Collect')}</span>
                 <ArrowRight className="w-3 h-3 shrink-0" />
@@ -504,7 +504,7 @@ export default function Dashboard() {
                     {formatNumber(expiringCount, i18n.language)} {t('dashboard.expiring_memberships', 'Expiring')}
                   </span>
                 </div>
-                <p className="text-slate-500 dark:text-slate-400 text-[11px] pl-4 truncate">
+                <p className="text-slate-500 dark:text-slate-400 text-[13px] pl-4 truncate">
                   {t('actionCenter.need_renewals', 'Next 7 days')}
                 </p>
               </div>
@@ -524,7 +524,7 @@ export default function Dashboard() {
                     {formatCurrency(kpis?.outstanding_dues ?? 0, i18n.language)} {t('dashboard.pending_fees_label', 'Due')}
                   </span>
                 </div>
-                <p className="text-slate-500 dark:text-slate-400 text-[11px] pl-4 truncate">
+                <p className="text-slate-500 dark:text-slate-400 text-[13px] pl-4 truncate">
                   {t('actionCenter.members_owing', 'Gym & store dues')}
                 </p>
               </div>
@@ -544,8 +544,8 @@ export default function Dashboard() {
                     {formatNumber(leadsCount, i18n.language)} {t('nav.leads', 'Enquiries')}
                   </span>
                 </div>
-                <p className="text-slate-500 dark:text-slate-400 text-[11px] pl-4 truncate">
-                  {kpis?.conversion_rate ?? 0}% conversion
+                <p className="text-slate-500 dark:text-slate-400 text-[13px] pl-4 truncate">
+                  {kpis?.conversion_rate ?? 0}{t('ui.conversion', '% conversion')}
                 </p>
               </div>
               <Link
@@ -577,7 +577,7 @@ export default function Dashboard() {
             <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gym-red-subtle group-hover:bg-ak-red-solid/20 text-gym-red flex items-center justify-center transition-colors shrink-0">
               <UserPlus className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <span className="text-[11px] sm:text-xs font-bold text-slate-900 dark:text-ak-ink group-hover:text-gym-red transition-colors line-clamp-1">
+            <span className="text-[13px] sm:text-xs font-bold text-slate-900 dark:text-ak-ink group-hover:text-gym-red transition-colors line-clamp-1">
               {t('quickActions.add_member', 'Add Member')}
             </span>
           </Link>
@@ -589,7 +589,7 @@ export default function Dashboard() {
             <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-sky-500/10 group-hover:bg-sky-500/20 text-sky-600 dark:text-sky-400 flex items-center justify-center transition-colors shrink-0">
               <CalendarCheck className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <span className="text-[11px] sm:text-xs font-bold text-slate-900 dark:text-ak-ink group-hover:text-sky-500 transition-colors line-clamp-1">
+            <span className="text-[13px] sm:text-xs font-bold text-slate-900 dark:text-ak-ink group-hover:text-sky-500 transition-colors line-clamp-1">
               {t('attendance.check_in', 'Attendance')}
             </span>
           </Link>
@@ -601,7 +601,7 @@ export default function Dashboard() {
             <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-amber-500/10 group-hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center transition-colors shrink-0">
               <Receipt className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <span className="text-[11px] sm:text-xs font-bold text-slate-900 dark:text-ak-ink group-hover:text-amber-500 transition-colors line-clamp-1">
+            <span className="text-[13px] sm:text-xs font-bold text-slate-900 dark:text-ak-ink group-hover:text-amber-500 transition-colors line-clamp-1">
               {t('nav.bottom_fees', 'Collect Fee')}
             </span>
           </Link>
@@ -613,7 +613,7 @@ export default function Dashboard() {
             <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-purple-500/10 group-hover:bg-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center transition-colors shrink-0">
               <ShoppingCart className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <span className="text-[11px] sm:text-xs font-bold text-slate-900 dark:text-ak-ink group-hover:text-purple-500 transition-colors line-clamp-1">
+            <span className="text-[13px] sm:text-xs font-bold text-slate-900 dark:text-ak-ink group-hover:text-purple-500 transition-colors line-clamp-1">
               {t('nav.pos', 'Store POS')}
             </span>
           </Link>
@@ -625,7 +625,7 @@ export default function Dashboard() {
             <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-rose-500/10 group-hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 flex items-center justify-center transition-colors shrink-0">
               <TrendingDown className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <span className="text-[11px] sm:text-xs font-bold text-slate-900 dark:text-ak-ink group-hover:text-rose-500 transition-colors line-clamp-1">
+            <span className="text-[13px] sm:text-xs font-bold text-slate-900 dark:text-ak-ink group-hover:text-rose-500 transition-colors line-clamp-1">
               {t('quickActions.add_expense', 'Expenses')}
             </span>
           </Link>
@@ -637,7 +637,7 @@ export default function Dashboard() {
             <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gym-red-subtle group-hover:bg-ak-red-solid/20 text-gym-red flex items-center justify-center transition-colors shrink-0">
               <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <span className="text-[11px] sm:text-xs font-bold text-slate-900 dark:text-ak-ink group-hover:text-gym-red transition-colors line-clamp-1">
+            <span className="text-[13px] sm:text-xs font-bold text-slate-900 dark:text-ak-ink group-hover:text-gym-red transition-colors line-clamp-1">
               {t('nav.whatsapp', 'WhatsApp')}
             </span>
           </Link>
@@ -656,7 +656,7 @@ export default function Dashboard() {
               <Coins className="w-4 h-4 text-gym-red shrink-0" />
               <span>{t('dashboard.operating_profit', 'Operating Profit')}</span>
             </h3>
-            <p className="text-slate-500 dark:text-slate-400 text-[11px] hidden sm:block mt-0.5">
+            <p className="text-slate-500 dark:text-slate-400 text-[13px] hidden sm:block mt-0.5">
               ({t('dashboard.monthly_collections', 'Collections')} + {t('dashboard.supplement_sales', 'POS Profit')}) − {t('dashboard.monthly_expenses', 'Expenses')}
             </p>
           </div>
@@ -670,7 +670,7 @@ export default function Dashboard() {
             <div className="text-lg sm:text-xl font-bold font-display text-slate-900 dark:text-ak-ink tabular-nums truncate">
               {formatCurrency(kpis?.membership_collections ?? 0, i18n.language)}
             </div>
-            <span className="text-slate-500 dark:text-slate-400 text-[10px] hidden sm:block">Memberships & renewals</span>
+            <span className="text-slate-500 dark:text-slate-400 text-[13px] hidden sm:block">{t('ui.memberships_renewals', 'Memberships & renewals')}</span>
           </div>
 
           <div className="bg-slate-50 dark:bg-ak-surface p-3 sm:p-4 rounded-xl border border-slate-200 dark:border-ak-line space-y-1 min-w-0">
@@ -678,15 +678,15 @@ export default function Dashboard() {
               <span className="text-gym-micro text-sky-600 dark:text-sky-400 truncate">
                 2. {t('dashboard.supplement_sales', 'Store Profit')}
               </span>
-              <span className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 tabular-nums shrink-0">
+              <span className="text-[13px] font-bold text-emerald-600 dark:text-emerald-400 tabular-nums shrink-0">
                 {kpis?.supplement_gross_margin_percent ?? 0}%
               </span>
             </div>
             <div className="text-lg sm:text-xl font-bold font-display text-slate-900 dark:text-ak-ink tabular-nums truncate">
               {formatCurrency(kpis?.supplement_gross_profit ?? 0, i18n.language)}
             </div>
-            <span className="text-slate-500 dark:text-slate-400 text-[10px] hidden sm:block">
-              Sales {formatCurrency(kpis?.supplement_sales ?? 0, i18n.language)}
+            <span className="text-slate-500 dark:text-slate-400 text-[13px] hidden sm:block">
+              {t('ui.sales', 'Sales')} {formatCurrency(kpis?.supplement_sales ?? 0, i18n.language)}
             </span>
           </div>
 
@@ -697,7 +697,7 @@ export default function Dashboard() {
             <div className="text-lg sm:text-xl font-bold font-display text-rose-600 dark:text-rose-400 tabular-nums truncate">
               − {formatCurrency(kpis?.total_expenses ?? 0, i18n.language)}
             </div>
-            <span className="text-slate-500 dark:text-slate-400 text-[10px] hidden sm:block">Rent, salaries & utilities</span>
+            <span className="text-slate-500 dark:text-slate-400 text-[13px] hidden sm:block">{t('ui.rent_salaries_utilities', 'Rent, salaries & utilities')}</span>
           </div>
 
           <div className="bg-gym-red-subtle p-3 sm:p-4 rounded-xl border border-gym-red/30 space-y-1 min-w-0">
@@ -707,7 +707,7 @@ export default function Dashboard() {
             <div className="text-lg sm:text-xl font-bold font-display text-gym-red tabular-nums truncate">
               = {formatCurrency(kpis?.operating_profit ?? 0, i18n.language)}
             </div>
-            <span className="text-slate-600 dark:text-slate-300 text-[10px] hidden sm:block">Operating surplus</span>
+            <span className="text-slate-600 dark:text-slate-300 text-[13px] hidden sm:block">{t('ui.operating_surplus', 'Operating surplus')}</span>
           </div>
         </div>
       </div>
@@ -741,21 +741,21 @@ export default function Dashboard() {
                     {formatCurrency(b.operating_profit, i18n.language)}
                   </span>
                 </div>
-                <div className="grid grid-cols-3 gap-2 text-[11px] pt-1 border-t border-slate-200 dark:border-ak-line">
+                <div className="grid grid-cols-3 gap-2 text-[13px] pt-1 border-t border-slate-200 dark:border-ak-line">
                   <div>
-                    <span className="text-slate-500 dark:text-slate-400 block">Members</span>
+                    <span className="text-slate-500 dark:text-slate-400 block">{t('ui.members', 'Members')}</span>
                     <span className="tabular-nums font-semibold text-slate-900 dark:text-white">
                       {formatNumber(b.active_members, i18n.language)}
                     </span>
                   </div>
                   <div>
-                    <span className="text-slate-500 dark:text-slate-400 block">Collected</span>
+                    <span className="text-slate-500 dark:text-slate-400 block">{t('ui.collected', 'Collected')}</span>
                     <span className="tabular-nums font-semibold text-slate-900 dark:text-white">
                       {formatCurrency(b.collections, i18n.language)}
                     </span>
                   </div>
                   <div className="text-right">
-                    <span className="text-slate-500 dark:text-slate-400 block">Expenses</span>
+                    <span className="text-slate-500 dark:text-slate-400 block">{t('ui.expenses', 'Expenses')}</span>
                     <span className="tabular-nums font-semibold text-rose-600 dark:text-rose-400">
                       {formatCurrency(b.expenses, i18n.language)}
                     </span>
@@ -768,7 +768,7 @@ export default function Dashboard() {
           {/* Desktop Table (sm+) */}
           <div className="hidden sm:block overflow-x-auto no-scrollbar">
             <table className="w-full text-left text-xs min-w-[550px] md:min-w-0">
-              <thead className="bg-slate-100 dark:bg-neutral-900/60 text-slate-600 dark:text-ak-muted text-[10px]">
+              <thead className="bg-slate-100 dark:bg-neutral-900/60 text-slate-600 dark:text-ak-muted text-[13px]">
                 <tr>
                   <th className="p-3.5">{t('dashboard.col_branch', 'Branch')}</th>
                   <th className="p-3.5">{t('dashboard.col_active_members', 'Active Members')}</th>
@@ -785,7 +785,7 @@ export default function Dashboard() {
                       <span className="w-2 h-2 rounded-full bg-gym-red" />
                       <span>{b.name}</span>
                       {b.code && (
-                        <span className="badge-gym-neutral font-mono text-[10px]">
+                        <span className="badge-gym-neutral font-mono text-[13px]">
                           {b.code}
                         </span>
                       )}

@@ -62,7 +62,7 @@ export default function ReportsHome() {
                 type="month"
                 value={month}
                 onChange={(e) => e.target.value && setMonth(e.target.value)}
-                aria-label="Month"
+                aria-label={t('ui.month', 'Month')}
                 className="min-h-[40px] px-3 rounded-xl bg-ak-surface border border-ak-line ak-small text-ak-ink tabular-nums"
               />
             )}
@@ -151,9 +151,9 @@ export default function ReportsHome() {
           {data.gst_enabled && (
             <Card variant="surface" padding="md" className="flex items-center justify-between gap-3">
               <div>
-                <div className="ak-body font-semibold text-ak-ink">GST Summary</div>
+                <div className="ak-body font-semibold text-ak-ink">{t('ui.gst_summary', 'GST Summary')}</div>
                 <div className="ak-small text-ak-muted">
-                  Collections & invoice reconciliation available under All reports
+                  {t('ui.collections_invoice_reconciliation_avail', 'Collections & invoice reconciliation available under All reports')}
                 </div>
               </div>
               <Button size="sm" variant="secondary" onClick={() => setShowAll(true)}>

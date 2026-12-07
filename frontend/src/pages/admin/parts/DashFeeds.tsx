@@ -74,7 +74,7 @@ export default function DashFeeds() {
                     </div>
                     <div className="min-w-0">
                       <h4 className="text-xs font-bold text-gym-primary truncate">{g.name}</h4>
-                      <p className="text-[11px] text-gym-muted truncate">
+                      <p className="text-[13px] text-gym-muted truncate">
                         /gyms/{g.slug} • {g.plan?.name || 'Standard'}
                       </p>
                     </div>
@@ -82,7 +82,7 @@ export default function DashFeeds() {
 
                   <div className="text-right shrink-0">
                     {getStatusBadge(g.status)}
-                    <span className="text-[10px] text-gym-muted block mt-1 tabular-nums">
+                    <span className="text-[13px] text-gym-muted block mt-1 tabular-nums">
                       {new Date(g.created_at).toLocaleDateString()}
                     </span>
                   </div>
@@ -118,7 +118,7 @@ export default function DashFeeds() {
                   >
                     <div>
                       <h4 className="text-xs font-bold text-gym-primary">{item.name}</h4>
-                      <p className="text-[11px] text-gym-muted">
+                      <p className="text-[13px] text-gym-muted">
                         Owner: {item.users?.[0]?.name || 'Admin'} ({item.users?.[0]?.phone || '—'})
                       </p>
                     </div>
@@ -163,13 +163,13 @@ export default function DashFeeds() {
                 <div key={p.id} className="p-3 rounded-xl bg-gym-main border border-gym flex items-center justify-between gap-3">
                   <div className="min-w-0">
                     <span className="text-xs font-bold text-gym-primary block truncate">{p.gym?.name || 'Platform Tenant'}</span>
-                    <span className="text-[10px] text-gym-muted font-mono">
+                    <span className="text-[13px] text-gym-muted font-mono">
                       Ref: {p.payload?.reference || 'Direct'} • {p.payment_method?.toUpperCase()}
                     </span>
                   </div>
                   <div className="text-right shrink-0">
                     <span className="text-xs font-extrabold text-emerald-500 block">₹{Number(p.amount).toLocaleString('en-IN')}</span>
-                    <span className="text-[10px] text-gym-muted">{new Date(p.created_at).toLocaleDateString()}</span>
+                    <span className="text-[13px] text-gym-muted">{new Date(p.created_at).toLocaleDateString()}</span>
                   </div>
                 </div>
               ))}
@@ -203,12 +203,12 @@ export default function DashFeeds() {
                   className="p-2.5 rounded-xl bg-gym-main border border-gym flex items-center justify-between gap-3 text-xs"
                 >
                   <div className="min-w-0">
-                    <span className="font-mono text-gym-red font-bold text-[11px] block truncate">{log.event}</span>
-                    <span className="text-[10px] text-gym-secondary truncate block">
+                    <span className="font-mono text-gym-red font-bold text-[13px] block truncate">{log.event}</span>
+                    <span className="text-[13px] text-gym-secondary truncate block">
                       By {log.user?.name || 'Super Admin'} {log.gym ? `on ${log.gym.name}` : ''}
                     </span>
                   </div>
-                  <span className="text-[10px] text-gym-muted shrink-0 tabular-nums">
+                  <span className="text-[13px] text-gym-muted shrink-0 tabular-nums">
                     {new Date(log.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                   </span>
                 </div>

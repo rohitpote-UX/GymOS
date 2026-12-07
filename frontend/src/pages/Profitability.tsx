@@ -155,14 +155,14 @@ export default function Profitability() {
               variant={period === 'this_month' ? 'primary' : 'secondary'}
               onClick={() => switchPeriod('this_month')}
             >
-              This month
+              {t('ui.this_month', 'This month')}
             </Button>
             <Button
               size="sm"
               variant={period === 'last_30' ? 'primary' : 'secondary'}
               onClick={() => switchPeriod('last_30')}
             >
-              30 days
+              {t('ui.30_days', '30 days')}
             </Button>
           </div>
         }
@@ -199,7 +199,7 @@ export default function Profitability() {
               value={money(kpis.period_cogs, i18n.language)}
             />
             <StatTile
-              label="Stock value"
+              label={t('ui.stock_value', 'Stock value')}
               value={money(kpis.inventory_cost_valuation, i18n.language)}
             />
             <StatTile
@@ -226,7 +226,7 @@ export default function Profitability() {
         <SkeletonCard />
       ) : tab === 'products' ? (
         products.length === 0 ? (
-          <EmptyState title="Items sold" description={t('common.no_data', 'No product sales yet')} />
+          <EmptyState title={t('ui.items_sold', 'Items sold')} description={t('common.no_data', 'No product sales yet')} />
         ) : (
           <Card variant="surface" padding="none" className="divide-y divide-ak-line overflow-hidden">
             {products.map((p) => (
@@ -249,7 +249,7 @@ export default function Profitability() {
         )
       ) : tab === 'slow' ? (
         slowItems.length === 0 ? (
-          <EmptyState title="Slow stock" description={t('common.no_data', 'No slow-moving stock')} />
+          <EmptyState title={t('ui.slow_stock', 'Slow stock')} description={t('common.no_data', 'No slow-moving stock')} />
         ) : (
           <Card variant="surface" padding="none" className="divide-y divide-ak-line overflow-hidden">
             {slowItems.map((item) => (
@@ -286,7 +286,7 @@ export default function Profitability() {
           </Card>
         )
       ) : branchRows.length === 0 ? (
-        <EmptyState title="Branches" description={t('common.no_data', 'No branch data')} />
+        <EmptyState title={t('ui.branches', 'Branches')} description={t('common.no_data', 'No branch data')} />
       ) : (
         <Card variant="surface" padding="none" className="divide-y divide-ak-line overflow-hidden">
           {branchRows.map((bm) => (

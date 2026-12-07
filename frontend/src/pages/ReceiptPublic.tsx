@@ -190,7 +190,7 @@ export default function ReceiptPublic() {
                   )}
                   {data.gst.sac_code && (
                     <div className="flex justify-between gap-2 text-ak-muted">
-                      <span>SAC</span>
+                      <span>{t('ui.sac', 'SAC')}</span>
                       <span className="font-mono text-ak-ink">{data.gst.sac_code}</span>
                     </div>
                   )}
@@ -199,11 +199,11 @@ export default function ReceiptPublic() {
                     <span className="tabular-nums text-ak-ink">{money(data.gst.taxable_amount, lang)}</span>
                   </div>
                   <div className="flex justify-between gap-2 text-ak-muted">
-                    <span>CGST ({data.gst.tax_rate / 2}%)</span>
+                    <span>{t('ui.cgst', 'CGST (')}{data.gst.tax_rate / 2}%)</span>
                     <span className="tabular-nums text-ak-ink">{money(data.gst.cgst, lang)}</span>
                   </div>
                   <div className="flex justify-between gap-2 text-ak-muted">
-                    <span>SGST ({data.gst.tax_rate / 2}%)</span>
+                    <span>{t('ui.sgst', 'SGST (')}{data.gst.tax_rate / 2}%)</span>
                     <span className="tabular-nums text-ak-ink">{money(data.gst.sgst, lang)}</span>
                   </div>
                 </div>

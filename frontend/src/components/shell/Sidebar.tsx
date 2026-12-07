@@ -13,6 +13,7 @@ import {
   type NavGroupKey,
 } from '../../config/navigationConfig';
 import { IconButton } from '../ui';
+import { HelpButton } from '../../features/help/HelpButton';
 
 const GROUP_ORDER: Array<{ key: NavGroupKey; labelKey: string }> = [
   { key: 'gym', labelKey: 'shell.group_gym' },
@@ -177,7 +178,7 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
 
         <div className="flex items-center justify-between gap-1.5">
           <select
-            aria-label="Language"
+            aria-label={t('ui.language', 'Language')}
             value={i18n.language || 'en'}
             onChange={(e) => { void setAppLanguage(e.target.value); }}
             className="min-h-[36px] px-2 rounded-lg bg-ak-sunken border border-ak-line ak-tiny font-semibold text-ak-ink focus:outline-none cursor-pointer"
@@ -191,14 +192,15 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
               type="button"
               onClick={() => setSimpleMode(!simpleMode)}
               title={t('shell.simple_view_desc')}
-              className={`min-h-[36px] px-2 rounded-lg border ak-tiny font-semibold cursor-pointer ${
+              className={`min-h-[44px] px-2 rounded-lg border ak-tiny font-semibold cursor-pointer ${
                 simpleMode ? 'bg-ak-red-tint text-[var(--ak-red-pill-ink)] border-ak-line' : 'bg-ak-sunken text-ak-muted border-ak-line'
               }`}
             >
-              {simpleMode ? 'Simple' : 'Full'}
+              {simpleMode ? t('shell.mode_simple', 'Simple') : t('shell.mode_full', 'Full')}
             </button>
+            <HelpButton small />
             <IconButton
-              label="Theme"
+              label={t('ui.theme', 'Theme')}
               icon={theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
               onClick={toggleTheme}
             />

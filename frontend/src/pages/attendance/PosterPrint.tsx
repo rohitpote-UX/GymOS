@@ -45,7 +45,7 @@ export default function PosterPrint({
                   <h3 className="font-bold text-slate-900 dark:text-white text-sm">
                     Printable A4 QR Attendance Poster
                   </h3>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                  <p className="text-[13px] text-slate-500 dark:text-slate-400">
                     High contrast, print-ready design for entrance doors and front desks
                   </p>
                 </div>
@@ -149,7 +149,7 @@ export default function PosterPrint({
                     </div>
                   </div>
                   {selectedQr.branch?.address && (
-                    <p className="text-[11px] text-slate-500 font-medium pt-1 border-t border-slate-100">
+                    <p className="text-[13px] text-slate-500 font-medium pt-1 border-t border-slate-100">
                       📍 {selectedQr.branch.address}, {selectedQr.branch.city}
                     </p>
                   )}
@@ -162,7 +162,7 @@ export default function PosterPrint({
                       <h2 className="text-base font-extrabold text-white">
                         SCAN TO CHECK IN
                       </h2>
-                      <p className="text-[11px] text-slate-300 font-bold">
+                      <p className="text-[13px] text-slate-300 font-bold">
                         Existing Members | Visitors
                       </p>
                     </div>
@@ -172,7 +172,7 @@ export default function PosterPrint({
                       <h2 className="text-base font-extrabold text-emerald-400">
                         हजेरी व वन-डे पाससाठी स्कॅन करा
                       </h2>
-                      <p className="text-[10px] text-slate-300 font-semibold">
+                      <p className="text-[13px] text-slate-300 font-semibold">
                         विद्यमान सदस्य | व्हिजिटर्स
                       </p>
                     </div>
@@ -182,7 +182,7 @@ export default function PosterPrint({
                       <h3 className="text-sm font-bold text-slate-200">
                         उपस्थिति और वन-डे पास के लिए स्कैन करें
                       </h3>
-                      <p className="text-[10px] text-slate-300 font-semibold">
+                      <p className="text-[13px] text-slate-300 font-semibold">
                         मौजूदा सदस्य | विजिटर्स
                       </p>
                     </div>
@@ -209,27 +209,27 @@ export default function PosterPrint({
                 <div className="grid grid-cols-3 gap-2 w-full my-3 text-center">
                   <div className="p-2 bg-slate-50 rounded-xl border border-slate-200/80">
                     <span className="text-base block mb-0.5">📷</span>
-                    <span className="text-[10px] font-bold text-slate-900 block">1. Open Camera</span>
-                    <span className="text-[9px] text-slate-500 block">कॅमेरा उघडा</span>
+                    <span className="text-[13px] font-bold text-slate-900 block">1. Open Camera</span>
+                    <span className="text-[13px] text-slate-500 block">कॅमेरा उघडा</span>
                   </div>
                   <div className="p-2 bg-slate-50 rounded-xl border border-slate-200/80">
                     <span className="text-base block mb-0.5">📲</span>
-                    <span className="text-[10px] font-bold text-slate-900 block">2. Scan QR</span>
-                    <span className="text-[9px] text-slate-500 block">स्कॅन करा</span>
+                    <span className="text-[13px] font-bold text-slate-900 block">2. Scan QR</span>
+                    <span className="text-[13px] text-slate-500 block">स्कॅन करा</span>
                   </div>
                   <div className="p-2 bg-slate-50 rounded-xl border border-slate-200/80">
                     <span className="text-base block mb-0.5">✅</span>
-                    <span className="text-[10px] font-bold text-slate-900 block">3. Member / Pass</span>
-                    <span className="text-[9px] text-slate-500 block">हजेरी / पास</span>
+                    <span className="text-[13px] font-bold text-slate-900 block">3. Member / Pass</span>
+                    <span className="text-[13px] text-slate-500 block">हजेरी / पास</span>
                   </div>
                 </div>
 
                 {/* Footer notes */}
                 <div className="pt-3 border-t border-slate-200 w-full text-center space-y-1">
-                  <p className="text-[10px] font-semibold text-slate-600">
+                  <p className="text-[13px] font-semibold text-slate-600">
                     Scan with your phone camera • Works on Android & iPhone • No app required
                   </p>
-                  <p className="text-[9px] text-slate-400 font-mono">
+                  <p className="text-[13px] text-slate-400 font-mono">
                     Facility Code: {selectedQr.code} • Powered by GymOS
                   </p>
                 </div>

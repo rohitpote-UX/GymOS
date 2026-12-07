@@ -151,7 +151,7 @@ export const AddExpenseSheet: React.FC<Props> = ({ open, onClose, onSaved }) => 
         />
 
         <div className="space-y-2">
-          <span className="ak-small font-semibold text-ak-ink-2 block">Category</span>
+          <span className="ak-small font-semibold text-ak-ink-2 block">{t('ui.category', 'Category')}</span>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
             {EXPENSE_CATEGORIES.map((cat) => {
               const Icon = cat.icon;
@@ -176,14 +176,14 @@ export const AddExpenseSheet: React.FC<Props> = ({ open, onClose, onSaved }) => 
         </div>
 
         <Field
-          label="Note / Bill Name"
+          label={t('ui.note_bill_name', 'Note / Bill Name')}
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder="e.g. Monthly MSEB bill"
+          placeholder={t('ui.e_g_monthly_mseb_bill', 'e.g. Monthly MSEB bill')}
         />
 
         <div className="space-y-1.5">
-          <span className="ak-small font-semibold text-ak-ink-2 block">Paid by</span>
+          <span className="ak-small font-semibold text-ak-ink-2 block">{t('ui.paid_by', 'Paid by')}</span>
           <ChoiceChips
             value={paymentMode}
             onChange={(v) => setPaymentMode(v)}
@@ -196,10 +196,10 @@ export const AddExpenseSheet: React.FC<Props> = ({ open, onClose, onSaved }) => 
         </div>
 
         <Field
-          label="Extra notes"
+          label={t('ui.extra_notes', 'Extra notes')}
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
-          placeholder="Optional details"
+          placeholder={t('ui.optional_details', 'Optional details')}
         />
 
         <label className="flex items-center justify-between gap-3 p-3 rounded-xl bg-ak-sunken border border-ak-line cursor-pointer">

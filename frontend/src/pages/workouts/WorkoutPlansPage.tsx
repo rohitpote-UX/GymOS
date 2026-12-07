@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { BookOpen, Dumbbell, Flame, History, Layers, Plus, RefreshCw, Search, Sparkles } from 'lucide-react';
@@ -17,6 +18,7 @@ import {
 } from './types';
 
 export default function WorkoutPlansPage() {
+  const { t } = useTranslation();
   const [searchParams, setSearchParams] = useSearchParams();
   const [plans, setPlans] = useState<WorkoutPlan[]>([]);
   const [exercises, setExercises] = useState<ExerciseLibraryItem[]>([]);
@@ -253,22 +255,22 @@ export default function WorkoutPlansPage() {
         <div className="flex items-center gap-3">
           <div className="p-2.5 rounded-2xl bg-red-500/10 text-ak-red"><Dumbbell className="w-6 h-6" /></div>
           <div>
-            <h1 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Workout Routines & Exercises</h1>
-            <p className="text-xs md:text-sm text-slate-500 dark:text-ak-muted mt-0.5">Personalized training programs, reusable exercise database and ready-made workout templates</p>
+            <h1 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">{t('fit.workout_routines_exercises', 'Workout Routines & Exercises')}</h1>
+            <p className="text-xs md:text-sm text-slate-500 dark:text-ak-muted mt-0.5">{t('fit.personalized_training_programs_reusable_', 'Personalized training programs, reusable exercise database and ready-made workout templates')}</p>
           </div>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
           <button onClick={() => setLibraryOpen(true)} className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-ak-surface dark:hover:bg-ak-sunken text-slate-800 dark:text-slate-200 text-xs font-bold flex items-center gap-2 border border-slate-300 dark:border-ak-line cursor-pointer">
             <BookOpen className="w-4 h-4 text-emerald-500" />
-            <span>Exercise Library ({exercises.length})</span>
+            <span>{t('fit.exercise_library', 'Exercise Library (')}{exercises.length})</span>
           </button>
           <button onClick={() => setTemplatesOpen(true)} className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-ak-surface dark:hover:bg-ak-sunken text-slate-800 dark:text-slate-200 text-xs font-bold flex items-center gap-2 border border-slate-300 dark:border-ak-line cursor-pointer">
             <Layers className="w-4 h-4 text-amber-500" />
-            <span>Templates ({(Array.isArray(templates) ? templates : []).length})</span>
+            <span>{t('fit.templates', 'Templates (')}{(Array.isArray(templates) ? templates : []).length})</span>
           </button>
           <button onClick={() => openNewPlanBuilder()} className="px-5 py-2.5 rounded-xl bg-ak-red-solid hover:bg-ak-red-hover text-white text-xs font-extrabold flex items-center gap-2 shadow-[var(--ak-shadow-card)] cursor-pointer">
             <Plus className="w-4 h-4" />
-            <span>+ Create Workout Plan</span>
+            <span>{t('fit.create_workout_plan', '+ Create Workout Plan')}</span>
           </button>
         </div>
       </div>
@@ -276,30 +278,30 @@ export default function WorkoutPlansPage() {
       {error && <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-500 text-xs">{error}</div>}
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line"><span className="text-[11px] font-bold text-slate-500 block">Active Routines</span><div className="flex items-center justify-between mt-2"><span className="text-2xl font-extrabold text-slate-900 dark:text-white">{plans.filter((p) => p.status === 'active').length}</span><Flame className="w-5 h-5 text-ak-red" /></div></div>
-        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line"><span className="text-[11px] font-bold text-slate-500 block">Drafts & Revisions</span><div className="flex items-center justify-between mt-2"><span className="text-2xl font-extrabold text-slate-900 dark:text-white">{plans.filter((p) => p.status === 'draft' || p.status === 'paused').length}</span><History className="w-5 h-5 text-amber-500" /></div></div>
-        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line"><span className="text-[11px] font-bold text-slate-500 block">Exercise Database</span><div className="flex items-center justify-between mt-2"><span className="text-2xl font-extrabold text-slate-900 dark:text-white">{exercises.length}</span><Dumbbell className="w-5 h-5 text-emerald-500" /></div></div>
-        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line"><span className="text-[11px] font-bold text-slate-500 block">Ready Templates</span><div className="flex items-center justify-between mt-2"><span className="text-2xl font-extrabold text-slate-900 dark:text-white">{(Array.isArray(templates) ? templates : []).length}</span><Sparkles className="w-5 h-5 text-indigo-500" /></div></div>
+        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line"><span className="text-[13px] font-bold text-slate-500 block">{t('fit.active_routines', 'Active Routines')}</span><div className="flex items-center justify-between mt-2"><span className="text-2xl font-extrabold text-slate-900 dark:text-white">{plans.filter((p) => p.status === 'active').length}</span><Flame className="w-5 h-5 text-ak-red" /></div></div>
+        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line"><span className="text-[13px] font-bold text-slate-500 block">{t('fit.drafts_revisions', 'Drafts & Revisions')}</span><div className="flex items-center justify-between mt-2"><span className="text-2xl font-extrabold text-slate-900 dark:text-white">{plans.filter((p) => p.status === 'draft' || p.status === 'paused').length}</span><History className="w-5 h-5 text-amber-500" /></div></div>
+        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line"><span className="text-[13px] font-bold text-slate-500 block">{t('fit.exercise_database', 'Exercise Database')}</span><div className="flex items-center justify-between mt-2"><span className="text-2xl font-extrabold text-slate-900 dark:text-white">{exercises.length}</span><Dumbbell className="w-5 h-5 text-emerald-500" /></div></div>
+        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line"><span className="text-[13px] font-bold text-slate-500 block">{t('fit.ready_templates', 'Ready Templates')}</span><div className="flex items-center justify-between mt-2"><span className="text-2xl font-extrabold text-slate-900 dark:text-white">{(Array.isArray(templates) ? templates : []).length}</span><Sparkles className="w-5 h-5 text-indigo-500" /></div></div>
       </div>
 
       <div className="p-4 rounded-2xl bg-slate-50 dark:bg-ak-surface border border-slate-200 dark:border-ak-line flex flex-col md:flex-row items-center justify-between gap-3">
         <div className="relative w-full md:w-96">
           <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
-          <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder="Search member, routine title, member code..." className="w-full pl-10 pr-4 py-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs" />
+          <input type="text" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} placeholder={t('fit.search_member_routine_title_member', 'Search member, routine title, member code...')} className="w-full pl-10 pr-4 py-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs" />
         </div>
         <div className="flex items-center gap-2 w-full md:w-auto">
           <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} className="px-3 py-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs font-medium cursor-pointer">
-            <option value="all">All Statuses</option>
-            <option value="active">Active Plans</option>
-            <option value="draft">Drafts</option>
-            <option value="paused">Paused</option>
-            <option value="archived">Archived / Past</option>
+            <option value="all">{t('fit.all_statuses', 'All Statuses')}</option>
+            <option value="active">{t('fit.active_plans', 'Active Plans')}</option>
+            <option value="draft">{t('fit.drafts', 'Drafts')}</option>
+            <option value="paused">{t('fit.paused', 'Paused')}</option>
+            <option value="archived">{t('fit.archived_past', 'Archived / Past')}</option>
           </select>
           <select value={difficultyFilter} onChange={(e) => setDifficultyFilter(e.target.value)} className="px-3 py-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-xs font-medium cursor-pointer">
-            <option value="all">All Difficulties</option>
-            <option value="beginner">Beginner</option>
-            <option value="intermediate">Intermediate</option>
-            <option value="advanced">Advanced</option>
+            <option value="all">{t('fit.all_difficulties', 'All Difficulties')}</option>
+            <option value="beginner">{t('fit.beginner', 'Beginner')}</option>
+            <option value="intermediate">{t('fit.intermediate', 'Intermediate')}</option>
+            <option value="advanced">{t('fit.advanced', 'Advanced')}</option>
           </select>
           <button onClick={fetchData} className="p-2 rounded-xl bg-white dark:bg-ak-chalk border border-slate-200 dark:border-ak-line text-slate-500 hover:text-slate-900 cursor-pointer"><RefreshCw className="w-4 h-4" /></button>
         </div>

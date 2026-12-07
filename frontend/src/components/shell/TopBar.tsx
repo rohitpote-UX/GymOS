@@ -7,6 +7,7 @@ import { useUiMode } from '../../context/UiModeContext';
 import { setAppLanguage } from '../../i18n';
 import { openOutboxPanel } from '../../lib/outbox';
 import { Button, ChoiceChips, Divider, IconButton, ListRow, Sheet } from '../ui';
+import { HelpButton } from '../../features/help/HelpButton';
 
 export interface TopBarProps {
   onOpenSearch: () => void;
@@ -39,7 +40,7 @@ export function TopBar({ onOpenSearch, onOpenBranch }: TopBarProps) {
               <button
                 type="button"
                 onClick={onOpenBranch}
-                className="min-h-[28px] -my-1 inline-flex items-center gap-1 ak-tiny font-semibold text-ak-red cursor-pointer truncate max-w-full"
+                className="min-h-[44px] -my-2 inline-flex items-center gap-1 ak-tiny font-semibold text-ak-red cursor-pointer truncate max-w-full"
               >
                 <span className="truncate">{activeBranch?.name || t('shell.all_branches')}</span>
                 <ChevronDown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -49,6 +50,7 @@ export function TopBar({ onOpenSearch, onOpenBranch }: TopBarProps) {
         </div>
 
         <div className="flex items-center gap-1.5 shrink-0">
+          {user?.role !== 'member' && <HelpButton />}
           {user?.role !== 'member' && (
             <IconButton
               label={t('common.search')}

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Link, Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -8,6 +9,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { UiModeProvider } from './context/UiModeContext';
 import Login from './pages/Login';
+import { FirstRunGate } from './features/onboarding/FirstRunGate';
 
 const loadLayout = () => import('./components/Layout');
 const loadToday = () => import('./pages/today/TodayPage');
@@ -40,6 +42,8 @@ const MemberPortal = lazy(loadMemberPortal);
 const MemberLogin = lazy(() => import('./pages/member/MemberLogin'));
 const MemberAccess = lazy(() => import('./pages/member/MemberAccess'));
 const Members = lazy(loadMembers);
+const MemberImport = lazy(() => import('./features/import/ImportPage'));
+const SetupPage = lazy(() => import('./features/onboarding/SetupPage'));
 const MembershipPlans = lazy(() => import('./pages/plans/PlansPage'));
 const Payments = lazy(loadPayments);
 const PendingPayments = lazy(() => import('./pages/PendingPayments'));
@@ -90,7 +94,11 @@ const StaffIndexRoute: React.FC = () => {
     return <Navigate to={target} replace />;
   }
 
-  return <TodayPage />;
+  return (
+    <FirstRunGate>
+      <TodayPage />
+    </FirstRunGate>
+  );
 };
 
 const LazyLayoutShell: React.FC = () => (
@@ -117,6 +125,7 @@ const IDLE_PREFETCH_BY_ROLE: Record<string, Array<() => Promise<unknown>>> = {
 };
 
 const AppRoutes: React.FC = () => {
+  const { t } = useTranslation();
   const { user } = useAuth();
 
   useEffect(() => {
@@ -189,7 +198,7 @@ const AppRoutes: React.FC = () => {
                     to="/portal"
                     className="inline-flex items-center gap-1.5 ak-small font-semibold text-ak-ink-2 hover:text-ak-ink"
                   >
-                    ← Back
+                    {t('ui.back', '← Back')}
                   </Link>
                 </div>
                 <SupportTickets />
@@ -219,6 +228,7 @@ const AppRoutes: React.FC = () => {
         <>
           <Route element={<OutletSuspense />}>
             <Route path="/counter" element={<CounterPage />} />
+            <Route path="/setup" element={<SetupPage />} />
             <Route path="/attendance/kiosk" element={<KioskPage />} />
           </Route>
           <Route element={<LazyLayoutShell />}>
@@ -243,6 +253,7 @@ const AppRoutes: React.FC = () => {
             <Route path="/visitor-passes" element={<VisitorPasses />} />
             <Route path="/members" element={<Members />} />
             <Route path="/members/:id" element={<Members />} />
+            <Route path="/members/import" element={<MemberImport />} />
             <Route path="/workouts" element={<WorkoutPlans />} />
             <Route path="/diets" element={<DietPlans />} />
             <Route path="/exercise-library" element={<ExerciseLibrary />} />

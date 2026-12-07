@@ -47,7 +47,7 @@ export default function PlansTab() {
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-xs text-gym-red font-bold">{p.code}</span>
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-gym-main text-gym-secondary border border-gym">
+                  <span className="px-2 py-0.5 rounded-full text-[13px] font-bold bg-gym-main text-gym-secondary border border-gym">
                     {p.gyms_count || 0} gyms subscribed
                   </span>
                 </div>

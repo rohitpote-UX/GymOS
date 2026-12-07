@@ -335,37 +335,37 @@ export const AdminExerciseLibrary: React.FC = () => {
       {/* Overview Statistics (8 KPIs) */}
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
         <div className="bg-gym-card border border-gym p-3.5 rounded-xl shadow-xs">
-          <div className="text-[11px] font-bold text-gym-secondary">Total Exercises</div>
+          <div className="text-[13px] font-bold text-gym-secondary">Total Exercises</div>
           <div className="text-xl font-extrabold text-gym-primary mt-1">{metrics?.total_exercises ?? '—'}</div>
         </div>
 
         <div className="bg-gym-card border border-gym p-3.5 rounded-xl shadow-xs">
-          <div className="text-[11px] font-bold text-emerald-500">Approved Videos</div>
+          <div className="text-[13px] font-bold text-emerald-500">Approved Videos</div>
           <div className="text-xl font-extrabold text-emerald-500 mt-1">{metrics?.approved_videos ?? '—'}</div>
         </div>
 
         <div className="bg-gym-card border border-gym p-3.5 rounded-xl shadow-xs">
-          <div className="text-[11px] font-bold text-gym-secondary">Categories</div>
+          <div className="text-[13px] font-bold text-gym-secondary">Categories</div>
           <div className="text-xl font-extrabold text-gym-primary mt-1">{metrics?.total_categories ?? '—'}</div>
         </div>
 
         <div className="bg-gym-card border border-gym p-3.5 rounded-xl shadow-xs">
-          <div className="text-[11px] font-bold text-amber-500">Pending Review</div>
+          <div className="text-[13px] font-bold text-amber-500">Pending Review</div>
           <div className="text-xl font-extrabold text-amber-500 mt-1">{metrics?.pending_review_videos ?? '0'}</div>
         </div>
 
         <div className="bg-gym-card border border-gym p-3.5 rounded-xl shadow-xs">
-          <div className="text-[11px] font-bold text-rose-500">Playback Errors</div>
+          <div className="text-[13px] font-bold text-rose-500">Playback Errors</div>
           <div className="text-xl font-extrabold text-rose-500 mt-1">{metrics?.playback_errors ?? '0'}</div>
         </div>
 
         <div className="bg-gym-card border border-gym p-3.5 rounded-xl shadow-xs">
-          <div className="text-[11px] font-bold text-gym-secondary">Without Videos</div>
+          <div className="text-[13px] font-bold text-gym-secondary">Without Videos</div>
           <div className="text-xl font-extrabold text-gym-primary mt-1">{metrics?.exercises_without_tutorials ?? '—'}</div>
         </div>
 
         <div className="bg-gym-card border border-gym p-3.5 rounded-xl shadow-xs">
-          <div className="text-[11px] font-bold text-cyan-500">Gyms Using</div>
+          <div className="text-[13px] font-bold text-cyan-500">Gyms Using</div>
           <div className="text-xl font-extrabold text-cyan-500 mt-1">{metrics?.gyms_using_library ?? '—'}</div>
         </div>
       </div>
@@ -450,7 +450,7 @@ export const AdminExerciseLibrary: React.FC = () => {
                     ) : (
                       <div className="flex flex-col items-center justify-center text-neutral-600">
                         <Dumbbell className="w-8 h-8 mb-1" />
-                        <span className="text-[10px] font-bold">No Video Thumbnail</span>
+                        <span className="text-[13px] font-bold">No Video Thumbnail</span>
                       </div>
                     )}
 
@@ -472,16 +472,16 @@ export const AdminExerciseLibrary: React.FC = () => {
 
                     {/* Top Badges */}
                     <div className="absolute top-2 left-2 flex items-center gap-1.5">
-                      <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-black/75 text-white backdrop-blur-xs">
+                      <span className="px-2 py-0.5 rounded-md text-[13px] font-extrabold bg-black/75 text-white backdrop-blur-xs">
                         {exercise.code || 'EX-FIT'}
                       </span>
                       {hasVideo ? (
-                        <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-600/90 text-white backdrop-blur-xs flex items-center gap-1">
+                        <span className="px-2 py-0.5 rounded-md text-[13px] font-extrabold bg-emerald-600/90 text-white backdrop-blur-xs flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3" />
                           Platform Tutorial
                         </span>
                       ) : (
-                        <span className="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-600/90 text-white backdrop-blur-xs">
+                        <span className="px-2 py-0.5 rounded-md text-[13px] font-extrabold bg-amber-600/90 text-white backdrop-blur-xs">
                           Instructions Only
                         </span>
                       )}
@@ -493,14 +493,14 @@ export const AdminExerciseLibrary: React.FC = () => {
                     <div>
                       <h3 className="text-sm font-bold text-gym-primary group-hover:text-gym-red transition-colors">{exercise.name}</h3>
                       {(exercise.name_mr || exercise.name_hi) && (
-                        <div className="text-[11px] text-gym-secondary mt-0.5 flex items-center gap-2">
+                        <div className="text-[13px] text-gym-secondary mt-0.5 flex items-center gap-2">
                           {exercise.name_mr && <span>मराठी: {exercise.name_mr}</span>}
                           {exercise.name_hi && <span>• हिंदी: {exercise.name_hi}</span>}
                         </div>
                       )}
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-semibold">
+                    <div className="flex flex-wrap items-center gap-1.5 text-[13px] font-semibold">
                       <span className="px-2 py-0.5 rounded-md bg-gym-base border border-gym text-gym-primary capitalize">
                         {exercise.category}
                       </span>
@@ -523,12 +523,12 @@ export const AdminExerciseLibrary: React.FC = () => {
                     </div>
 
                     {video && (
-                      <div className="pt-2 border-t border-gym text-[11px] text-gym-secondary space-y-1">
+                      <div className="pt-2 border-t border-gym text-[13px] text-gym-secondary space-y-1">
                         <div className="flex items-center justify-between">
                           <span className="truncate font-medium">{video.title}</span>
-                          <span className="text-[10px] font-bold text-emerald-500">{video.rights_status}</span>
+                          <span className="text-[13px] font-bold text-emerald-500">{video.rights_status}</span>
                         </div>
-                        {video.creator_name && <div className="text-[10px] opacity-75">By {video.creator_name}</div>}
+                        {video.creator_name && <div className="text-[13px] opacity-75">By {video.creator_name}</div>}
                       </div>
                     )}
                   </div>
@@ -661,7 +661,7 @@ export const AdminExerciseLibrary: React.FC = () => {
               {/* Real-time Video Preview */}
               {videoForm.video_url && getYouTubeId(videoForm.video_url) && (
                 <div className="space-y-1.5">
-                  <span className="text-[11px] font-bold text-emerald-500 flex items-center gap-1">
+                  <span className="text-[13px] font-bold text-emerald-500 flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     Valid YouTube Video (Privacy-Enhanced Embed Mode)
                   </span>
@@ -911,7 +911,7 @@ export const AdminExerciseLibrary: React.FC = () => {
                 <label htmlFor="csv_upload" className="cursor-pointer space-y-2 block">
                   <FileSpreadsheet className="w-10 h-10 text-emerald-500 mx-auto" />
                   <div className="text-xs font-bold text-gym-primary">{csvFile ? csvFile.name : 'Click to select .CSV exercise file'}</div>
-                  <div className="text-[11px] text-gym-secondary">
+                  <div className="text-[13px] text-gym-secondary">
                     Supported headers: exercise (or name), muscle_group (or category), equipment, video_url_to_fill (or video_url,
                     youtube_url), instructions
                   </div>

@@ -13,6 +13,7 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
   variant = 'dropdown',
   className = '',
 }) => {
+  const { t } = useTranslation();
   const { i18n } = useTranslation();
   const { user, setLanguage } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
@@ -56,7 +57,7 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
       <div
         className={`inline-flex items-center rounded-xl bg-neutral-100 dark:bg-ak-surface p-1 border border-ak-line dark:border-ak-line shadow-inner ${className}`}
         role="group"
-        aria-label="Language Selector"
+        aria-label={t('ui.language_selector', 'Language Selector')}
       >
         {SUPPORTED_LANGUAGES.map((lang) => {
           const isActive = lang.code === currentLangCode;
@@ -84,10 +85,10 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        className="inline-flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-ak-surface hover:bg-slate-200/70 dark:hover:bg-neutral-800/70 border border-slate-200 dark:border-ak-line text-[11px] sm:text-xs font-semibold text-slate-900 dark:text-ak-ink transition-colors cursor-pointer shadow-xs focus:outline-none focus:ring-1 focus:ring-ak-red dark:focus:ring-ak-red min-h-[34px] sm:min-h-[36px]"
+        className="inline-flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-ak-surface hover:bg-slate-200/70 dark:hover:bg-neutral-800/70 border border-slate-200 dark:border-ak-line text-[13px] sm:text-xs font-semibold text-slate-900 dark:text-ak-ink transition-colors cursor-pointer shadow-xs focus:outline-none focus:ring-1 focus:ring-ak-red dark:focus:ring-ak-red min-h-[34px] sm:min-h-[36px]"
         aria-expanded={isOpen}
         aria-haspopup="true"
-        title="Change Language"
+        title={t('ui.change_language', 'Change Language')}
       >
         <Globe className="w-3.5 h-3.5 text-ak-red dark:text-ak-red shrink-0" />
         <span className="truncate max-w-[54px] sm:max-w-none">{currentLang.nativeName}</span>
@@ -96,7 +97,7 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
 
       {isOpen && (
         <div className="absolute right-0 mt-1.5 w-36 rounded-xl bg-white dark:bg-ak-surface border border-ak-line dark:border-ak-line shadow-[var(--ak-shadow-float)] py-1 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
-          <div className="px-3 py-1.5 text-[10px] font-bold text-ak-muted dark:text-ak-muted border-b border-ak-line dark:border-ak-line">
+          <div className="px-3 py-1.5 text-[13px] font-bold text-ak-muted dark:text-ak-muted border-b border-ak-line dark:border-ak-line">
             भाषा / Language
           </div>
           {SUPPORTED_LANGUAGES.map((lang) => {

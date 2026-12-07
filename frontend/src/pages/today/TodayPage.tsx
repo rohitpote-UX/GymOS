@@ -156,7 +156,7 @@ export default function TodayPage() {
                 <HisaabStrip
                   label={t('today.collected_today')}
                   amount={todayData.money.in_total}
-                  action={<Link to="/payments"><Button variant="secondary" size="sm">{t('shell.money')}</Button></Link>}
+                  action={<Link to="/payments" className="inline-flex"><Button variant="secondary" size="sm">{t('shell.money')}</Button></Link>}
                 />
                 <div className="ak-tiny text-ak-muted px-1 tabular-nums flex flex-wrap gap-x-3 gap-y-0.5">
                   {splitText && <span>{splitText}</span>}
