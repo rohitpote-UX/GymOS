@@ -576,7 +576,7 @@ export default function SelfCheckIn() {
                 {visitorPassReceipt.full_name}
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400 font-mono mt-0.5">
-                Pass: {visitorPassReceipt.pass_code}
+                {t('att.pass', 'Pass:')} {visitorPassReceipt.pass_code}
               </p>
             </div>
 
@@ -592,19 +592,19 @@ export default function SelfCheckIn() {
 
             <div className="bg-white/95 dark:bg-slate-900/90 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 text-left space-y-2.5 text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-slate-500 dark:text-slate-400">Validity:</span>
-                <span className="font-bold text-emerald-600 dark:text-emerald-400">Today until facility closing</span>
+                <span className="text-slate-500 dark:text-slate-400">{t('att.validity', 'Validity:')}</span>
+                <span className="font-bold text-emerald-600 dark:text-emerald-400">{t('att.today_until_facility_closing', 'Today until facility closing')}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-500 dark:text-slate-400">Amount Paid:</span>
-                <span className="font-bold text-slate-900 dark:text-white">₹{visitorPassReceipt.total_amount} (Incl. GST)</span>
+                <span className="text-slate-500 dark:text-slate-400">{t('att.amount_paid', 'Amount Paid:')}</span>
+                <span className="font-bold text-slate-900 dark:text-white">₹{visitorPassReceipt.total_amount} {t('att.incl_gst', '(Incl. GST)')}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-500 dark:text-slate-400">Branch:</span>
+                <span className="text-slate-500 dark:text-slate-400">{t('att.branch_2', 'Branch:')}</span>
                 <span className="font-semibold text-slate-800 dark:text-slate-200">{qrInfo?.branch?.name}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-500 dark:text-slate-400">Check-in Time:</span>
+                <span className="text-slate-500 dark:text-slate-400">{t('att.check_in_time_3', 'Check-in Time:')}</span>
                 <span className="tabular-nums text-slate-700 dark:text-slate-300">
                   {new Date(visitorPassReceipt.check_in_at).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}
                 </span>
@@ -612,7 +612,7 @@ export default function SelfCheckIn() {
             </div>
 
             <p className="text-[13px] text-slate-500 dark:text-slate-400 leading-relaxed">
-              Show this pass code to the floor trainer or scan at the turnstile gate. Welcome to {qrInfo?.gym?.name}!
+              {t('att.show_this_pass_code_to', 'Show this pass code to the floor trainer or scan at the turnstile gate. Welcome to')} {qrInfo?.gym?.name}!
             </p>
 
             <button
@@ -620,7 +620,7 @@ export default function SelfCheckIn() {
               className="w-full py-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold flex items-center justify-center gap-2 cursor-pointer border border-slate-300 dark:border-slate-700"
             >
               <Printer className="w-4 h-4" />
-              <span>Save / Print Digital Pass</span>
+              <span>{t('att.save_print_digital_pass', 'Save / Print Digital Pass')}</span>
             </button>
           </div>
         ) : checkedInSuccess ? (
@@ -709,7 +709,7 @@ export default function SelfCheckIn() {
               </div>
               <div className="text-right">
                 <span className="text-[13px] text-emerald-600 dark:text-emerald-400 font-bold block">
-                  ● Gym Open
+                  {t('att.gym_open', '● Gym Open')}
                 </span>
                 <span className="text-[13px] text-slate-500 dark:text-slate-400">
                   {pricing.access_hours}
@@ -842,13 +842,13 @@ export default function SelfCheckIn() {
                       {duesBlockedError}
                     </p>
                     <p className="text-[13px] text-slate-500 dark:text-slate-400">
-                      Please clear your outstanding membership dues at the reception counter to continue.
+                      {t('att.please_clear_your_outstanding_membership', 'Please clear your outstanding membership dues at the reception counter to continue.')}
                     </p>
                     <button
                       onClick={() => setDuesBlockedError(null)}
                       className="w-full py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold"
                     >
-                      Try Again
+                      {t('att.try_again', 'Try Again')}
                     </button>
                   </div>
                 ) : !verifiedMember ? (
@@ -868,7 +868,7 @@ export default function SelfCheckIn() {
                           type="tel"
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
-                          placeholder="e.g. 98220 12345 / ICF-0001"
+                          placeholder={t('att.e_g_98220_12345_icf', 'e.g. 98220 12345 / ICF-0001')}
                           className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700/80 rounded-xl pl-10 pr-4 py-3 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-ak-red focus:ring-1 focus:ring-ak-red"
                           autoFocus
                         />
@@ -1026,10 +1026,10 @@ export default function SelfCheckIn() {
                   <div className="flex items-center justify-between">
                     <div>
                       <span className="text-[13px] font-bold text-slate-500 dark:text-slate-400 block">
-                        One-Day Facility Pass
+                        {t('att.one_day_facility_pass', 'One-Day Facility Pass')}
                       </span>
                       <h4 className="text-base font-extrabold text-slate-900 dark:text-white">
-                        Full Gym Access Pass
+                        {t('att.full_gym_access_pass', 'Full Gym Access Pass')}
                       </h4>
                     </div>
                     <div className="text-right">
@@ -1037,14 +1037,14 @@ export default function SelfCheckIn() {
                         ₹{pricing.total_amount}
                       </span>
                       <span className="text-[13px] text-slate-500 dark:text-slate-400 block">
-                        (₹{pricing.base_price} + {pricing.gst_rate}% GST)
+                        (₹{pricing.base_price} + {pricing.gst_rate}{t('att.gst_2', '% GST)')}
                       </span>
                     </div>
                   </div>
 
                   <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-[13px] text-slate-500 dark:text-slate-400">
-                    <span>🕒 Valid Today: {pricing.access_hours}</span>
-                    <span className="text-emerald-600 dark:text-emerald-400 font-semibold">Instant Entry</span>
+                    <span>{t('att.valid_today', '🕒 Valid Today:')} {pricing.access_hours}</span>
+                    <span className="text-emerald-600 dark:text-emerald-400 font-semibold">{t('att.instant_entry', 'Instant Entry')}</span>
                   </div>
                 </div>
 
@@ -1058,7 +1058,7 @@ export default function SelfCheckIn() {
                       required
                       value={visitorForm.full_name}
                       onChange={(e) => setVisitorForm({ ...visitorForm, full_name: e.target.value })}
-                      placeholder="e.g. Rahul Sharma"
+                      placeholder={t('att.e_g_rahul_sharma', 'e.g. Rahul Sharma')}
                       className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-ak-red"
                     />
                   </div>
@@ -1080,7 +1080,7 @@ export default function SelfCheckIn() {
                   <div className="grid grid-cols-2 gap-2">
                     <div>
                       <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">
-                        Email (Optional)
+                        {t('att.email_optional', 'Email (Optional)')}
                       </label>
                       <input
                         type="email"
@@ -1092,16 +1092,16 @@ export default function SelfCheckIn() {
                     </div>
                     <div>
                       <label className="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">
-                        Gender
+                        {t('att.gender', 'Gender')}
                       </label>
                       <select
                         value={visitorForm.gender}
                         onChange={(e) => setVisitorForm({ ...visitorForm, gender: e.target.value })}
                         className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white"
                       >
-                        <option value="male">Male</option>
-                        <option value="female">Female</option>
-                        <option value="other">Other</option>
+                        <option value="male">{t('att.male', 'Male')}</option>
+                        <option value="female">{t('att.female', 'Female')}</option>
+                        <option value="other">{t('att.other', 'Other')}</option>
                       </select>
                     </div>
                   </div>
@@ -1150,7 +1150,7 @@ export default function SelfCheckIn() {
       {/* Footer Branding */}
       <footer className="py-4 text-center text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-900">
         <p>
-          Powered by <strong className="text-slate-500 dark:text-slate-400">GymOS</strong> • Smart Facility Infrastructure
+          {t('att.powered_by', 'Powered by')} <strong className="text-slate-500 dark:text-slate-400">{t('att.gymos', 'GymOS')}</strong> {t('att.smart_facility_infrastructure', '• Smart Facility Infrastructure')}
         </p>
       </footer>
     </div>
