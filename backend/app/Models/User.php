@@ -39,6 +39,7 @@ class User extends Authenticatable
         'permissions',
         'is_active',
         'avatar_url',
+        'photo_data',
         'base_salary',
         'commission_percent',
         'pt_session_rate',
@@ -52,6 +53,7 @@ class User extends Authenticatable
         'password',
         'pin_hash',
         'remember_token',
+        'photo_data',
     ];
 
     protected function casts(): array

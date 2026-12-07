@@ -21,11 +21,11 @@ const loadMemberPortal = () => import('./pages/MemberPortal');
 
 const Layout = lazy(loadLayout);
 const ActionCenter = lazy(() => import('./pages/ActionCenter'));
-const AiAdvisor = lazy(() => import('./pages/AiAdvisor'));
+const AiAdvisor = lazy(() => import('./pages/advisor/AdvisorPage'));
 const Attendance = lazy(loadAttendance);
 const KioskPage = lazy(() => import('./pages/attendance/KioskPage'));
-const Billing = lazy(() => import('./pages/Billing'));
-const Branches = lazy(() => import('./pages/Branches'));
+const Billing = lazy(() => import('./pages/billing/BillingPage'));
+const Branches = lazy(() => import('./pages/branches/BranchesPage'));
 const CashClosing = lazy(() => import('./pages/CashClosing'));
 const Dashboard = lazy(loadDashboard);
 const TodayPage = lazy(loadToday);
@@ -33,23 +33,24 @@ const MorePage = lazy(() => import('./components/shell/MoreSheet').then((m) => (
 const DietPlans = lazy(() => import('./pages/DietPlans'));
 const ExerciseLibrary = lazy(() => import('./pages/ExerciseLibrary'));
 const Expenses = lazy(() => import('./pages/Expenses'));
-const Inventory = lazy(() => import('./pages/Inventory'));
-const Leads = lazy(() => import('./pages/Leads'));
+const Inventory = lazy(() => import('./pages/stock/StockPage'));
+const Leads = lazy(() => import('./pages/enquiries/EnquiriesPage'));
+const EnquiryPublic = lazy(() => import('./pages/enquiries/EnquiryPublic'));
 const MemberPortal = lazy(loadMemberPortal);
 const MemberLogin = lazy(() => import('./pages/member/MemberLogin'));
 const MemberAccess = lazy(() => import('./pages/member/MemberAccess'));
 const Members = lazy(loadMembers);
-const MembershipPlans = lazy(() => import('./pages/MembershipPlans'));
+const MembershipPlans = lazy(() => import('./pages/plans/PlansPage'));
 const Payments = lazy(loadPayments);
 const PendingPayments = lazy(() => import('./pages/PendingPayments'));
 const PlanExpired = lazy(() => import('./pages/PlanExpired'));
-const Pos = lazy(() => import('./pages/Pos'));
+const Pos = lazy(() => import('./pages/shop/ShopPage'));
 const Profitability = lazy(() => import('./pages/Profitability'));
-const Purchases = lazy(() => import('./pages/Purchases'));
+const Purchases = lazy(() => import('./pages/stock/SuppliersPage'));
 const Reports = lazy(() => import('./pages/Reports'));
-const Settings = lazy(() => import('./pages/Settings'));
-const Staff = lazy(() => import('./pages/Staff'));
-const SupportTickets = lazy(() => import('./pages/SupportTickets'));
+const Settings = lazy(() => import('./pages/settings/SettingsPage'));
+const Staff = lazy(() => import('./pages/staff/StaffPage'));
+const SupportTickets = lazy(() => import('./pages/support/SupportPage'));
 const TrainerPortal = lazy(loadTrainerPortal);
 const Trainers = lazy(() => import('./pages/Trainers'));
 const VisitorPasses = lazy(() => import('./pages/VisitorPasses'));
@@ -148,6 +149,7 @@ const AppRoutes: React.FC = () => {
     <Routes>
       {/* Public QR Self-Attendance Endpoints (Camera Scan / PWA) */}
       <Route element={<OutletSuspense />}>
+        <Route path="/enquiry/:gymSlug/:branchCode" element={<EnquiryPublic />} />
         <Route path="/checkin/:gymSlug/:branchCode" element={<SelfCheckIn />} />
         <Route path="/check-in/:gymSlug/:branchCode" element={<SelfCheckIn />} />
         <Route path="/checkin/:token" element={<SelfCheckIn />} />

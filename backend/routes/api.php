@@ -23,6 +23,7 @@ use App\Http\Controllers\Api\GymQrCodeController;
 use App\Http\Controllers\Api\InventoryController;
 use App\Http\Controllers\Api\InvoiceController;
 use App\Http\Controllers\Api\LeadController;
+use App\Http\Controllers\Api\PublicEnquiryController;
 use App\Http\Controllers\Api\MemberAccessController;
 use App\Http\Controllers\Api\MemberController;
 use App\Http\Controllers\Api\MemberMembershipController;
@@ -84,6 +85,12 @@ Route::prefix('self-check-in')->group(function () {
     Route::post('/confirm', [SelfCheckInController::class, 'confirm'])->middleware('throttle:10,1,checkin_confirm');
     Route::post('/visitor-order', [SelfCheckInController::class, 'visitorOrder'])->middleware('throttle:20,1,checkin_visitor_order');
     Route::post('/visitor-verify-payment', [SelfCheckInController::class, 'visitorVerifyPayment'])->middleware('throttle:20,1,checkin_visitor_verify');
+});
+
+// Public enquiry form from the gym's QR poster / shared link (rate-limited like self check-in)
+Route::prefix('enquiry')->group(function () {
+    Route::get('/{gymSlug}/{branchCode}', [PublicEnquiryController::class, 'info'])->middleware('throttle:60,1,enquiry_info');
+    Route::post('/{gymSlug}/{branchCode}', [PublicEnquiryController::class, 'submit'])->middleware('throttle:5,1,enquiry_submit');
 });
 
 // Razorpay Webhooks (Public)

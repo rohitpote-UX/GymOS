@@ -664,4 +664,29 @@ class RolePermissionTest extends TestCase
             'reason' => 'Family work',
         ])->assertStatus(201);
     }
+
+    public function test_staff_photo_is_saved_shown_in_staff_list_only_and_deactivate_keeps_the_record(): void
+    {
+        $photo = 'data:image/jpeg;base64,' . base64_encode('tiny');
+
+        $this->actingAs($this->owner)
+            ->putJson("/api/staff/{$this->trainer->id}", ['photo_data' => 'javascript:alert(1)'])
+            ->assertStatus(422);
+
+        $this->actingAs($this->owner)
+            ->putJson("/api/staff/{$this->trainer->id}", ['photo_data' => $photo])
+            ->assertOk();
+
+        $list = $this->actingAs($this->owner)->getJson('/api/staff')->assertOk()->json();
+        $row = collect($list)->firstWhere('id', $this->trainer->id);
+        $this->assertSame($photo, $row['photo_data']);
+
+        // Never leaks into the signed-in user's own payload
+        $this->actingAs($this->trainer)->getJson('/api/me')->assertOk()->assertJsonMissingPath('user.photo_data')->assertJsonMissingPath('photo_data');
+
+        $this->actingAs($this->owner)
+            ->putJson("/api/staff/{$this->trainer->id}", ['is_active' => false])
+            ->assertOk();
+        $this->assertFalse((bool) $this->trainer->fresh()->is_active);
+    }
 }

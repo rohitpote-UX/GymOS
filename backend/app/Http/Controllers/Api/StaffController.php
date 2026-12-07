@@ -85,6 +85,10 @@ class StaffController extends Controller
 
         $staff = $query->orderBy('name')->get();
 
+        if ($canViewStaff) {
+            $staff->each->makeVisible('photo_data');
+        }
+
         if ($canViewStaff && !$canManageStaff) {
             $staff->each->makeHidden(['base_salary', 'commission_percent', 'pt_session_rate', 'permissions']);
         }
@@ -107,6 +111,7 @@ class StaffController extends Controller
             'branch_ids.*' => [$branchRule],
             'permissions' => ['nullable', 'array'],
             'permissions.*' => ['string'],
+            'photo_data' => ['nullable', 'string', 'max:400000', 'regex:#^data:image/(jpeg|png|webp);base64,#'],
         ]);
 
         if (isset($validated['permissions'])) {
@@ -128,6 +133,7 @@ class StaffController extends Controller
                 'role' => $validated['role'],
                 'permissions' => $validated['permissions'] ?? null,
                 'is_active' => true,
+                'photo_data' => $validated['photo_data'] ?? null,
             ]);
 
             $branchIds = array_unique(array_merge(
@@ -197,6 +203,7 @@ class StaffController extends Controller
             'permissions' => ['nullable', 'array'],
             'permissions.*' => ['string'],
             'is_active' => ['sometimes', 'boolean'],
+            'photo_data' => ['nullable', 'string', 'max:400000', 'regex:#^data:image/(jpeg|png|webp);base64,#'],
             'password' => ['nullable', Password::min(6)],
         ]);
 

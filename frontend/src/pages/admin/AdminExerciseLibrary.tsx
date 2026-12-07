@@ -282,9 +282,7 @@ export const AdminExerciseLibrary: React.FC = () => {
       {toastMessage && (
         <div
           className={`fixed bottom-5 right-5 z-50 flex items-center gap-3 px-4 py-3 rounded-xl shadow-[var(--ak-shadow-float)] text-sm font-semibold transition-all ${
-            toastMessage.type === 'success'
-              ? 'bg-ak-surface border border-ak-green/30 text-ak-green'
-              : 'bg-gym-red text-white'
+            toastMessage.type === 'success' ? 'bg-ak-surface border border-ak-green/30 text-ak-green' : 'bg-gym-red text-white'
           }`}
         >
           {toastMessage.type === 'success' ? <CheckCircle2 className="w-5 h-5" /> : <AlertCircle className="w-5 h-5" />}
@@ -296,9 +294,7 @@ export const AdminExerciseLibrary: React.FC = () => {
       <div className="bg-gym-card border border-gym rounded-2xl p-5 md:p-6 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-gym-red-subtle text-gym-red">
-              Centralized Ecosystem
-            </span>
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-gym-red-subtle text-gym-red">Centralized Ecosystem</span>
             <span className="text-xs text-gym-secondary font-medium">Multi-tenant Video Management</span>
           </div>
           <h1 className="text-xl md:text-2xl font-extrabold text-gym-primary flex items-center gap-2">
@@ -495,9 +491,7 @@ export const AdminExerciseLibrary: React.FC = () => {
                   {/* Body Details */}
                   <div className="p-4 space-y-2.5">
                     <div>
-                      <h3 className="text-sm font-bold text-gym-primary group-hover:text-gym-red transition-colors">
-                        {exercise.name}
-                      </h3>
+                      <h3 className="text-sm font-bold text-gym-primary group-hover:text-gym-red transition-colors">{exercise.name}</h3>
                       {(exercise.name_mr || exercise.name_hi) && (
                         <div className="text-[11px] text-gym-secondary mt-0.5 flex items-center gap-2">
                           {exercise.name_mr && <span>मराठी: {exercise.name_mr}</span>}
@@ -520,8 +514,8 @@ export const AdminExerciseLibrary: React.FC = () => {
                           exercise.difficulty_level === 'beginner'
                             ? 'bg-emerald-500/10 text-emerald-600'
                             : exercise.difficulty_level === 'intermediate'
-                            ? 'bg-amber-500/10 text-amber-600'
-                            : 'bg-rose-500/10 text-rose-600'
+                              ? 'bg-amber-500/10 text-amber-600'
+                              : 'bg-rose-500/10 text-rose-600'
                         }`}
                       >
                         {exercise.difficulty_level}
@@ -534,9 +528,7 @@ export const AdminExerciseLibrary: React.FC = () => {
                           <span className="truncate font-medium">{video.title}</span>
                           <span className="text-[10px] font-bold text-emerald-500">{video.rights_status}</span>
                         </div>
-                        {video.creator_name && (
-                          <div className="text-[10px] opacity-75">By {video.creator_name}</div>
-                        )}
+                        {video.creator_name && <div className="text-[10px] opacity-75">By {video.creator_name}</div>}
                       </div>
                     )}
                   </div>
@@ -655,9 +647,7 @@ export const AdminExerciseLibrary: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gym-primary mb-1">
-                  YouTube Video URL *
-                </label>
+                <label className="block text-xs font-bold text-gym-primary mb-1">YouTube Video URL *</label>
                 <input
                   type="url"
                   required
@@ -920,10 +910,11 @@ export const AdminExerciseLibrary: React.FC = () => {
                 />
                 <label htmlFor="csv_upload" className="cursor-pointer space-y-2 block">
                   <FileSpreadsheet className="w-10 h-10 text-emerald-500 mx-auto" />
-                  <div className="text-xs font-bold text-gym-primary">
-                    {csvFile ? csvFile.name : 'Click to select .CSV exercise file'}
+                  <div className="text-xs font-bold text-gym-primary">{csvFile ? csvFile.name : 'Click to select .CSV exercise file'}</div>
+                  <div className="text-[11px] text-gym-secondary">
+                    Supported headers: exercise (or name), muscle_group (or category), equipment, video_url_to_fill (or video_url,
+                    youtube_url), instructions
                   </div>
-                  <div className="text-[11px] text-gym-secondary">Supported headers: exercise (or name), muscle_group (or category), equipment, video_url_to_fill (or video_url, youtube_url), instructions</div>
                 </label>
               </div>
 

@@ -18,6 +18,36 @@ use Illuminate\Support\Facades\DB;
 
 class LeadController extends Controller
 {
+    /**
+     * Who already uses this phone in the gym: a member first, then an open enquiry.
+     *
+     * @return array{kind: 'member'|'lead', id: int, name: string, code: ?string, status: ?string}|null
+     */
+    public static function duplicateFor(int $gymId, string $rawPhone): ?array
+    {
+        $phone = MembershipSaleService::normalizePhone($rawPhone);
+        if (strlen($phone) < 10) {
+            return null;
+        }
+        $variants = [$phone, "91{$phone}", "0{$phone}"];
+        $clean = "REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(phone, ' ', ''), '-', ''), '+', ''), '(', ''), ')', '')";
+
+        $member = Member::where('gym_id', $gymId)->whereIn(DB::raw($clean), $variants)->first();
+        if ($member) {
+            return ['kind' => 'member', 'id' => $member->id, 'name' => $member->full_name, 'code' => $member->member_code, 'status' => $member->status];
+        }
+
+        $lead = Lead::where('gym_id', $gymId)
+            ->whereIn('status', ['new', 'contacted', 'trial_booked'])
+            ->whereIn(DB::raw($clean), $variants)
+            ->latest('id')
+            ->first();
+
+        return $lead
+            ? ['kind' => 'lead', 'id' => $lead->id, 'name' => $lead->name, 'code' => null, 'status' => $lead->status]
+            : null;
+    }
+
     public function index(Request $request)
     {
         $query = Lead::with([
@@ -50,7 +80,19 @@ class LeadController extends Controller
             });
         }
 
-        $leads = $query->latest('id')->paginate($request->input('per_page', 20));
+        // "Call today": open enquiries whose follow-up day has come.
+        if ($request->boolean('due')) {
+            $query->whereIn('status', ['new', 'contacted', 'trial_booked'])
+                ->whereDate('followup_date', '<=', now()->toDateString());
+        }
+
+        if ($request->input('sort') === 'followup') {
+            $query->orderByRaw('followup_date IS NULL')->orderBy('followup_date')->orderByDesc('id');
+        } else {
+            $query->latest('id');
+        }
+
+        $leads = $query->paginate(min(100, max(1, (int) $request->input('per_page', 20))));
 
         // Pipeline stats
         $countsQuery = Lead::query();
@@ -74,6 +116,8 @@ class LeadController extends Controller
                 'trial_booked' => $counts['trial_booked'] ?? 0,
                 'converted' => $converted,
                 'lost' => $counts['lost'] ?? 0,
+                'due_today' => (clone $countsQuery)->whereIn('status', ['new', 'contacted', 'trial_booked'])
+                    ->whereDate('followup_date', '<=', now()->toDateString())->count(),
                 'conversion_rate_percent' => $conversionRate,
             ],
         ]);
@@ -94,7 +138,21 @@ class LeadController extends Controller
             'trial_date' => ['nullable', 'date'],
             'notes' => ['nullable', 'string'],
             'branch_id' => ['nullable', 'exists:branches,id'],
+            'allow_duplicate' => ['nullable', 'boolean'],
         ]);
+
+        // Duplicate hint: same phone is already a member or an open enquiry.
+        if (!$request->boolean('allow_duplicate')) {
+            $duplicate = self::duplicateFor(CurrentGym::require(), $validated['phone']);
+            if ($duplicate) {
+                return response()->json([
+                    'message' => $duplicate['kind'] === 'member'
+                        ? 'This phone already belongs to a member.'
+                        : 'This phone already has an open enquiry.',
+                    'duplicate' => $duplicate,
+                ], 409);
+            }
+        }
 
         $branchId = $validated['branch_id'] ?? CurrentBranch::id();
         if (!$branchId) {
