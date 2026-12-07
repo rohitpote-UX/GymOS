@@ -91,7 +91,7 @@ export default function MoneyHome() {
               </div>
             }
             action={
-              <Link to="/cash-closing">
+              <Link to="/cash-closing" className="inline-flex">
                 <Button size="sm" variant={data.is_closed_today ? 'secondary' : 'primary'}>
                   {data.is_closed_today
                     ? t('money.closed_today', 'Closed')

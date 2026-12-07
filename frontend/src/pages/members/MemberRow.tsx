@@ -38,21 +38,20 @@ export default function MemberRow({ member: m, selected = false, onSelect, onSen
 
   return (
     <div
-      role="button"
-      tabIndex={0}
       onClick={() => onSelect(m.id)}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          onSelect(m.id);
-        }
-      }}
       className={[
         'min-h-[68px] px-3.5 py-2.5 flex items-center gap-3 transition-colors cursor-pointer select-none',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ak-red',
         selected ? 'bg-ak-sunken' : 'hover:bg-ak-sunken',
       ].join(' ')}
     >
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          onSelect(m.id);
+        }}
+        className="min-w-0 flex-1 flex items-center gap-3 text-left cursor-pointer rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ak-red"
+      >
       <div className="w-11 h-11 rounded-full bg-ak-sunken border border-ak-line flex items-center justify-center ak-small font-bold text-ak-ink overflow-hidden shrink-0">
         {m.photo_url ? (
           <img src={m.photo_url} alt="" loading="lazy" className="w-full h-full object-cover" />
@@ -69,6 +68,7 @@ export default function MemberRow({ member: m, selected = false, onSelect, onSen
           {line2Parts.join(' · ')}
         </div>
       </div>
+      </button>
 
       <div className="shrink-0 flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
         <StatusPill status={due > 0 ? 'due' : statusInfo.kind} label={pillLabel} className="mr-0.5" />

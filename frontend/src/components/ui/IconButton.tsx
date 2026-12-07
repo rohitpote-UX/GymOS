@@ -47,7 +47,7 @@ export function IconButton({
     >
       <span className="inline-flex items-center justify-center" aria-hidden="true">{icon}</span>
       {showBadge && (
-        <span className="absolute top-1.5 right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-ak-red-solid text-white text-[13px] font-bold leading-4 text-center">
+        <span className="absolute top-1.5 right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-ak-red-solid text-white text-[13px] font-bold leading-5 text-center">
           {typeof badge === 'number' ? (badge > 99 ? '99+' : badge) : ''}
         </span>
       )}

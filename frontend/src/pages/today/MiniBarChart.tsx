@@ -46,7 +46,7 @@ export function MiniBarChart({ data }: MiniBarChartProps) {
       <svg
         viewBox={`0 0 ${width} ${height}`}
         className="w-full h-36 overflow-visible select-none"
-        role="img"
+        role="group"
         aria-label={t('today.sec_trend_sub')}
       >
         <line

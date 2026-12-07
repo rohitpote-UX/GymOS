@@ -40,7 +40,7 @@ export function TopBar({ onOpenSearch, onOpenBranch }: TopBarProps) {
               <button
                 type="button"
                 onClick={onOpenBranch}
-                className="min-h-[28px] -my-1 inline-flex items-center gap-1 ak-tiny font-semibold text-ak-red cursor-pointer truncate max-w-full"
+                className="min-h-[44px] -my-2 inline-flex items-center gap-1 ak-tiny font-semibold text-ak-red cursor-pointer truncate max-w-full"
               >
                 <span className="truncate">{activeBranch?.name || t('shell.all_branches')}</span>
                 <ChevronDown className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />

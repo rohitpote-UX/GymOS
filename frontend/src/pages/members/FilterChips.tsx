@@ -56,8 +56,8 @@ export default function FilterChips({
               aria-pressed={active}
               onClick={() => setFilter(opt.key)}
               className={[
-                'ak-chip min-h-[44px] shrink-0 whitespace-nowrap',
-                active ? 'ak-chip-active' : '',
+                'min-h-[44px] px-3.5 rounded-xl border inline-flex items-center gap-1.5 ak-small font-semibold shrink-0 whitespace-nowrap cursor-pointer',
+                active ? 'bg-ak-red-solid text-white border-ak-red-solid' : 'bg-ak-surface text-ak-ink-2 border-ak-line hover:bg-ak-sunken',
               ].join(' ')}
             >
               <span>{t(opt.labelKey)}</span>
