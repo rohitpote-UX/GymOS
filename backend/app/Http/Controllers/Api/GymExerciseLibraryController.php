@@ -46,6 +46,8 @@ class GymExerciseLibraryController extends Controller
         $query = Exercise::withoutGlobalScopes()
             ->with(['categories', 'defaultVideo'])
             ->where('is_active', true)
+            // System exercises plus this gym's own — never another gym's.
+            ->where(fn ($q) => $q->whereNull('gym_id')->orWhere('gym_id', $gymId))
             ->orderBy('name');
 
         if ($search) {

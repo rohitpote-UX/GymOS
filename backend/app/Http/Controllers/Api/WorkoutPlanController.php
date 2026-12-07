@@ -8,10 +8,20 @@ use App\Models\Member;
 use App\Models\MemberWorkoutPlan;
 use App\Models\WorkoutTemplate;
 use App\Support\CurrentGym;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 
 class WorkoutPlanController extends Controller
 {
+    protected function assertTrainerCanAccessMember(Request $request, Member $member): void
+    {
+        $user = $request->user();
+        if ($user && $user->role === 'trainer' && (int) $member->assigned_trainer_id !== (int) $user->id) {
+            abort(response()->json(['message' => 'This member is not assigned to you.'], 403));
+        }
+    }
     protected function checkFitnessAccess(Request $request): ?\Illuminate\Http\JsonResponse
     {
         $user = $request->user();
@@ -73,9 +83,10 @@ class WorkoutPlanController extends Controller
         }
 
         $user = $request->user();
+        $gymId = CurrentGym::require();
 
         $validated = $request->validate([
-            'member_id' => 'required|exists:members,id',
+            'member_id' => ['required', Rule::exists('members', 'id')->where('gym_id', $gymId)],
             'title' => 'required|string|max:150',
             'goal' => 'required|string|max:60',
             'difficulty' => 'required|string|in:beginner,intermediate,advanced',
@@ -87,7 +98,8 @@ class WorkoutPlanController extends Controller
             'status' => 'nullable|string|in:draft,active,paused,completed',
         ]);
 
-        $member = Member::findOrFail($validated['member_id']);
+        $member = Member::where('gym_id', $gymId)->findOrFail($validated['member_id']);
+        $this->assertTrainerCanAccessMember($request, $member);
         $trainerId = ($user->role === 'trainer') ? $user->id : ($member->assigned_trainer_id ?: $user->id);
 
         // If newly created plan is active, deactivate/archive any previous active plans for this member
@@ -165,7 +177,10 @@ class WorkoutPlanController extends Controller
 
         $user = $request->user();
 
-        $existingPlan = MemberWorkoutPlan::findOrFail($id);
+        $existingPlan = MemberWorkoutPlan::with('member')->findOrFail($id);
+        if ($existingPlan->member) {
+            $this->assertTrainerCanAccessMember($request, $existingPlan->member);
+        }
 
         $validated = $request->validate([
             'title' => 'required|string|max:150',
@@ -245,7 +260,10 @@ class WorkoutPlanController extends Controller
             return $denied;
         }
 
-        $plan = MemberWorkoutPlan::findOrFail($id);
+        $plan = MemberWorkoutPlan::with('member')->findOrFail($id);
+        if ($plan->member) {
+            $this->assertTrainerCanAccessMember($request, $plan->member);
+        }
 
         $copy = $plan->replicate(['id', 'created_at', 'updated_at']);
         $copy->title = $plan->title . ' (Copy)';
@@ -270,7 +288,10 @@ class WorkoutPlanController extends Controller
             return $denied;
         }
 
-        $plan = MemberWorkoutPlan::findOrFail($id);
+        $plan = MemberWorkoutPlan::with('member')->findOrFail($id);
+        if ($plan->member) {
+            $this->assertTrainerCanAccessMember($request, $plan->member);
+        }
 
         $validated = $request->validate([
             'status' => 'required|string|in:draft,active,paused,completed,archived',
@@ -292,5 +313,121 @@ class WorkoutPlanController extends Controller
             'message' => "Plan status updated to '{$validated['status']}'",
             'workout_plan' => $plan,
         ]);
+    }
+
+    /**
+     * Bulk assign a workout template to up to 50 gym members.
+     */
+    public function bulkAssign(Request $request)
+    {
+        if ($denied = $this->checkFitnessAccess($request)) {
+            return $denied;
+        }
+
+        $user = $request->user();
+        $gymId = CurrentGym::require();
+
+        $validated = $request->validate([
+            'template_id' => ['required', 'integer', 'exists:workout_templates,id'],
+            'member_ids' => ['required', 'array', 'min:1', 'max:50'],
+            'member_ids.*' => ['integer', 'distinct', Rule::exists('members', 'id')->where('gym_id', $gymId)],
+            'start_date' => ['nullable', 'date'],
+            'replace' => ['nullable', 'boolean'],
+        ]);
+
+        $template = WorkoutTemplate::findOrFail($validated['template_id']);
+        $memberIds = array_values(array_map('intval', $validated['member_ids']));
+        $members = Member::where('gym_id', $gymId)->whereIn('id', $memberIds)->get()->keyBy('id');
+
+        if ($user->role === 'trainer') {
+            foreach ($memberIds as $mId) {
+                $m = $members->get($mId);
+                if (!$m || (int) $m->assigned_trainer_id !== (int) $user->id) {
+                    return response()->json([
+                        'message' => 'This member is not assigned to you.',
+                    ], 403);
+                }
+            }
+        }
+
+        $replace = (bool) ($validated['replace'] ?? false);
+        $startDate = isset($validated['start_date'])
+            ? Carbon::parse($validated['start_date'])->toDateString()
+            : now()->toDateString();
+        $endDate = Carbon::parse($startDate)->addMonths(2)->toDateString();
+
+        $created = 0;
+        $skipped = 0;
+
+        DB::transaction(function () use (
+            $gymId,
+            $memberIds,
+            $members,
+            $template,
+            $user,
+            $replace,
+            $startDate,
+            $endDate,
+            &$created,
+            &$skipped
+        ) {
+            $activeIds = MemberWorkoutPlan::where('gym_id', $gymId)
+                ->whereIn('member_id', $memberIds)
+                ->where('status', 'active')
+                ->pluck('member_id')
+                ->all();
+            $hasActiveMap = array_flip($activeIds);
+
+            if ($replace && !empty($activeIds)) {
+                MemberWorkoutPlan::where('gym_id', $gymId)
+                    ->whereIn('member_id', $memberIds)
+                    ->where('status', 'active')
+                    ->update(['status' => 'archived', 'is_active' => false]);
+            }
+
+            foreach ($memberIds as $mId) {
+                if (!$replace && isset($hasActiveMap[$mId])) {
+                    $skipped++;
+                    continue;
+                }
+                $member = $members->get($mId);
+                if (!$member) {
+                    continue;
+                }
+
+                MemberWorkoutPlan::create([
+                    'gym_id' => $gymId,
+                    'branch_id' => $member->primary_branch_id,
+                    'member_id' => $member->id,
+                    'trainer_id' => $user->role === 'trainer'
+                        ? $user->id
+                        : ($member->assigned_trainer_id ?: $user->id),
+                    'title' => $template->title,
+                    'goal' => $template->goal,
+                    'difficulty' => $template->difficulty,
+                    'days_per_week' => $template->days_per_week,
+                    'exercises' => $template->schedule,
+                    'schedule' => $template->schedule,
+                    'notes' => $template->description,
+                    'start_date' => $startDate,
+                    'end_date' => $endDate,
+                    'status' => 'active',
+                    'is_active' => true,
+                    'version' => 1,
+                ]);
+                $created++;
+            }
+        });
+
+        AuditLog::record('workout_plan.bulk_assigned', [
+            'template_id' => $template->id,
+            'created' => $created,
+            'skipped' => $skipped,
+        ]);
+
+        return response()->json([
+            'created' => $created,
+            'skipped' => $skipped,
+        ], 201);
     }
 }

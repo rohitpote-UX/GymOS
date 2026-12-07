@@ -44,7 +44,7 @@ class MemberDietPlan extends Model
             'target_carbs_g' => 'integer',
             'target_fat_g' => 'integer',
             'water_target_ml' => 'integer',
-            'meals' => 'array',
+            'meals' => \App\Casts\MealsCast::class,
             'version' => 'integer',
             'start_date' => 'date',
             'end_date' => 'date',

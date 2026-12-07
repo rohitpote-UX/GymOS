@@ -925,7 +925,8 @@ class MemberPortalController extends Controller
 
         $sessions = PtSession::with('trainer:id,name,phone,specialization')
             ->where('member_id', $member->id)
-            ->latest('scheduled_at')
+            ->orderByDesc('session_date')
+            ->orderByDesc('start_time')
             ->take(20)
             ->get();
 

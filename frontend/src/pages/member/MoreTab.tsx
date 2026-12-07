@@ -18,6 +18,7 @@ import { openWhatsApp } from '../../lib/whatsapp';
 import { LanguageSwitcher } from '../../components/LanguageSwitcher';
 import { ThemeSwitcher } from '../../components/ThemeSwitcher';
 import { Button, Card, Field, ListRow, Sheet } from '../../components/ui';
+import { localName, mealTitle } from '../../lib/foodName';
 import type { AttendanceStats, BootstrapProfile, TodayDietData } from './types';
 
 interface Props {
@@ -246,7 +247,7 @@ export const MoreTab: React.FC<Props> = ({
             <Card key={slot.slot} variant="sunken" padding="sm" className="space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <p className="ak-body font-semibold text-ak-ink">{slot.slot_title}</p>
+                  <p className="ak-body font-semibold text-ak-ink">{mealTitle(slot, t)}</p>
                   <p className="ak-small text-ak-muted tabular-nums">{slot.time}</p>
                 </div>
                 <Button
@@ -260,7 +261,7 @@ export const MoreTab: React.FC<Props> = ({
               {slot.items.map((item, idx) => (
                 <div key={idx} className="flex justify-between gap-2 ak-small text-ak-ink-2">
                   <span>
-                    {item.food_name} ({item.quantity})
+                    {localName(item)} ({item.quantity})
                   </span>
                   <span className="tabular-nums shrink-0">{item.calories} kcal</span>
                 </div>

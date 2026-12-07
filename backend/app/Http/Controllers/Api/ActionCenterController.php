@@ -133,7 +133,7 @@ class ActionCenterController extends Controller
         // Check H: Pending PT sessions older than today
         $pendingPtSessionsCount = PtSession::where('gym_id', $gymId)
             ->where('status', 'scheduled')
-            ->whereDate('scheduled_at', '<', $now->toDateString())
+            ->whereDate('session_date', '<', $now->toDateString())
             ->when($branchId, fn($q) => $q->where('branch_id', $branchId))
             ->count();
 

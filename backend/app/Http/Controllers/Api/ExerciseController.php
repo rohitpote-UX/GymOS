@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\DietTemplate;
 use App\Models\Exercise;
+use App\Models\ExerciseFavourite;
 use App\Models\Food;
 use App\Models\WorkoutTemplate;
 use App\Support\CurrentGym;
@@ -147,11 +148,21 @@ class ExerciseController extends Controller
         $query = WorkoutTemplate::query()->where('is_active', true);
 
         if ($request->filled('goal') && $request->query('goal') !== 'all') {
-            $query->where('goal', $request->query('goal'));
+            $goal = (string) $request->query('goal');
+            if (in_array($goal, ['weight_loss', 'fat_loss'], true)) {
+                $query->whereIn('goal', ['weight_loss', 'fat_loss']);
+            } else {
+                $query->where('goal', $goal);
+            }
         }
 
-        if ($request->filled('difficulty')) {
-            $query->where('difficulty', $request->query('difficulty'));
+        $level = $request->query('level') ?: $request->query('difficulty');
+        if (!empty($level) && $level !== 'all') {
+            $query->where('difficulty', $level);
+        }
+
+        if ($request->filled('days')) {
+            $query->where('days_per_week', (int) $request->query('days'));
         }
 
         $templates = $query->latest('id')->get();
@@ -294,12 +305,21 @@ class ExerciseController extends Controller
     {
         $query = DietTemplate::query()->where('is_active', true);
 
-        if ($request->filled('goal')) {
-            $query->where('goal', $request->query('goal'));
+        if ($request->filled('goal') && $request->query('goal') !== 'all') {
+            $goal = (string) $request->query('goal');
+            if ($goal === 'balanced') {
+                $query->whereIn('goal', ['balanced', 'general_fitness', 'weight_management']);
+            } else {
+                $query->where('goal', $goal);
+            }
         }
 
-        if ($request->filled('preference')) {
+        if ($request->filled('preference') && $request->query('preference') !== 'all') {
             $query->where('dietary_preference', $request->query('preference'));
+        }
+
+        if ($request->has('budget') && $request->query('budget') !== '' && $request->query('budget') !== 'all') {
+            $query->where('is_budget', $request->boolean('budget'));
         }
 
         $templates = $query->latest('id')->get();
@@ -307,5 +327,45 @@ class ExerciseController extends Controller
         return response()->json([
             'templates' => $templates,
         ]);
+    }
+
+    public function favourites(Request $request)
+    {
+        $ids = ExerciseFavourite::where('user_id', $request->user()->id)
+            ->pluck('exercise_id')
+            ->values();
+
+        return response()->json(['exercise_ids' => $ids]);
+    }
+
+    public function addFavourite(Request $request)
+    {
+        $validated = $request->validate([
+            'exercise_id' => ['required', 'integer', 'exists:exercises,id'],
+        ]);
+
+        $gymId = CurrentGym::require();
+        $exercise = Exercise::findOrFail($validated['exercise_id']);
+        if ($exercise->gym_id !== null && (int) $exercise->gym_id !== $gymId) {
+            return response()->json(['message' => 'Exercise not found in your gym.'], 404);
+        }
+
+        ExerciseFavourite::firstOrCreate([
+            'user_id' => $request->user()->id,
+            'exercise_id' => $exercise->id,
+        ], [
+            'gym_id' => $gymId,
+        ]);
+
+        return response()->json(['favourited' => true, 'exercise_id' => $exercise->id], 201);
+    }
+
+    public function removeFavourite(Request $request, int $exerciseId)
+    {
+        ExerciseFavourite::where('user_id', $request->user()->id)
+            ->where('exercise_id', $exerciseId)
+            ->delete();
+
+        return response()->json(['favourited' => false, 'exercise_id' => $exerciseId]);
     }
 }

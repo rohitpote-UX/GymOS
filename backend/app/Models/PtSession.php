@@ -27,6 +27,22 @@ class PtSession extends Model
         'completed_at',
     ];
 
+    /** Older screens read `scheduled_at`; the table stores session_date + start_time. */
+    protected $appends = ['scheduled_at'];
+
+    public function getScheduledAtAttribute(): ?string
+    {
+        if (!$this->session_date) {
+            return null;
+        }
+        $time = $this->start_time ? substr((string) $this->start_time, 0, 8) : '00:00:00';
+        if (strlen($time) === 5) {
+            $time .= ':00';
+        }
+
+        return $this->session_date->format('Y-m-d') . 'T' . $time;
+    }
+
     protected function casts(): array
     {
         return [

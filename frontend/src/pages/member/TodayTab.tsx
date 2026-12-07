@@ -16,6 +16,7 @@ import {
   Utensils,
 } from 'lucide-react';
 import { Button, Card, ListRow, StatusPill } from '../../components/ui';
+import { localName, mealTitle } from '../../lib/foodName';
 import type { ActiveExerciseVideo, BootstrapPayload } from './types';
 
 interface Props {
@@ -285,8 +286,8 @@ export const TodayTab: React.FC<Props> = ({
                       className={`w-5 h-5 ${slot.is_completed ? 'text-ak-green' : 'text-ak-muted'}`}
                     />
                   }
-                  title={slot.slot_title}
-                  subtitle={`${slot.time} · ${slot.items.map((i) => i.food_name).join(', ')}`}
+                  title={mealTitle(slot, t)}
+                  subtitle={`${slot.time} · ${slot.items.map((i) => localName(i)).join(', ')}`}
                   trailing={
                     <StatusPill
                       status={slot.is_completed ? 'paid' : 'frozen'}
