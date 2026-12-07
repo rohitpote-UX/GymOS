@@ -8,6 +8,8 @@ interface Options {
   facingMode?: 'environment' | 'user';
   dedupeMs?: number;
   active?: boolean;
+  /** Extra formats, e.g. product barcodes (ean_13). The jsQR fallback reads QR only. */
+  formats?: string[];
 }
 
 type Detector = { detect: (src: CanvasImageSource) => Promise<Array<{ rawValue: string }>> };
@@ -21,7 +23,8 @@ const MAX_WIDTH = 640;
  * Uses the browser's BarcodeDetector when it exists, otherwise loads jsQR on demand
  * (only on screens that scan), so the rest of the app stays light.
  */
-export function useQrScanner({ onCode, facingMode = 'environment', dedupeMs = 3000, active = true }: Options) {
+export function useQrScanner({ onCode, facingMode = 'environment', dedupeMs = 3000, active = true, formats }: Options) {
+  const formatsKey = (formats ?? ['qr_code']).join(',');
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -93,7 +96,7 @@ export function useQrScanner({ onCode, facingMode = 'environment', dedupeMs = 30
       const BD = (window as unknown as { BarcodeDetector?: new (o: { formats: string[] }) => Detector }).BarcodeDetector;
       if (BD) {
         try {
-          detector = new BD({ formats: ['qr_code'] });
+          detector = new BD({ formats: formatsKey.split(',') });
         } catch {
           detector = null;
         }
@@ -138,7 +141,7 @@ export function useQrScanner({ onCode, facingMode = 'environment', dedupeMs = 30
       setStatus(name === 'NotAllowedError' || name === 'SecurityError' ? 'denied' : 'error');
       stop();
     }
-  }, [emit, facingMode, stop]);
+  }, [emit, facingMode, stop, formatsKey]);
 
   const toggleTorch = useCallback(async () => {
     const track = streamRef.current?.getVideoTracks()[0];

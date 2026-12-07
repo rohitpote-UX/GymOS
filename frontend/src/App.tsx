@@ -43,7 +43,7 @@ const MembershipPlans = lazy(() => import('./pages/MembershipPlans'));
 const Payments = lazy(loadPayments);
 const PendingPayments = lazy(() => import('./pages/PendingPayments'));
 const PlanExpired = lazy(() => import('./pages/PlanExpired'));
-const Pos = lazy(() => import('./pages/Pos'));
+const Pos = lazy(() => import('./pages/shop/ShopPage'));
 const Profitability = lazy(() => import('./pages/Profitability'));
 const Purchases = lazy(() => import('./pages/Purchases'));
 const Reports = lazy(() => import('./pages/Reports'));

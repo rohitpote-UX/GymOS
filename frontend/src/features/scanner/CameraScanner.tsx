@@ -15,9 +15,11 @@ export interface CameraScannerProps {
   /** Show inline (kiosk) instead of a full-screen overlay. */
   inline?: boolean;
   hint?: string;
+  /** Barcode formats for BarcodeDetector; defaults to QR only. */
+  formats?: string[];
 }
 
-export function CameraScanner({ open, onClose, onCode, onManual, facingMode = 'environment', inline = false, hint }: CameraScannerProps) {
+export function CameraScanner({ open, onClose, onCode, onManual, facingMode = 'environment', inline = false, hint, formats }: CameraScannerProps) {
   const { t } = useTranslation();
   const [manual, setManual] = useState('');
   const [showManual, setShowManual] = useState(false);
@@ -25,6 +27,7 @@ export function CameraScanner({ open, onClose, onCode, onManual, facingMode = 'e
     onCode,
     facingMode,
     active: open,
+    formats,
   });
 
   if (!open) return null;
