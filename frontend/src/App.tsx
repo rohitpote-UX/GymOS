@@ -8,6 +8,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { UiModeProvider } from './context/UiModeContext';
 import Login from './pages/Login';
+import { FirstRunGate } from './features/onboarding/FirstRunGate';
 
 const loadLayout = () => import('./components/Layout');
 const loadToday = () => import('./pages/today/TodayPage');
@@ -41,6 +42,7 @@ const MemberLogin = lazy(() => import('./pages/member/MemberLogin'));
 const MemberAccess = lazy(() => import('./pages/member/MemberAccess'));
 const Members = lazy(loadMembers);
 const MemberImport = lazy(() => import('./features/import/ImportPage'));
+const SetupPage = lazy(() => import('./features/onboarding/SetupPage'));
 const MembershipPlans = lazy(() => import('./pages/plans/PlansPage'));
 const Payments = lazy(loadPayments);
 const PendingPayments = lazy(() => import('./pages/PendingPayments'));
@@ -91,7 +93,11 @@ const StaffIndexRoute: React.FC = () => {
     return <Navigate to={target} replace />;
   }
 
-  return <TodayPage />;
+  return (
+    <FirstRunGate>
+      <TodayPage />
+    </FirstRunGate>
+  );
 };
 
 const LazyLayoutShell: React.FC = () => (
@@ -220,6 +226,7 @@ const AppRoutes: React.FC = () => {
         <>
           <Route element={<OutletSuspense />}>
             <Route path="/counter" element={<CounterPage />} />
+            <Route path="/setup" element={<SetupPage />} />
             <Route path="/attendance/kiosk" element={<KioskPage />} />
           </Route>
           <Route element={<LazyLayoutShell />}>

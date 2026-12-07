@@ -41,6 +41,7 @@ export interface Batch {
   rows_total: number;
   created_count: number;
   skipped_count: number;
+  kind?: 'register' | 'sample';
   status: 'done' | 'undone';
   created_at: string;
   can_undo: boolean;

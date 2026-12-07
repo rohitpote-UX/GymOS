@@ -47,14 +47,66 @@ class MemberImportController extends Controller
         $this->authorizeImport($actor);
         [$rows, $planMap] = $this->validated($request);
 
+        return response()->json($this->runRows($rows, $planMap, $actor), 201);
+    }
+
+    /**
+     * POST /member-imports/sample — a few practice members so a new owner can try the app.
+     * They never get messages and can be removed in one tap at any time.
+     */
+    public function sample(Request $request): JsonResponse
+    {
+        $actor = $request->user();
+        $this->authorizeImport($actor);
+        $gymId = CurrentGym::id();
+
+        $live = DB::table('member_import_batches')->where('gym_id', $gymId)->where('kind', 'sample')->where('status', 'done')->first();
+        if ($live) {
+            return response()->json(['batch_id' => $live->id, 'created' => 0, 'already' => true]);
+        }
+
+        $plan = MembershipPlan::where('gym_id', $gymId)->where('is_active', true)->orderBy('duration_days')->first();
+        $planName = $plan?->name ?? '';
+        $price = (float) ($plan?->price ?? 0);
+        $days = (int) ($plan?->duration_days ?? 30);
+        $d = fn (int $offset) => now()->addDays($offset)->toDateString();
+        $people = [
+            ['Sample Ramesh', -5, $price, 0],
+            ['Sample Sunita', -20, $price, 0],
+            ['Sample Vikram', 3 - $days, $price, 0],
+            ['Sample Pooja', -10, round($price / 2), round($price / 2)],
+            ['Sample Arjun', -$days - 10, $price, 0],
+            ['Sample Kavita', -2, 0, $price],
+        ];
+        $rows = [];
+        foreach ($people as $i => [$name, $offset, $paid, $due]) {
+            $rows[] = [
+                'name' => $name, 'phone' => (string) (9999900001 + $i), 'plan' => $planName,
+                'start' => $plan ? $d($offset) : '', 'end' => '', 'paid' => $plan ? (string) $paid : '', 'due' => $plan ? (string) $due : '',
+            ];
+        }
+
+        $result = $this->runRows($rows, [], $actor, 'sample');
+        $gym = CurrentGym::get();
+        $gym->settings = array_merge($gym->settings ?: [], ['sample_batch_id' => $result['batch_id']]);
+        $gym->save();
+
+        return response()->json(['batch_id' => $result['batch_id'], 'created' => $result['created']], 201);
+    }
+
+    /** Import the rows that pass the check, as one undoable batch. */
+    private function runRows(array $rows, array $planMap, User $actor, string $kind = 'register'): array
+    {
         $gymId = CurrentGym::id();
         $branchId = $this->branchId($gymId);
         $result = $this->check($rows, $planMap);
+        $sample = $kind === 'sample';
 
         $batchId = DB::table('member_import_batches')->insertGetId([
             'gym_id' => $gymId,
             'branch_id' => $branchId,
             'user_id' => $actor->id,
+            'kind' => $kind,
             'rows_total' => count($rows),
             'status' => 'done',
             'created_at' => now(),
@@ -67,7 +119,7 @@ class MemberImportController extends Controller
                 continue;
             }
             try {
-                DB::transaction(function () use ($row, $gymId, $branchId, $actor, $batchId) {
+                DB::transaction(function () use ($row, $gymId, $branchId, $actor, $batchId, $sample) {
                     $member = Member::create([
                         'gym_id' => $gymId,
                         'primary_branch_id' => $branchId,
@@ -78,12 +130,15 @@ class MemberImportController extends Controller
                         'gender' => 'other',
                         'status' => 'active',
                         'joined_date' => $row['start'] ?? now()->toDateString(),
-                        'notes' => 'Imported from register',
+                        'notes' => $sample ? 'Sample member - remove any time' : 'Imported from register',
                         'total_fees_billed' => 0,
                         'total_fees_paid' => 0,
                         'outstanding_balance' => 0,
                     ]);
-                    $member->forceFill(['import_batch_id' => $batchId])->saveQuietly();
+                    $member->forceFill(array_filter([
+                        'import_batch_id' => $batchId,
+                        'do_not_message' => $sample ? true : null, // practice numbers must never get WhatsApp/SMS
+                    ], fn ($v) => $v !== null))->saveQuietly();
 
                     if ($row['plan_id']) {
                         $this->sales->sell([
@@ -114,12 +169,12 @@ class MemberImportController extends Controller
             'skipped_count' => count($rows) - $created,
             'updated_at' => now(),
         ]);
-        AuditLog::record('members.imported', ['batch_id' => $batchId, 'created' => $created, 'rows' => count($rows)], $branchId);
+        AuditLog::record($sample ? 'members.sample_added' : 'members.imported', ['batch_id' => $batchId, 'created' => $created, 'rows' => count($rows)], $branchId);
 
         $result['batch_id'] = $batchId;
         $result['created'] = $created;
 
-        return response()->json($result, 201);
+        return $result;
     }
 
     /** GET /member-imports — recent runs, with whether undo is still possible. */
@@ -133,12 +188,13 @@ class MemberImportController extends Controller
             ->get()
             ->map(fn ($b) => [
                 'id' => $b->id,
+                'kind' => $b->kind ?? 'register',
                 'rows_total' => $b->rows_total,
                 'created_count' => $b->created_count,
                 'skipped_count' => $b->skipped_count,
                 'status' => $b->status,
                 'created_at' => $b->created_at,
-                'can_undo' => $b->status === 'done' && $b->created_count > 0 && Carbon::parse($b->created_at)->gt(now()->subDay()),
+                'can_undo' => $b->status === 'done' && $b->created_count > 0 && (($b->kind ?? 'register') === 'sample' || Carbon::parse($b->created_at)->gt(now()->subDay())),
             ]);
 
         return response()->json(['batches' => $batches]);
@@ -152,12 +208,14 @@ class MemberImportController extends Controller
         $batch = DB::table('member_import_batches')->where('gym_id', $gymId)->where('id', $id)->first();
         abort_if(!$batch, 404);
 
-        if ($batch->status !== 'done' || Carbon::parse($batch->created_at)->lte(now()->subDay())) {
+        // Practice (sample) members can be removed any time, even after the owner tried things on them.
+        $sample = ($batch->kind ?? 'register') === 'sample';
+        if ($batch->status !== 'done' || (!$sample && Carbon::parse($batch->created_at)->lte(now()->subDay()))) {
             return response()->json(['code' => 'undo_expired', 'message' => 'This import can no longer be undone.'], 422);
         }
 
         $memberIds = Member::withTrashed()->where('gym_id', $gymId)->where('import_batch_id', $id)->pluck('id');
-        $touched = $this->touchedMembers($gymId, $memberIds->all());
+        $touched = $sample ? [] : $this->touchedMembers($gymId, $memberIds->all());
         if ($touched) {
             return response()->json([
                 'code' => 'undo_touched',
@@ -178,6 +236,13 @@ class MemberImportController extends Controller
             Member::withTrashed()->where('gym_id', $gymId)->whereIn('id', $ids)->forceDelete();
             DB::table('member_import_batches')->where('id', $id)->update(['status' => 'undone', 'undone_at' => now(), 'updated_at' => now()]);
         });
+        if ($sample) {
+            $gym = CurrentGym::get();
+            $settings = $gym->settings ?: [];
+            unset($settings['sample_batch_id']);
+            $gym->settings = $settings;
+            $gym->save();
+        }
         AuditLog::record('members.import_undone', ['batch_id' => $id, 'removed' => $memberIds->count()]);
 
         return response()->json(['removed' => $memberIds->count()]);

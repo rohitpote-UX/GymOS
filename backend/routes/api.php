@@ -250,6 +250,7 @@ Route::middleware(['auth:sanctum', 'gym', 'branch'])->group(function () {
             Route::get('/member-imports', [MemberImportController::class, 'index']);
             Route::post('/member-imports/preview', [MemberImportController::class, 'preview']);
             Route::post('/member-imports', [MemberImportController::class, 'store']);
+            Route::post('/member-imports/sample', [MemberImportController::class, 'sample']);
             Route::post('/member-imports/{id}/undo', [MemberImportController::class, 'undo'])->whereNumber('id');
         });
         Route::post('/members/{id}/app-access', [MemberAccessController::class, 'sendAccess'])

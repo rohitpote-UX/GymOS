@@ -63,7 +63,9 @@ export function RecentImports({ batches, onChanged }: Props) {
               <p className="ak-body text-ak-ink tabular-nums">
                 {b.status === 'undone'
                   ? t('imp.batchUndone', 'Undone')
-                  : t('imp.batchAdded', '{{count}} added', { count: b.created_count })}
+                  : b.kind === 'sample'
+                    ? t('imp.batchSample', '{{count}} sample members', { count: b.created_count })
+                    : t('imp.batchAdded', '{{count}} added', { count: b.created_count })}
               </p>
               <p className="ak-small text-ak-muted tabular-nums">{formatDateTime(b.created_at)}</p>
             </div>

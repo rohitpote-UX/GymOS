@@ -2513,6 +2513,46 @@
     "batchUndone": "Undone",
     "batchAdded": "{{count}} added",
     "noAccess": "Only the owner or manager can import members",
-    "noAccessHelp": "Ask your gym owner to do this."
+    "noAccessHelp": "Ask your gym owner to do this.",
+    "batchSample": "{{count}} sample members"
+  },
+  "setup": {
+    "s1": "Your gym",
+    "s2": "Your fees",
+    "s3": "Take payment by UPI",
+    "s4": "Add your members",
+    "next": "Next",
+    "skip": "Skip for now",
+    "later": "Do this later",
+    "gymName": "Gym name",
+    "addLogo": "Add logo (optional)",
+    "changeLogo": "Change logo",
+    "plansHelp": "Tap to keep or drop a plan. Change the fee if yours is different.",
+    "plansExist": "You already have these plans. You can change them later in Settings.",
+    "usePlans": "Use these fees",
+    "feeFor": "Fee for {{plan}}",
+    "plan": {
+      "m1": "1 month",
+      "m3": "3 months",
+      "m6": "6 months",
+      "m12": "1 year"
+    },
+    "upiHelp": "Members can pay you straight to this UPI id by scanning a QR. You can add it later too.",
+    "upiId": "UPI id",
+    "upiBad": "Looks wrong. It is like name@bank",
+    "addHelp": "All set! How do you want to start?",
+    "optImport": "Bring members from my register",
+    "optImportText": "Paste from Excel or pick a CSV file",
+    "optAdd": "Add one member",
+    "optAddText": "Type name, phone and fee",
+    "optSample": "Try with sample data",
+    "optSampleText": "6 practice members. Remove them in one tap.",
+    "sampleAdded": "Sample members added. Remove them any time from the top of the home screen.",
+    "sampleOn": "You are seeing sample members for practice. Remove them before adding real ones.",
+    "removeShort": "Remove",
+    "removeSample": "Remove sample data",
+    "removeSampleAsk": "Remove all sample members?",
+    "removeSampleMsg": "Anything you tried on them (fees, attendance) is removed too. Your real members are not touched.",
+    "sampleRemoved": "Sample data removed"
   }
 }
