@@ -40,6 +40,7 @@ const MemberPortal = lazy(loadMemberPortal);
 const MemberLogin = lazy(() => import('./pages/member/MemberLogin'));
 const MemberAccess = lazy(() => import('./pages/member/MemberAccess'));
 const Members = lazy(loadMembers);
+const MemberImport = lazy(() => import('./features/import/ImportPage'));
 const MembershipPlans = lazy(() => import('./pages/plans/PlansPage'));
 const Payments = lazy(loadPayments);
 const PendingPayments = lazy(() => import('./pages/PendingPayments'));
@@ -243,6 +244,7 @@ const AppRoutes: React.FC = () => {
             <Route path="/visitor-passes" element={<VisitorPasses />} />
             <Route path="/members" element={<Members />} />
             <Route path="/members/:id" element={<Members />} />
+            <Route path="/members/import" element={<MemberImport />} />
             <Route path="/workouts" element={<WorkoutPlans />} />
             <Route path="/diets" element={<DietPlans />} />
             <Route path="/exercise-library" element={<ExerciseLibrary />} />

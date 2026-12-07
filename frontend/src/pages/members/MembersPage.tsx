@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Plus, Users } from 'lucide-react';
+import { Plus, Upload, Users } from 'lucide-react';
 import { Button, Card, PageHeader } from '../../components/ui';
 import { openWhatsApp, WhatsAppTemplates } from '../../lib/whatsapp';
 import FilterChips from './FilterChips';
@@ -21,6 +21,7 @@ import type { MemberDetail, MemberListItem } from './types';
 
 export default function MembersPage() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const membersState = useMembers();
   const detail = useMemberDetail({
@@ -41,19 +42,23 @@ export default function MembersPage() {
   useEffect(() => {
     if (searchParams.get('action') === 'new' && !detail.isRouteMode) {
       addForm.openAddSheet();
-      setSearchParams((prev) => {
-        const next = new URLSearchParams(prev);
-        next.delete('action');
-        return next;
-      }, { replace: true });
+      setSearchParams(
+        (prev) => {
+          const next = new URLSearchParams(prev);
+          next.delete('action');
+          return next;
+        },
+        { replace: true },
+      );
     }
   }, [addForm, detail.isRouteMode, searchParams, setSearchParams]);
 
   const sendWhatsApp = (m: MemberListItem | MemberDetail) => {
     const memberName = 'name' in m ? m.name : `${m.first_name} ${m.last_name || ''}`.trim();
-    const branchName = 'branch_name' in m
-      ? m.branch_name || membersState.activeBranch?.name || 'Main Branch'
-      : (m as MemberDetail).primary_branch?.name || membersState.activeBranch?.name || 'Main Branch';
+    const branchName =
+      'branch_name' in m
+        ? m.branch_name || membersState.activeBranch?.name || 'Main Branch'
+        : (m as MemberDetail).primary_branch?.name || membersState.activeBranch?.name || 'Main Branch';
 
     const text = WhatsAppTemplates.welcomeMember({
       gymName: membersState.user?.gym?.name || 'Our Gym',
@@ -187,7 +192,9 @@ export default function MembersPage() {
           onClose={detail.closeMemberProfile}
           onOpenRenew={() => detail.openRenewModal()}
           onOpenCollect={() => {
-            detail.setCollectAmount(String(detail.selectedMember?.due_breakdown?.total ?? detail.selectedMember?.outstanding_balance ?? ''));
+            detail.setCollectAmount(
+              String(detail.selectedMember?.due_breakdown?.total ?? detail.selectedMember?.outstanding_balance ?? ''),
+            );
             detail.setCollectModalOpen(true);
           }}
           onOpenFreeze={() => detail.setFreezeModalOpen(true)}
@@ -209,14 +216,14 @@ export default function MembersPage() {
         subtitle={membersState.activeBranch?.name}
         action={
           canManage ? (
-            <Button
-              variant="primary"
-              size="lg"
-              icon={<Plus className="w-4 h-4" />}
-              onClick={addForm.openAddSheet}
-            >
-              {t('members.add_btn')}
-            </Button>
+            <div className="flex gap-2">
+              <Button variant="secondary" size="lg" icon={<Upload className="w-4 h-4" />} onClick={() => navigate('/members/import')}>
+                {t('imp.short', 'Import')}
+              </Button>
+              <Button variant="primary" size="lg" icon={<Plus className="w-4 h-4" />} onClick={addForm.openAddSheet}>
+                {t('members.add_btn')}
+              </Button>
+            </div>
           ) : undefined
         }
       />
@@ -265,7 +272,9 @@ export default function MembersPage() {
               onClose={detail.closeMemberProfile}
               onOpenRenew={() => detail.openRenewModal()}
               onOpenCollect={() => {
-                detail.setCollectAmount(String(detail.selectedMember?.due_breakdown?.total ?? detail.selectedMember?.outstanding_balance ?? ''));
+                detail.setCollectAmount(
+                  String(detail.selectedMember?.due_breakdown?.total ?? detail.selectedMember?.outstanding_balance ?? ''),
+                );
                 detail.setCollectModalOpen(true);
               }}
               onOpenFreeze={() => detail.setFreezeModalOpen(true)}
