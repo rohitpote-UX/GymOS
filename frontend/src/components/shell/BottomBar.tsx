@@ -18,7 +18,7 @@ export function BottomBar({ onOpenPlus }: BottomBarProps) {
 
   return (
     <nav
-      aria-label="Primary navigation"
+      aria-label={t('ui.primary_navigation', 'Primary navigation')}
       className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-ak-surface border-t border-ak-line px-1 pb-[env(safe-area-inset-bottom)]"
     >
       <div className="flex items-center justify-around">

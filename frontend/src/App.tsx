@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Link, Navigate, Outlet, Route, Routes } from 'react-router-dom';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -124,6 +125,7 @@ const IDLE_PREFETCH_BY_ROLE: Record<string, Array<() => Promise<unknown>>> = {
 };
 
 const AppRoutes: React.FC = () => {
+  const { t } = useTranslation();
   const { user } = useAuth();
 
   useEffect(() => {
@@ -196,7 +198,7 @@ const AppRoutes: React.FC = () => {
                     to="/portal"
                     className="inline-flex items-center gap-1.5 ak-small font-semibold text-ak-ink-2 hover:text-ak-ink"
                   >
-                    ← Back
+                    {t('ui.back', '← Back')}
                   </Link>
                 </div>
                 <SupportTickets />

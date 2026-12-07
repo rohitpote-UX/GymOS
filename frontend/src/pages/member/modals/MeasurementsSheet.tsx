@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import React, { useState } from 'react';
 import { errorMessage } from '../../../api/client';
 import { Button, Field, Sheet } from '../../../components/ui';
@@ -15,6 +16,7 @@ export const MeasurementsSheet: React.FC<Props> = ({
   defaultWeight = '',
   onSave,
 }) => {
+  const { t } = useTranslation();
   const [weight, setWeight] = useState(defaultWeight);
   const [fat, setFat] = useState('');
   const [chest, setChest] = useState('');
@@ -48,7 +50,7 @@ export const MeasurementsSheet: React.FC<Props> = ({
   };
 
   return (
-    <Sheet open={open} onClose={onClose} title="Record Body Measurements">
+    <Sheet open={open} onClose={onClose} title={t('ui.record_body_measurements', 'Record Body Measurements')}>
       <form onSubmit={handleSubmit} className="space-y-3">
         {errMsg && (
           <div className="p-3 rounded-xl bg-ak-danger-tint border border-ak-line ak-small text-[var(--ak-danger-pill-ink)]">
@@ -58,7 +60,7 @@ export const MeasurementsSheet: React.FC<Props> = ({
 
         <div className="grid grid-cols-2 gap-3">
           <Field
-            label="Weight (kg)"
+            label={t('ui.weight_kg', 'Weight (kg)')}
             type="number"
             step="0.1"
             required
@@ -67,7 +69,7 @@ export const MeasurementsSheet: React.FC<Props> = ({
             placeholder="72.5"
           />
           <Field
-            label="Body Fat %"
+            label={t('ui.body_fat', 'Body Fat %')}
             type="number"
             step="0.1"
             value={fat}
@@ -75,7 +77,7 @@ export const MeasurementsSheet: React.FC<Props> = ({
             placeholder="15.5"
           />
           <Field
-            label="Chest (cm)"
+            label={t('ui.chest_cm', 'Chest (cm)')}
             type="number"
             step="0.5"
             value={chest}
@@ -83,7 +85,7 @@ export const MeasurementsSheet: React.FC<Props> = ({
             placeholder="100"
           />
           <Field
-            label="Waist (cm)"
+            label={t('ui.waist_cm', 'Waist (cm)')}
             type="number"
             step="0.5"
             value={waist}
@@ -91,7 +93,7 @@ export const MeasurementsSheet: React.FC<Props> = ({
             placeholder="82"
           />
           <Field
-            label="Hips (cm)"
+            label={t('ui.hips_cm', 'Hips (cm)')}
             type="number"
             step="0.5"
             value={hips}
@@ -99,7 +101,7 @@ export const MeasurementsSheet: React.FC<Props> = ({
             placeholder="96"
           />
           <Field
-            label="Arms (cm)"
+            label={t('ui.arms_cm', 'Arms (cm)')}
             type="number"
             step="0.5"
             value={arms}
@@ -109,19 +111,19 @@ export const MeasurementsSheet: React.FC<Props> = ({
         </div>
 
         <Field
-          label="Notes"
+          label={t('ui.notes', 'Notes')}
           type="text"
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
-          placeholder="Morning weigh-in"
+          placeholder={t('ui.morning_weigh_in', 'Morning weigh-in')}
         />
 
         <div className="flex items-center justify-end gap-2 pt-2">
           <Button variant="secondary" onClick={onClose}>
-            Cancel
+            {t('ui.cancel', 'Cancel')}
           </Button>
           <Button type="submit" loading={saving}>
-            Save Progress
+            {t('ui.save_progress', 'Save Progress')}
           </Button>
         </div>
       </form>

@@ -253,7 +253,7 @@ export const Login: React.FC = () => {
                 {import.meta.env.DEV && fillDemo && (
                   <div className="pt-4 border-t border-ak-line mt-4 space-y-2">
                     <p className="ak-small font-semibold text-ak-ink-2 flex items-center gap-1.5">
-                      <Zap className="w-3.5 h-3.5 text-ak-red" /> Demo Quick Login:
+                      <Zap className="w-3.5 h-3.5 text-ak-red" /> {t('ui.demo_quick_login', 'Demo Quick Login:')}
                     </p>
                     <div className="grid grid-cols-2 gap-2 ak-small">
                       <button
@@ -261,24 +261,24 @@ export const Login: React.FC = () => {
                         onClick={() => fillDemo('owner@ironcore.in', 'password123')}
                         className="p-2.5 rounded-xl bg-ak-sunken hover:bg-ak-surface text-ak-ink text-left border border-ak-line transition-colors cursor-pointer min-w-0"
                       >
-                        <span className="font-semibold text-ak-red block truncate">Gym Owner</span>
-                        <span className="text-ak-muted block truncate">owner@ironcore.in</span>
+                        <span className="font-semibold text-ak-red block truncate">{t('ui.gym_owner', 'Gym Owner')}</span>
+                        <span className="text-ak-muted block truncate">{t('ui.owner_ironcore_in', 'owner@ironcore.in')}</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => fillDemo('manager@ironcore.in', 'password123')}
                         className="p-2.5 rounded-xl bg-ak-sunken hover:bg-ak-surface text-ak-ink text-left border border-ak-line transition-colors cursor-pointer min-w-0"
                       >
-                        <span className="font-semibold text-ak-red block truncate">Branch Manager</span>
-                        <span className="text-ak-muted block truncate">manager@ironcore.in</span>
+                        <span className="font-semibold text-ak-red block truncate">{t('ui.branch_manager', 'Branch Manager')}</span>
+                        <span className="text-ak-muted block truncate">{t('ui.manager_ironcore_in', 'manager@ironcore.in')}</span>
                       </button>
                       <button
                         type="button"
                         onClick={() => fillDemo('reception@ironcore.in', 'password123')}
                         className="p-2.5 rounded-xl bg-ak-sunken hover:bg-ak-surface text-ak-ink text-left border border-ak-line transition-colors cursor-pointer min-w-0"
                       >
-                        <span className="font-semibold text-ak-ink block truncate">Front Desk</span>
-                        <span className="text-ak-muted block truncate">reception@ironcore.in</span>
+                        <span className="font-semibold text-ak-ink block truncate">{t('ui.front_desk', 'Front Desk')}</span>
+                        <span className="text-ak-muted block truncate">{t('ui.reception_ironcore_in', 'reception@ironcore.in')}</span>
                       </button>
                       <button
                         type="button"
@@ -287,9 +287,9 @@ export const Login: React.FC = () => {
                       >
                         <span className="font-semibold text-ak-ink block truncate flex items-center gap-1">
                           <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-                          Super Admin
+                          {t('ui.super_admin', 'Super Admin')}
                         </span>
-                        <span className="text-ak-muted block truncate">admin@gymbusinessos.com</span>
+                        <span className="text-ak-muted block truncate">{t('ui.admin_gymbusinessos_com', 'admin@gymbusinessos.com')}</span>
                       </button>
                     </div>
                   </div>
@@ -308,7 +308,7 @@ export const Login: React.FC = () => {
                       required
                       value={gymName}
                       onChange={(e) => setGymName(e.target.value)}
-                      placeholder="e.g. Spartan Strength Club"
+                      placeholder={t('ui.e_g_spartan_strength_club', 'e.g. Spartan Strength Club')}
                       className="w-full min-h-[44px] bg-ak-surface border border-ak-line rounded-xl pl-9 pr-3 py-2 text-sm text-ak-ink placeholder:text-ak-muted focus:outline-none focus:border-ak-red"
                     />
                   </div>
@@ -325,7 +325,7 @@ export const Login: React.FC = () => {
                       required
                       value={ownerName}
                       onChange={(e) => setOwnerName(e.target.value)}
-                      placeholder="e.g. Vikram Malhotra"
+                      placeholder={t('ui.e_g_vikram_malhotra', 'e.g. Vikram Malhotra')}
                       className="w-full min-h-[44px] bg-ak-surface border border-ak-line rounded-xl pl-9 pr-3 py-2 text-sm text-ak-ink placeholder:text-ak-muted focus:outline-none focus:border-ak-red"
                     />
                   </div>
@@ -369,7 +369,7 @@ export const Login: React.FC = () => {
                       type="text"
                       value={branchName}
                       onChange={(e) => setBranchName(e.target.value)}
-                      placeholder="Main Branch"
+                      placeholder={t('ui.main_branch', 'Main Branch')}
                       className="w-full min-h-[44px] bg-ak-surface border border-ak-line rounded-xl px-3 py-2 text-sm text-ak-ink placeholder:text-ak-muted focus:outline-none focus:border-ak-red"
                     />
                   </div>
@@ -381,7 +381,7 @@ export const Login: React.FC = () => {
                       type="text"
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
-                      placeholder="Mumbai"
+                      placeholder={t('ui.mumbai', 'Mumbai')}
                       className="w-full min-h-[44px] bg-ak-surface border border-ak-line rounded-xl px-3 py-2 text-sm text-ak-ink placeholder:text-ak-muted focus:outline-none focus:border-ak-red"
                     />
                   </div>

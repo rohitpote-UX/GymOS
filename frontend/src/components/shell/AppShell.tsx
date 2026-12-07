@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { useEffect, useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { Sparkles } from 'lucide-react';
@@ -11,6 +12,7 @@ import { Sidebar } from './Sidebar';
 import { TopBar } from './TopBar';
 
 export function AppShell() {
+  const { t } = useTranslation();
   const { user, stopImpersonating } = useAuth();
   const [searchOpen, setSearchOpen] = useState(false);
   const [plusOpen, setPlusOpen] = useState(false);
@@ -33,14 +35,14 @@ export function AppShell() {
         <div className="fixed top-0 left-0 right-0 z-50 bg-ak-amber-tint text-[var(--ak-amber-pill-ink)] border-b border-ak-line px-4 py-2 ak-tiny font-bold flex items-center justify-between gap-3">
           <span className="flex items-center gap-2 min-w-0 truncate">
             <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span className="truncate">Viewing as {user.name} ({user.gym?.name})</span>
+            <span className="truncate">{t('ui.viewing_as', 'Viewing as')} {user.name} ({user.gym?.name})</span>
           </span>
           <button
             type="button"
             onClick={stopImpersonating}
             className="min-h-[32px] px-3 rounded-lg bg-ak-ink text-ak-chalk ak-tiny font-bold cursor-pointer shrink-0"
           >
-            Exit
+            {t('ui.exit', 'Exit')}
           </button>
         </div>
       )}

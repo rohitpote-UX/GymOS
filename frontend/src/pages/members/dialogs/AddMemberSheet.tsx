@@ -120,14 +120,14 @@ export default function AddMemberSheet({ form, plans, trainers, onOpenDuplicate 
             label={t('members.first_name_label')}
             required
             value={form.firstName}
-            placeholder="Aarav"
+            placeholder={t('ui.aarav', 'Aarav')}
             onChange={(e) => form.setFirstName(e.target.value)}
             suffix={<VoiceButton onText={(s) => { const [f, ...rest] = s.split(' '); form.setFirstName(f); if (rest.length) form.setLastName(rest.join(' ')); }} />}
           />
           <Field
             label={t('members.last_name_label')}
             value={form.lastName}
-            placeholder="Sharma"
+            placeholder={t('ui.sharma', 'Sharma')}
             onChange={(e) => form.setLastName(e.target.value)}
           />
         </div>

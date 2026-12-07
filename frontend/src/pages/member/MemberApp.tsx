@@ -125,13 +125,13 @@ export const MemberApp: React.FC = () => {
         {portal.notice && (
           <div className="p-3 rounded-xl bg-ak-green-tint border border-ak-line ak-small text-[var(--ak-green-pill-ink)] flex items-center justify-between gap-2">
             <div className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 shrink-0" /><span>{portal.notice}</span></div>
-            <button type="button" onClick={() => portal.setNotice(null)} className="p-1 cursor-pointer" aria-label="Dismiss"><X className="w-4 h-4" /></button>
+            <button type="button" onClick={() => portal.setNotice(null)} className="p-1 cursor-pointer" aria-label={t('ui.dismiss', 'Dismiss')}><X className="w-4 h-4" /></button>
           </div>
         )}
         {portal.error && (
           <div className="p-3 rounded-xl bg-ak-danger-tint border border-ak-line ak-small text-[var(--ak-danger-pill-ink)] flex items-center justify-between gap-2">
             <div className="flex items-center gap-2"><AlertCircle className="w-4 h-4 shrink-0" /><span>{portal.error}</span></div>
-            <button type="button" onClick={() => portal.setError(null)} className="p-1 cursor-pointer" aria-label="Dismiss"><X className="w-4 h-4" /></button>
+            <button type="button" onClick={() => portal.setError(null)} className="p-1 cursor-pointer" aria-label={t('ui.dismiss', 'Dismiss')}><X className="w-4 h-4" /></button>
           </div>
         )}
 
@@ -145,7 +145,7 @@ export const MemberApp: React.FC = () => {
             <p className="ak-body text-ak-ink-2">
               {portal.error || 'Unable to load member profile right now.'}
             </p>
-            <Button onClick={() => portal.fetchBootstrap()}>Retry</Button>
+            <Button onClick={() => portal.fetchBootstrap()}>{t('ui.retry', 'Retry')}</Button>
           </Card>
         ) : (
           <Suspense fallback={<SkeletonCard />}>
@@ -213,7 +213,7 @@ export const MemberApp: React.FC = () => {
 
       {/* Mobile Bottom 5-Tab Navigation */}
       <nav
-        aria-label="Member navigation"
+        aria-label={t('ui.member_navigation', 'Member navigation')}
         className="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-ak-surface border-t border-ak-line grid grid-cols-5"
       >
         {navItems.map((item) => {

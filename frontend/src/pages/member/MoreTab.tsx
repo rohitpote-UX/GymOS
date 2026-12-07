@@ -278,7 +278,7 @@ export const MoreTab: React.FC<Props> = ({
         title={t('member_app.recent_checkins', 'Recent Check-ins')}
       >
         {!attendance?.recent_logs || attendance.recent_logs.length === 0 ? (
-          <p className="ak-small text-ak-muted py-4 text-center">No check-ins recorded yet.</p>
+          <p className="ak-small text-ak-muted py-4 text-center">{t('ui.no_check_ins_recorded_yet', 'No check-ins recorded yet.')}</p>
         ) : (
           <div className="rounded-xl border border-ak-line divide-y divide-ak-line overflow-hidden">
             {attendance.recent_logs.map((log) => (

@@ -84,8 +84,8 @@ export const UnpaidDetail: React.FC<{ data: QuestionsResponse['unpaid']; month: 
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap gap-4 ak-small text-ak-muted tabular-nums">
-        <span>Membership due: {money(data.membership_due, i18n.language)}</span>
-        <span>Store due: {money(data.store_due, i18n.language)}</span>
+        <span>{t('ui.membership_due', 'Membership due:')} {money(data.membership_due, i18n.language)}</span>
+        <span>{t('ui.store_due', 'Store due:')} {money(data.store_due, i18n.language)}</span>
       </div>
       {data.top_10.length > 0 && (
         <Card variant="sunken" padding="none" className="divide-y divide-ak-line">

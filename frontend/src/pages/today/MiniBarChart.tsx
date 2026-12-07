@@ -116,7 +116,7 @@ export function MiniBarChart({ data }: MiniBarChartProps) {
         <caption>{t('today.sec_trend')}</caption>
         <thead>
           <tr>
-            <th>Date</th>
+            <th>{t('ui.date', 'Date')}</th>
             <th>{t('today.collections')}</th>
           </tr>
         </thead>

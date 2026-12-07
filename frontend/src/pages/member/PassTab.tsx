@@ -66,13 +66,13 @@ export const PassTab: React.FC<Props> = ({ profile, onEnlarge, onOpenRenew }) =>
 
         <div className="grid grid-cols-2 gap-3 p-3.5 rounded-xl bg-ak-sunken border border-ak-line">
           <div>
-            <span className="ak-small text-ak-muted block">Active Plan</span>
+            <span className="ak-small text-ak-muted block">{t('ui.active_plan', 'Active Plan')}</span>
             <span className="ak-body font-semibold text-ak-ink block mt-0.5 truncate">
               {profile.plan || 'No Active Plan'}
             </span>
           </div>
           <div>
-            <span className="ak-small text-ak-muted block">Valid Until</span>
+            <span className="ak-small text-ak-muted block">{t('ui.valid_until', 'Valid Until')}</span>
             <span className="ak-body font-semibold text-ak-ink tabular-nums block mt-0.5">
               {profile.end_date ? formatDate(profile.end_date, i18n.language) : '—'}
             </span>
@@ -88,7 +88,7 @@ export const PassTab: React.FC<Props> = ({ profile, onEnlarge, onOpenRenew }) =>
           ) : (
             <span className="ak-small font-semibold text-ak-green flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4" />
-              All Dues Cleared
+              {t('ui.all_dues_cleared', 'All Dues Cleared')}
             </span>
           )}
 

@@ -140,7 +140,7 @@ export const PaymentsList: React.FC<Props> = ({ branchId, onSelectEntry }) => {
                         variant="ghost"
                         icon={<MessageCircle className="w-4 h-4" />}
                         onClick={(e) => sendReceipt(p, e)}
-                        aria-label="WhatsApp receipt"
+                        aria-label={t('ui.whatsapp_receipt', 'WhatsApp receipt')}
                       />
                     )}
                     <div className="text-right">

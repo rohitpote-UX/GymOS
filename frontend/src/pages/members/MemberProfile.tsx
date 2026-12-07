@@ -331,7 +331,7 @@ export default function MemberProfile({
             placeholder="9820011223"
           />
           <div className="space-y-1.5">
-            <span className="ak-small font-semibold text-ak-ink-2 block">Language</span>
+            <span className="ak-small font-semibold text-ak-ink-2 block">{t('ui.language', 'Language')}</span>
             <ChoiceChips
               value={accessLang}
               onChange={(v) => setAccessLang(v)}

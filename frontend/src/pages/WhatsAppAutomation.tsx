@@ -176,7 +176,7 @@ export default function WhatsAppAutomation() {
               <SkeletonCard />
             </div>
           ) : history.length === 0 ? (
-            <div className="p-6 text-center ak-small text-ak-muted">No reminders sent yet.</div>
+            <div className="p-6 text-center ak-small text-ak-muted">{t('ui.no_reminders_sent_yet', 'No reminders sent yet.')}</div>
           ) : (
             history.map((item) => (
               <ListRow
@@ -203,16 +203,16 @@ export default function WhatsAppAutomation() {
       >
         <form onSubmit={handleSendTest} className="space-y-4">
           <div className="space-y-1.5">
-            <label className="ak-small font-semibold text-ak-ink-2 block">Category</label>
+            <label className="ak-small font-semibold text-ak-ink-2 block">{t('ui.category', 'Category')}</label>
             <select
               value={testCategory}
               onChange={(e) => setTestCategory(e.target.value)}
               className="w-full min-h-[44px] px-3 rounded-xl bg-ak-surface border border-ak-line text-sm text-ak-ink"
             >
-              <option value="welcome">Welcome</option>
-              <option value="payment_receipt">Payment Receipt</option>
-              <option value="renewal_reminder">Renewal Reminder</option>
-              <option value="payment_due">Payment Due</option>
+              <option value="welcome">{t('ui.welcome', 'Welcome')}</option>
+              <option value="payment_receipt">{t('ui.payment_receipt', 'Payment Receipt')}</option>
+              <option value="renewal_reminder">{t('ui.renewal_reminder', 'Renewal Reminder')}</option>
+              <option value="payment_due">{t('ui.payment_due', 'Payment Due')}</option>
             </select>
           </div>
 
@@ -227,14 +227,14 @@ export default function WhatsAppAutomation() {
           />
 
           <Field
-            label="Recipient Name"
+            label={t('ui.recipient_name', 'Recipient Name')}
             required
             value={testName}
             onChange={(e) => setTestName(e.target.value)}
-            placeholder="Rahul"
+            placeholder={t('ui.rahul', 'Rahul')}
           />
           <Field
-            label="Mobile Number"
+            label={t('ui.mobile_number', 'Mobile Number')}
             type="tel"
             inputMode="numeric"
             required

@@ -545,7 +545,7 @@ export default function Dashboard() {
                   </span>
                 </div>
                 <p className="text-slate-500 dark:text-slate-400 text-[13px] pl-4 truncate">
-                  {kpis?.conversion_rate ?? 0}% conversion
+                  {kpis?.conversion_rate ?? 0}{t('ui.conversion', '% conversion')}
                 </p>
               </div>
               <Link
@@ -670,7 +670,7 @@ export default function Dashboard() {
             <div className="text-lg sm:text-xl font-bold font-display text-slate-900 dark:text-ak-ink tabular-nums truncate">
               {formatCurrency(kpis?.membership_collections ?? 0, i18n.language)}
             </div>
-            <span className="text-slate-500 dark:text-slate-400 text-[13px] hidden sm:block">Memberships & renewals</span>
+            <span className="text-slate-500 dark:text-slate-400 text-[13px] hidden sm:block">{t('ui.memberships_renewals', 'Memberships & renewals')}</span>
           </div>
 
           <div className="bg-slate-50 dark:bg-ak-surface p-3 sm:p-4 rounded-xl border border-slate-200 dark:border-ak-line space-y-1 min-w-0">
@@ -686,7 +686,7 @@ export default function Dashboard() {
               {formatCurrency(kpis?.supplement_gross_profit ?? 0, i18n.language)}
             </div>
             <span className="text-slate-500 dark:text-slate-400 text-[13px] hidden sm:block">
-              Sales {formatCurrency(kpis?.supplement_sales ?? 0, i18n.language)}
+              {t('ui.sales', 'Sales')} {formatCurrency(kpis?.supplement_sales ?? 0, i18n.language)}
             </span>
           </div>
 
@@ -697,7 +697,7 @@ export default function Dashboard() {
             <div className="text-lg sm:text-xl font-bold font-display text-rose-600 dark:text-rose-400 tabular-nums truncate">
               − {formatCurrency(kpis?.total_expenses ?? 0, i18n.language)}
             </div>
-            <span className="text-slate-500 dark:text-slate-400 text-[13px] hidden sm:block">Rent, salaries & utilities</span>
+            <span className="text-slate-500 dark:text-slate-400 text-[13px] hidden sm:block">{t('ui.rent_salaries_utilities', 'Rent, salaries & utilities')}</span>
           </div>
 
           <div className="bg-gym-red-subtle p-3 sm:p-4 rounded-xl border border-gym-red/30 space-y-1 min-w-0">
@@ -707,7 +707,7 @@ export default function Dashboard() {
             <div className="text-lg sm:text-xl font-bold font-display text-gym-red tabular-nums truncate">
               = {formatCurrency(kpis?.operating_profit ?? 0, i18n.language)}
             </div>
-            <span className="text-slate-600 dark:text-slate-300 text-[13px] hidden sm:block">Operating surplus</span>
+            <span className="text-slate-600 dark:text-slate-300 text-[13px] hidden sm:block">{t('ui.operating_surplus', 'Operating surplus')}</span>
           </div>
         </div>
       </div>
@@ -743,19 +743,19 @@ export default function Dashboard() {
                 </div>
                 <div className="grid grid-cols-3 gap-2 text-[13px] pt-1 border-t border-slate-200 dark:border-ak-line">
                   <div>
-                    <span className="text-slate-500 dark:text-slate-400 block">Members</span>
+                    <span className="text-slate-500 dark:text-slate-400 block">{t('ui.members', 'Members')}</span>
                     <span className="tabular-nums font-semibold text-slate-900 dark:text-white">
                       {formatNumber(b.active_members, i18n.language)}
                     </span>
                   </div>
                   <div>
-                    <span className="text-slate-500 dark:text-slate-400 block">Collected</span>
+                    <span className="text-slate-500 dark:text-slate-400 block">{t('ui.collected', 'Collected')}</span>
                     <span className="tabular-nums font-semibold text-slate-900 dark:text-white">
                       {formatCurrency(b.collections, i18n.language)}
                     </span>
                   </div>
                   <div className="text-right">
-                    <span className="text-slate-500 dark:text-slate-400 block">Expenses</span>
+                    <span className="text-slate-500 dark:text-slate-400 block">{t('ui.expenses', 'Expenses')}</span>
                     <span className="tabular-nums font-semibold text-rose-600 dark:text-rose-400">
                       {formatCurrency(b.expenses, i18n.language)}
                     </span>

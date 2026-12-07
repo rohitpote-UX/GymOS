@@ -735,11 +735,11 @@ export default function ActionCenter() {
                     onChange={(e) => setNewType(e.target.value)}
                     className="w-full px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl text-xs text-slate-900 dark:text-white"
                   >
-                    <option value="manual_task">General Operational Task</option>
-                    <option value="equipment_maintenance">Equipment Maintenance</option>
-                    <option value="member_followup">Member Follow-up</option>
-                    <option value="cleanliness_check">Sanitation / Cleanliness</option>
-                    <option value="inventory_audit">Stock Audit</option>
+                    <option value="manual_task">{t('ui.general_operational_task', 'General Operational Task')}</option>
+                    <option value="equipment_maintenance">{t('ui.equipment_maintenance', 'Equipment Maintenance')}</option>
+                    <option value="member_followup">{t('ui.member_follow_up', 'Member Follow-up')}</option>
+                    <option value="cleanliness_check">{t('ui.sanitation_cleanliness', 'Sanitation / Cleanliness')}</option>
+                    <option value="inventory_audit">{t('ui.stock_audit', 'Stock Audit')}</option>
                   </select>
                 </div>
                 <div>

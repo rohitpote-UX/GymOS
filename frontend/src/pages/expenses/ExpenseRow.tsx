@@ -46,7 +46,7 @@ export const ExpenseRow: React.FC<Props> = ({ expense, canManage, onDelete }) =>
               target="_blank"
               rel="noreferrer"
               className="p-1.5 text-ak-muted hover:text-ak-ink"
-              title="Receipt"
+              title={t('ui.receipt_2', 'Receipt')}
             >
               <FileImage className="w-4 h-4" />
             </a>

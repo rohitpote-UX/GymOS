@@ -178,7 +178,7 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
 
         <div className="flex items-center justify-between gap-1.5">
           <select
-            aria-label="Language"
+            aria-label={t('ui.language', 'Language')}
             value={i18n.language || 'en'}
             onChange={(e) => { void setAppLanguage(e.target.value); }}
             className="min-h-[36px] px-2 rounded-lg bg-ak-sunken border border-ak-line ak-tiny font-semibold text-ak-ink focus:outline-none cursor-pointer"
@@ -200,7 +200,7 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
             </button>
             <HelpButton small />
             <IconButton
-              label="Theme"
+              label={t('ui.theme', 'Theme')}
               icon={theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
               onClick={toggleTheme}
             />
