@@ -13,6 +13,7 @@ import {
   type NavGroupKey,
 } from '../../config/navigationConfig';
 import { IconButton } from '../ui';
+import { HelpButton } from '../../features/help/HelpButton';
 
 const GROUP_ORDER: Array<{ key: NavGroupKey; labelKey: string }> = [
   { key: 'gym', labelKey: 'shell.group_gym' },
@@ -197,6 +198,7 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
             >
               {simpleMode ? 'Simple' : 'Full'}
             </button>
+            <HelpButton small />
             <IconButton
               label="Theme"
               icon={theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}

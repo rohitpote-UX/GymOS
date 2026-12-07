@@ -2554,5 +2554,107 @@
     "removeSampleAsk": "Remove all sample members?",
     "removeSampleMsg": "Anything you tried on them (fees, attendance) is removed too. Your real members are not touched.",
     "sampleRemoved": "Sample data removed"
+  },
+  "help": {
+    "today": {
+      "title": "Today",
+      "s1": "See the list of things to do today.",
+      "s2": "Tap a member to call or send a WhatsApp reminder.",
+      "s3": "Tick it off when done. The list gets shorter."
+    },
+    "members": {
+      "title": "Members",
+      "s1": "Search a member by name or phone.",
+      "s2": "Tap + to add a new member with plan and fee.",
+      "s3": "Open a member to take fee, renew or see baaki."
+    },
+    "import": {
+      "title": "Import members",
+      "s1": "Copy rows from Excel and paste them here.",
+      "s2": "Check the columns and the red rows.",
+      "s3": "Tap Add. You can undo for 24 hours."
+    },
+    "attendance": {
+      "title": "Hazri (attendance)",
+      "s1": "Members scan the gym QR, or you search their name.",
+      "s2": "Tap the name to mark them present.",
+      "s3": "See who came today and who has stopped coming."
+    },
+    "payments": {
+      "title": "Fees and baaki",
+      "s1": "Find the member who is paying.",
+      "s2": "Type the amount and choose cash or UPI.",
+      "s3": "Save. Send the receipt on WhatsApp."
+    },
+    "leads": {
+      "title": "Enquiries",
+      "s1": "Add every person who asks about the gym.",
+      "s2": "Call or WhatsApp them on the follow-up day.",
+      "s3": "When they join, make them a member in one tap."
+    },
+    "reminders": {
+      "title": "Reminders",
+      "s1": "See members whose fee is due or plan is ending.",
+      "s2": "Tap to send the WhatsApp message.",
+      "s3": "Done ones move out of the list."
+    },
+    "expenses": {
+      "title": "Kharcha (expenses)",
+      "s1": "Tap + to write a new expense.",
+      "s2": "Pick what it was for: rent, salary, light bill…",
+      "s3": "See how much went out this month."
+    },
+    "stock": {
+      "title": "Shop and stock",
+      "s1": "Add the things you sell, like protein or water.",
+      "s2": "Sell from the counter; stock goes down by itself.",
+      "s3": "When stock is low, order more."
+    },
+    "reports": {
+      "title": "Hisaab (reports)",
+      "s1": "Pick the month you want to see.",
+      "s2": "See money in, money out and baaki.",
+      "s3": "See how many members joined and left."
+    },
+    "plans": {
+      "title": "Plans and fees",
+      "s1": "See all your plans with their fee.",
+      "s2": "Tap + to add a plan, like 3 months.",
+      "s3": "Change a fee any time; old members keep theirs."
+    },
+    "staff": {
+      "title": "Staff",
+      "s1": "Tap + to add a person who works at your gym.",
+      "s2": "Choose their work: front desk, trainer, manager.",
+      "s3": "They log in with their own phone. You can stop access any time."
+    },
+    "settings": {
+      "title": "Settings",
+      "s1": "Change gym name, logo and phone.",
+      "s2": "Add your UPI id so members can pay by QR.",
+      "s3": "Choose the receipt language and footer."
+    },
+    "workouts": {
+      "title": "Workouts and diet",
+      "s1": "Make a plan once, or pick a ready one.",
+      "s2": "Give it to a member.",
+      "s3": "The member sees it on their phone."
+    },
+    "general": {
+      "title": "Help",
+      "s1": "Use search at the top to find anything.",
+      "s2": "Use + to add a member, fee or expense.",
+      "s3": "Stuck? Ask us below."
+    },
+    "button": "Help for this screen",
+    "subtitle": "How this screen works",
+    "readAloud": "Read aloud",
+    "stopReading": "Stop",
+    "stillStuck": "Still stuck? Ask us.",
+    "whatsapp": "Ask on WhatsApp",
+    "askInApp": "Write to support",
+    "waMessage": "Hello, I need help with the \"{{screen}}\" screen.",
+    "speak": "Speak instead of typing",
+    "stopListening": "Stop listening"
   }
 }

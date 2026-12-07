@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Loader2, Search, X } from 'lucide-react';
 import { IconButton } from './IconButton';
+import { VoiceButton } from '../../features/help/VoiceButton';
 
 export interface SearchBoxProps {
   value: string;
@@ -53,7 +54,9 @@ export function SearchBox({
           icon={<X className="w-4 h-4" />}
           onClick={() => onChange('')}
         />
-      ) : null}
+      ) : (
+        <VoiceButton onText={onChange} />
+      )}
     </div>
   );
 }
