@@ -36,6 +36,8 @@ export default function MembersPage() {
   });
 
   const canManage = hasMemberPermission(membersState.user, 'members.manage');
+  // Import is owner/manager only on the server (MemberImportController), not everyone with members.manage.
+  const canImport = ['gym_owner', 'super_admin', 'branch_manager'].includes(membersState.user?.role ?? '');
   const canRecordPayments = hasMemberPermission(membersState.user, 'payments.record');
   const canFreeze = hasMemberPermission(membersState.user, 'members.freeze');
 
@@ -211,9 +213,11 @@ export default function MembersPage() {
         action={
           canManage ? (
             <div className="flex gap-2">
-              <Button variant="secondary" size="lg" icon={<Upload className="w-4 h-4" />} onClick={() => navigate('/members/import')}>
-                {t('imp.short', 'Import')}
-              </Button>
+              {canImport && (
+                <Button variant="secondary" size="lg" icon={<Upload className="w-4 h-4" />} onClick={() => navigate('/members/import')}>
+                  {t('imp.short', 'Import')}
+                </Button>
+              )}
               <Button
                 variant="primary"
                 size="lg"

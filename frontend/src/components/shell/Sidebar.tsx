@@ -25,7 +25,10 @@ const GROUP_ORDER: Array<{ key: NavGroupKey; labelKey: string }> = [
 
 export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
   const { t, i18n } = useTranslation();
-  const { user, activeBranchId, setActiveBranchId, isOnline, outboxCount, isSyncing, logout } = useAuth();
+  const { user, activeBranchId, setActiveBranchId, isOnline, outboxCount, isSyncing, logout, setLanguage } = useAuth();
+  // Signed in: save to the account too, so a reload keeps the choice.
+  const pickLanguage = (lang: string) =>
+    user ? setLanguage(lang === 'hi' || lang === 'mr' ? lang : 'en') : setAppLanguage(lang);
   const { theme, toggleTheme } = useTheme();
   const { simpleMode, setSimpleMode } = useUiMode();
   const [allExpanded, setAllExpanded] = useState(false);
@@ -180,7 +183,7 @@ export function Sidebar({ onOpenSearch }: { onOpenSearch: () => void }) {
           <select
             aria-label={t('ui.language', 'Language')}
             value={i18n.language || 'en'}
-            onChange={(e) => { void setAppLanguage(e.target.value); }}
+            onChange={(e) => { void pickLanguage(e.target.value); }}
             className="min-h-[36px] px-2 rounded-lg bg-ak-sunken border border-ak-line ak-tiny font-semibold text-ak-ink focus:outline-none cursor-pointer"
           >
             <option value="en">EN</option>

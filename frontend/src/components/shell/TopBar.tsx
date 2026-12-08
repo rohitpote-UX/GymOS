@@ -16,7 +16,10 @@ export interface TopBarProps {
 
 export function TopBar({ onOpenSearch, onOpenBranch }: TopBarProps) {
   const { t, i18n } = useTranslation();
-  const { user, activeBranch, outboxCount, logout } = useAuth();
+  const { user, activeBranch, outboxCount, logout, setLanguage } = useAuth();
+  // Signed in: save to the account too, so a reload keeps the choice.
+  const pickLanguage = (lang: string) =>
+    user ? setLanguage(lang === 'hi' || lang === 'mr' ? lang : 'en') : setAppLanguage(lang);
   const { theme, toggleTheme } = useTheme();
   const { simpleMode, setSimpleMode } = useUiMode();
   const [accountOpen, setAccountOpen] = useState(false);
@@ -82,7 +85,7 @@ export function TopBar({ onOpenSearch, onOpenBranch }: TopBarProps) {
             <ChoiceChips
               label={t('common.language', 'Language')}
               value={(i18n.language || 'en') as 'en' | 'hi' | 'mr'}
-              onChange={(lang) => { void setAppLanguage(lang); }}
+              onChange={(lang) => { void pickLanguage(lang); }}
               options={[
                 { value: 'en', label: 'English' },
                 { value: 'hi', label: 'हिन्दी' },

@@ -32,6 +32,10 @@ export function Sheet({
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
+  // StrictMode (dev) runs the effect, cleans up and runs it again at once. The cleanup's
+  // history.back() is deferred so that re-run can cancel it and keep the same entry;
+  // otherwise its popstate arrives after the re-run and closes the sheet straight away.
+  const pendingBack = useRef<number | null>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -40,7 +44,13 @@ export function Sheet({
     document.body.style.overflow = 'hidden';
     let closedByPop = false;
     let pushed = false;
-    try { window.history.pushState({ akSheet: true }, ''); pushed = true; } catch { /* noop */ }
+    if (pendingBack.current !== null) {
+      window.clearTimeout(pendingBack.current);
+      pendingBack.current = null;
+      pushed = true;
+    } else {
+      try { window.history.pushState({ akSheet: true }, ''); pushed = true; } catch { /* noop */ }
+    }
     const isTop = () => {
       const all = document.querySelectorAll('[data-ak-sheet]');
       return all.length === 0 || all[all.length - 1] === panelRef.current;
@@ -67,7 +77,12 @@ export function Sheet({
       window.removeEventListener('popstate', onPop);
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = prevOverflow;
-      if (pushed && !closedByPop && window.history.state?.akSheet) window.history.back();
+      if (pushed && !closedByPop) {
+        pendingBack.current = window.setTimeout(() => {
+          pendingBack.current = null;
+          if (window.history.state?.akSheet) window.history.back();
+        }, 0);
+      }
       prevFocus?.focus?.();
     };
   }, [open]);
