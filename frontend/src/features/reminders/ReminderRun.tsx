@@ -80,8 +80,8 @@ export const ReminderRun: React.FC<Props> = ({ focusMemberId }) => {
                 <h2 className="ak-h2 text-ak-ink">
                   {run.items.length > 0
                     ? t('reminders.people_to_message', {
-                        count: run.items.length,
-                        defaultValue: `${run.items.length} people to message today`,
+                        count: run.peopleLeft,
+                        defaultValue: `${run.peopleLeft} people to message today`,
                       })
                     : t('reminders.no_one_to_message', 'No one to message today')}
                 </h2>

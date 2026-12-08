@@ -31,12 +31,24 @@ class ReminderController extends Controller
     {
         $gym = CurrentGym::get() ?? Gym::findOrFail(CurrentGym::require());
         $branchId = $request->query('branch_id') ?: CurrentBranch::id();
-        $run = $this->service->buildRun($gym, $branchId ? (int) $branchId : null);
+        $validated = $request->validate([
+            // Optional paging: without `limit` the whole list comes back as before.
+            'limit' => ['sometimes', 'integer', 'min:1', 'max:200'],
+            'focus_member_id' => ['sometimes', 'integer', 'min:1'],
+        ]);
+        $run = $this->service->buildRun(
+            $gym,
+            $branchId ? (int) $branchId : null,
+            null,
+            isset($validated['limit']) ? (int) $validated['limit'] : null,
+            isset($validated['focus_member_id']) ? (int) $validated['focus_member_id'] : null,
+        );
         $creds = WhatsAppService::resolveApiCredentials($gym);
 
         return response()->json([
             'total' => $run['total'],
             'done_today' => $run['done_today'],
+            'remaining' => $run['remaining'],
             'items' => $run['items'],
             'api_enabled' => $creds['configured'],
         ]);
@@ -109,7 +121,8 @@ class ReminderController extends Controller
 
         $message = trim((string) ($validated['message'] ?? ''));
         if ($message === '') {
-            $run = $this->service->buildRun($gym, null);
+            // Build just this member's message (focus + limit 1) instead of everyone's.
+            $run = $this->service->buildRun($gym, null, null, 1, $member->id);
             $matched = collect($run['items'])->firstWhere('member_id', $member->id);
             $message = $matched['message'] ?? "Hi {$member->first_name}, quick reminder from {$gym->name}.";
         }

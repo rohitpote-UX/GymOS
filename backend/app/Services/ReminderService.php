@@ -86,8 +86,12 @@ class ReminderService
 
     /**
      * Build today's prioritized reminder run (<= 8 queries, one item per member).
+     *
+     * $limit: return only the first N people (messages are built only for them); `remaining`
+     * still counts everyone due. Null keeps the full list (the scheduled queue needs it).
+     * $focusMemberId: put that member first when they are due.
      */
-    public function buildRun(Gym $gym, ?int $branchId = null, ?CarbonInterface $asOf = null): array
+    public function buildRun(Gym $gym, ?int $branchId = null, ?CarbonInterface $asOf = null, ?int $limit = null, ?int $focusMemberId = null): array
     {
         $today = ($asOf ? Carbon::instance($asOf) : Carbon::now('Asia/Kolkata'))->startOfDay();
         $todayStr = $today->toDateString();
@@ -127,6 +131,7 @@ class ReminderService
             return [
                 'total' => 0,
                 'done_today' => 0,
+                'remaining' => 0,
                 'items' => [],
             ];
         }
@@ -229,45 +234,74 @@ class ReminderService
                 $lang = 'en';
             }
 
-            $templateBody = $this->resolveTemplateBody($customTemplates, $candidate['rule_key'], $lang);
-            $rendered = $this->renderMessage($gym, $templateBody, [
-                'member_name' => trim((string) $m->first_name) ?: 'Member',
-                'gym_name' => $gym->name,
-                'amount' => $candidate['amount_due'] ? number_format((float) $candidate['amount_due'], 0, '.', ',') : '0',
-                'due_date' => $candidate['due_date'] ?? $todayStr,
-                'days_left' => (string) ($candidate['days_value'] ?? 0),
-                'expiry_date' => $candidate['expiry_date'] ?? $todayStr,
-                'member_code' => (string) $m->member_code,
-            ], (float) ($candidate['amount_due'] ?? 0), $lang);
-
-            $fullName = trim("{$m->first_name} " . ($m->last_name ?? ''));
+            // Keep only what ordering needs; the message is built later, for the page sent.
             $items[] = [
-                'member_id' => $mid,
-                'branch_id' => $m->primary_branch_id ? (int) $m->primary_branch_id : null,
-                'member_code' => $m->member_code,
-                'member_name' => $fullName,
-                'first_name' => $m->first_name,
-                'phone' => substr($digits, -10),
-                'language' => $lang,
-                'photo_url' => !empty($m->photo_path) ? Storage::disk('public')->url($m->photo_path) : ($m->avatar_url ?: null),
-                'rule_key' => $candidate['rule_key'],
                 'priority' => self::PRIORITY_ORDER[$candidate['rule_key']] ?? 99,
-                'reason' => $candidate['reason'],
-                'reason_days' => $candidate['days_value'] ?? 0,
-                'amount_due' => $candidate['amount_due'],
-                'due_date' => $candidate['due_date'] ?? null,
-                'expiry_date' => $candidate['expiry_date'] ?? null,
-                'message' => $rendered,
-                'template_params' => $this->templateParametersForRule($gym, $candidate, $m, $rendered),
+                'member_name' => trim("{$m->first_name} " . ($m->last_name ?? '')),
+                'm' => $m,
+                'candidate' => $candidate,
+                'lang' => $lang,
+                'digits' => $digits,
             ];
         }
 
         usort($items, fn ($a, $b) => $a['priority'] <=> $b['priority'] ?: strcmp($a['member_name'], $b['member_name']));
 
+        $remaining = count($items);
+
+        // A deep link can ask for one member first (e.g. "remind" from their profile).
+        if ($focusMemberId) {
+            $at = array_search($focusMemberId, array_map(fn ($i) => (int) $i['m']->id, $items), true);
+            if ($at !== false && $at > 0) {
+                array_unshift($items, ...array_splice($items, $at, 1));
+            }
+        }
+
+        // Building messages is the costly part: do it only for the people being sent.
+        $page = $limit !== null ? array_slice($items, 0, max(0, $limit)) : $items;
+
         return [
-            'total' => count($items) + $doneTodayCount,
+            'total' => $remaining + $doneTodayCount,
             'done_today' => $doneTodayCount,
-            'items' => array_values($items),
+            'remaining' => $remaining,
+            'items' => array_map(fn ($i) => $this->runItem($gym, $customTemplates, $i, $todayStr), $page),
+        ];
+    }
+
+    /** One finished run row: the message and WhatsApp template parameters for a chosen member. */
+    private function runItem(Gym $gym, \Illuminate\Support\Collection $customTemplates, array $entry, string $todayStr): array
+    {
+        ['m' => $m, 'candidate' => $candidate, 'lang' => $lang, 'digits' => $digits] = $entry;
+
+        $templateBody = $this->resolveTemplateBody($customTemplates, $candidate['rule_key'], $lang);
+        $rendered = $this->renderMessage($gym, $templateBody, [
+            'member_name' => trim((string) $m->first_name) ?: 'Member',
+            'gym_name' => $gym->name,
+            'amount' => $candidate['amount_due'] ? number_format((float) $candidate['amount_due'], 0, '.', ',') : '0',
+            'due_date' => $candidate['due_date'] ?? $todayStr,
+            'days_left' => (string) ($candidate['days_value'] ?? 0),
+            'expiry_date' => $candidate['expiry_date'] ?? $todayStr,
+            'member_code' => (string) $m->member_code,
+        ], (float) ($candidate['amount_due'] ?? 0), $lang);
+
+        return [
+            'member_id' => (int) $m->id,
+            'branch_id' => $m->primary_branch_id ? (int) $m->primary_branch_id : null,
+            'member_code' => $m->member_code,
+            'member_name' => $entry['member_name'],
+            'first_name' => $m->first_name,
+            'phone' => substr($digits, -10),
+            'language' => $lang,
+            'photo_url' => !empty($m->photo_path) ? Storage::disk('public')->url($m->photo_path) : ($m->avatar_url ?: null),
+            'rule_key' => $candidate['rule_key'],
+            'priority' => $entry['priority'],
+            'reason' => $candidate['reason'],
+            'reason_days' => $candidate['days_value'] ?? 0,
+            'amount_due' => $candidate['amount_due'],
+            'due_date' => $candidate['due_date'] ?? null,
+            'expiry_date' => $candidate['expiry_date'] ?? null,
+            'message' => $rendered,
+            'template_params' => $this->templateParametersForRule($gym, $candidate, $m, $rendered),
         ];
     }
 
@@ -671,10 +705,14 @@ class ReminderService
         return $this->dayCache[$ymd] ??= Carbon::parse($ymd)->startOfDay();
     }
 
-    /** Whole days from $from to $to (negative when $to is earlier). Carbon 3 returns floats, so cast. */
+    /**
+     * Whole days from $from to $to (negative when $to is earlier). Both are start-of-day, so the
+     * timestamp gap is a whole number of days (rounding absorbs any timezone/DST hour). Same result
+     * as round(diffInDays()), which is slow over thousands of members and returns floats in Carbon 3.
+     */
     private function daysBetween(Carbon $from, Carbon $to): int
     {
-        return (int) round($from->diffInDays($to, false));
+        return (int) round(($to->getTimestamp() - $from->getTimestamp()) / 86400);
     }
 
     private function dayLabel(Carbon $day): string

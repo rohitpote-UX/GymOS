@@ -1,6 +1,18 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import api, { errorMessage } from '../../api/client';
 import type { ReminderRunItem } from './messages';
+
+/** People sent per request; the next page is fetched when this many or fewer are left. */
+const PAGE_SIZE = 20;
+const REFILL_AT = 3;
+
+interface RunResponse {
+  total: number;
+  done_today: number;
+  remaining?: number;
+  items: ReminderRunItem[];
+  api_enabled: boolean;
+}
 
 interface RunProgressStorage {
   date: string;
@@ -44,6 +56,9 @@ export function useReminderRun(gymId?: number | null, focusMemberId?: number | n
   const initial = loadRunProgress(gymId);
 
   const [items, setItems] = useState<ReminderRunItem[]>([]);
+  const [remaining, setRemaining] = useState(0);
+  const [exhausted, setExhausted] = useState(false);
+  const refilling = useRef(false);
   const [total, setTotal] = useState(0);
   const [doneToday, setDoneToday] = useState(0);
   const [apiEnabled, setApiEnabled] = useState(false);
@@ -78,21 +93,16 @@ export function useReminderRun(gymId?: number | null, focusMemberId?: number | n
     try {
       setLoading(true);
       setError(null);
+      setExhausted(false);
+      const focus = pendingMemberId ?? focusMemberId ?? undefined;
       const [runRes, statsRes] = await Promise.all([
-        api.get<{ total: number; done_today: number; items: ReminderRunItem[]; api_enabled: boolean }>('/reminders/run'),
+        api.get<RunResponse>('/reminders/run', { params: { limit: PAGE_SIZE, focus_member_id: focus } }),
         api.get<{ attributed_revenue_7d: number }>('/reminders/stats').catch(() => ({ data: { attributed_revenue_7d: 0 } })),
       ]);
 
-      let nextItems = runRes.data.items || [];
-      if (focusMemberId) {
-        const idx = nextItems.findIndex((i) => i.member_id === focusMemberId);
-        if (idx > 0) {
-          const picked = nextItems[idx];
-          nextItems = [picked, ...nextItems.slice(0, idx), ...nextItems.slice(idx + 1)];
-        }
-      }
-
+      const nextItems = runRes.data.items || [];
       setItems(nextItems);
+      setRemaining(runRes.data.remaining ?? nextItems.length);
       setTotal(runRes.data.total || 0);
       setDoneToday(runRes.data.done_today || 0);
       setApiEnabled(Boolean(runRes.data.api_enabled));
@@ -102,11 +112,37 @@ export function useReminderRun(gymId?: number | null, focusMemberId?: number | n
     } finally {
       setLoading(false);
     }
+    // pendingMemberId is read once at load to keep an opened-but-unconfirmed person in view.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focusMemberId]);
 
   useEffect(() => {
     fetchRun();
   }, [fetchRun]);
+
+  // The server sends people a page at a time. People already handled drop out of the run on
+  // the server, so asking again returns the next ones; fetch quietly before the list runs dry.
+  useEffect(() => {
+    if (loading || refilling.current || exhausted || items.length > REFILL_AT || remaining <= items.length) return;
+    refilling.current = true;
+    api
+      .get<RunResponse>('/reminders/run', { params: { limit: PAGE_SIZE } })
+      .then(({ data }) => {
+        const fresh = data.items || [];
+        setItems((prev) => {
+          const have = new Set(prev.map((i) => i.member_id));
+          const more = fresh.filter((i) => !have.has(i.member_id));
+          if (more.length === 0) setExhausted(true);
+          return more.length ? [...prev, ...more] : prev;
+        });
+        // The person opened but not yet confirmed is no longer "due" on the server.
+        setRemaining((data.remaining ?? fresh.length) + (pendingMemberId !== null ? 1 : 0));
+      })
+      .catch(() => setExhausted(true))
+      .finally(() => {
+        refilling.current = false;
+      });
+  }, [loading, exhausted, items.length, remaining, pendingMemberId]);
 
   // Trigger confirmation sheet cleanly when user switches back from WhatsApp
   useEffect(() => {
@@ -169,6 +205,7 @@ export function useReminderRun(gymId?: number | null, focusMemberId?: number | n
       setItems((prev) =>
         pendingMemberId ? prev.filter((i) => i.member_id !== pendingMemberId) : prev.slice(1)
       );
+      setRemaining((r) => Math.max(0, r - 1));
       setPendingSendId(null);
       setPendingMemberId(null);
       setShowConfirmSheet(false);
@@ -200,6 +237,7 @@ export function useReminderRun(gymId?: number | null, focusMemberId?: number | n
       setSkippedCount(nextSkipped);
       setDoneToday((d) => d + 1);
       setItems((prev) => prev.filter((i) => i.member_id !== currentItem.member_id));
+      setRemaining((r) => Math.max(0, r - 1));
       persist({ skippedCount: nextSkipped });
     } catch (err) {
       setError(errorMessage(err));
@@ -210,6 +248,8 @@ export function useReminderRun(gymId?: number | null, focusMemberId?: number | n
 
   return {
     items,
+    /** Everyone still due today, not just the page loaded. */
+    peopleLeft: Math.max(remaining, items.length),
     currentItem,
     total,
     doneToday,

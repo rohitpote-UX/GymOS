@@ -204,6 +204,37 @@ class ReminderRunTest extends TestCase
         $this->assertSame('winback', $ruleOf($lapsed));
     }
 
+    public function test_run_pages_with_limit_counts_remaining_and_focuses_a_member(): void
+    {
+        $today = Carbon::now('Asia/Kolkata')->startOfDay();
+        $due = [];
+        foreach (['Asha', 'Bala', 'Chitra'] as $name) {
+            $m = $this->makeMember($this->gymA, $this->branchA, ['first_name' => $name]);
+            MemberMembership::create([
+                'gym_id' => $this->gymA->id, 'branch_id' => $this->branchA->id, 'member_id' => $m->id,
+                'membership_plan_id' => $this->planA->id,
+                'start_date' => $today->copy()->subDays(27)->toDateString(),
+                'end_date' => $today->copy()->addDays(3)->toDateString(),
+                'price_paid' => 1500, 'status' => 'active',
+            ]);
+            $due[] = $m;
+        }
+
+        $full = $this->actingAs($this->ownerA)->getJson('/api/reminders/run')->assertOk();
+        $this->assertCount(3, $full->json('items'));
+        $this->assertSame(3, $full->json('remaining'));
+
+        $page = $this->actingAs($this->ownerA)->getJson('/api/reminders/run?limit=2')->assertOk();
+        $this->assertSame(array_slice($full->json('items'), 0, 2), $page->json('items'));
+        $this->assertSame(3, $page->json('remaining'));
+        $this->assertSame($full->json('total'), $page->json('total'));
+
+        $focused = $this->actingAs($this->ownerA)->getJson("/api/reminders/run?limit=1&focus_member_id={$due[2]->id}")->assertOk();
+        $this->assertSame($due[2]->id, $focused->json('items.0.member_id'));
+
+        $this->actingAs($this->ownerA)->getJson('/api/reminders/run?limit=0')->assertStatus(422);
+    }
+
     public function test_run_list_rules_exclusions_cooldown_and_priority(): void
     {
         $today = Carbon::now('Asia/Kolkata')->startOfDay();
