@@ -118,6 +118,8 @@ export function useCounter() {
   const [submitting, setSubmitting] = useState(false);
   const [payError, setPayError] = useState<string | null>(null);
   const [dupSale, setDupSale] = useState<DuplicateSalePrompt | null>(null);
+  // "Sell again" on a UPI sale must survive the QR step, or the sale loops on the duplicate check.
+  const forceNextRef = useRef(false);
   const [receipt, setReceipt] = useState<CounterReceiptResult | null>(null);
 
   const [recentToday, setRecentToday] = useState<RecentMemberChip[]>(() => {
@@ -352,6 +354,8 @@ export function useCounter() {
       return;
     }
 
+    forceNextRef.current = Boolean(options?.force) || (Boolean(options?.confirmUpi) && forceNextRef.current);
+
     // If UPI mode chosen on StepPay and gym has UPI ID configured, show large UPI QR step first
     if (paymentMode === 'upi' && upiId && step === 'pay' && !options?.confirmUpi) {
       setPayError(null);
@@ -372,7 +376,8 @@ export function useCounter() {
 
     const fullName = `${member.first_name} ${member.last_name || ''}`.trim();
     const label = `${action.label} · ${money(paidNumeric, lang)} · ${fullName}`;
-    const forceFlag = Boolean(options?.force);
+    const forceFlag = forceNextRef.current;
+    forceNextRef.current = false;
 
     try {
       let resultPayment: { id?: number; receipt_number?: string; balance_after_payment?: number | string } | undefined;
@@ -515,7 +520,7 @@ export function useCounter() {
     } catch (err) {
       if (axios.isAxiosError(err) && err.response?.status === 409 && err.response?.data?.code === 'possible_duplicate') {
         setDupSale({
-          message: err.response.data.message || t('counter.dup_title'),
+          message: t('counter.dup_title'),
           memberId: member.id,
         });
         if (step === 'upi') setStep('pay');
