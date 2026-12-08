@@ -173,7 +173,7 @@ return new class extends Migration
             $table->decimal('total_amount', 10, 2);
             $table->timestamps();
 
-            $table->index(['gym_id', 'purchase_invoice_id', 'product_id']);
+            $table->index(['gym_id', 'purchase_invoice_id', 'product_id'], 'pii_gym_invoice_product_index'); // auto name is over MySQL's 64-char limit
         });
 
         // 9. Point of Sale (POS) Orders

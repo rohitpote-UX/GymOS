@@ -272,11 +272,13 @@ return new class extends Migration
 
         Schema::table('payments', function (Blueprint $table) {
             $table->dropForeign(['refund_payment_id']);
+            $table->dropIndex(['type']); // SQLite keeps indexes of dropped columns
             $table->dropColumn(['type', 'refund_payment_id', 'discount_amount', 'balance_after_payment']);
         });
 
         Schema::table('member_memberships', function (Blueprint $table) {
             $table->dropForeign(['assigned_trainer_id']);
+            $table->dropIndex(['category']);
             $table->dropColumn([
                 'assigned_trainer_id', 'total_price', 'final_price', 'balance_due',
                 'category', 'total_pt_sessions', 'completed_pt_sessions',
@@ -287,10 +289,12 @@ return new class extends Migration
 
         Schema::table('members', function (Blueprint $table) {
             $table->dropForeign(['assigned_trainer_id']);
+            $table->dropIndex(['outstanding_balance']);
             $table->dropColumn(['assigned_trainer_id', 'photo_data', 'total_fees_billed', 'total_fees_paid', 'outstanding_balance']);
         });
 
         Schema::table('membership_plans', function (Blueprint $table) {
+            $table->dropIndex(['category']);
             $table->dropColumn(['category', 'pt_sessions_count', 'max_freeze_days', 'plan_type']);
         });
 

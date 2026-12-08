@@ -73,6 +73,7 @@ return new class extends Migration
 
         Schema::table('attendance_logs', function (Blueprint $table) {
             $table->dropForeign(['visitor_pass_id']);
+            $table->dropIndex(['person_type']); // SQLite does not drop it with the column
             $table->dropColumn(['person_type', 'visitor_pass_id', 'qr_reference', 'notes']);
         });
 

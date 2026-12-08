@@ -138,6 +138,7 @@ return new class extends Migration
         Schema::dropIfExists('exercise_category_mappings');
 
         Schema::table('exercises', function (Blueprint $table) {
+            $table->dropUnique(['code']); // SQLite does not drop it with the column
             $table->dropColumn([
                 'code',
                 'secondary_muscles',

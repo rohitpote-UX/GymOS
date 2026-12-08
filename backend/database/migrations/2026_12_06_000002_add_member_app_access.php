@@ -58,8 +58,10 @@ return new class extends Migration
 
         Schema::table('users', function (Blueprint $table) {
             if (Schema::hasColumn('users', 'member_id')) {
+                // MySQL needs the foreign key gone before its index.
+                $table->dropForeign(['member_id']);
                 $table->dropIndex('users_member_id_idx');
-                $table->dropConstrainedForeignId('member_id');
+                $table->dropColumn('member_id');
             }
             foreach (['pin_hash', 'must_set_pin'] as $col) {
                 if (Schema::hasColumn('users', $col)) {
