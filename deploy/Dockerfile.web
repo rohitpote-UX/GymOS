@@ -5,12 +5,14 @@ WORKDIR /app/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY frontend/ ./
-COPY deploy/security-headers.conf deploy/csp-check.mjs /app/deploy/
+COPY deploy/security-headers.conf deploy/csp-check.mjs deploy/precompress.mjs /app/deploy/
 # Same-origin API: the app calls /api on the domain it is served from.
 ARG VITE_SUPPORT_WHATSAPP=""
 ENV VITE_API_URL="" VITE_SUPPORT_WHATSAPP=$VITE_SUPPORT_WHATSAPP
 # Fails the build if the CSP hash in security-headers.conf no longer matches the inline theme script.
 RUN npm run build && node /app/deploy/csp-check.mjs dist/index.html /app/deploy/security-headers.conf
+# .gz is served by gzip_static. .br is written too, ready for an image with a brotli module.
+RUN node /app/deploy/precompress.mjs dist
 
 FROM nginx:1.27-alpine
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
