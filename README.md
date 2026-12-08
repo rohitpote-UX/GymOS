@@ -1,140 +1,95 @@
-# Gym Business OS (GymOS) — India's Premier Gym Management SaaS Platform
+# Gym Business OS
 
-A multi-tenant, offline-ready, multi-branch Gym Business Operating System built with **Laravel 12 REST API**, **MySQL 8 / SQLite**, **React 19 + TypeScript + Vite PWA**, **Tailwind CSS**, **Lucide Icons**, **i18next Multilingual Support (English, Marathi, Hindi)**, and **Razorpay**.
+Software for Indian gyms: members, fees and baaki (dues), hazri (attendance), reminders on
+WhatsApp, shop and stock, trainers, and the money report — on a cheap Android phone, in
+English, Hindi and Marathi. One server runs many gyms; each gym sees only its own data.
 
----
+- **Backend:** Laravel 12 API (`backend/`), PHP 8.2, MySQL 8 in production, SQLite for development and tests.
+- **Frontend:** React 19 + TypeScript + Vite 6 + Tailwind 4 PWA (`frontend/`), installable, works on slow networks.
+- **Payments:** UPI QR and cash at the counter; Razorpay for online checkout and app plans.
+- **Look and words:** `docs/antigravity/THEME.md` (design tokens), `docs/WORDS.md` (plain words in 3 languages).
 
-## 1. Architectural Highlights
+## What is in the app
 
-### Strict Multi-Tenant Isolation
-- **Organization Tenant Level (`gyms`)**: Every business table contains `gym_id`. Queries are globally scoped via the `BelongsToGym` trait.
-- **Fail-Closed Design**: If gym context is missing, queries automatically evaluate to `whereRaw('1 = 0')` — zero data leaks across gyms.
-- **Location/Facility Level (`branches`)**: Hierarchical branch support (`Downtown Flagship`, `Bandra Studio`, etc.). Requests carry `X-Branch-ID`, verified against user permissions via `ResolveGymBranch` middleware.
-- **Never Trust Client Tenant ID**: `gym_id` is derived strictly from the authenticated Sanctum token (`$user->gym_id`), never from request headers or input payloads.
+| Who | Main screens |
+|---|---|
+| Owner | Today, business numbers, money in/out, baaki, reports, reminders, staff, plans, settings, import from register, first-run setup |
+| Front desk | Counter (take fee, renew, part payment, UPI confirm, WhatsApp receipt), check-in, add member, close day |
+| Trainer | My members, PT today, give workout/diet plans, exercise library |
+| Member | App link on WhatsApp → set PIN → pass, today's workout and diet, payments, progress |
+| Super admin | All gyms, app plans, suspend, sign in as a gym to help |
 
-### Production Multilingual System (EN + MR + HI)
-- **3 Supported Languages**: English (`en`), Marathi / मराठी (`mr`), Hindi / हिन्दी (`hi`).
-- **Global Native Switcher**: Available across Login, Navigation Sidebar, Settings, Member Pass, and Trainer Workspace.
-- **Independent User Preferences**: Per-user DB persistence (`PUT /api/me/language`), guest preference in `localStorage`, and zero-reload reactive updates.
-- **Regional Indian Formatters**: Indian currency numbering (`₹1,25,000.00`), localized dates, and Devanagari typography (`Noto Sans Devanagari`).
-- **Backend Localization**: Laravel 12 `SetLocale` middleware, language dictionaries (`lang/en`, `lang/mr`, `lang/hi`), multilingual WhatsApp templates, and UTF-8 BOM CSV exports.
+Rules that hold everywhere:
+- Every gym table has `gym_id`; queries go through the gym scope (`BelongsToGym`, `CurrentGym`). The gym is never taken from the request body.
+- Staff permissions are checked on the server (`permission:` middleware) and hidden in the app.
+- Every screen text goes through `t()` with en, hi and mr (`node frontend/scripts/i18n.mjs check`).
 
-### Offline Outbox & Idempotent Transactions
-- Gym front desk check-ins, fee collections, and member enrolments generate a persistent `client_uuid`.
-- In offline scenarios (Wi-Fi dropouts), actions queue safely in `localStorage` scoped per gym.
-- When reconnected, the browser fires auto-sync. The backend enforces unique `client_uuid` constraints, returning existing records without duplicate transactions or double billing.
+## Run it on your computer
 
-### Inventory, WAC Costing & Retail POS
-- Barcode scanning & quick lookup for supplements, merchandise, and gym gear.
-- Real-time stock movement ledger, batch expiry warnings, and Weighted Average Costing (WAC).
-- Sales counter with cash, UPI, card, and member ledger dues reconciliation.
+Needs PHP 8.2 (with sqlite, bcmath, intl, gd, zip), Composer, Node 24.
 
-### Business Intelligence, Action Center & WhatsApp
-- Real-time Owner Dashboard with collections, expenses, and operating profit formula.
-- Operational Action Center radar for expiring memberships, overdue dues, and inactive members.
-- WhatsApp Business automation templates with token interpolation.
-- AI Gym Business Advisor for revenue intelligence and churn prevention.
-
-### Razorpay Subscription Billing
-- Multi-tier SaaS plans: **Starter Studio** (1 branch), **Growth Club** (up to 3 branches), and **Enterprise Franchise** (unlimited branches).
-- Automated trial management (14-day free trial).
-- Expired plan lockdown (only billing routes remain accessible so gym owners can renew).
-
----
-
-## 2. Directory Structure
-
-```
-GYM Guys/
-├── backend/                  # Laravel 12 REST API
-│   ├── app/
-│   │   ├── Http/Controllers/Api/   # Auth, Dashboard, Branches, Members, Payments, Attendance, Billing, Admin
-│   │   ├── Http/Middleware/        # EnsureGymAccess, EnsureSuperAdmin, ResolveGymBranch
-│   │   ├── Models/                 # Gym, Branch, User, Member, MembershipPlan, Payment, AttendanceLog, SaasPlan
-│   │   │   └── Concerns/           # BelongsToGym, BelongsToBranch (Global Scopes)
-│   │   └── Support/                # CurrentGym, CurrentBranch (Thread-safe context singletons)
-│   ├── database/migrations/        # 8 Database Migrations (Full schema)
-│   ├── database/seeders/           # DatabaseSeeder (Flagship IronCore Fitness demo)
-│   ├── routes/api.php              # REST API routes
-│   └── tests/Feature/              # Automated Tenancy & Isolation Test Suites
-│
-└── frontend/                 # React 19 + TypeScript + Vite PWA
-    ├── src/
-    │   ├── api/client.ts           # Axios client with Auth & X-Branch-ID interceptors
-    │   ├── context/AuthContext.tsx # Multi-branch auth store, offline state, impersonation
-    │   ├── lib/outbox.ts           # Offline queue engine & idempotent sync
-    │   ├── lib/whatsapp.ts         # WhatsApp message templates & dispatch generators
-    │   ├── components/Layout.tsx   # Responsive desktop sidebar, mobile drawer, branch switcher
-    │   ├── pages/                  # Dashboard, Attendance, Members, Payments, Packages, Branches, Staff, Billing, Settings
-    │   └── pages/admin/            # Super Admin Control Plane
-    └── vite.config.ts              # Vite PWA & Workbox setup
-```
-
----
-
-## 3. Pre-Seeded Demo Credentials
-
-The database comes pre-seeded with **IronCore Fitness** (2 branches: Downtown Flagship & Bandra Studio), active members, payments, and attendance logs.
-
-| Role | Email | Password | Access Scope |
-| :--- | :--- | :--- | :--- |
-| **Gym Owner** | `owner@ironcore.in` | `password123` | Full access across all branches, SaaS billing, settings, staff |
-| **Branch Manager** | `manager@ironcore.in` | `password123` | Bandra Studio management, members, check-ins, fee collections |
-| **Front Desk** | `reception@ironcore.in` | `password123` | Downtown Flagship check-in desk, POS payments, registrations |
-| **Super Admin** | `admin@gymbusinessos.com` | `password123` | Platform control plane: manage all gyms, suspend/activate, impersonate |
-
----
-
-## 4. Local Setup & Execution Guide
-
-### Prerequisites
-- PHP 8.2+
-- Composer 2.x
-- Node.js 18+ & npm
-- SQLite or MySQL 8
-
-### Backend Setup
 ```bash
 cd backend
+composer install
+cp .env.example .env && php artisan key:generate
+touch database/database.sqlite
+php artisan migrate --seed          # demo gym "IronCore Fitness"; local only
+php artisan serve                   # http://127.0.0.1:8000
 
-# 1. Environment configuration
-copy .env.example .env
-
-# 2. Database migration & seeding
-php artisan migrate:fresh --seed
-
-# 3. Start API server (port 8000)
-php artisan serve
+cd ../frontend
+npm ci
+npm run dev                         # http://localhost:5173 (proxies /api to :8000)
 ```
 
-### Running Automated Tenancy Isolation Tests
-```bash
-cd backend
-php artisan test
+Demo logins (owner, manager, reception, trainer, super admin) are created by
+`backend/database/seeders/DatabaseSeeder.php`. They have well-known passwords, so the seeder
+**refuses to run when `APP_ENV=production`**.
+
+## Checks
+
+| Command | What it checks |
+|---|---|
+| `cd backend && php artisan test` | API, money rules, permissions, gym isolation (in-memory SQLite) |
+| `cd frontend && npm run build` | translation keys, TypeScript, production build |
+| `cd frontend && npm run theme:lint -- --strict` | only theme tokens, no stray colours |
+| `cd frontend && npm run a11y` | axe + tap size on the main screens (needs a local server and a seeded login) |
+| `cd frontend && npx playwright test -c e2e` | 12 journeys (owner, front desk, trainer, member; en + mr; 375 px) on the production build |
+| `node deploy/bundle-budget.mjs frontend/dist` | first load ≤ 230 KB gzip, any chunk ≤ 100 KB, all ≤ 720 KB |
+
+The end-to-end run starts its own backend on port 8021 with its own database
+(`frontend/e2e/.tmp/e2e.sqlite`, random passwords) and the built app on 5190; it never
+touches your database or servers. GitHub Actions runs all of the above (`.github/workflows/ci.yml`).
+
+## Scheduled jobs
+
+`php artisan schedule:work` (the `scheduler` container in production) runs, in India time:
+
+| Time | Command | Does |
+|---|---|---|
+| daily | `sanctum:prune-expired` | removes old login tokens |
+| 00:05 | `gym:expire-memberships` | marks ended plans |
+| 00:10 | `gym:end-freezes` | ends finished freezes |
+| 00:15 | `gym:close-open-attendance` | closes forgotten check-ins |
+| 06:00 | `gym:build-worklist` | today's "do now" list |
+| 06:00 | `gym:draft-recurring-expenses` | drafts rent, salary and other repeat kharcha when due |
+| 08:45 | `gym:queue-reminders` | reminders for fees and ending plans |
+
+One-off tools: `app:create-super-admin`, `gym:sync-fitness-library`, `gym:recalculate-dues`,
+`gym:backfill-invoices --apply`, `members:move-photos-to-storage --apply`, `app:shift-utc-to-ist --apply`
+(the `--apply` ones are dry runs without the flag).
+
+## Production
+
+Docker stack in `deploy/`: `app` (php-fpm), `queue`, `scheduler`, `web` (nginx serving the
+app and `/api`), `mysql` (no public port). Encrypted nightly backups with `deploy/backup.sh`,
+restore with `deploy/restore.sh`. Step-by-step: **`docs/RELEASE.md`**.
+
+## Folders
+
 ```
-All 48 feature and unit tests (298 assertions) will execute, confirming:
-- Gym B cannot query or touch Gym A's data (returns 404 / empty set)
-- Gym B cannot write payments or attendance against Gym A's members
-- Fail-closed tenant isolation without context
-- Suspended and expired gym account lockdown
-- Staff branch permissions isolation
-- Outbox `client_uuid` idempotency
-- Inventory stock movements, WAC recalculations, and POS checkout
-- Business intelligence metrics and operating profit calculations
-- Multilingual user language persistence, middleware resolution, and localized validation
-- Security hardening (cross-tenant ID tampering, SQL injection, XSS)
-
-### Frontend Setup
-```bash
-cd frontend
-
-# 1. Install dependencies
-npm install
-
-# 2. Start Vite development server
-npm run dev
-# Running on http://localhost:5173
-
-# 3. Production build
-npm run build
+backend/    Laravel API: app/Http/Controllers/Api, app/Services, app/Models, database/migrations, tests/Feature
+frontend/   React PWA: src/pages (screens), src/features (counter, import, help, onboarding, ...),
+            src/components/ui (kit), src/locales (en/hi/mr), e2e (Playwright journeys)
+deploy/     Dockerfiles, compose, nginx, backup/restore, CSP and bundle checks
+docs/       RELEASE.md, WORDS.md, antigravity/ (phase plans, THEME.md, PROGRESS.md)
 ```
