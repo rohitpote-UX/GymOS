@@ -27,3 +27,9 @@ Thumbs.db
 # Deploy secrets
 deploy/.env
 deploy/app.env
+
+# End-to-end test output
+frontend/e2e/.tmp/
+frontend/test-results/
+frontend/playwright-report/
+frontend/e2e/test-results/

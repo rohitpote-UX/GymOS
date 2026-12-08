@@ -1,0 +1,119 @@
+name: CI
+
+on:
+  push:
+    branches: [main, 'improve/**']
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Backend tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo_sqlite, bcmath, intl, gd, zip
+          coverage: none
+      - uses: actions/cache@v4
+        with:
+          path: backend/vendor
+          key: vendor-${{ hashFiles('backend/composer.lock') }}
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - run: cp .env.example .env && php artisan key:generate
+      - run: php artisan test
+
+  frontend:
+    name: Frontend build, i18n, theme, bundle budget
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: frontend
+      # build = i18n check + tsc + vite build
+      - run: npm run build
+        working-directory: frontend
+      - run: npm run theme:lint -- --strict
+        working-directory: frontend
+      - run: node scripts/formatters.test.mjs
+        working-directory: frontend
+      - run: node src/theme/contrast.mjs
+        working-directory: frontend
+      - name: Bundle budget
+        run: node deploy/bundle-budget.mjs frontend/dist
+      - name: CSP hash matches the inline script
+        run: node deploy/csp-check.mjs frontend/dist/index.html deploy/security-headers.conf
+
+  deploy-config:
+    name: Docker compose file is valid
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: docker compose config
+        run: |
+          cp deploy/app.env.example deploy/app.env
+          printf 'DB_PASSWORD=ci-only\nDB_ROOT_PASSWORD=ci-only-root\n' > deploy/.env
+          docker compose -f deploy/docker-compose.yml config --quiet
+      - name: Compose refuses to start without DB passwords
+        run: |
+          rm deploy/.env
+          if docker compose -f deploy/docker-compose.yml config --quiet 2>/dev/null; then
+            echo "compose accepted missing DB passwords"; exit 1
+          fi
+      - name: Shell scripts parse
+        run: bash -n deploy/backup.sh && bash -n deploy/restore.sh && sh -n deploy/php/entrypoint.sh
+
+  e2e:
+    name: End-to-end journeys (Playwright)
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo_sqlite, bcmath, intl, gd, zip
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - uses: actions/cache@v4
+        with:
+          path: backend/vendor
+          key: vendor-${{ hashFiles('backend/composer.lock') }}
+      - run: composer install --no-interaction --prefer-dist --no-progress
+        working-directory: backend
+      - run: cp .env.example .env && php artisan key:generate
+        working-directory: backend
+      - run: npm ci --no-audit --no-fund
+        working-directory: frontend
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend
+      - run: npx playwright test -c e2e
+        working-directory: frontend
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            frontend/playwright-report
+            frontend/test-results
+          retention-days: 7
