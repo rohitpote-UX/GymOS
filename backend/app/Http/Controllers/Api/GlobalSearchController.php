@@ -120,12 +120,14 @@ class GlobalSearchController extends Controller
                   ->orWhere('barcode', 'like', $term);
             })
             ->take(5)
-            ->get(['id', 'name', 'brand', 'sku', 'barcode', 'selling_price', 'stock_quantity', 'category'])
+            // Stock is kept per branch (product_branch_stocks); products has no stock column.
+            ->withSum(['branchStocks as stock_quantity' => fn ($q) => $q->when($branchId, fn ($b) => $b->where('branch_id', $branchId))], 'quantity')
+            ->get(['id', 'name', 'brand', 'sku', 'barcode', 'selling_price', 'category'])
             ->map(fn ($prod) => [
                 'id' => $prod->id,
                 'title' => $prod->name,
-                'subtitle' => ($prod->brand ? "{$prod->brand} • " : '') . "₹{$prod->selling_price} (Stock: {$prod->stock_quantity})",
-                'status' => $prod->stock_quantity > 0 ? 'in_stock' : 'out_of_stock',
+                'subtitle' => ($prod->brand ? "{$prod->brand} • " : '') . "₹{$prod->selling_price} (Stock: " . (int) $prod->stock_quantity . ')',
+                'status' => (int) $prod->stock_quantity > 0 ? 'in_stock' : 'out_of_stock',
                 'type' => 'product',
                 'url' => '/pos',
                 'metadata' => [

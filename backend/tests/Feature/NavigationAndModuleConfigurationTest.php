@@ -123,8 +123,14 @@ class NavigationAndModuleConfigurationTest extends TestCase
             'sku' => 'ON-WHEY-1',
             'selling_price' => 3200,
             'cost_price' => 2400,
-            'stock_quantity' => 15,
             'is_active' => true,
+        ]);
+        // Stock lives per branch; search must read it from there (products has no stock column).
+        \App\Models\ProductBranchStock::create([
+            'gym_id' => $this->gym->id,
+            'branch_id' => $this->branch->id,
+            'product_id' => $product->id,
+            'quantity' => 15,
         ]);
 
         $response = $this->actingAs($this->owner)
@@ -135,6 +141,7 @@ class NavigationAndModuleConfigurationTest extends TestCase
             ->assertJsonPath('total_matches', 2)
             ->assertJsonFragment(['title' => 'Gold Annual Pass'])
             ->assertJsonFragment(['title' => 'Gold Standard Whey']);
+        $this->assertSame(15, $response->json('results.products.0.metadata.stock'));
 
         $memberSearch = $this->actingAs($this->owner)
             ->withHeader('X-Branch-ID', (string) $this->branch->id)
