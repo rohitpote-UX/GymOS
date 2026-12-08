@@ -113,7 +113,7 @@ class TrainerController extends Controller
         }
 
         if ($request->filled('date')) {
-            $query->whereDate('session_date', $request->input('date'));
+            $query->whereOnDate('session_date', $request->input('date'));
         }
 
         $sessions = $query->latest('session_date')->latest('id')->paginate($request->input('per_page', 25));

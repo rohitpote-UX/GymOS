@@ -156,8 +156,8 @@ class NumberSequence
 
             return Invoice::withoutGlobalScopes()
                 ->where('gym_id', $gymId)
-                ->whereDate('invoice_date', '>=', $fyStart)
-                ->whereDate('invoice_date', '<=', $fyEnd)
+                ->whereOnDate('invoice_date', '>=', $fyStart)
+                ->whereOnDate('invoice_date', '<=', $fyEnd)
                 ->count();
         }
 
@@ -186,8 +186,8 @@ class NumberSequence
         }
 
         return (clone $query)
-            ->whereDate('payment_date', '>=', $fyStart)
-            ->whereDate('payment_date', '<=', $fyEnd)
+            ->whereOnDate('payment_date', '>=', $fyStart)
+            ->whereOnDate('payment_date', '<=', $fyEnd)
             ->count();
     }
 }

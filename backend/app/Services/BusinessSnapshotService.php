@@ -60,8 +60,8 @@ class BusinessSnapshotService
             ->where('status', 'completed')
             ->where('type', 'payment')
             ->when($branchId, fn ($q) => $q->where('branch_id', $branchId))
-            ->whereDate('payment_date', '>=', $curveStart)
-            ->whereDate('payment_date', '<=', $today)
+            ->whereOnDate('payment_date', '>=', $curveStart)
+            ->whereOnDate('payment_date', '<=', $today)
             ->selectRaw('DATE(payment_date) as day_key, SUM(amount) as total')
             ->groupByRaw('DATE(payment_date)')
             ->get();
@@ -357,8 +357,8 @@ class BusinessSnapshotService
         $ended = MemberMembership::where('gym_id', $gymId)
             ->when($branchId, fn ($q) => $q->where('branch_id', $branchId))
             ->where('status', '!=', 'cancelled')
-            ->whereDate('end_date', '>=', $cutoff30d)
-            ->whereDate('end_date', '<=', $yesterday)
+            ->whereOnDate('end_date', '>=', $cutoff30d)
+            ->whereOnDate('end_date', '<=', $yesterday)
             ->get(['id', 'member_id', 'start_date', 'end_date']);
 
         $endedCount = $ended->count();
@@ -428,8 +428,8 @@ class BusinessSnapshotService
             ->where('gym_id', $gymId)
             ->where('status', 'completed')
             ->where('type', 'payment')
-            ->whereDate('payment_date', '>=', $monthStart)
-            ->whereDate('payment_date', '<=', $today)
+            ->whereOnDate('payment_date', '>=', $monthStart)
+            ->whereOnDate('payment_date', '<=', $today)
             ->selectRaw('branch_id, SUM(amount) as total')
             ->groupBy('branch_id')
             ->pluck('total', 'branch_id');
@@ -437,8 +437,8 @@ class BusinessSnapshotService
         $activeByBranch = DB::table('member_memberships')
             ->where('gym_id', $gymId)
             ->where('status', 'active')
-            ->whereDate('start_date', '<=', $today)
-            ->whereDate('end_date', '>=', $today)
+            ->whereOnDate('start_date', '<=', $today)
+            ->whereOnDate('end_date', '>=', $today)
             ->selectRaw('branch_id, COUNT(DISTINCT member_id) as cnt')
             ->groupBy('branch_id')
             ->pluck('cnt', 'branch_id');

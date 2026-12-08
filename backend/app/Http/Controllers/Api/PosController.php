@@ -302,11 +302,11 @@ class PosController extends Controller
         }
 
         if ($request->filled('from')) {
-            $query->whereDate('order_date', '>=', $request->query('from'));
+            $query->whereOnDate('order_date', '>=', $request->query('from'));
         }
 
         if ($request->filled('to')) {
-            $query->whereDate('order_date', '<=', $request->query('to'));
+            $query->whereOnDate('order_date', '<=', $request->query('to'));
         }
 
         if ($request->filled('search')) {

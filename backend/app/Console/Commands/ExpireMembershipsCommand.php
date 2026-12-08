@@ -24,7 +24,7 @@ class ExpireMembershipsCommand extends Command
         $this->runForEachActiveGym('gym:expire-memberships', function (Gym $gym) use ($now, $today) {
             $expired = MemberMembership::where('gym_id', $gym->id)
                 ->where('status', 'active')
-                ->whereDate('end_date', '<', $today)
+                ->whereOnDate('end_date', '<', $today)
                 ->get();
 
             $touchedMemberIds = [];

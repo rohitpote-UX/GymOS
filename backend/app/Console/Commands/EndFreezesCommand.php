@@ -24,7 +24,7 @@ class EndFreezesCommand extends Command
             $dueFreezes = MemberMembership::where('gym_id', $gym->id)
                 ->where('status', 'frozen')
                 ->whereNotNull('freeze_end_date')
-                ->whereDate('freeze_end_date', '<', $today)
+                ->whereOnDate('freeze_end_date', '<', $today)
                 ->get();
 
             $unfrozen = 0;

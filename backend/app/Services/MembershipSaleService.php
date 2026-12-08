@@ -296,7 +296,7 @@ class MembershipSaleService
                 $latestValidOrFuture = MemberMembership::where('gym_id', $gymId)
                     ->where('member_id', $member->id)
                     ->whereIn('status', ['active', 'frozen'])
-                    ->whereDate('end_date', '>=', $today)
+                    ->whereOnDate('end_date', '>=', $today)
                     ->orderByDesc('end_date')
                     ->first();
 

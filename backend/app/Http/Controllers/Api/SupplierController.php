@@ -169,11 +169,11 @@ class SupplierController extends Controller
         $query = $supplier->ledgers()->with(['branch:id,name', 'creator:id,name']);
 
         if ($request->filled('from')) {
-            $query->whereDate('transaction_date', '>=', $request->query('from'));
+            $query->whereOnDate('transaction_date', '>=', $request->query('from'));
         }
 
         if ($request->filled('to')) {
-            $query->whereDate('transaction_date', '<=', $request->query('to'));
+            $query->whereOnDate('transaction_date', '<=', $request->query('to'));
         }
 
         $perPage = (int) $request->query('per_page', 25);

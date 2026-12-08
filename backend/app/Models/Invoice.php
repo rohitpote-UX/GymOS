@@ -119,7 +119,7 @@ class Invoice extends Model
         return $query->where('status', 'overdue')
             ->orWhere(function ($q) {
                 $q->where('balance_due', '>', 0)
-                    ->whereDate('due_date', '<', now()->toDateString())
+                    ->whereOnDate('due_date', '<', now()->toDateString())
                     ->where('status', '!=', 'cancelled');
             });
     }

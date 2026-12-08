@@ -579,8 +579,8 @@ class ReminderService
             ->where('type', '!=', 'refund')
             ->whereNotNull('member_id')
             ->when($branchId, fn ($q) => $q->where('branch_id', $branchId))
-            ->whereDate('payment_date', '>=', $monthStart)
-            ->whereDate('payment_date', '<=', $monthEnd)
+            ->whereOnDate('payment_date', '>=', $monthStart)
+            ->whereOnDate('payment_date', '<=', $monthEnd)
             ->get();
 
         if ($payments->isEmpty()) {
@@ -657,7 +657,7 @@ class ReminderService
                 ->where('gym_id', $gym->id)
                 ->where('member_id', $item['member_id'])
                 ->where('rule_key', $item['rule_key'])
-                ->whereDate('created_at', $todayStr)
+                ->whereOnDate('created_at', $todayStr)
                 ->whereIn('status', ['queued', 'sent', 'delivered', 'read'])
                 ->exists();
 

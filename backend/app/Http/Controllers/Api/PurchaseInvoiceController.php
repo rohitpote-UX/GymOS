@@ -48,11 +48,11 @@ class PurchaseInvoiceController extends Controller
         }
 
         if ($request->filled('from')) {
-            $query->whereDate('invoice_date', '>=', $request->query('from'));
+            $query->whereOnDate('invoice_date', '>=', $request->query('from'));
         }
 
         if ($request->filled('to')) {
-            $query->whereDate('invoice_date', '<=', $request->query('to'));
+            $query->whereOnDate('invoice_date', '<=', $request->query('to'));
         }
 
         if ($request->filled('search')) {

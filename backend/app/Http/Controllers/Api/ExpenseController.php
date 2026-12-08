@@ -32,11 +32,11 @@ class ExpenseController extends Controller
         }
 
         if ($request->filled('from')) {
-            $query->whereDate('expense_date', '>=', $request->input('from'));
+            $query->whereOnDate('expense_date', '>=', $request->input('from'));
         }
 
         if ($request->filled('to')) {
-            $query->whereDate('expense_date', '<=', $request->input('to'));
+            $query->whereOnDate('expense_date', '<=', $request->input('to'));
         }
 
         $expenses = $query->latest('expense_date')->latest('id')->paginate($request->input('per_page', 25));
@@ -46,8 +46,8 @@ class ExpenseController extends Controller
             ->when($branchId, fn ($q) => $q->where('branch_id', $branchId))
             ->when($request->filled('category'), fn ($q) => $q->where('category', $request->input('category')))
             ->when($request->filled('payment_mode'), fn ($q) => $q->where('payment_mode', $request->input('payment_mode')))
-            ->when($request->filled('from'), fn ($q) => $q->whereDate('expense_date', '>=', $request->input('from')))
-            ->when($request->filled('to'), fn ($q) => $q->whereDate('expense_date', '<=', $request->input('to')));
+            ->when($request->filled('from'), fn ($q) => $q->whereOnDate('expense_date', '>=', $request->input('from')))
+            ->when($request->filled('to'), fn ($q) => $q->whereOnDate('expense_date', '<=', $request->input('to')));
 
         $categorySummary = (clone $summaryBase)
             ->selectRaw('category, sum(amount) as total')

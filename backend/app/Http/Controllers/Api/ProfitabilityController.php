@@ -72,7 +72,7 @@ class ProfitabilityController extends Controller
         $today = Carbon::today()->toDateString();
         $todayOrders = PosOrder::where('gym_id', $gymId)
             ->where('status', '!=', 'cancelled')
-            ->whereDate('order_date', $today);
+            ->whereOnDate('order_date', $today);
         if ($branchId) {
             $todayOrders->where('branch_id', $branchId);
         }
@@ -94,7 +94,7 @@ class ProfitabilityController extends Controller
         $trendStart = Carbon::today()->subDays(13)->toDateString();
         $dailyData = PosOrder::where('gym_id', $gymId)
             ->where('status', '!=', 'cancelled')
-            ->whereDate('order_date', '>=', $trendStart)
+            ->whereOnDate('order_date', '>=', $trendStart)
             ->selectRaw('order_date, SUM(total_amount) as revenue, SUM(paid_amount) as collected, COUNT(id) as order_count')
             ->groupBy('order_date')
             ->orderBy('order_date', 'asc')
@@ -224,7 +224,7 @@ class ProfitabilityController extends Controller
             ->join('pos_orders', 'pos_order_items.pos_order_id', '=', 'pos_orders.id')
             ->where('pos_orders.gym_id', $gymId)
             ->where('pos_orders.status', '!=', 'cancelled')
-            ->whereDate('pos_orders.order_date', '>=', $thresholdDate)
+            ->whereOnDate('pos_orders.order_date', '>=', $thresholdDate)
             ->pluck('pos_order_items.product_id')
             ->unique()
             ->toArray();
@@ -259,11 +259,11 @@ class ProfitabilityController extends Controller
         }
 
         if ($request->filled('from')) {
-            $query->whereDate('created_at', '>=', $request->query('from'));
+            $query->whereOnDate('created_at', '>=', $request->query('from'));
         }
 
         if ($request->filled('to')) {
-            $query->whereDate('created_at', '<=', $request->query('to'));
+            $query->whereOnDate('created_at', '<=', $request->query('to'));
         }
 
         $losses = $query->latest('id')->paginate((int) $request->query('per_page', 25));

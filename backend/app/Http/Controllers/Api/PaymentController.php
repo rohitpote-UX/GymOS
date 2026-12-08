@@ -37,11 +37,11 @@ class PaymentController extends Controller
         }
 
         if ($request->filled('from')) {
-            $query->whereDate('payment_date', '>=', $request->input('from'));
+            $query->whereOnDate('payment_date', '>=', $request->input('from'));
         }
 
         if ($request->filled('to')) {
-            $query->whereDate('payment_date', '<=', $request->input('to'));
+            $query->whereOnDate('payment_date', '<=', $request->input('to'));
         }
 
         if ($request->filled('payment_method')) {

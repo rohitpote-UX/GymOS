@@ -47,11 +47,11 @@ class InvoiceController extends Controller
         }
 
         if ($request->filled('from')) {
-            $query->whereDate('invoice_date', '>=', $request->query('from'));
+            $query->whereOnDate('invoice_date', '>=', $request->query('from'));
         }
 
         if ($request->filled('to')) {
-            $query->whereDate('invoice_date', '<=', $request->query('to'));
+            $query->whereOnDate('invoice_date', '<=', $request->query('to'));
         }
 
         $invoices = $query->latest('id')->paginate($request->query('per_page', 20));

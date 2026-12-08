@@ -38,7 +38,7 @@ class VisitorPassController extends Controller
         // Filter by date range
         $timeframe = $request->query('timeframe', 'today');
         if ($timeframe === 'today') {
-            $query->whereDate('valid_on', now()->toDateString());
+            $query->whereOnDate('valid_on', now()->toDateString());
         } elseif ($timeframe === 'this_week') {
             $query->whereBetween('valid_on', [now()->startOfWeek(), now()->endOfWeek()]);
         } elseif ($timeframe === 'this_month') {
@@ -63,7 +63,7 @@ class VisitorPassController extends Controller
         $passes = $query->latest('id')->paginate((int) $request->query('per_page', 25));
 
         // Quick aggregate statistics for dashboard badges
-        $todayQuery = VisitorPass::where('gym_id', $gymId)->whereDate('valid_on', now()->toDateString());
+        $todayQuery = VisitorPass::where('gym_id', $gymId)->whereOnDate('valid_on', now()->toDateString());
         if ($branchId) {
             $todayQuery->where('branch_id', $branchId);
         }

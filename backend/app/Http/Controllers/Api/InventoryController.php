@@ -43,11 +43,11 @@ class InventoryController extends Controller
         }
 
         if ($request->filled('from')) {
-            $query->whereDate('created_at', '>=', $request->query('from'));
+            $query->whereOnDate('created_at', '>=', $request->query('from'));
         }
 
         if ($request->filled('to')) {
-            $query->whereDate('created_at', '<=', $request->query('to'));
+            $query->whereOnDate('created_at', '<=', $request->query('to'));
         }
 
         $perPage = (int) $request->query('per_page', 25);
@@ -201,7 +201,7 @@ class InventoryController extends Controller
         ->where('gym_id', CurrentGym::require())
         ->where('current_quantity', '>', 0)
         ->whereNotNull('expiry_date')
-        ->whereDate('expiry_date', '<=', $cutoffDate);
+        ->whereOnDate('expiry_date', '<=', $cutoffDate);
 
         if ($branchId) {
             $query->where('branch_id', $branchId);

@@ -132,8 +132,8 @@ class MemberPortalController extends Controller
             ->where('member_memberships.gym_id', $member->gym_id)
             ->where('member_memberships.member_id', $member->id)
             ->where('member_memberships.status', 'active')
-            ->whereDate('member_memberships.start_date', '<=', $todayStr)
-            ->whereDate('member_memberships.end_date', '>=', $todayStr)
+            ->whereOnDate('member_memberships.start_date', '<=', $todayStr)
+            ->whereOnDate('member_memberships.end_date', '>=', $todayStr)
             ->latest('member_memberships.end_date')
             ->first();
 
@@ -197,7 +197,7 @@ class MemberPortalController extends Controller
 
             $todaySession = MemberWorkoutSession::where('member_id', $member->id)
                 ->where('workout_plan_id', $activeWorkoutPlan->id)
-                ->whereDate('session_date', $todayStr)
+                ->whereOnDate('session_date', $todayStr)
                 ->first();
 
             $matchedArray = is_array($matchedDay) ? $matchedDay : [];
@@ -236,7 +236,7 @@ class MemberPortalController extends Controller
         if ($activeDietPlan) {
             $mealLogs = MemberMealLog::where('member_id', $member->id)
                 ->where('diet_plan_id', $activeDietPlan->id)
-                ->whereDate('log_date', $todayStr)
+                ->whereOnDate('log_date', $todayStr)
                 ->get()
                 ->keyBy('meal_slot');
 
@@ -279,7 +279,7 @@ class MemberPortalController extends Controller
         $waterTarget = $activeDietPlan?->water_target_ml ?: 2500;
         $waterLog = MemberWaterLog::where('gym_id', $member->gym_id)
             ->where('member_id', $member->id)
-            ->whereDate('log_date', $todayStr)
+            ->whereOnDate('log_date', $todayStr)
             ->first();
         $consumedMl = (int) ($waterLog?->consumed_ml ?? 0);
         $targetMl = (int) ($waterLog?->target_ml ?? $waterTarget);
@@ -989,7 +989,7 @@ class MemberPortalController extends Controller
             // Check if member already logged a session today
             $todaySession = MemberWorkoutSession::where('member_id', $member->id)
                 ->where('workout_plan_id', $activeWorkoutPlan->id)
-                ->whereDate('session_date', $today->toDateString())
+                ->whereOnDate('session_date', $today->toDateString())
                 ->first();
 
             $rawExercises = $matchedDay['exercises'] ?? $matchedDay['items'] ?? [];
@@ -1021,7 +1021,7 @@ class MemberPortalController extends Controller
         if ($activeDietPlan) {
             $mealLogs = MemberMealLog::where('member_id', $member->id)
                 ->where('diet_plan_id', $activeDietPlan->id)
-                ->whereDate('log_date', $today->toDateString())
+                ->whereOnDate('log_date', $today->toDateString())
                 ->get()
                 ->keyBy('meal_slot');
 

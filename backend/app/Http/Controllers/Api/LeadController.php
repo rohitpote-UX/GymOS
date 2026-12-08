@@ -83,7 +83,7 @@ class LeadController extends Controller
         // "Call today": open enquiries whose follow-up day has come.
         if ($request->boolean('due')) {
             $query->whereIn('status', ['new', 'contacted', 'trial_booked'])
-                ->whereDate('followup_date', '<=', now()->toDateString());
+                ->whereOnDate('followup_date', '<=', now()->toDateString());
         }
 
         if ($request->input('sort') === 'followup') {
@@ -117,7 +117,7 @@ class LeadController extends Controller
                 'converted' => $converted,
                 'lost' => $counts['lost'] ?? 0,
                 'due_today' => (clone $countsQuery)->whereIn('status', ['new', 'contacted', 'trial_booked'])
-                    ->whereDate('followup_date', '<=', now()->toDateString())->count(),
+                    ->whereOnDate('followup_date', '<=', now()->toDateString())->count(),
                 'conversion_rate_percent' => $conversionRate,
             ],
         ]);

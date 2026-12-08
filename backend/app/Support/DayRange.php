@@ -48,7 +48,12 @@ class DayRange
 
     public static function apply(Builder $query, string $column, string $operator, $value, string $boolean = 'and'): Builder
     {
-        $day = self::day($value);
+        try {
+            $day = self::day($value);
+        } catch (\Throwable) {
+            // Not a date (e.g. ?from=abc from a request): keep whereDate()'s old answer instead of a 500.
+            return $query->whereDate($column, $operator, $value, $boolean);
+        }
         $next = Carbon::parse($day)->addDay()->format('Y-m-d');
 
         return match ($operator) {

@@ -58,7 +58,7 @@ class PendingPaymentController extends Controller
         $peopleCount = (int) ($invKpiRow->people_count ?? 0);
 
         $collectedToday = (float) Payment::where('gym_id', $gymId)
-            ->whereDate('payment_date', $today)
+            ->whereOnDate('payment_date', $today)
             ->where('status', 'completed')
             ->where('type', 'payment')
             ->when($branchId, fn ($q) => $q->where('branch_id', $branchId))
@@ -81,18 +81,18 @@ class PendingPaymentController extends Controller
         $bucket = $request->query('bucket');
         $soonEnd = Carbon::parse($today)->addDays(7)->toDateString();
         if ($bucket === 'late') {
-            $query->where('balance_due', '>', 0)->whereDate('due_date', '<', $today);
+            $query->where('balance_due', '>', 0)->whereOnDate('due_date', '<', $today);
         } elseif ($bucket === 'soon') {
             $query->where('balance_due', '>', 0)
-                ->whereDate('due_date', '>=', $today)
-                ->whereDate('due_date', '<=', $soonEnd);
+                ->whereOnDate('due_date', '>=', $today)
+                ->whereOnDate('due_date', '<=', $soonEnd);
         } elseif ($bucket === 'all') {
             $query->where('balance_due', '>', 0);
         } else {
             // Legacy Status Tab filter
             $status = $request->query('status', 'pending');
             if ($status === 'overdue') {
-                $query->where('balance_due', '>', 0)->whereDate('due_date', '<', $today);
+                $query->where('balance_due', '>', 0)->whereOnDate('due_date', '<', $today);
             } elseif ($status === 'unpaid') {
                 $query->where('balance_due', '>', 0)->where('paid_amount', '<=', 0);
             } elseif ($status === 'partially_paid') {
@@ -106,10 +106,10 @@ class PendingPaymentController extends Controller
 
         // Date Range Filters
         if ($request->filled('from_due')) {
-            $query->whereDate('due_date', '>=', $request->query('from_due'));
+            $query->whereOnDate('due_date', '>=', $request->query('from_due'));
         }
         if ($request->filled('to_due')) {
-            $query->whereDate('due_date', '<=', $request->query('to_due'));
+            $query->whereOnDate('due_date', '<=', $request->query('to_due'));
         }
 
         // Search Filter

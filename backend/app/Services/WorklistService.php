@@ -67,9 +67,9 @@ class WorklistService
         $candidates = MemberMembership::with(['member', 'plan'])
             ->where('gym_id', $gym->id)
             ->where('status', 'active')
-            ->whereDate('start_date', '<=', $today)
-            ->whereDate('end_date', '>=', $today)
-            ->whereDate('end_date', '<=', $sevenDaysLater)
+            ->whereOnDate('start_date', '<=', $today)
+            ->whereOnDate('end_date', '>=', $today)
+            ->whereOnDate('end_date', '<=', $sevenDaysLater)
             ->get();
 
         $memberIds = $candidates->pluck('member_id')->unique()->all();
@@ -155,8 +155,8 @@ class WorklistService
         $expiredRows = MemberMembership::with(['member', 'plan'])
             ->where('gym_id', $gym->id)
             ->whereIn('status', ['expired', 'active'])
-            ->whereDate('end_date', '>=', $thirtyDaysAgo)
-            ->whereDate('end_date', '<', $today)
+            ->whereOnDate('end_date', '>=', $thirtyDaysAgo)
+            ->whereOnDate('end_date', '<', $today)
             ->orderByDesc('end_date')
             ->get();
 
@@ -167,7 +167,7 @@ class WorklistService
             $activeOrFutureMemberIds = MemberMembership::where('gym_id', $gym->id)
                 ->whereIn('member_id', $memberIds)
                 ->whereIn('status', ['active', 'frozen'])
-                ->whereDate('end_date', '>=', $today)
+                ->whereOnDate('end_date', '>=', $today)
                 ->pluck('member_id')
                 ->flip()
                 ->all();
@@ -237,8 +237,8 @@ class WorklistService
 
         $validMemberIds = MemberMembership::where('gym_id', $gym->id)
             ->where('status', 'active')
-            ->whereDate('start_date', '<=', $today)
-            ->whereDate('end_date', '>=', $today)
+            ->whereOnDate('start_date', '<=', $today)
+            ->whereOnDate('end_date', '>=', $today)
             ->pluck('member_id')
             ->unique()
             ->all();
@@ -323,7 +323,7 @@ class WorklistService
             ->where('gym_id', $gym->id)
             ->where('balance_due', '>', 0)
             ->where('status', '!=', 'cancelled')
-            ->whereDate('due_date', '<', $today)
+            ->whereOnDate('due_date', '<', $today)
             ->get();
 
         $eligibleIds = [];
@@ -439,7 +439,7 @@ class WorklistService
         $leads = Lead::where('gym_id', $gym->id)
             ->whereNotIn('status', ['converted', 'lost'])
             ->where(function ($q) use ($today, $twentyFourHoursAgo) {
-                $q->whereDate('followup_date', '<=', $today)
+                $q->whereOnDate('followup_date', '<=', $today)
                     ->orWhere(function ($q2) use ($twentyFourHoursAgo) {
                         $q2->where('status', 'new')
                             ->where('created_at', '<=', $twentyFourHoursAgo);

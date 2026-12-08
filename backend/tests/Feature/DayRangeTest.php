@@ -82,6 +82,15 @@ class DayRangeTest extends TestCase
         $this->assertStringContainsString('<', $sql);
     }
 
+    public function test_a_value_that_is_not_a_date_behaves_like_where_date_instead_of_failing(): void
+    {
+        foreach (['abc', '2026-13-45x'] as $bad) {
+            $expected = DB::table('day_range_probe')->whereDate('on', '>=', $bad)->orderBy('id')->pluck('id')->all();
+            $actual = DB::table('day_range_probe')->whereOnDate('on', '>=', $bad)->orderBy('id')->pluck('id')->all();
+            $this->assertSame($expected, $actual, $bad);
+        }
+    }
+
     public function test_works_through_eloquent_builders(): void
     {
         $count = \App\Models\AttendanceLog::query()->withoutGlobalScopes()->whereOnDate('check_in_at', '2026-12-08')->count();

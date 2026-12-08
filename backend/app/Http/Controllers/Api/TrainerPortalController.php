@@ -89,7 +89,7 @@ class TrainerPortalController extends Controller
             'membership:id,total_pt_sessions,completed_pt_sessions',
         ])
             ->where($scope)
-            ->whereDate('session_date', $now->toDateString())
+            ->whereOnDate('session_date', $now->toDateString())
             ->orderBy('start_time')
             ->get()
             ->each(function (PtSession $s) {
@@ -267,11 +267,11 @@ class TrainerPortalController extends Controller
         }
 
         if ($request->filled('from')) {
-            $query->whereDate('session_date', '>=', $request->query('from'));
+            $query->whereOnDate('session_date', '>=', $request->query('from'));
         }
 
         if ($request->filled('to')) {
-            $query->whereDate('session_date', '<=', $request->query('to'));
+            $query->whereOnDate('session_date', '<=', $request->query('to'));
         }
 
         $sessions = $query->orderByDesc('session_date')->orderByDesc('start_time')->paginate(25);
@@ -450,7 +450,7 @@ class TrainerPortalController extends Controller
 
         $todayCompletions = MemberWorkoutSession::where('gym_id', $gymId)
             ->whereIn('member_id', $assignedMemberIds)
-            ->whereDate('session_date', $today)
+            ->whereOnDate('session_date', $today)
             ->where('status', 'completed')
             ->count();
 
