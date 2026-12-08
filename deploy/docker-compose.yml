@@ -1,79 +1,103 @@
+# Gym Business OS - production stack.
+#   cp deploy/app.env.example deploy/app.env      # fill in real values (never commit app.env)
+#   cp deploy/.env.example deploy/.env            # DB passwords for compose
+#   docker compose -f deploy/docker-compose.yml up -d --build
+#   docker compose -f deploy/docker-compose.yml run --rm app php artisan migrate --force
+# Full steps: docs/RELEASE.md
+name: gymos
+
+x-app: &app
+  build:
+    context: ..
+    dockerfile: deploy/Dockerfile.php
+  image: gymos-app:latest
+  restart: unless-stopped
+  env_file: ./app.env
+  environment:
+    DB_CONNECTION: mysql
+    DB_HOST: mysql
+    DB_PORT: "3306"
+    DB_DATABASE: ${DB_DATABASE:-gym_business_os}
+    DB_USERNAME: ${DB_USERNAME:-gym_user}
+    DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in deploy/.env}
+  volumes:
+    - app_storage:/var/www/backend/storage
+    - public_files:/var/www/backend/storage/app/public
+  depends_on:
+    mysql:
+      condition: service_healthy
+  networks: [backend]
+
 services:
-  # MySQL 8 Database
   mysql:
     image: mysql:8.0
-    container_name: gym_mysql
     restart: unless-stopped
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci", "--default-time-zone=+05:30"]
     environment:
-      MYSQL_DATABASE: gym_business_os
-      MYSQL_USER: gym_user
-      MYSQL_PASSWORD: ${DB_PASSWORD:-SecretGymPass2026!}
-      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-RootSecretGymPass2026!}
+      MYSQL_DATABASE: ${DB_DATABASE:-gym_business_os}
+      MYSQL_USER: ${DB_USERNAME:-gym_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in deploy/.env}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Set DB_ROOT_PASSWORD in deploy/.env}
+    # No "ports:" on purpose: the database is reachable only inside the stack.
     volumes:
-      - gym_db_data:/var/lib/mysql
-    ports:
-      - "3306:3306"
-    networks:
-      - gym_network
+      - db_data:/var/lib/mysql
+    networks: [backend]
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
       interval: 10s
       timeout: 5s
-      retries: 5
+      retries: 10
+      start_period: 30s
 
-  # Laravel Backend (PHP 8.2 FPM)
-  backend:
-    build:
-      context: ../backend
-      dockerfile: ../deploy/Dockerfile.php
-    container_name: gym_backend
-    restart: unless-stopped
-    working_dir: /var/www/backend
-    volumes:
-      - ../backend:/var/www/backend
-    depends_on:
-      mysql:
-        condition: service_healthy
-    networks:
-      - gym_network
+  app:
+    <<: *app
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@fsockopen('127.0.0.1', 9000) ? 0 : 1);"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
 
-  # Queue Worker & Task Scheduler
   queue:
-    build:
-      context: ../backend
-      dockerfile: ../deploy/Dockerfile.php
-    container_name: gym_queue_worker
-    restart: unless-stopped
-    working_dir: /var/www/backend
-    command: php artisan queue:work --sleep=3 --tries=3
-    volumes:
-      - ../backend:/var/www/backend
-    depends_on:
-      mysql:
-        condition: service_healthy
-    networks:
-      - gym_network
+    <<: *app
+    command: ["php", "artisan", "queue:work", "--sleep=3", "--tries=3", "--max-time=3600"]
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep -f 'queue:work' >/dev/null"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
 
-  # Nginx Reverse Proxy
-  nginx:
-    image: nginx:alpine
-    container_name: gym_nginx
+  scheduler:
+    <<: *app
+    command: ["php", "artisan", "schedule:work"]
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep -f 'schedule:work' >/dev/null"]
+      interval: 60s
+      timeout: 5s
+      retries: 3
+
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile.web
+      args:
+        VITE_SUPPORT_WHATSAPP: ${VITE_SUPPORT_WHATSAPP:-}
+    image: gymos-web:latest
     restart: unless-stopped
+    # Bound to localhost: the TLS proxy on the host forwards to it. Change WEB_BIND only if you know why.
     ports:
-      - "80:80"
-      - "443:443"
+      - "${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8080}:80"
     volumes:
-      - ../backend:/var/www/backend
-      - ../frontend/dist:/var/www/frontend
-      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+      - public_files:/var/www/storage:ro
     depends_on:
-      - backend
-    networks:
-      - gym_network
+      app:
+        condition: service_healthy
+    networks: [backend]
 
 volumes:
-  gym_db_data:
+  db_data:
+  app_storage:
+  public_files:
 
 networks:
-  gym_network:
+  backend:
     driver: bridge

@@ -1,0 +1,19 @@
+# Keep secrets, local data and build output out of Docker images.
+.git
+**/.env
+**/.env.*
+!**/.env.example
+deploy/app.env
+backend/vendor
+backend/storage/logs/*
+backend/storage/framework/cache/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+backend/storage/app/*
+backend/bootstrap/cache/*.php
+backend/database/*.sqlite*
+frontend/node_modules
+frontend/dist
+frontend/test-results
+frontend/playwright-report
+**/node_modules

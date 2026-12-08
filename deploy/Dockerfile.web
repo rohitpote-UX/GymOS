@@ -1,0 +1,20 @@
+# Gym Business OS - web image: builds the React PWA and serves it with nginx,
+# passing /api and /storage to the Laravel container.
+FROM node:24-alpine AS build
+WORKDIR /app/frontend
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY frontend/ ./
+COPY deploy/security-headers.conf deploy/csp-check.mjs /app/deploy/
+# Same-origin API: the app calls /api on the domain it is served from.
+ARG VITE_SUPPORT_WHATSAPP=""
+ENV VITE_API_URL="" VITE_SUPPORT_WHATSAPP=$VITE_SUPPORT_WHATSAPP
+# Fails the build if the CSP hash in security-headers.conf no longer matches the inline theme script.
+RUN npm run build && node /app/deploy/csp-check.mjs dist/index.html /app/deploy/security-headers.conf
+
+FROM nginx:1.27-alpine
+COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
+COPY deploy/security-headers.conf /etc/nginx/snippets/security-headers.conf
+COPY --from=build /app/frontend/dist /var/www/frontend
+EXPOSE 80
+HEALTHCHECK --interval=30s --timeout=5s --retries=3 CMD wget -qO- http://127.0.0.1/healthz >/dev/null || exit 1
