@@ -90,8 +90,10 @@ class ActionCenterController extends Controller
         $tenDaysAgo = $now->copy()->subDays(10)->toDateString();
         $activeMembersWithCheckins = AttendanceLog::where('gym_id', $gymId)
             ->whereOnDate('check_in_at', '>=', $tenDaysAgo)
-            ->pluck('member_id')
-            ->unique();
+            // Visitor passes have no member: a NULL in NOT IN (...) would match no one.
+            ->whereNotNull('member_id')
+            ->distinct()
+            ->pluck('member_id');
 
         $inactiveMembersCount = Member::where('gym_id', $gymId)
             ->where('status', 'active')

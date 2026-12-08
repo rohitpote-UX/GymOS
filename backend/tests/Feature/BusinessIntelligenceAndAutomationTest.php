@@ -150,6 +150,23 @@ class BusinessIntelligenceAndAutomationTest extends TestCase
         $this->assertEquals(10000.00, (float) $response->json('executive_kpis.operating_profit'));
     }
 
+    public function test_action_center_counts_inactive_members_even_after_a_visitor_check_in(): void
+    {
+        // Visitor passes are logged with member_id = null. That null must not empty the
+        // "inactive members" count (NOT IN (..., NULL) matches nothing).
+        \App\Models\AttendanceLog::create([
+            'gym_id' => $this->gym->id,
+            'branch_id' => $this->branch->id,
+            'member_id' => null,
+            'person_type' => 'visitor',
+            'check_in_at' => now()->subHour(),
+            'method' => 'manual',
+        ]);
+
+        $res = $this->getJson('/api/action-center', $this->authHeaders());
+        $res->assertStatus(200)->assertJsonPath('radar.inactive_members_10d', 1);
+    }
+
     public function test_action_center_returns_triage_radar_and_allows_staff_assignment_and_resolution(): void
     {
         // 1. Create a member with open invoice dues to trigger overdue triage
