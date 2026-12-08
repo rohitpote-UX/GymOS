@@ -116,8 +116,8 @@ class MemberMembership extends Model
 
         return $query
             ->whereIn('status', ['active', 'frozen'])
-            ->whereDate('start_date', '<=', $day)
-            ->whereDate('end_date', '>=', $day);
+            ->whereOnDate('start_date', '<=', $day)
+            ->whereOnDate('end_date', '>=', $day);
     }
 
     /**

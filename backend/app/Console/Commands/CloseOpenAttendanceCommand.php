@@ -23,7 +23,7 @@ class CloseOpenAttendanceCommand extends Command
         $this->runForEachActiveGym('gym:close-open-attendance', function (Gym $gym) use ($now, $today) {
             $openPriorLogs = AttendanceLog::where('gym_id', $gym->id)
                 ->whereNull('check_out_at')
-                ->whereDate('check_in_at', '<', $today)
+                ->whereOnDate('check_in_at', '<', $today)
                 ->get();
 
             $closed = 0;
@@ -44,7 +44,7 @@ class CloseOpenAttendanceCommand extends Command
                 $cutoff = $now->copy()->subHours($autoHours);
                 $staleToday = AttendanceLog::where('gym_id', $gym->id)
                     ->whereNull('check_out_at')
-                    ->whereDate('check_in_at', $today)
+                    ->whereOnDate('check_in_at', $today)
                     ->where('check_in_at', '<=', $cutoff)
                     ->get();
 

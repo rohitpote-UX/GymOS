@@ -34,7 +34,7 @@ class ReportController extends Controller
         $branchId = $request->query('branch_id') ?: CurrentBranch::id();
 
         // Payments
-        $paymentQuery = Payment::whereDate('payment_date', $date)->where('status', 'completed');
+        $paymentQuery = Payment::whereOnDate('payment_date', $date)->where('status', 'completed');
         if ($branchId) {
             $paymentQuery->where('branch_id', $branchId);
         }
@@ -49,35 +49,35 @@ class ReportController extends Controller
             ->pluck('total', 'payment_method');
 
         // New members
-        $memberQuery = Member::whereDate('joined_date', $date);
+        $memberQuery = Member::whereOnDate('joined_date', $date);
         if ($branchId) {
             $memberQuery->where('primary_branch_id', $branchId);
         }
         $newMembers = $memberQuery->count();
 
         // New leads
-        $leadQuery = Lead::whereDate('created_at', $date);
+        $leadQuery = Lead::whereOnDate('created_at', $date);
         if ($branchId) {
             $leadQuery->where('branch_id', $branchId);
         }
         $newLeads = $leadQuery->count();
 
         // Attendance
-        $attQuery = AttendanceLog::whereDate('check_in_at', $date);
+        $attQuery = AttendanceLog::whereOnDate('check_in_at', $date);
         if ($branchId) {
             $attQuery->where('branch_id', $branchId);
         }
         $totalCheckIns = $attQuery->count();
 
         // Expenses
-        $expenseQuery = Expense::where('is_draft', false)->whereDate('expense_date', $date);
+        $expenseQuery = Expense::where('is_draft', false)->whereOnDate('expense_date', $date);
         if ($branchId) {
             $expenseQuery->where('branch_id', $branchId);
         }
         $totalExpenses = $expenseQuery->sum('amount');
 
         // Cash closing status
-        $closingQuery = DailyCashClosing::whereDate('closing_date', $date);
+        $closingQuery = DailyCashClosing::whereOnDate('closing_date', $date);
         if ($branchId) {
             $closingQuery->where('branch_id', $branchId);
         }
@@ -145,10 +145,10 @@ class ReportController extends Controller
 
         while ($current->lte($endOfMonth) && $current->lte($today)) {
             $dateStr = $current->toDateString();
-            $dayPayment = (clone $paymentQuery)->whereDate('payment_date', $dateStr)->where('type', 'payment')->sum('amount');
-            $dayExpense = (clone $expenseQuery)->whereDate('expense_date', $dateStr)->sum('amount');
+            $dayPayment = (clone $paymentQuery)->whereOnDate('payment_date', $dateStr)->where('type', 'payment')->sum('amount');
+            $dayExpense = (clone $expenseQuery)->whereOnDate('expense_date', $dateStr)->sum('amount');
             
-            $dayAtt = AttendanceLog::whereDate('check_in_at', $dateStr);
+            $dayAtt = AttendanceLog::whereOnDate('check_in_at', $dateStr);
             if ($branchId) $dayAtt->where('branch_id', $branchId);
 
             $dailyTrend[] = [
@@ -245,7 +245,7 @@ class ReportController extends Controller
         $trend = [];
         for ($i = 13; $i >= 0; $i--) {
             $d = now()->subDays($i)->toDateString();
-            $q = AttendanceLog::whereDate('check_in_at', $d);
+            $q = AttendanceLog::whereOnDate('check_in_at', $d);
             if ($branchId) $q->where('branch_id', $branchId);
             $trend[] = [
                 'date' => $d,
@@ -265,22 +265,33 @@ class ReportController extends Controller
             '20:00 - 22:00' => 0,
         ];
 
-        $recentLogs = AttendanceLog::where('check_in_at', '>=', now()->subDays(30))->get();
-        foreach ($recentLogs as $log) {
-            $h = (int) $log->check_in_at->format('G');
-            if ($h >= 6 && $h < 8) $hourly['06:00 - 08:00']++;
-            elseif ($h >= 8 && $h < 10) $hourly['08:00 - 10:00']++;
-            elseif ($h >= 10 && $h < 12) $hourly['10:00 - 12:00']++;
-            elseif ($h >= 12 && $h < 14) $hourly['12:00 - 14:00']++;
-            elseif ($h >= 14 && $h < 16) $hourly['14:00 - 16:00']++;
-            elseif ($h >= 16 && $h < 18) $hourly['16:00 - 18:00']++;
-            elseif ($h >= 18 && $h < 20) $hourly['18:00 - 20:00']++;
-            elseif ($h >= 20 && $h < 22) $hourly['20:00 - 22:00']++;
+        // Count visits per hour in the database (gym scope still applied) instead of loading
+        // every visit of the last 30 days. SUBSTR on 'Y-m-d H:i:s' works on MySQL and SQLite.
+        $perHour = AttendanceLog::where('check_in_at', '>=', now()->subDays(30))
+            ->toBase()
+            ->selectRaw('SUBSTR(check_in_at, 12, 2) as hr, COUNT(*) as n')
+            ->groupBy('hr')
+            ->pluck('n', 'hr');
+        foreach ($perHour as $hr => $n) {
+            $h = (int) $hr;
+            $n = (int) $n;
+            if ($h >= 6 && $h < 8) $hourly['06:00 - 08:00'] += $n;
+            elseif ($h >= 8 && $h < 10) $hourly['08:00 - 10:00'] += $n;
+            elseif ($h >= 10 && $h < 12) $hourly['10:00 - 12:00'] += $n;
+            elseif ($h >= 12 && $h < 14) $hourly['12:00 - 14:00'] += $n;
+            elseif ($h >= 14 && $h < 16) $hourly['14:00 - 16:00'] += $n;
+            elseif ($h >= 16 && $h < 18) $hourly['16:00 - 18:00'] += $n;
+            elseif ($h >= 18 && $h < 20) $hourly['18:00 - 20:00'] += $n;
+            elseif ($h >= 20 && $h < 22) $hourly['20:00 - 22:00'] += $n;
         }
 
         // Inactive members (has active membership, but no check-in in last 14 days)
+        // Same members as whereHas('activeMembership'), without the ofMany group-by subqueries.
+        $today = now()->toDateString();
         $activeMembers = Member::where('status', 'active')
-            ->whereHas('activeMembership')
+            ->whereHas('memberships', fn ($q) => $q->where('status', 'active')
+                ->whereOnDate('start_date', '<=', $today)
+                ->whereOnDate('end_date', '>=', $today))
             ->whereDoesntHave('attendance', function ($q) {
                 $q->where('check_in_at', '>=', now()->subDays(14));
             })
@@ -461,8 +472,8 @@ class ReportController extends Controller
 
         $query = Invoice::where('gym_id', $gymId)
             ->where('discount_amount', '>', 0)
-            ->whereDate('invoice_date', '>=', $from)
-            ->whereDate('invoice_date', '<=', $to)
+            ->whereOnDate('invoice_date', '>=', $from)
+            ->whereOnDate('invoice_date', '<=', $to)
             ->with(['member:id,first_name,last_name,phone', 'creator:id,name', 'discountApprover:id,name', 'membership.plan:id,name']);
 
         if ($branchId) {
@@ -498,8 +509,8 @@ class ReportController extends Controller
         // Invoiced Sales during this period
         $invQuery = Invoice::where('gym_id', $gymId)
             ->where('status', '!=', 'cancelled')
-            ->whereDate('invoice_date', '>=', $from)
-            ->whereDate('invoice_date', '<=', $to);
+            ->whereOnDate('invoice_date', '>=', $from)
+            ->whereOnDate('invoice_date', '<=', $to);
         if ($branchId) {
             $invQuery->where('branch_id', $branchId);
         }
@@ -512,8 +523,8 @@ class ReportController extends Controller
         // Actual Collections Received during this period (regardless of when invoice was issued)
         $payQuery = Payment::where('gym_id', $gymId)
             ->where('status', 'completed')
-            ->whereDate('payment_date', '>=', $from)
-            ->whereDate('payment_date', '<=', $to);
+            ->whereOnDate('payment_date', '>=', $from)
+            ->whereOnDate('payment_date', '<=', $to);
         if ($branchId) {
             $payQuery->where('branch_id', $branchId);
         }
@@ -818,7 +829,7 @@ class ReportController extends Controller
                     ->whereColumn('mm2.gym_id', 'mm.gym_id')
                     ->whereColumn('mm2.member_id', 'mm.member_id')
                     ->where('mm2.status', 'active')
-                    ->whereDate('mm2.end_date', '>', $plus7);
+                    ->whereOnDate('mm2.end_date', '>', $plus7);
             })
             ->select([
                 'mm.member_id', 'mm.end_date', 'mm.status',

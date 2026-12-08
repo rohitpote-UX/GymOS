@@ -76,8 +76,8 @@ class Member extends Model
             ['end_date' => 'max', 'id' => 'max'],
             function ($query) use ($today) {
                 $query->where('status', 'active')
-                    ->whereDate('start_date', '<=', $today)
-                    ->whereDate('end_date', '>=', $today);
+                    ->whereOnDate('start_date', '<=', $today)
+                    ->whereOnDate('end_date', '>=', $today);
             }
         );
     }
@@ -90,8 +90,8 @@ class Member extends Model
             ['end_date' => 'max', 'id' => 'max'],
             function ($query) use ($today) {
                 $query->whereIn('status', ['active', 'frozen'])
-                    ->whereDate('start_date', '<=', $today)
-                    ->whereDate('end_date', '>=', $today);
+                    ->whereOnDate('start_date', '<=', $today)
+                    ->whereOnDate('end_date', '>=', $today);
             }
         );
     }
@@ -104,7 +104,7 @@ class Member extends Model
             ['start_date' => 'min', 'id' => 'min'],
             function ($query) use ($today) {
                 $query->whereIn('status', ['active', 'frozen'])
-                    ->whereDate('start_date', '>', $today);
+                    ->whereOnDate('start_date', '>', $today);
             }
         );
     }
@@ -122,8 +122,8 @@ class Member extends Model
 
         $current = $this->memberships()
             ->whereIn('status', ['active', 'frozen'])
-            ->whereDate('start_date', '<=', $day)
-            ->whereDate('end_date', '>=', $day)
+            ->whereOnDate('start_date', '<=', $day)
+            ->whereOnDate('end_date', '>=', $day)
             ->orderByDesc('end_date')
             ->first();
 
@@ -132,7 +132,7 @@ class Member extends Model
         } else {
             $hasFuture = $this->memberships()
                 ->where('status', 'active')
-                ->whereDate('start_date', '>', $day)
+                ->whereOnDate('start_date', '>', $day)
                 ->exists();
 
             $nextStatus = $hasFuture ? 'active' : 'expired';

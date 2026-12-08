@@ -28,7 +28,7 @@ class AttendanceController extends Controller
         }
 
         $date = $request->input('date', now()->toDateString());
-        $query->whereDate('check_in_at', $date);
+        $query->whereOnDate('check_in_at', $date);
 
         if ($request->filled('method')) {
             $query->where('method', $request->input('method'));
@@ -74,7 +74,7 @@ class AttendanceController extends Controller
 
         // Check if member is already checked in today without checking out
         $alreadyCheckedIn = AttendanceLog::where('member_id', $member->id)
-            ->whereDate('check_in_at', now()->toDateString())
+            ->whereOnDate('check_in_at', now()->toDateString())
             ->whereNull('check_out_at')
             ->first();
 
@@ -205,7 +205,7 @@ class AttendanceController extends Controller
 
         // Check duplicate check-in
         $alreadyCheckedIn = AttendanceLog::where('member_id', $member->id)
-            ->whereDate('check_in_at', now()->toDateString())
+            ->whereOnDate('check_in_at', now()->toDateString())
             ->whereNull('check_out_at')
             ->first();
 
@@ -307,7 +307,7 @@ class AttendanceController extends Controller
     {
         $branchId = $request->query('branch_id') ?: CurrentBranch::id();
 
-        $query = AttendanceLog::whereDate('check_in_at', now()->toDateString());
+        $query = AttendanceLog::whereOnDate('check_in_at', now()->toDateString());
         if ($branchId) {
             $query->where('branch_id', $branchId);
         }

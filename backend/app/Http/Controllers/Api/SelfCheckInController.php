@@ -341,7 +341,7 @@ class SelfCheckInController extends Controller
             }
 
             $alreadyCheckedIn = AttendanceLog::where('member_id', $member->id)
-                ->whereDate('check_in_at', now()->toDateString())
+                ->whereOnDate('check_in_at', now()->toDateString())
                 ->whereNull('check_out_at')
                 ->first();
 
@@ -479,7 +479,7 @@ class SelfCheckInController extends Controller
             return DB::transaction(function () use ($qr, $member, $activeMembership, $validated, $request) {
                 // Re-check duplicate check-in today inside transaction
                 $alreadyCheckedIn = AttendanceLog::where('member_id', $member->id)
-                    ->whereDate('check_in_at', now()->toDateString())
+                    ->whereOnDate('check_in_at', now()->toDateString())
                     ->whereNull('check_out_at')
                     ->lockForUpdate()
                     ->first();
@@ -718,7 +718,7 @@ class SelfCheckInController extends Controller
 
         // Check duplicate check-in today
         $already = AttendanceLog::where('member_id', $member->id)
-            ->whereDate('check_in_at', now()->toDateString())
+            ->whereOnDate('check_in_at', now()->toDateString())
             ->whereNull('check_out_at')
             ->first();
 

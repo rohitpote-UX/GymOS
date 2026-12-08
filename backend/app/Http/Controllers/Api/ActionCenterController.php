@@ -89,7 +89,7 @@ class ActionCenterController extends Controller
         // Check C: Inactive members (Active membership but zero check-ins in last 10 days)
         $tenDaysAgo = $now->copy()->subDays(10)->toDateString();
         $activeMembersWithCheckins = AttendanceLog::where('gym_id', $gymId)
-            ->whereDate('check_in_at', '>=', $tenDaysAgo)
+            ->whereOnDate('check_in_at', '>=', $tenDaysAgo)
             ->pluck('member_id')
             ->unique();
 
@@ -113,7 +113,7 @@ class ActionCenterController extends Controller
         $expiringProductsCount = ProductBatch::where('gym_id', $gymId)
             ->where('current_quantity', '>', 0)
             ->whereNotNull('expiry_date')
-            ->whereDate('expiry_date', '<=', $now->copy()->addDays(30)->toDateString())
+            ->whereOnDate('expiry_date', '<=', $now->copy()->addDays(30)->toDateString())
             ->when($branchId, fn($q) => $q->where('branch_id', $branchId))
             ->count();
 
@@ -133,7 +133,7 @@ class ActionCenterController extends Controller
         // Check H: Pending PT sessions older than today
         $pendingPtSessionsCount = PtSession::where('gym_id', $gymId)
             ->where('status', 'scheduled')
-            ->whereDate('session_date', '<', $now->toDateString())
+            ->whereOnDate('session_date', '<', $now->toDateString())
             ->when($branchId, fn($q) => $q->where('branch_id', $branchId))
             ->count();
 

@@ -55,7 +55,7 @@ class StaffAttendanceController extends Controller
 
         $today = $this->staffRows()
             ->where('user_id', $user->id)
-            ->whereDate('check_in_at', now()->toDateString())
+            ->whereOnDate('check_in_at', now()->toDateString())
             ->latest('check_in_at')
             ->first();
 
@@ -88,7 +88,7 @@ class StaffAttendanceController extends Controller
     {
         $row = $this->staffRows()
             ->where('user_id', $request->user()->id)
-            ->whereDate('check_in_at', now()->toDateString())
+            ->whereOnDate('check_in_at', now()->toDateString())
             ->latest('check_in_at')
             ->first();
 
@@ -116,7 +116,7 @@ class StaffAttendanceController extends Controller
 
         $rows = $this->staffRows()
             ->whereIn('user_id', $staff->pluck('id'))
-            ->whereDate('check_in_at', $date)
+            ->whereOnDate('check_in_at', $date)
             ->get()
             ->keyBy('user_id');
 

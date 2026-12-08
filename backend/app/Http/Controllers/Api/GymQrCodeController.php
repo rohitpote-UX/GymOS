@@ -85,7 +85,7 @@ class GymQrCodeController extends Controller
         $qr = GymQrCode::with(['branch', 'creator:id,name'])->where('gym_id', $gymId)->findOrFail($id);
 
         $todayScans = AttendanceLog::where('gym_qr_code_id', $qr->id)
-            ->whereDate('check_in_at', now()->toDateString())
+            ->whereOnDate('check_in_at', now()->toDateString())
             ->count();
 
         return response()->json([

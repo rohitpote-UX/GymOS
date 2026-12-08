@@ -85,7 +85,7 @@ class OwnerDashboardController extends Controller
 
         // 2. Attendance & Live Occupancy
         $attendanceQuery = AttendanceLog::where('gym_id', $gymId)
-            ->whereDate('check_in_at', $now->toDateString());
+            ->whereOnDate('check_in_at', $now->toDateString());
         if ($branchId) {
             $attendanceQuery->where('branch_id', $branchId);
         }

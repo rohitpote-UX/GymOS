@@ -41,7 +41,7 @@ class CashClosingController extends Controller
 
         $closing = DailyCashClosing::where('gym_id', $gymId)
             ->where('branch_id', $branchId)
-            ->whereDate('closing_date', $date)
+            ->whereOnDate('closing_date', $date)
             ->with(['openedBy:id,name', 'closedBy:id,name', 'branch:id,name'])
             ->first();
 
@@ -49,7 +49,7 @@ class CashClosingController extends Controller
         if (!$closing) {
             $prev = DailyCashClosing::where('gym_id', $gymId)
                 ->where('branch_id', $branchId)
-                ->whereDate('closing_date', '<', $date)
+                ->whereOnDate('closing_date', '<', $date)
                 ->orderByDesc('closing_date')
                 ->first();
             $openingCash = $prev ? (float) $prev->actual_cash_in_hand : 0.0;
@@ -94,7 +94,7 @@ class CashClosingController extends Controller
         return DB::transaction(function () use ($validated, $gymId, $branchId, $date, $user, $userId) {
             $existing = DailyCashClosing::where('gym_id', $gymId)
                 ->where('branch_id', $branchId)
-                ->whereDate('closing_date', $date)
+                ->whereOnDate('closing_date', $date)
                 ->lockForUpdate()
                 ->first();
 
@@ -264,7 +264,7 @@ class CashClosingController extends Controller
 
         $closedToday = DailyCashClosing::where('gym_id', $gymId)
             ->where('branch_id', $branchId)
-            ->whereDate('closing_date', $today)
+            ->whereOnDate('closing_date', $today)
             ->where('status', 'closed')
             ->exists();
 
@@ -289,7 +289,7 @@ class CashClosingController extends Controller
         $paymentRows = Payment::with('member:id,first_name,last_name,member_code')
             ->where('gym_id', $gymId)
             ->where('branch_id', $branchId)
-            ->whereDate('payment_date', $today)
+            ->whereOnDate('payment_date', $today)
             ->where('status', 'completed')
             ->orderByDesc('id')
             ->get();
@@ -316,7 +316,7 @@ class CashClosingController extends Controller
         $expenseRows = Expense::where('gym_id', $gymId)
             ->where('branch_id', $branchId)
             ->where('is_draft', false)
-            ->whereDate('expense_date', $today)
+            ->whereOnDate('expense_date', $today)
             ->orderByDesc('id')
             ->get();
 
@@ -336,7 +336,7 @@ class CashClosingController extends Controller
 
         $posRows = PosOrder::where('gym_id', $gymId)
             ->where('branch_id', $branchId)
-            ->whereDate('order_date', $today)
+            ->whereOnDate('order_date', $today)
             ->where('status', '!=', 'cancelled')
             ->where('paid_amount', '>', 0)
             ->orderByDesc('id')
@@ -360,8 +360,8 @@ class CashClosingController extends Controller
             ->where('branch_id', $branchId)
             ->where('payment_status', 'paid')
             ->where(function ($q) use ($today) {
-                $q->whereDate('check_in_at', $today)
-                    ->orWhere(fn ($q2) => $q2->whereNull('check_in_at')->whereDate('valid_on', $today));
+                $q->whereOnDate('check_in_at', $today)
+                    ->orWhere(fn ($q2) => $q2->whereNull('check_in_at')->whereOnDate('valid_on', $today));
             })
             ->orderByDesc('id')
             ->get();

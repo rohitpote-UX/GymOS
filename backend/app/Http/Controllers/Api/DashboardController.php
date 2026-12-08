@@ -43,7 +43,7 @@ class DashboardController extends Controller
         $expiringMemberships = $expiringQuery->orderBy('end_date')->take(6)->get();
 
         // 3. Attendance
-        $attendanceQuery = AttendanceLog::whereDate('check_in_at', now()->toDateString());
+        $attendanceQuery = AttendanceLog::whereOnDate('check_in_at', now()->toDateString());
         if ($branchId) {
             $attendanceQuery->where('branch_id', $branchId);
         }
@@ -55,7 +55,7 @@ class DashboardController extends Controller
         if ($branchId) {
             $paymentQuery->where('branch_id', $branchId);
         }
-        $todayRevenue = (clone $paymentQuery)->whereDate('payment_date', now()->toDateString())->sum('amount');
+        $todayRevenue = (clone $paymentQuery)->whereOnDate('payment_date', now()->toDateString())->sum('amount');
         $thisMonthRevenue = (clone $paymentQuery)->whereBetween('payment_date', [
             now()->startOfMonth()->toDateString(),
             now()->endOfMonth()->toDateString(),
@@ -92,13 +92,13 @@ class DashboardController extends Controller
         $expiringBatchesCount = ProductBatch::where('gym_id', $gymId)
             ->where('current_quantity', '>', 0)
             ->whereNotNull('expiry_date')
-            ->whereDate('expiry_date', '<=', Carbon::today()->addDays(30)->toDateString())
+            ->whereOnDate('expiry_date', '<=', Carbon::today()->addDays(30)->toDateString())
             ->when($branchId, fn($q) => $q->where('branch_id', $branchId))
             ->count();
 
         $todayPosSales = (float) PosOrder::where('gym_id', $gymId)
             ->where('status', '!=', 'cancelled')
-            ->whereDate('order_date', now()->toDateString())
+            ->whereOnDate('order_date', now()->toDateString())
             ->when($branchId, fn($q) => $q->where('branch_id', $branchId))
             ->sum('total_amount');
 

@@ -29,7 +29,7 @@ class CashSummaryService
 
         $paymentRows = Payment::where('gym_id', $gymId)
             ->where('branch_id', $branchId)
-            ->whereDate('payment_date', $date)
+            ->whereOnDate('payment_date', $date)
             ->where('status', 'completed')
             ->where('type', 'payment')
             ->selectRaw('payment_method, collected_by_user_id, SUM(amount) as total')
@@ -49,7 +49,7 @@ class CashSummaryService
         $posIn = $this->emptyMethods();
         $posRows = PosOrder::where('gym_id', $gymId)
             ->where('branch_id', $branchId)
-            ->whereDate('order_date', $date)
+            ->whereOnDate('order_date', $date)
             ->where('status', '!=', 'cancelled')
             ->where('paid_amount', '>', 0)
             ->selectRaw('payment_method, billed_by_user_id, SUM(paid_amount) as total')
@@ -71,9 +71,9 @@ class CashSummaryService
             ->where('branch_id', $branchId)
             ->where('payment_status', 'paid')
             ->where(function ($q) use ($date) {
-                $q->whereDate('check_in_at', $date)
+                $q->whereOnDate('check_in_at', $date)
                     ->orWhere(function ($q2) use ($date) {
-                        $q2->whereNull('check_in_at')->whereDate('valid_on', $date);
+                        $q2->whereNull('check_in_at')->whereOnDate('valid_on', $date);
                     });
             })
             ->selectRaw('payment_method, created_by_user_id, SUM(total_amount) as total')
@@ -94,7 +94,7 @@ class CashSummaryService
         $paymentRefundsOut = $this->aggregateByMethod(
             Payment::where('gym_id', $gymId)
                 ->where('branch_id', $branchId)
-                ->whereDate('payment_date', $date)
+                ->whereOnDate('payment_date', $date)
                 ->where('status', 'completed')
                 ->where('type', 'refund')
                 ->selectRaw('payment_method as method, SUM(amount) as total')
@@ -105,7 +105,7 @@ class CashSummaryService
         $posRefundsOut = $this->aggregateByMethod(
             PosRefund::where('gym_id', $gymId)
                 ->where('branch_id', $branchId)
-                ->whereDate('refund_date', $date)
+                ->whereOnDate('refund_date', $date)
                 ->selectRaw('payment_mode as method, SUM(amount) as total')
                 ->groupBy('payment_mode')
                 ->get()
@@ -115,7 +115,7 @@ class CashSummaryService
             Expense::where('gym_id', $gymId)
                 ->where('branch_id', $branchId)
                 ->where('is_draft', false)
-                ->whereDate('expense_date', $date)
+                ->whereOnDate('expense_date', $date)
                 ->selectRaw('payment_mode as method, SUM(amount) as total')
                 ->groupBy('payment_mode')
                 ->get()
@@ -124,7 +124,7 @@ class CashSummaryService
         $supplierPaymentsOut = $this->aggregateByMethod(
             SupplierPayment::where('gym_id', $gymId)
                 ->where('branch_id', $branchId)
-                ->whereDate('payment_date', $date)
+                ->whereOnDate('payment_date', $date)
                 ->selectRaw('payment_mode as method, SUM(amount) as total')
                 ->groupBy('payment_mode')
                 ->get()

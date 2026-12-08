@@ -98,7 +98,7 @@ class AiAdvisorService
         foreach ($expiringMemberships as $em) {
             $recentCheckins = AttendanceLog::where('gym_id', $gymId)
                 ->where('member_id', $em->member_id)
-                ->whereDate('check_in_at', '>=', $fourteenDaysAgo)
+                ->whereOnDate('check_in_at', '>=', $fourteenDaysAgo)
                 ->count();
 
             // Low attendance + expiring = high churn risk!
