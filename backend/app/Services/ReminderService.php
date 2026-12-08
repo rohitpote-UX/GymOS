@@ -91,6 +91,7 @@ class ReminderService
     {
         $today = ($asOf ? Carbon::instance($asOf) : Carbon::now('Asia/Kolkata'))->startOfDay();
         $todayStr = $today->toDateString();
+        $this->settingsCache = [];
         $todayStartUtc = $today->copy()->setTimezone(config('app.timezone', 'UTC'));
         $cutoff3Days = now()->subDays(3);
 
@@ -285,9 +286,9 @@ class ReminderService
 
         // 1. Fee due rules (due_after > due_today > due_before)
         if ($totalDue > 0) {
-            $dueCarbon = $earliestDueDate ? Carbon::parse(substr((string) $earliestDueDate, 0, 10))->startOfDay() : null;
+            $dueCarbon = $earliestDueDate ? $this->dayAt(substr((string) $earliestDueDate, 0, 10)) : null;
             if ($dueCarbon) {
-                $diff = $today->diffInDays($dueCarbon, false); // <0 past due, 0 today, >0 future
+                $diff = $this->daysBetween($today, $dueCarbon); // <0 past due, 0 today, >0 future
                 if ($diff < 0 && ($rules['due_after']['enabled'] ?? false)) {
                     $daysPast = abs($diff);
                     $ruleDays = $rules['due_after']['days'] ?: [3, 7];
@@ -295,7 +296,7 @@ class ReminderService
                         return [
                             'rule_key' => 'due_after',
                             'amount_due' => $totalDue,
-                            'due_date' => $dueCarbon->format('d M Y'),
+                            'due_date' => $this->dayLabel($dueCarbon),
                             'days_value' => $daysPast,
                             'reason' => ['key' => 'due_after', 'amount' => $totalDue, 'days' => $daysPast],
                         ];
@@ -305,7 +306,7 @@ class ReminderService
                     return [
                         'rule_key' => 'due_today',
                         'amount_due' => $totalDue,
-                        'due_date' => $dueCarbon->format('d M Y'),
+                        'due_date' => $this->dayLabel($dueCarbon),
                         'days_value' => 0,
                         'reason' => ['key' => 'due_today', 'amount' => $totalDue, 'days' => 0],
                     ];
@@ -316,7 +317,7 @@ class ReminderService
                         return [
                             'rule_key' => 'due_before',
                             'amount_due' => $totalDue,
-                            'due_date' => $dueCarbon->format('d M Y'),
+                            'due_date' => $this->dayLabel($dueCarbon),
                             'days_value' => $diff,
                             'reason' => ['key' => 'due_before', 'amount' => $totalDue, 'days' => $diff],
                         ];
@@ -335,14 +336,14 @@ class ReminderService
 
         // 2. Plan ended today
         if ($activeSub && !$hasFutureRenewal) {
-            $endCarbon = Carbon::parse(substr((string) $activeSub->end_date, 0, 10))->startOfDay();
-            $daysLeft = $today->diffInDays($endCarbon, false);
+            $endCarbon = $this->dayAt(substr((string) $activeSub->end_date, 0, 10));
+            $daysLeft = $this->daysBetween($today, $endCarbon);
 
             if ($daysLeft === 0 && ($rules['plan_ended']['enabled'] ?? false)) {
                 return [
                     'rule_key' => 'plan_ended',
                     'amount_due' => null,
-                    'expiry_date' => $endCarbon->format('d M Y'),
+                    'expiry_date' => $this->dayLabel($endCarbon),
                     'days_value' => 0,
                     'reason' => ['key' => 'plan_ended', 'days' => 0],
                 ];
@@ -354,7 +355,7 @@ class ReminderService
                     return [
                         'rule_key' => 'plan_ending',
                         'amount_due' => null,
-                        'expiry_date' => $endCarbon->format('d M Y'),
+                        'expiry_date' => $this->dayLabel($endCarbon),
                         'days_value' => $daysLeft,
                         'reason' => ['key' => 'plan_ending', 'days' => $daysLeft],
                     ];
@@ -364,15 +365,15 @@ class ReminderService
 
         // 3. Winback (expired recently and no active pass)
         if (!$activeSub && $latestSub && $latestSub->end_date && ($rules['winback']['enabled'] ?? false)) {
-            $endCarbon = Carbon::parse(substr((string) $latestSub->end_date, 0, 10))->startOfDay();
-            $daysPast = $today->diffInDays($endCarbon, false);
+            $endCarbon = $this->dayAt(substr((string) $latestSub->end_date, 0, 10));
+            $daysPast = $this->daysBetween($today, $endCarbon);
             if ($daysPast < 0) {
                 $ruleDays = $rules['winback']['days'] ?: [3, 7, 15];
                 if (in_array(abs($daysPast), $ruleDays, true)) {
                     return [
                         'rule_key' => 'winback',
                         'amount_due' => null,
-                        'expiry_date' => $endCarbon->format('d M Y'),
+                        'expiry_date' => $this->dayLabel($endCarbon),
                         'days_value' => abs($daysPast),
                         'reason' => ['key' => 'winback', 'days' => abs($daysPast)],
                     ];
@@ -386,8 +387,8 @@ class ReminderService
             $absentThreshold = max(1, (int) min($ruleDays));
             $refStr = $lastVisit ? substr((string) $lastVisit, 0, 10) : ($member->joined_date ? substr((string) $member->joined_date, 0, 10) : null);
             if ($refStr) {
-                $refDate = Carbon::parse($refStr)->startOfDay();
-                $daysAbsent = $refDate->diffInDays($today, false);
+                $refDate = $this->dayAt($refStr);
+                $daysAbsent = $this->daysBetween($refDate, $today);
                 if ($daysAbsent >= $absentThreshold) {
                     return [
                         'rule_key' => 'absent',
@@ -401,8 +402,8 @@ class ReminderService
 
         // 5. New member check-in (e.g. day 3)
         if ($member->joined_date && ($rules['new_member']['enabled'] ?? false)) {
-            $joined = Carbon::parse(substr((string) $member->joined_date, 0, 10))->startOfDay();
-            $daysSince = $joined->diffInDays($today, false);
+            $joined = $this->dayAt(substr((string) $member->joined_date, 0, 10));
+            $daysSince = $this->daysBetween($joined, $today);
             $ruleDays = $rules['new_member']['days'] ?: [3];
             if ($daysSince > 0 && in_array($daysSince, $ruleDays, true)) {
                 return [
@@ -436,8 +437,8 @@ class ReminderService
         if ($row && trim((string) $row->body_text) !== '') {
             return (string) $row->body_text;
         }
-        $defaults = WhatsAppService::defaultTemplates($lang);
-        return $defaults[$ruleKey]['body'] ?? WhatsAppService::defaultTemplates('en')[$ruleKey]['body'] ?? 'Hello {member_name}';
+        $defaults = $this->defaultTemplates[$lang] ??= WhatsAppService::defaultTemplates($lang);
+        return $defaults[$ruleKey]['body'] ?? ($this->defaultTemplates['en'] ??= WhatsAppService::defaultTemplates('en'))[$ruleKey]['body'] ?? 'Hello {member_name}';
     }
 
     public function renderMessage(Gym $gym, string $templateBody, array $vars, float $amountDue, string $lang): string
@@ -455,7 +456,7 @@ class ReminderService
 
     public function buildUpiPayLine(Gym $gym, float $amount, string $memberCode, string $lang): string
     {
-        $settings = $gym->settings ?? [];
+        $settings = $this->gymSettings($gym);
         $pa = trim((string) ($settings['upi_id'] ?? ''));
         if ($pa === '' || $amount <= 0) {
             return '';
@@ -657,5 +658,32 @@ class ReminderService
         }
 
         return ['mode' => 'api', 'queued' => $queued];
+    }
+
+    /** Per-run caches: the same few dates, settings and templates repeat for every member. */
+    private array $dayCache = [];
+    private array $labelCache = [];
+    private array $settingsCache = [];
+    private array $defaultTemplates = [];
+
+    private function dayAt(string $ymd): Carbon
+    {
+        return $this->dayCache[$ymd] ??= Carbon::parse($ymd)->startOfDay();
+    }
+
+    /** Whole days from $from to $to (negative when $to is earlier). Carbon 3 returns floats, so cast. */
+    private function daysBetween(Carbon $from, Carbon $to): int
+    {
+        return (int) round($from->diffInDays($to, false));
+    }
+
+    private function dayLabel(Carbon $day): string
+    {
+        return $this->labelCache[$day->toDateString()] ??= $day->format('d M Y');
+    }
+
+    private function gymSettings(Gym $gym): array
+    {
+        return $this->settingsCache[$gym->id . ':' . spl_object_id($gym)] ??= ($gym->settings ?? []);
     }
 }

@@ -176,6 +176,34 @@ class ReminderRunTest extends TestCase
             ->assertJsonPath('summary.delivered', 0);
     }
 
+    public function test_exact_day_rules_fire_plan_ending_ended_and_winback(): void
+    {
+        // Carbon 3 returns float day counts; these rules compare exact days and once never fired.
+        $today = Carbon::now('Asia/Kolkata')->startOfDay();
+        $sub = fn (Member $m, int $startOffset, int $endOffset) => MemberMembership::create([
+            'gym_id' => $this->gymA->id, 'branch_id' => $this->branchA->id, 'member_id' => $m->id,
+            'membership_plan_id' => $this->planA->id,
+            'start_date' => $today->copy()->addDays($startOffset)->toDateString(),
+            'end_date' => $today->copy()->addDays($endOffset)->toDateString(),
+            'price_paid' => 1500, 'status' => 'active',
+        ]);
+
+        $ending = $this->makeMember($this->gymA, $this->branchA, ['first_name' => 'Ending']);
+        $sub($ending, -27, 3);
+        $endsToday = $this->makeMember($this->gymA, $this->branchA, ['first_name' => 'EndsToday']);
+        $sub($endsToday, -30, 0);
+        $lapsed = $this->makeMember($this->gymA, $this->branchA, ['first_name' => 'Lapsed']);
+        $sub($lapsed, -37, -7);
+
+        $items = collect($this->actingAs($this->ownerA)->getJson('/api/reminders/run')->assertOk()->json('items'));
+
+        $ruleOf = fn (Member $m) => $items->firstWhere('member_id', $m->id)['rule_key'] ?? null;
+        $this->assertSame('plan_ending', $ruleOf($ending));
+        $this->assertSame(3, $items->firstWhere('member_id', $ending->id)['reason_days']);
+        $this->assertSame('plan_ended', $ruleOf($endsToday));
+        $this->assertSame('winback', $ruleOf($lapsed));
+    }
+
     public function test_run_list_rules_exclusions_cooldown_and_priority(): void
     {
         $today = Carbon::now('Asia/Kolkata')->startOfDay();
