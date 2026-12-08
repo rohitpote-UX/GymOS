@@ -46,6 +46,12 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // Demo data has well-known passwords (including a super admin). Never in production:
+        // use `php artisan app:create-super-admin` and `php artisan gym:sync-fitness-library` there.
+        if (app()->environment('production')) {
+            throw new \RuntimeException('Refusing to seed demo data in production. Use php artisan app:create-super-admin.');
+        }
+
         $this->call(WorkoutAndNutritionSeeder::class);
         (new \App\Services\FitnessLibrarySync())->run();
         $this->call(ExerciseVideoLibrarySeeder::class);
