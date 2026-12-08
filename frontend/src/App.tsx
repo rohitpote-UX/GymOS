@@ -253,15 +253,7 @@ const AppRoutes: React.FC = () => {
             <Route path="/visitor-passes" element={<VisitorPasses />} />
             <Route path="/members" element={<Members />} />
             <Route path="/members/:id" element={<Members />} />
-            <Route
-              path="/members/import"
-              element={
-                // Same rule as MemberImportController: owner, super admin or branch manager.
-                ['gym_owner', 'super_admin', 'branch_manager'].includes(user.role)
-                  ? <MemberImport />
-                  : <Navigate to="/members" replace />
-              }
-            />
+            <Route path="/members/import" element={<MemberImport />} />
             <Route path="/workouts" element={<WorkoutPlans />} />
             <Route path="/diets" element={<DietPlans />} />
             <Route path="/exercise-library" element={<ExerciseLibrary />} />
