@@ -342,16 +342,23 @@ class MemberController extends Controller
             'trainer:id,name,phone,specialization,avatar_url',
             'activeMembership.plan',
             'currentMembership.plan',
+        ])->findOrFail($id);
+
+        // "Latest N" lists for one member. Eager loading with take() becomes a
+        // ROW_NUMBER() window over the whole table (~25 ms each on MySQL); a plain
+        // ORDER BY ... LIMIT on the member's own rows returns the same rows via its index.
+        $latest = [
             'memberships' => fn ($q) => $q->with(['plan', 'freezes', 'trainer:id,name'])->latest('id')->take(12),
             'payments' => fn ($q) => $q->with('collector:id,name')->latest('id')->take(30),
             'invoices' => fn ($q) => $q->with('allocations.payment')->latest('id')->take(20),
-            'attendance' => fn ($q) => $q->latest('check_in_at')->take(30),
-            'attendance.branch:id,name',
+            'attendance' => fn ($q) => $q->with('branch:id,name')->latest('check_in_at')->latest('id')->take(30),
             'ledger' => fn ($q) => $q->latest('id')->take(50),
-            'ptSessions' => fn ($q) => $q->orderByDesc('session_date')->orderByDesc('start_time')->take(20),
-            'ptSessions.trainer:id,name',
+            'ptSessions' => fn ($q) => $q->with('trainer:id,name')->orderByDesc('session_date')->orderByDesc('start_time')->take(20),
             'posOrders' => fn ($q) => $q->with(['items.product:id,name,brand,sku', 'refunds'])->latest('order_date')->take(20),
-        ])->findOrFail($id);
+        ];
+        foreach ($latest as $relation => $scope) {
+            $member->setRelation($relation, $scope($member->{$relation}())->get());
+        }
 
         $paymentsTotal = $member->payments()->count();
         $current = $member->currentMembership;
