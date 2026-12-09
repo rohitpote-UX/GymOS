@@ -79,6 +79,31 @@ jobs:
       - name: Shell scripts parse
         run: bash -n deploy/backup.sh && bash -n deploy/restore.sh && sh -n deploy/php/entrypoint.sh
 
+  web-image:
+    name: Web image builds and serves brotli and gzip
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build web image
+        run: docker build -f deploy/Dockerfile.web -t gymos-web:ci .
+      - name: nginx config is valid
+        # nginx resolves "app" (php-fpm) at start; point it anywhere for this check.
+        run: docker run --rm --add-host app:127.0.0.1 gymos-web:ci nginx -t
+      - name: Serves health, br and gzip
+        run: |
+          docker run -d --name web --add-host app:127.0.0.1 -p 8080:80 gymos-web:ci
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8080/healthz >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8080/healthz
+          asset=$(docker exec web sh -c 'ls /var/www/frontend/assets/*.js | head -n 1' | xargs basename)
+          enc() { curl -fsS -o /dev/null -D - -H "Accept-Encoding: $1" "http://127.0.0.1:8080/assets/$asset" | tr -d '\r' | awk -F': ' 'tolower($1)=="content-encoding"{print $2}'; }
+          echo "asset=$asset br=$(enc br) gzip=$(enc gzip)"
+          test "$(enc br)" = "br"
+          test "$(enc gzip)" = "gzip"
+          curl -fsS -o /dev/null -D - "http://127.0.0.1:8080/assets/$asset" | tr -d '\r' | grep -qi '^cache-control: public, max-age=31536000, immutable'
+      - name: Logs on failure
+        if: failure()
+        run: docker logs web || true
+
   e2e:
     name: End-to-end journeys (Playwright)
     runs-on: ubuntu-latest
