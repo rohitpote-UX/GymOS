@@ -197,6 +197,23 @@ class SmartGymQrCheckInTest extends TestCase
             ]);
     }
 
+    public function test_info_by_token_gives_a_real_logo_url_or_null(): void
+    {
+        // gyms has no logo_url column. Selecting it was a 500 on MySQL and, on SQLite,
+        // returned the text "logo_url" as the URL.
+        $this->getJson("/api/self-check-in/info/{$this->qrCode->token}")
+            ->assertStatus(200)
+            ->assertJsonPath('gym.logo_url', null);
+
+        \App\Models\GymAsset::create([
+            'gym_id' => $this->gym->id, 'kind' => 'logo', 'mime' => 'image/png', 'data' => base64_encode('png'),
+        ]);
+        $url = $this->getJson("/api/self-check-in/info/{$this->qrCode->token}")
+            ->assertStatus(200)
+            ->json('gym.logo_url');
+        $this->assertStringStartsWith("/api/gyms/{$this->gym->slug}/icons/logo.png?v=", $url);
+    }
+
     public function test_member_verification_with_allow_with_warning_dues_policy(): void
     {
         CurrentGym::run($this->gym, function () {

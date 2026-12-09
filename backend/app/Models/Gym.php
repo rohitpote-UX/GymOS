@@ -85,6 +85,21 @@ class Gym extends Model
         return $this->hasMany(MembershipPlan::class);
     }
 
+    /**
+     * Public logo URL (same as receipts and branding), or null if the gym has no logo.
+     * There is no logo_url column: selecting one worked on SQLite (it reads an unknown
+     * quoted column as text) but was a 500 on MySQL. Not in $appends, so it costs a query
+     * only where it is read.
+     */
+    public function getLogoUrlAttribute(): ?string
+    {
+        if (!$this->slug || !$this->assets()->where('kind', 'logo')->exists()) {
+            return null;
+        }
+
+        return "/api/gyms/{$this->slug}/icons/logo.png?v={$this->assets_version}";
+    }
+
     public function assets(): HasMany
     {
         return $this->hasMany(GymAsset::class);

@@ -145,7 +145,7 @@ class SelfCheckInController extends Controller
         }
 
         return CurrentGym::run($qr->gym_id, function () use ($qr) {
-            $qr->load(['gym:id,name,slug,logo_url,phone,status,settings', 'branch:id,gym_id,name,code,address,city,phone,visitor_pass_enabled,one_day_pass_price,one_day_pass_gst_rate,visitor_access_hours']);
+            $qr->load(['gym:id,name,slug,phone,status,settings,assets_version', 'branch:id,gym_id,name,code,address,city,phone,visitor_pass_enabled,one_day_pass_price,one_day_pass_gst_rate,visitor_access_hours']);
 
             if ($qr->gym && in_array($qr->gym->status, ['suspended', 'cancelled'])) {
                 return response()->json([
