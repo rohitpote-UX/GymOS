@@ -150,6 +150,49 @@ class BusinessIntelligenceAndAutomationTest extends TestCase
         $this->assertEquals(10000.00, (float) $response->json('executive_kpis.operating_profit'));
     }
 
+    public function test_attendance_report_lists_members_with_no_visit_in_14_days(): void
+    {
+        $plan = MembershipPlan::create([
+            'gym_id' => $this->gym->id, 'name' => 'Monthly', 'code' => 'M-1', 'duration_days' => 30, 'price' => 1000,
+        ]);
+        // name => days since last visit (null = never came)
+        $cases = ['Old Visit' => 20, 'Recent Visit' => 2, 'Edge Visit' => 13, 'Never Came' => null];
+        $ids = [];
+        foreach ($cases as $name => $daysAgo) {
+            [$first, $last] = explode(' ', $name);
+            $m = Member::create([
+                'gym_id' => $this->gym->id, 'primary_branch_id' => $this->branch->id,
+                'member_code' => 'T-' . $first, 'first_name' => $first, 'last_name' => $last,
+                'phone' => '98' . random_int(10000000, 99999999), 'status' => 'active',
+                'joined_date' => now()->subMonths(2)->toDateString(),
+            ]);
+            MemberMembership::create([
+                'gym_id' => $this->gym->id, 'branch_id' => $this->branch->id, 'member_id' => $m->id,
+                'membership_plan_id' => $plan->id,
+                'start_date' => now()->subDays(25)->toDateString(), 'end_date' => now()->addDays(5)->toDateString(),
+                'price_paid' => 1000, 'discount_amount' => 0, 'status' => 'active',
+            ]);
+            if ($daysAgo !== null) {
+                // an older visit too, so MAX() must pick the latest one
+                foreach ([$daysAgo + 30, $daysAgo] as $d) {
+                    \App\Models\AttendanceLog::create([
+                        'gym_id' => $this->gym->id, 'branch_id' => $this->branch->id, 'member_id' => $m->id,
+                        'person_type' => 'member', 'check_in_at' => now()->subDays($d), 'method' => 'manual',
+                    ]);
+                }
+            }
+            $ids[$name] = $m->id;
+        }
+
+        $res = $this->getJson('/api/reports/attendance', $this->authHeaders())->assertStatus(200);
+        $listed = collect($res->json('inactive_members_sample'))->pluck('id')->all();
+
+        $this->assertContains($ids['Old Visit'], $listed);
+        $this->assertContains($ids['Never Came'], $listed);
+        $this->assertNotContains($ids['Recent Visit'], $listed);
+        $this->assertNotContains($ids['Edge Visit'], $listed);
+    }
+
     public function test_action_center_counts_inactive_members_even_after_a_visitor_check_in(): void
     {
         // Visitor passes are logged with member_id = null. That null must not empty the

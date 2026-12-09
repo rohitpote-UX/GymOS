@@ -294,9 +294,18 @@ class ReportController extends Controller
             ->whereHas('memberships', fn ($q) => $q->where('status', 'active')
                 ->whereOnDate('start_date', '<=', $today)
                 ->whereOnDate('end_date', '>=', $today))
-            ->whereDoesntHave('attendance', function ($q) {
-                $q->where('check_in_at', '>=', now()->subDays(14));
-            })
+            // "No visit in 14 days" as "last visit before the cutoff" (never visited counts too).
+            // Same members as whereDoesntHave('attendance', check_in_at >= cutoff), but MariaDB
+            // turned that NOT EXISTS into a scan of every recent visit; this per-member MAX is
+            // read from the (member_id, user_id, check_in_at) index. user_id is set only on
+            // staff rows, which never carry a member_id.
+            ->where(
+                AttendanceLog::selectRaw('COALESCE(MAX(check_in_at), ?)', ['1000-01-01 00:00:00'])
+                    ->whereColumn('attendance_logs.member_id', 'members.id')
+                    ->whereNull('attendance_logs.user_id'),
+                '<',
+                now()->subDays(14)
+            )
             ->with(['activeMembership.plan', 'primaryBranch:id,name'])
             ->take(20)
             ->get();
