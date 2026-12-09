@@ -196,3 +196,12 @@
 - Verification: `php artisan test` 264 passed (2679 assertions); e2e 12 passed; `npm run build` ok (i18n 1,910 keys); theme:lint clean for touched files. Browser (dev server, mr, 375 light / 1280 dark): front desk Members load and search with no empty flash and no /trainers call; owner skeleton while loading, trainers 200; no console errors.
 - Not executed: the web image build and the new CI job (no Docker here; runs on push); real MySQL 8 (MariaDB 10.4).
 - Needs follow-up: watch the `web-image` CI job on first push; peak hours (~65 ms) and the 14 daily counts are now the report's main cost; review backend files Phase 17 changed outside its list; merge Phase 17, 18, then 19.
+
+## Phase 20 (done 9 Dec 2026, branch improve/phase-20 from improve/phase-19)
+- Spec `PHASE-20-launch-readiness.md`: prove the backend on MySQL, start the whole stack in CI.
+- Ran the full backend suite on MariaDB 10.4 (throwaway DB) for the first time: 4 of 264 failed, all one bug. Self check-in eager-loaded `gym:...,logo_url` but `gyms` has no such column; SQLite returned the text "logo_url" as the logo, MySQL threw a 500 (QR info, member self check-in, regenerate and deactivate QR). Fix: `Gym::logo_url` accessor (branding URL like receipts, or null) and real columns in the select. New test fails on SQLite without the fix.
+- Scanned every eager-load/select column list in app/ against the migrated schema: no other unknown column.
+- CI: `backend-mysql` (whole suite on MySQL 8.0, utf8mb4, +05:30 like production) and `stack-smoke` (compose builds and starts mysql + app + web with throwaway secrets, migrates, then checks /healthz, /up, /api/me 401 JSON, wrong login 422, app shell on / and /members, brotli asset; logs on failure; tear down).
+- Verification: `php artisan test` 265 passed on SQLite and 265 on MariaDB (2683 assertions); `npm run build` ok; e2e 12 passed.
+- Not executed: both new CI jobs (no Docker here; run on push); real MySQL 8 (MariaDB 10.4 locally).
+- Needs follow-up: push and watch `backend-mysql` and `stack-smoke`; merge Phase 17, 18, 19, then 20.
