@@ -186,3 +186,13 @@
 - Verification: `php artisan test` 263 passed (2674 assertions); e2e 11 passed + journey 12 passed after the fix; `npm run build` ok (i18n 1,910 keys); theme:lint clean for touched files. Browser (dev server, mr, 375/1280, light/dark): language reload, Add member sheet open/Escape/Back, headers, front desk without Import.
 - Not executed: Docker build (no Docker), real MySQL 8 (MariaDB 10.4), brotli serving.
 - Needs follow-up: serve .br (stock nginx image has no brotli module); attendance report still ~400 ms p95 (MariaDB materialises the "no visit in 14 days" check, and a 14-day GROUP BY picks the branch_id index); Members shows "no members yet" while the list loads; Members calls `/trainers` for front desk (403, caught); dashboard best sellers have no tie-break; review backend files Phase 17 changed outside its list; merge Phase 17 then 18.
+
+## Phase 19 (done 9 Dec 2026, branch improve/phase-19 from improve/phase-18)
+- Spec `PHASE-19-brotli-report-speed-members-polish.md` written from the Phase 18 follow-ups.
+- Brotli: web image now Alpine's own nginx + `nginx-mod-http-brotli`, config in `http.d`, `brotli_static` + `gzip_static`, logs to stdout. New CI job `web-image` builds it, runs `nginx -t`, checks /healthz, `Content-Encoding: br` and `gzip`, and the 1-year asset cache.
+- Attendance report: "no visit in 14 days" is now "last visit before the cutoff" per member (from the `(member_id, user_id, check_in_at)` index); MariaDB had turned the NOT EXISTS into a scan of every recent visit. Inactive query 67 → 19 ms; report median ~170 ms, p95 199–310 ms (was 331/398). JSON identical; new test (old, recent, 13-day, never visited).
+- Members: only the newest request ends loading, so "no members added yet" no longer flashes (StrictMode, typing in search); chips show no number until counts arrive; `/trainers` fetched only with `trainers.view` (no 403 for front desk).
+- Dashboard best sellers: tie-break by total sales, then id.
+- Verification: `php artisan test` 264 passed (2679 assertions); e2e 12 passed; `npm run build` ok (i18n 1,910 keys); theme:lint clean for touched files. Browser (dev server, mr, 375 light / 1280 dark): front desk Members load and search with no empty flash and no /trainers call; owner skeleton while loading, trainers 200; no console errors.
+- Not executed: the web image build and the new CI job (no Docker here; runs on push); real MySQL 8 (MariaDB 10.4).
+- Needs follow-up: watch the `web-image` CI job on first push; peak hours (~65 ms) and the 14 daily counts are now the report's main cost; review backend files Phase 17 changed outside its list; merge Phase 17, 18, then 19.
