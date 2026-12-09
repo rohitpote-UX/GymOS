@@ -205,3 +205,12 @@
 - Verification: `php artisan test` 265 passed on SQLite and 265 on MariaDB (2683 assertions); `npm run build` ok; e2e 12 passed.
 - Not executed: both new CI jobs (no Docker here; run on push); real MySQL 8 (MariaDB 10.4 locally).
 - Needs follow-up: push and watch `backend-mysql` and `stack-smoke`; merge Phase 17, 18, 19, then 20.
+
+## Phase 21 (done 9 Dec 2026, branch improve/phase-21 from improve/phase-20)
+- Spec `PHASE-21-review-and-dashboard-speed.md`: review Phase 17's 28 out-of-list backend files; owner dashboard, dashboard, action center under 300 ms p95.
+- Review verdicts: migrations ok (4 only change down(); the renamed `purchase_invoice_items` index had an auto name over MySQL's 64 chars, so no MySQL DB can hold the old one); reminder paging ok (skips are saved and block the member for the day, so refills bring new people; one-member reminder falls back to a generic message, never someone else's); peak hours in SQL and the active-membership condition ok (same rows/hours); global search stock sum ok; cash, models, attendance, staff, QR, commands: `whereOnDate` swaps only, ok.
+- Bug found: `whereOnDate(col, null|'')` meant "today" (Carbon::parse('') is now) where `whereDate` matched nothing or refused the operator. Empty values now go to `whereDate`; test fails before the fix.
+- Speed (scratch MariaDB, 5,006 members / 100k visits, 25 runs, median/p95 ms): owner dashboard 73–94 / 121–189, dashboard 80–84 / 100–102, action center 111–128 / 137–161 — all under 300 already; no change. Tried a per-member last-visit count for action center: slower (108–163 ms vs 57 for the query), reverted.
+- Verification: `php artisan test` 266 passed on SQLite and 266 on MariaDB (2689 assertions); `npm run build` ok; e2e 12 passed.
+- Not executed: real MySQL 8 (MariaDB 10.4); CI on this branch (not pushed).
+- Needs follow-up: action center's 57 ms "visited in 10 days" list is now its main cost (fine at 5k members; revisit past ~20k); merge Phase 17 → 21 in order.
