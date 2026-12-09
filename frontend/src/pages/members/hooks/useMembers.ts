@@ -6,6 +6,7 @@ import api, { errorMessage } from '../../../api/client';
 import { confirmSheet, toast } from '../../../components/feedback/feedbackStore';
 import { useAuth } from '../../../context/AuthContext';
 import { normalizePhoneNumber, parseContactName } from '../../../lib/formatters';
+import { hasMemberPermission } from '../memberStatus';
 import type { DuplicatePhoneCandidate, MemberCounts, MemberDetail, MemberFilterKey, MemberListItem, MembershipPlan } from '../types';
 
 const VALID_FILTERS = new Set<MemberFilterKey>(['all', 'due', 'ending', 'expired', 'absent', 'new', 'frozen']);
@@ -33,12 +34,14 @@ export function makeClientUuid(): string {
 export function useMembers() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { user, activeBranch, activeBranchId } = useAuth();
+  const canSeeTrainers = hasMemberPermission(user, 'trainers.view');
 
   const filter = parseFilterFromParams(searchParams);
   const [search, setSearch] = useState(searchParams.get('search') || '');
   const [debouncedSearch, setDebouncedSearch] = useState(searchParams.get('search') || '');
 
   const [members, setMembers] = useState<MemberListItem[]>([]);
+  const [countsReady, setCountsReady] = useState(false);
   const [counts, setCounts] = useState<MemberCounts>({ all: 0, due: 0, ending: 0, expired: 0, absent: 0, new: 0, frozen: 0 });
   const [plans, setPlans] = useState<MembershipPlan[]>([]);
   const [trainers, setTrainers] = useState<any[]>([]);
@@ -88,6 +91,7 @@ export function useMembers() {
       if (activeBranchId) params.set('branch_id', String(activeBranchId));
       const res = await api.get<MemberCounts>(`/members/counts?${params.toString()}`);
       setCounts(res.data);
+      setCountsReady(true);
     } catch { /* ignore */ }
   }, [activeBranchId]);
 
@@ -114,7 +118,10 @@ export function useMembers() {
     } catch (err: any) {
       if (err?.name === 'CanceledError' || err?.code === 'ERR_CANCELED') return;
     } finally {
-      if (!append) setLoading(false); else setLoadingMore(false);
+      // An older request that was cancelled must not end the newer one's loading state,
+      // or the list shows "no members" while the newer request is still on its way.
+      if (append) setLoadingMore(false);
+      else if (abortRef.current === controller) setLoading(false);
     }
   }, [activeBranchId, debouncedSearch, filter]);
 
@@ -124,13 +131,16 @@ export function useMembers() {
     let active = true;
     Promise.all([
       api.get<MembershipPlan[]>('/membership-plans?active=1').catch(() => ({ data: [] as MembershipPlan[] })),
-      api.get<any[]>('/trainers').catch(() => ({ data: [] as any[] })),
+      // Front desk has no trainers.view: skip the call instead of a 403 in the console.
+      canSeeTrainers
+        ? api.get<any[]>('/trainers').catch(() => ({ data: [] as any[] }))
+        : Promise.resolve({ data: [] as any[] }),
     ]).then(([resPlans, resTrainers]) => {
       if (!active) return;
       setPlans(resPlans.data || []); setTrainers(resTrainers.data || []);
     });
     return () => { active = false; };
-  }, [activeBranchId]);
+  }, [activeBranchId, canSeeTrainers]);
 
   const loadMore = useCallback(() => { if (!loading && !loadingMore && hasMore) void fetchMembersPage(page + 1, true); }, [fetchMembersPage, hasMore, loading, loadingMore, page]);
   const handleSearchSubmit = useCallback((e?: React.FormEvent) => { e?.preventDefault(); setDebouncedSearch(search.trim()); }, [search]);
@@ -161,7 +171,7 @@ export function useMembers() {
   }, [refreshCounts]);
 
   return {
-    user, activeBranch, activeBranchId, members, counts, plans, trainers,
+    user, activeBranch, activeBranchId, members, counts, countsReady, plans, trainers,
     loading, loadingMore, hasMore, total, search, setSearch, filter, setFilter,
     clearFilters, loadMore, refreshList: () => fetchMembersPage(1, false),
     refreshCounts, patchMemberInList, handleSearchSubmit,

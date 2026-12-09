@@ -10,6 +10,8 @@ interface FilterChipsProps {
   filter: MemberFilterKey;
   setFilter: (f: MemberFilterKey) => void;
   counts: MemberCounts;
+  /** False until the first counts arrive; chips then show no number. */
+  countsReady?: boolean;
   loading?: boolean;
   onSearchSubmit: (e?: React.FormEvent) => void;
 }
@@ -30,6 +32,7 @@ export default function FilterChips({
   filter,
   setFilter,
   counts,
+  countsReady = true,
   loading = false,
   onSearchSubmit,
 }: FilterChipsProps) {
@@ -61,9 +64,12 @@ export default function FilterChips({
               ].join(' ')}
             >
               <span>{t(opt.labelKey)}</span>
-              <span className={['tabular-nums ak-tiny', active ? 'text-white/85' : 'text-ak-muted'].join(' ')}>
-                {formatNumber(count, i18n.language)}
-              </span>
+              {/* No number until counts arrive: "0" would look like an empty gym. */}
+              {countsReady && (
+                <span className={['tabular-nums ak-tiny', active ? 'text-white/85' : 'text-ak-muted'].join(' ')}>
+                  {formatNumber(count, i18n.language)}
+                </span>
+              )}
             </button>
           );
         })}

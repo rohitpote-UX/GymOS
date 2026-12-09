@@ -237,6 +237,7 @@ export default function MembersPage() {
         filter={membersState.filter}
         setFilter={membersState.setFilter}
         counts={membersState.counts}
+        countsReady={membersState.countsReady}
         loading={membersState.loading}
         onSearchSubmit={membersState.handleSearchSubmit}
       />

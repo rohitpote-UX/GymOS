@@ -136,6 +136,9 @@ class DashboardController extends Controller
                 DB::raw('SUM(pos_order_items.total_amount) as total_sales'),
             ])
             ->orderByDesc('units_sold')
+            // Stable order when units are equal.
+            ->orderByDesc('total_sales')
+            ->orderBy('products.id')
             ->take(5)
             ->get();
 
