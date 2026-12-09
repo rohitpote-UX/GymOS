@@ -91,6 +91,28 @@ class DayRangeTest extends TestCase
         }
     }
 
+    public function test_an_empty_value_matches_what_where_date_matches_not_today(): void
+    {
+        // Carbon::parse('') is "now": an empty value must not quietly mean today.
+        Carbon::setTestNow('2026-12-08 10:00:00');
+        foreach ([null, ''] as $empty) {
+            foreach (['=', '>=', '<'] as $op) {
+                // whereDate() itself refuses null with < or >=; the answer (rows or error) must match.
+                $run = function (string $method) use ($op, $empty) {
+                    try {
+                        return DB::table('day_range_probe')->{$method}('at', $op, $empty)->orderBy('id')->pluck('id')->all();
+                    } catch (\InvalidArgumentException $e) {
+                        return $e->getMessage();
+                    }
+                };
+                $expected = $run('whereDate');
+                $actual = $run('whereOnDate');
+                $this->assertSame($expected, $actual, var_export($empty, true) . " $op");
+            }
+        }
+        Carbon::setTestNow();
+    }
+
     public function test_works_through_eloquent_builders(): void
     {
         $count = \App\Models\AttendanceLog::query()->withoutGlobalScopes()->whereOnDate('check_in_at', '2026-12-08')->count();

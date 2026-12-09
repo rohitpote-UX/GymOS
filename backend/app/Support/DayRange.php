@@ -48,6 +48,10 @@ class DayRange
 
     public static function apply(Builder $query, string $column, string $operator, $value, string $boolean = 'and'): Builder
     {
+        // Empty is not "today" (Carbon::parse('') is now): keep whereDate()'s answer.
+        if ($value === null || $value === '') {
+            return $query->whereDate($column, $operator, $value, $boolean);
+        }
         try {
             $day = self::day($value);
         } catch (\Throwable) {
